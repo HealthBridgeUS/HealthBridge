@@ -39,15 +39,15 @@ export default function Clinics() {
 
   // Get unique specialties, types, and insurance providers from all clinics
   const specialties = Array.from(
-    new Set(clinics?.flatMap((clinic) => clinic.specialties) || [])
+    new Set(clinics?.flatMap((clinic) => clinic.specialties.filter(Boolean)) || [])
   ).sort();
 
   const types = Array.from(
-    new Set(clinics?.map((clinic) => clinic.type) || [])
+    new Set(clinics?.map((clinic) => clinic.type).filter(Boolean) || [])
   ).sort();
 
   const insuranceProviders = Array.from(
-    new Set(clinics?.flatMap((clinic) => clinic.acceptedInsurance) || [])
+    new Set(clinics?.flatMap((clinic) => clinic.acceptedInsurance.filter(Boolean)) || [])
   ).sort();
 
   if (error) {
@@ -104,7 +104,7 @@ export default function Clinics() {
                 <SelectContent>
                   <SelectItem value="all">All Specialties</SelectItem>
                   {specialties.map((specialty) => (
-                    <SelectItem key={specialty} value={specialty}>
+                    specialty && <SelectItem key={specialty} value={specialty}>
                       {specialty}
                     </SelectItem>
                   ))}
@@ -120,7 +120,7 @@ export default function Clinics() {
                 <SelectContent>
                   <SelectItem value="all">All Types</SelectItem>
                   {types.map((type) => (
-                    <SelectItem key={type} value={type}>
+                    type && <SelectItem key={type} value={type}>
                       {type}
                     </SelectItem>
                   ))}
@@ -136,7 +136,7 @@ export default function Clinics() {
                 <SelectContent>
                   <SelectItem value="all">All Insurance</SelectItem>
                   {insuranceProviders.map((insurance) => (
-                    <SelectItem key={insurance} value={insurance}>
+                    insurance && <SelectItem key={insurance} value={insurance}>
                       {insurance}
                     </SelectItem>
                   ))}
