@@ -1,0 +1,125 @@
+Website Layout Design
+1. Homepage
+Header:
+Logo: Represents health and accessibility.
+Navigation Bar:
+Home
+About Us
+Resources
+Eligibility & Programs
+Contact
+Language Options (dropdown for multilingual support)
+Events
+Hero Section:
+Title: "Affordable Health Care Starts Here."
+Subtitle: "Explore resources, programs, and support tailored for low-income individuals and families."
+Call to Action (CTA) Button: "Find Benefits Now" or "Check Eligibility."
+Quick Links:
+“Apply for Medicaid.”
+“Find Local Clinics.”
+“Explore Low-Cost Insurance Options.”
+Featured Section:
+Rotating banner highlighting success stories, updates on health programs, and tips.
+Footer:
+Links to Privacy Policy, Terms of Service, and Accessibility Statement.
+Social Media Icons.
+Subscription Box: “Sign up for updates on health resources.”
+
+2. About Us Page
+Mission Statement: Explain the purpose of the website.
+The objective of this mobile application is to assist user in finding the right home insurance. Additionally, the application/website will provide a clinic directory to help users locate healthcare facilitiess
+Team/Partners: Highlight collaborators like nonprofits or health agencies.
+Transparency: Show statistics or testimonials to build trust.
+
+3. Resources Page
+Health Insurance Options:
+Medicaid & CHIP
+Affordable Care Act (ACA) Marketplace
+State-Specific Programs
+Healthcare Providers:
+Free Clinics Locator.
+Community Health Centers.
+Clinic directory (Similar to freeclinicfinder.org)
+User can manage the clinics with following details
+User can add/edit/delete any clinic
+User can edit any clinic details similar functionality in wikipedia 
+Clinic type
+◦ Clinic name
+◦ Clinic services list along with fee details
+◦ Clinic location
+◦ Clinic contact details
+◦ Clinic images
+Clinic gallery
+User can search the clinic with multiple filters such as following ◦ 
+Location
+◦ Speciality
+User can view the clinics in the following form
+List view
+Map View 
+Report spam
+
+
+Financial Assistance:
+Prescription Discount Cards.
+Emergency Healthcare Funds.
+Educational Content:
+FAQs about health insurance.
+Guides (e.g., "How to Apply for Medicaid").
+Tools:
+Premium Calculator.
+Checklist for documents needed to apply.
+
+4. Eligibility & Programs Page
+Eligibility Checker Tool:
+Interactive quiz for users to determine eligibility for programs.
+insurance eligibility test
+User will enter all required following details in the eligibility form ◦ Income range
+◦ Household size
+◦ House age
+◦ Citizen type
+◦ State residency
+◦ Age
+◦ Family Size: Include children, Pregnant women, adults, elderly, People with disability ◦ Employment
+◦ Diseases
+Present eligible insurance policies
+Based on the eligibility form system will calculate eligibility for different insurance policies ◦ User can multiple/single/None insurances
+◦ User can check the details and contact details of provider
+
+
+Federal Programs Overview:
+Medicaid
+CHIP (Children’s Health Insurance Program)
+Medicare for low-income seniors.
+State-Level Support:
+Links to state-specific benefits portals.
+Special Populations:
+Immigrants, undocumented individuals, and others with limited access to traditional programs.
+
+5. Contact Page
+Contact Form:
+Name, Email, Subject, Message.
+Hotline Numbers:
+Medicaid/Marketplace helpline.
+Mental health or crisis support lines.
+Office Hours:
+Availability for live chat or call support.
+
+Key Features
+Accessibility:
+Text resizing, color contrast options, and screen reader support.
+Multilingual support with translation tools.
+Live Support:
+Chatbot for FAQs or live assistance.
+FAQ Section addressing common issues.
+Mobile-Responsive Design:
+Ensures compatibility with smartphones and tablets.
+Community Integration (member only):
+Success stories/testimonials.
+User forum for questions and peer support.
+Content Strategy (member only):
+Blog: Regularly updated articles about new programs, deadlines, or health tips.
+Videos: Tutorials explaining processes (e.g., applying for Medicaid).
+SEO Optimization:
+Use keywords like "low-income health resources," "affordable health care," and "apply for Medicaid."
+Privacy and Security:
+Ensure data protection for sensitive user information (e.g., HIPAA compliance).
