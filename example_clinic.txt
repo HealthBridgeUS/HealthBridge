@@ -1,18 +1,39 @@
-Name: Mount Sinai Hospital
-Type: Academic Medical Center
-Address: 1 Gustave L. Levy Place, New York, NY 10029
-Contact: (212) 241-6500
+Name: Community Health Network Center
+Type: Community Health Center
+Address: 73 West 25th Street, New York, NY 10010
+Contact: (212) 366-4500
 
 Specialties (comma-separated):
-Cardiology, Orthopedics, Oncology, Neurology, Emergency Medicine, Internal Medicine
+Family Medicine, Pediatrics, Women's Health, Mental Health, Dental Care, Primary Care
 
 Accepted Insurance (comma-separated):
-Medicare, Medicaid, Blue Cross Blue Shield, Aetna, UnitedHealthcare, Empire Plan
+Medicaid, Medicare, Fidelis Care, HealthFirst, MetroPlus, Neighborhood Health Plan
 
 Services (one per line, format: service:fee):
-Primary Care Visit:50
-Specialist Consultation:75
-Emergency Care:150
-X-Ray:80
-Blood Work:45
-Physical Therapy:65
+Primary Care Visit:25
+Pediatric Check-up:20
+Dental Cleaning:40
+Mental Health Consultation:35
+Women's Health Exam:30
+Immunizations:15
+Lab Tests:25
+
+Name: CityMD Urgent Care - Chelsea
+Type: Urgent Care Center
+Address: 225 7th Avenue, New York, NY 10011
+Contact: (212) 271-4896
+
+Specialties (comma-separated):
+Urgent Care, Primary Care, Travel Medicine, Occupational Medicine, X-Ray Services
+
+Accepted Insurance (comma-separated):
+Aetna, Cigna, Empire BCBS, Oxford, UnitedHealthcare, 1199SEIU
+
+Services (one per line, format: service:fee):
+Urgent Care Visit:30
+Physical Exam:45
+X-Ray:35
+COVID-19 Testing:0
+Flu Shot:25
+Travel Consultation:40
+STD Testing:35
