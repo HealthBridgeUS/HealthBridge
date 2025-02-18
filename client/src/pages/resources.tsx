@@ -361,6 +361,89 @@ export default function Resources() {
                 </Button>
               </CardContent>
             </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <FileText className="h-5 w-5 text-primary" />
+                  How to Apply for Insurance
+                </CardTitle>
+                <CardDescription>
+                  Step-by-step guide to applying for health insurance coverage
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-6">
+                  <div>
+                    <h3 className="font-semibold mb-2">Before You Apply</h3>
+                    <ul className="space-y-2">
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>Gather important documents (ID, proof of income, tax returns)</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>List all household members who need coverage</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>Estimate your yearly household income</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h3 className="font-semibold mb-2">Application Steps</h3>
+                    <ul className="space-y-2">
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>Check your eligibility for Medicaid or CHIP first</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>Compare available plans in your area</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>Submit your application during open enrollment</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>Pay your first premium to activate coverage</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h3 className="font-semibold mb-2">Get Help</h3>
+                    <ul className="space-y-2">
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>Contact a local insurance navigator for free assistance</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>Call the Marketplace Call Center: 1-800-318-2596</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>Visit a local enrollment center for in-person help</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="mt-6 flex gap-4">
+                  <Link href="/eligibility">
+                    <Button>Check Eligibility</Button>
+                  </Link>
+                  <Button variant="outline" asChild>
+                    <a href="https://www.healthcare.gov/apply-and-enroll/" target="_blank" rel="noopener noreferrer">
+                      Start Application
+                    </a>
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </TabsContent>
 
