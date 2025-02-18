@@ -1,6 +1,7 @@
 import { clinics, eligibilityPrograms, contactSubmissions, type Clinic, type EligibilityProgram, type ContactSubmission, type InsertClinic, type InsertEligibilityProgram, type InsertContactSubmission } from "@shared/schema";
 import { db } from "./db";
 import { eq } from "drizzle-orm";
+import { mockClinics, mockEligibilityPrograms } from "@shared/mockData";
 
 export interface IStorage {
   getClinics(): Promise<Clinic[]>;
@@ -12,7 +13,14 @@ export interface IStorage {
 
 export class DatabaseStorage implements IStorage {
   async getClinics(): Promise<Clinic[]> {
-    return await db.select().from(clinics);
+    try {
+      const result = await db.select().from(clinics);
+      console.log("Fetched clinics:", result);
+      return result;
+    } catch (error) {
+      console.error("Error fetching clinics:", error);
+      throw error;
+    }
   }
 
   async getClinicById(id: number): Promise<Clinic | undefined> {
@@ -40,28 +48,41 @@ export class DatabaseStorage implements IStorage {
 
 // Initialize the database with mock data
 async function initializeDatabase() {
-  const clinicsCount = await db.select().from(clinics);
+  try {
+    console.log("Starting database initialization...");
+    const clinicsCount = await db.select().from(clinics);
+    console.log("Current clinics count:", clinicsCount.length);
 
-  if (clinicsCount.length === 0) {
-    // Import mock data
-    const { mockClinics, mockEligibilityPrograms } = await import("@shared/mockData");
+    if (clinicsCount.length === 0) {
+      console.log("No clinics found, seeding database with mock data...");
 
-    // Insert mock clinics
-    await db.insert(clinics).values(mockClinics.map(clinic => ({
-      name: clinic.name,
-      type: clinic.type,
-      services: clinic.services,
-      location: clinic.location,
-      contact: clinic.contact,
-      specialties: clinic.specialties
-    })));
+      // Insert mock clinics
+      const insertedClinics = await db.insert(clinics).values(
+        mockClinics.map(clinic => ({
+          name: clinic.name,
+          type: clinic.type,
+          services: clinic.services,
+          location: clinic.location,
+          contact: clinic.contact,
+          specialties: clinic.specialties
+        }))
+      ).returning();
+      console.log("Inserted clinics:", insertedClinics);
 
-    // Insert mock eligibility programs
-    await db.insert(eligibilityPrograms).values(mockEligibilityPrograms.map(program => ({
-      name: program.name,
-      description: program.description,
-      requirements: program.requirements
-    })));
+      // Insert mock eligibility programs
+      const insertedPrograms = await db.insert(eligibilityPrograms).values(
+        mockEligibilityPrograms.map(program => ({
+          name: program.name,
+          description: program.description,
+          requirements: program.requirements
+        }))
+      ).returning();
+      console.log("Inserted eligibility programs:", insertedPrograms);
+    }
+    console.log("Database initialization completed successfully");
+  } catch (error) {
+    console.error("Error during database initialization:", error);
+    throw error;
   }
 }
 

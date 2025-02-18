@@ -11,11 +11,13 @@ import type { Clinic } from "@shared/schema";
 
 export default function Clinics() {
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedSpecialty, setSelectedSpecialty] = useState("");
+  const [selectedSpecialty, setSelectedSpecialty] = useState<string>("");
 
-  const { data: clinics, isLoading } = useQuery<Clinic[]>({
+  const { data: clinics, isLoading, error } = useQuery<Clinic[]>({
     queryKey: ['/api/clinics'],
   });
+
+  console.log("Clinics data:", clinics); // Debug log
 
   const filteredClinics = clinics?.filter((clinic) => {
     const matchesSearch = clinic.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -24,9 +26,19 @@ export default function Clinics() {
     return matchesSearch && matchesSpecialty;
   });
 
+  // Get unique specialties from all clinics
   const specialties = Array.from(
     new Set(clinics?.flatMap((clinic) => clinic.specialties) || [])
-  );
+  ).sort();
+
+  if (error) {
+    console.error("Error loading clinics:", error);
+    return (
+      <div className="p-4">
+        <p className="text-red-500">Error loading clinics. Please try again later.</p>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-8">
@@ -71,7 +83,7 @@ export default function Clinics() {
       <Tabs defaultValue="grid">
         <div className="flex items-center justify-between mb-4">
           <div className="text-sm text-muted-foreground">
-            {filteredClinics?.length} clinics found
+            {filteredClinics?.length || 0} clinics found
           </div>
           <TabsList>
             <TabsTrigger value="grid">
