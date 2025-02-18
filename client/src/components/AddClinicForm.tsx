@@ -12,9 +12,21 @@ import { apiRequest } from "@/lib/queryClient";
 export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void }) {
   const { toast } = useToast();
   const queryClient = useQueryClient();
-  
+
   const form = useForm<InsertClinic>({
-    resolver: zodResolver(insertClinicSchema),
+    resolver: zodResolver(insertClinicSchema.extend({
+      name: insertClinicSchema.shape.name.min(1, "Clinic name is required"),
+      type: insertClinicSchema.shape.type.min(1, "Clinic type is required"),
+      location: insertClinicSchema.shape.location.extend({
+        address: insertClinicSchema.shape.location.shape.address.min(1, "Address is required"),
+        lat: insertClinicSchema.shape.location.shape.lat.min(-90).max(90, "Invalid latitude"),
+        lng: insertClinicSchema.shape.location.shape.lng.min(-180).max(180, "Invalid longitude")
+      }),
+      contact: insertClinicSchema.shape.contact.min(1, "Contact information is required"),
+      specialties: insertClinicSchema.shape.specialties.min(1, "At least one specialty is required"),
+      acceptedInsurance: insertClinicSchema.shape.acceptedInsurance.min(1, "At least one insurance provider is required"),
+      services: insertClinicSchema.shape.services.min(1, "At least one service is required")
+    })),
     defaultValues: {
       name: "",
       type: "",
@@ -30,7 +42,8 @@ export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void })
     mutationFn: async (data: InsertClinic) => {
       const response = await apiRequest("POST", "/api/clinics", data);
       if (!response.ok) {
-        throw new Error("Failed to add clinic");
+        const error = await response.json();
+        throw new Error(error.message || "Failed to add clinic");
       }
       return response.json();
     },
@@ -43,10 +56,10 @@ export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void })
       form.reset();
       onSuccess?.();
     },
-    onError: () => {
+    onError: (error: Error) => {
       toast({
         title: "Error",
-        description: "Failed to add clinic. Please try again.",
+        description: error.message || "Failed to add clinic. Please try again.",
         variant: "destructive",
       });
     },
@@ -60,7 +73,7 @@ export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void })
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Clinic Name</FormLabel>
+              <FormLabel>Clinic Name <span className="text-red-500">*</span></FormLabel>
               <FormControl>
                 <Input {...field} />
               </FormControl>
@@ -74,7 +87,7 @@ export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void })
           name="type"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Type</FormLabel>
+              <FormLabel>Type <span className="text-red-500">*</span></FormLabel>
               <FormControl>
                 <Input {...field} placeholder="e.g., Hospital, Community Health Center" />
               </FormControl>
@@ -88,7 +101,7 @@ export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void })
           name="location.address"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Address</FormLabel>
+              <FormLabel>Address <span className="text-red-500">*</span></FormLabel>
               <FormControl>
                 <Textarea {...field} />
               </FormControl>
@@ -97,40 +110,52 @@ export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void })
           )}
         />
 
-        <FormField
-          control={form.control}
-          name="location.lat"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Latitude</FormLabel>
-              <FormControl>
-                <Input type="number" step="any" {...field} onChange={e => field.onChange(parseFloat(e.target.value))} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+        <div className="grid grid-cols-2 gap-4">
+          <FormField
+            control={form.control}
+            name="location.lat"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Latitude <span className="text-red-500">*</span></FormLabel>
+                <FormControl>
+                  <Input 
+                    type="number" 
+                    step="any" 
+                    {...field} 
+                    onChange={e => field.onChange(parseFloat(e.target.value))} 
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
 
-        <FormField
-          control={form.control}
-          name="location.lng"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Longitude</FormLabel>
-              <FormControl>
-                <Input type="number" step="any" {...field} onChange={e => field.onChange(parseFloat(e.target.value))} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+          <FormField
+            control={form.control}
+            name="location.lng"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Longitude <span className="text-red-500">*</span></FormLabel>
+                <FormControl>
+                  <Input 
+                    type="number" 
+                    step="any" 
+                    {...field} 
+                    onChange={e => field.onChange(parseFloat(e.target.value))} 
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
 
         <FormField
           control={form.control}
           name="contact"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Contact Information</FormLabel>
+              <FormLabel>Contact Information <span className="text-red-500">*</span></FormLabel>
               <FormControl>
                 <Input {...field} placeholder="Phone number" />
               </FormControl>
@@ -144,12 +169,12 @@ export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void })
           name="specialties"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Specialties (comma-separated)</FormLabel>
+              <FormLabel>Specialties (comma-separated) <span className="text-red-500">*</span></FormLabel>
               <FormControl>
                 <Input 
                   {...field} 
                   value={field.value.join(", ")} 
-                  onChange={e => field.onChange(e.target.value.split(",").map(s => s.trim()))}
+                  onChange={e => field.onChange(e.target.value.split(",").map(s => s.trim()).filter(Boolean))}
                   placeholder="e.g., Internal Medicine, Pediatrics"
                 />
               </FormControl>
@@ -163,12 +188,12 @@ export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void })
           name="acceptedInsurance"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Accepted Insurance (comma-separated)</FormLabel>
+              <FormLabel>Accepted Insurance (comma-separated) <span className="text-red-500">*</span></FormLabel>
               <FormControl>
                 <Input 
                   {...field} 
                   value={field.value.join(", ")} 
-                  onChange={e => field.onChange(e.target.value.split(",").map(s => s.trim()))}
+                  onChange={e => field.onChange(e.target.value.split(",").map(s => s.trim()).filter(Boolean))}
                   placeholder="e.g., Medicare, Medicaid"
                 />
               </FormControl>
@@ -182,7 +207,7 @@ export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void })
           name="services"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Services (one per line, format: service:fee)</FormLabel>
+              <FormLabel>Services (one per line, format: service:fee) <span className="text-red-500">*</span></FormLabel>
               <FormControl>
                 <Textarea 
                   {...field} 
@@ -196,7 +221,8 @@ export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void })
                           service: service.trim(),
                           fee: parseInt(fee?.trim() || "0", 10)
                         };
-                      });
+                      })
+                      .filter(service => service.service); // Only include services with non-empty names
                     field.onChange(services);
                   }}
                   placeholder="Primary Care:15&#10;Emergency Care:0&#10;Mental Health:20"
