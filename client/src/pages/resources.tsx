@@ -15,11 +15,31 @@ export default function Resources() {
       </div>
 
       <Tabs defaultValue="insurance" className="space-y-6">
-        <TabsList className="grid w-full grid-cols-2 lg:grid-cols-4">
-          <TabsTrigger value="insurance">Insurance</TabsTrigger>
-          <TabsTrigger value="providers">Providers</TabsTrigger>
-          <TabsTrigger value="financial">Financial Help</TabsTrigger>
-          <TabsTrigger value="prescriptions">Prescriptions</TabsTrigger>
+        <TabsList className="grid w-full grid-cols-2 lg:grid-cols-4 gap-2">
+          <TabsTrigger value="insurance" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+            <div className="flex items-center gap-2">
+              <Shield className="h-4 w-4" />
+              Insurance
+            </div>
+          </TabsTrigger>
+          <TabsTrigger value="providers" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+            <div className="flex items-center gap-2">
+              <Heart className="h-4 w-4" />
+              Providers
+            </div>
+          </TabsTrigger>
+          <TabsTrigger value="financial" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground ring-2 ring-primary ring-offset-2">
+            <div className="flex items-center gap-2">
+              <PiggyBank className="h-4 w-4" />
+              <span className="font-semibold">Financial Help</span>
+            </div>
+          </TabsTrigger>
+          <TabsTrigger value="prescriptions" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground ring-2 ring-primary ring-offset-2">
+            <div className="flex items-center gap-2">
+              <Pill className="h-4 w-4" />
+              <span className="font-semibold">Prescriptions</span>
+            </div>
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="insurance">
