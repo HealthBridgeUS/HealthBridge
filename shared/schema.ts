@@ -1,4 +1,4 @@
-import { pgTable, text, serial, integer, jsonb, boolean } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, jsonb, boolean, timestamp } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -11,6 +11,15 @@ export const clinics = pgTable("clinics", {
   contact: text("contact").notNull(),
   specialties: text("specialties").array().notNull(),
   acceptedInsurance: text("accepted_insurance").array().notNull().default([]),
+});
+
+export const reviews = pgTable("reviews", {
+  id: serial("id").primaryKey(),
+  clinicId: integer("clinic_id").notNull().references(() => clinics.id),
+  rating: integer("rating").notNull(),
+  comment: text("comment").notNull(),
+  authorName: text("author_name").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
 export const eligibilityPrograms = pgTable("eligibility_programs", {
@@ -33,12 +42,17 @@ export const contactSubmissions = pgTable("contact_submissions", {
   message: text("message").notNull(),
 });
 
+// Create insert schemas
 export const insertClinicSchema = createInsertSchema(clinics).omit({ id: true });
+export const insertReviewSchema = createInsertSchema(reviews).omit({ id: true, createdAt: true });
 export const insertEligibilityProgramSchema = createInsertSchema(eligibilityPrograms).omit({ id: true });
 export const insertContactSubmissionSchema = createInsertSchema(contactSubmissions).omit({ id: true });
 
+// Export types
 export type Clinic = typeof clinics.$inferSelect;
 export type InsertClinic = z.infer<typeof insertClinicSchema>;
+export type Review = typeof reviews.$inferSelect;
+export type InsertReview = z.infer<typeof insertReviewSchema>;
 export type EligibilityProgram = typeof eligibilityPrograms.$inferSelect;
 export type InsertEligibilityProgram = z.infer<typeof insertEligibilityProgramSchema>;
 export type ContactSubmission = typeof contactSubmissions.$inferSelect;

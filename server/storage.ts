@@ -1,6 +1,6 @@
-import { clinics, eligibilityPrograms, contactSubmissions, type Clinic, type EligibilityProgram, type ContactSubmission, type InsertClinic, type InsertEligibilityProgram, type InsertContactSubmission } from "@shared/schema";
+import { clinics, eligibilityPrograms, contactSubmissions, reviews, type Clinic, type EligibilityProgram, type ContactSubmission, type Review, type InsertClinic, type InsertEligibilityProgram, type InsertContactSubmission, type InsertReview } from "@shared/schema";
 import { db } from "./db";
-import { eq } from "drizzle-orm";
+import { eq, desc } from "drizzle-orm";
 import { mockClinics, mockEligibilityPrograms } from "@shared/mockData";
 
 export interface IStorage {
@@ -9,6 +9,8 @@ export interface IStorage {
   getClinicsBySpecialty(specialty: string): Promise<Clinic[]>;
   getEligibilityPrograms(): Promise<EligibilityProgram[]>;
   submitContactForm(submission: InsertContactSubmission): Promise<ContactSubmission>;
+  getReviewsByClinicId(clinicId: number): Promise<Review[]>;
+  submitReview(review: InsertReview): Promise<Review>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -44,6 +46,22 @@ export class DatabaseStorage implements IStorage {
       .returning();
     return result;
   }
+
+  async getReviewsByClinicId(clinicId: number): Promise<Review[]> {
+    return await db
+      .select()
+      .from(reviews)
+      .where(eq(reviews.clinicId, clinicId))
+      .orderBy(desc(reviews.createdAt));
+  }
+
+  async submitReview(review: InsertReview): Promise<Review> {
+    const [result] = await db
+      .insert(reviews)
+      .values(review)
+      .returning();
+    return result;
+  }
 }
 
 // Initialize the database with mock data
@@ -64,7 +82,8 @@ async function initializeDatabase() {
           services: clinic.services,
           location: clinic.location,
           contact: clinic.contact,
-          specialties: clinic.specialties
+          specialties: clinic.specialties,
+          acceptedInsurance: clinic.acceptedInsurance
         }))
       ).returning();
       console.log("Inserted clinics:", insertedClinics);
