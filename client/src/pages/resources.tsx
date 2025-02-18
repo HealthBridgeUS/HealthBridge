@@ -14,8 +14,8 @@ export default function Resources() {
         </p>
       </div>
 
-      <Tabs defaultValue="insurance" className="space-y-12">
-        <TabsList className="grid w-full grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <Tabs defaultValue="insurance" className="space-y-16">
+        <TabsList className="grid w-full grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
           <TabsTrigger value="insurance" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground ring-2 ring-primary/20 ring-offset-2 p-3">
             <div className="flex items-center gap-2 justify-center w-full">
               <Shield className="h-4 w-4" />
@@ -42,7 +42,7 @@ export default function Resources() {
           </TabsTrigger>
         </TabsList>
 
-        <TabsContent value="insurance" className="pt-4">
+        <TabsContent value="insurance" className="pt-8">
           <div className="grid gap-6">
             <Card>
               <CardHeader>
