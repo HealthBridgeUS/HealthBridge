@@ -15,16 +15,16 @@ const formSchema = insertClinicSchema.extend({
   type: z.string().min(1, "Clinic type is required"),
   location: z.object({
     address: z.string().min(1, "Address is required"),
-    lat: z.number().min(-90).max(90, "Invalid latitude"),
-    lng: z.number().min(-180).max(180, "Invalid longitude"),
+    lat: z.number().optional(),
+    lng: z.number().optional(),
   }),
   contact: z.string().min(1, "Contact information is required"),
-  specialties: z.array(z.string()).nonempty("At least one specialty is required"),
-  acceptedInsurance: z.array(z.string()).nonempty("At least one insurance provider is required"),
+  specialties: z.array(z.string()),
+  acceptedInsurance: z.array(z.string()),
   services: z.array(z.object({
     service: z.string().min(1, "Service name is required"),
     fee: z.number().min(0, "Fee must be non-negative")
-  })).nonempty("At least one service is required")
+  }))
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -118,46 +118,6 @@ export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void })
           )}
         />
 
-        <div className="grid grid-cols-2 gap-4">
-          <FormField
-            control={form.control}
-            name="location.lat"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Latitude <span className="text-red-500">*</span></FormLabel>
-                <FormControl>
-                  <Input 
-                    type="number" 
-                    step="any" 
-                    {...field} 
-                    onChange={e => field.onChange(parseFloat(e.target.value) || 0)} 
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-
-          <FormField
-            control={form.control}
-            name="location.lng"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Longitude <span className="text-red-500">*</span></FormLabel>
-                <FormControl>
-                  <Input 
-                    type="number" 
-                    step="any" 
-                    {...field} 
-                    onChange={e => field.onChange(parseFloat(e.target.value) || 0)} 
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        </div>
-
         <FormField
           control={form.control}
           name="contact"
@@ -177,7 +137,7 @@ export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void })
           name="specialties"
           render={({ field: { value = [], onChange, ...field } }) => (
             <FormItem>
-              <FormLabel>Specialties (comma-separated) <span className="text-red-500">*</span></FormLabel>
+              <FormLabel>Specialties (comma-separated)</FormLabel>
               <FormControl>
                 <Input 
                   {...field}
@@ -196,7 +156,7 @@ export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void })
           name="acceptedInsurance"
           render={({ field: { value = [], onChange, ...field } }) => (
             <FormItem>
-              <FormLabel>Accepted Insurance (comma-separated) <span className="text-red-500">*</span></FormLabel>
+              <FormLabel>Accepted Insurance (comma-separated)</FormLabel>
               <FormControl>
                 <Input 
                   {...field}
@@ -215,7 +175,7 @@ export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void })
           name="services"
           render={({ field: { value = [], onChange, ...field } }) => (
             <FormItem>
-              <FormLabel>Services (one per line, format: service:fee) <span className="text-red-500">*</span></FormLabel>
+              <FormLabel>Services (one per line, format: service:fee)</FormLabel>
               <FormControl>
                 <Textarea 
                   {...field}
