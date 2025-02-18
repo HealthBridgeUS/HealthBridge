@@ -1,5 +1,6 @@
-import { Clinic, EligibilityProgram, ContactSubmission, InsertClinic, InsertEligibilityProgram, InsertContactSubmission } from "@shared/schema";
-import { mockClinics, mockEligibilityPrograms } from "@shared/mockData";
+import { clinics, eligibilityPrograms, contactSubmissions, type Clinic, type EligibilityProgram, type ContactSubmission, type InsertClinic, type InsertEligibilityProgram, type InsertContactSubmission } from "@shared/schema";
+import { db } from "./db";
+import { eq } from "drizzle-orm";
 
 export interface IStorage {
   getClinics(): Promise<Clinic[]>;
@@ -9,43 +10,60 @@ export interface IStorage {
   submitContactForm(submission: InsertContactSubmission): Promise<ContactSubmission>;
 }
 
-export class MemStorage implements IStorage {
-  private clinics: Map<number, Clinic>;
-  private eligibilityPrograms: Map<number, EligibilityProgram>;
-  private contactSubmissions: Map<number, ContactSubmission>;
-  private currentContactId: number;
-
-  constructor() {
-    this.clinics = new Map(mockClinics.map(clinic => [clinic.id, clinic]));
-    this.eligibilityPrograms = new Map(mockEligibilityPrograms.map(program => [program.id, program]));
-    this.contactSubmissions = new Map();
-    this.currentContactId = 1;
-  }
-
+export class DatabaseStorage implements IStorage {
   async getClinics(): Promise<Clinic[]> {
-    return Array.from(this.clinics.values());
+    return await db.select().from(clinics);
   }
 
   async getClinicById(id: number): Promise<Clinic | undefined> {
-    return this.clinics.get(id);
+    const [clinic] = await db.select().from(clinics).where(eq(clinics.id, id));
+    return clinic;
   }
 
   async getClinicsBySpecialty(specialty: string): Promise<Clinic[]> {
-    return Array.from(this.clinics.values()).filter(
-      clinic => clinic.specialties.includes(specialty)
-    );
+    const allClinics = await db.select().from(clinics);
+    return allClinics.filter(clinic => clinic.specialties.includes(specialty));
   }
 
   async getEligibilityPrograms(): Promise<EligibilityProgram[]> {
-    return Array.from(this.eligibilityPrograms.values());
+    return await db.select().from(eligibilityPrograms);
   }
 
   async submitContactForm(submission: InsertContactSubmission): Promise<ContactSubmission> {
-    const id = this.currentContactId++;
-    const contactSubmission: ContactSubmission = { ...submission, id };
-    this.contactSubmissions.set(id, contactSubmission);
-    return contactSubmission;
+    const [result] = await db
+      .insert(contactSubmissions)
+      .values(submission)
+      .returning();
+    return result;
   }
 }
 
-export const storage = new MemStorage();
+// Initialize the database with mock data
+async function initializeDatabase() {
+  const clinicsCount = await db.select().from(clinics);
+
+  if (clinicsCount.length === 0) {
+    // Import mock data
+    const { mockClinics, mockEligibilityPrograms } = await import("@shared/mockData");
+
+    // Insert mock clinics
+    await db.insert(clinics).values(mockClinics.map(clinic => ({
+      name: clinic.name,
+      type: clinic.type,
+      services: clinic.services,
+      location: clinic.location,
+      contact: clinic.contact,
+      specialties: clinic.specialties
+    })));
+
+    // Insert mock eligibility programs
+    await db.insert(eligibilityPrograms).values(mockEligibilityPrograms.map(program => ({
+      name: program.name,
+      description: program.description,
+      requirements: program.requirements
+    })));
+  }
+}
+
+export const storage = new DatabaseStorage();
+initializeDatabase().catch(console.error);
