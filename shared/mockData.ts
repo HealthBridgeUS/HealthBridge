@@ -3,110 +3,136 @@ import type { Clinic, EligibilityProgram } from './schema';
 export const mockClinics: Clinic[] = [
   {
     id: 1,
-    name: "Community Health Center",
-    type: "Primary Care",
+    name: "Ryan Health - NENA",
+    type: "Community Health Center",
     services: [
-      { service: "General Checkup", fee: 30 },
-      { service: "Vaccination", fee: 25 },
-      { service: "Blood Tests", fee: 50 }
+      { service: "Primary Care Visit", fee: 35 },
+      { service: "Pediatric Care", fee: 30 },
+      { service: "Women's Health", fee: 40 },
+      { service: "Mental Health Counseling", fee: 45 }
     ],
     location: {
-      lat: 40.7128,
-      lng: -74.0060,
-      address: "123 Healthcare Ave, New York, NY 10001"
+      lat: 40.7151,
+      lng: -73.9839,
+      address: "279 East 3rd Street, New York, NY 10009"
     },
-    contact: "(555) 123-4567",
-    specialties: ["Family Medicine", "Pediatrics"],
-    acceptedInsurance: ["Medicare", "Medicaid", "Blue Cross", "Aetna"]
+    contact: "(212) 477-8500",
+    specialties: ["Family Medicine", "Pediatrics", "Women's Health", "Mental Health"],
+    acceptedInsurance: ["Medicare", "Medicaid", "Fidelis", "MetroPlus", "HealthFirst"]
   },
   {
     id: 2,
-    name: "Wellness Clinic",
-    type: "Specialty Care",
+    name: "Charles B. Wang Community Health Center - Chinatown",
+    type: "Community Health Center",
     services: [
-      { service: "Mental Health Consultation", fee: 45 },
-      { service: "Physical Therapy", fee: 60 }
+      { service: "Primary Care", fee: 30 },
+      { service: "Dental Care", fee: 65 },
+      { service: "Pediatrics", fee: 35 },
+      { service: "Mental Health", fee: 40 }
     ],
     location: {
-      lat: 40.7589,
-      lng: -73.9851,
-      address: "456 Medical Plaza, New York, NY 10002"
+      lat: 40.7157,
+      lng: -73.9965,
+      address: "268 Canal Street, New York, NY 10013"
     },
-    contact: "(555) 987-6543",
-    specialties: ["Mental Health", "Physical Therapy"],
-    acceptedInsurance: ["Medicare", "United Healthcare", "Cigna"]
+    contact: "(212) 379-6998",
+    specialties: ["Internal Medicine", "Pediatrics", "Dental Care", "Mental Health"],
+    acceptedInsurance: ["Medicaid", "Medicare", "Fidelis", "HealthFirst", "MetroPlus"]
   },
   {
     id: 3,
-    name: "Family Care Medical Center",
-    type: "Primary Care",
+    name: "NYC Health + Hospitals/Bellevue",
+    type: "Public Hospital",
     services: [
-      { service: "Family Medicine", fee: 40 },
-      { service: "Prenatal Care", fee: 55 },
-      { service: "Pediatric Care", fee: 35 }
+      { service: "Primary Care", fee: 35 },
+      { service: "Emergency Care", fee: 75 },
+      { service: "Specialty Care", fee: 50 },
+      { service: "Mental Health", fee: 45 }
     ],
     location: {
-      lat: 40.7282,
-      lng: -73.9937,
-      address: "789 Family Health Blvd, New York, NY 10003"
+      lat: 40.7392,
+      lng: -73.9765,
+      address: "462 First Avenue, New York, NY 10016"
     },
-    contact: "(555) 234-5678",
-    specialties: ["Family Medicine", "Obstetrics", "Pediatrics"],
-    acceptedInsurance: ["Medicare", "Medicaid", "Blue Cross", "Aetna", "United Healthcare"]
+    contact: "(212) 562-4141",
+    specialties: ["Emergency Medicine", "Internal Medicine", "Surgery", "Psychiatry"],
+    acceptedInsurance: ["Medicare", "Medicaid", "MetroPlus", "HealthFirst", "Fidelis", "UnitedHealthcare"]
   },
   {
     id: 4,
-    name: "Dental & Vision Center",
-    type: "Specialty Care",
+    name: "Callen-Lorde Community Health Center",
+    type: "LGBTQ+ Healthcare",
     services: [
-      { service: "Dental Cleaning", fee: 70 },
-      { service: "Eye Examination", fee: 50 },
-      { service: "Dental X-Ray", fee: 45 }
+      { service: "Primary Care", fee: 35 },
+      { service: "Sexual Health", fee: 40 },
+      { service: "Mental Health", fee: 45 },
+      { service: "Hormone Therapy", fee: 50 }
     ],
     location: {
-      lat: 40.7549,
-      lng: -73.9840,
-      address: "321 Vision Street, New York, NY 10004"
+      lat: 40.7419,
+      lng: -73.9958,
+      address: "356 West 18th Street, New York, NY 10011"
     },
-    contact: "(555) 345-6789",
-    specialties: ["Dental Care", "Optometry"],
-    acceptedInsurance: ["Delta Dental", "VSP", "Blue Cross"]
+    contact: "(212) 271-7200",
+    specialties: ["LGBTQ+ Healthcare", "Sexual Health", "Mental Health", "Primary Care"],
+    acceptedInsurance: ["Medicaid", "Medicare", "MetroPlus", "Fidelis", "HealthFirst"]
   },
   {
     id: 5,
-    name: "Women's Health Clinic",
-    type: "Specialty Care",
+    name: "Institute for Family Health - Sidney Hillman/Phillips Family Practice",
+    type: "Family Health Center",
     services: [
-      { service: "Gynecology Exam", fee: 65 },
-      { service: "Mammogram", fee: 80 },
-      { service: "Family Planning", fee: 40 }
+      { service: "Family Medicine", fee: 35 },
+      { service: "Pediatrics", fee: 30 },
+      { service: "Women's Health", fee: 40 },
+      { service: "Mental Health", fee: 45 }
     ],
     location: {
-      lat: 40.7429,
-      lng: -74.0034,
-      address: "567 Women's Health Way, New York, NY 10005"
+      lat: 40.7135,
+      lng: -73.9859,
+      address: "16 East 16th Street, New York, NY 10003"
     },
-    contact: "(555) 456-7890",
-    specialties: ["Women's Health", "Obstetrics", "Gynecology"],
-    acceptedInsurance: ["Medicare", "Medicaid", "Aetna", "United Healthcare"]
+    contact: "(212) 206-5200",
+    specialties: ["Family Medicine", "Pediatrics", "Women's Health", "Mental Health"],
+    acceptedInsurance: ["Medicare", "Medicaid", "Fidelis", "HealthFirst", "MetroPlus"]
   },
   {
     id: 6,
-    name: "Urgent Care Plus",
-    type: "Urgent Care",
+    name: "William F. Ryan Community Health Center",
+    type: "Community Health Center",
     services: [
-      { service: "Urgent Care Visit", fee: 75 },
-      { service: "X-Ray Services", fee: 60 },
-      { service: "Lab Tests", fee: 45 }
+      { service: "Primary Care", fee: 35 },
+      { service: "Dental Care", fee: 60 },
+      { service: "Pediatrics", fee: 30 },
+      { service: "Women's Health", fee: 40 }
     ],
     location: {
-      lat: 40.7519,
-      lng: -73.9940,
-      address: "890 Emergency Lane, New York, NY 10006"
+      lat: 40.7912,
+      lng: -73.9747,
+      address: "110 West 97th Street, New York, NY 10025"
     },
-    contact: "(555) 567-8901",
-    specialties: ["Urgent Care", "Emergency Medicine"],
-    acceptedInsurance: ["Medicare", "Blue Cross", "Aetna", "Cigna", "United Healthcare"]
+    contact: "(212) 749-1820",
+    specialties: ["Family Medicine", "Dental Care", "Pediatrics", "Women's Health"],
+    acceptedInsurance: ["Medicare", "Medicaid", "Fidelis", "MetroPlus", "HealthFirst"]
+  },
+  {
+    id: 7,
+    name: "Community Healthcare Network - Helen B. Atkinson Health Center",
+    type: "Community Health Center",
+    services: [
+      { service: "Primary Care", fee: 35 },
+      { service: "HIV Care", fee: 40 },
+      { service: "Women's Health", fee: 45 },
+      { service: "Mental Health", fee: 40 }
+    ],
+    location: {
+      lat: 40.8144,
+      lng: -73.9361,
+      address: "81 West 115th Street, New York, NY 10026"
+    },
+    contact: "(212) 426-0088",
+    specialties: ["Primary Care", "HIV/AIDS Care", "Women's Health", "Mental Health"],
+    acceptedInsurance: ["Medicaid", "Medicare", "MetroPlus", "Fidelis", "HealthFirst"]
   }
 ];
 
