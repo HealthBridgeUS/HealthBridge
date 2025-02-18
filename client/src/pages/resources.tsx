@@ -199,20 +199,69 @@ export default function Resources() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <ul className="space-y-2">
-                  <li className="flex items-start gap-2">
-                    <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                    <span>Coverage for essential health benefits including doctor visits, hospital stays, and prescriptions</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                    <span>No or low monthly premiums based on your income</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                    <span>May include dental and vision coverage</span>
-                  </li>
-                </ul>
+                <div className="space-y-6">
+                  <div>
+                    <h3 className="font-semibold mb-2">What is Medicaid?</h3>
+                    <ul className="space-y-2">
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>Joint federal and state program that provides free or low-cost health coverage</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>Covers essential health benefits including doctor visits, hospital stays, preventive care, and prescriptions</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>May include dental, vision, and long-term care services</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h3 className="font-semibold mb-2">Children's Health Insurance Program (CHIP)</h3>
+                    <ul className="space-y-2">
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>Provides coverage for children in families that earn too much for Medicaid but can't afford private insurance</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>Comprehensive benefits including routine check-ups, immunizations, dental, and vision care</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>Low-cost or free depending on your income and state</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h3 className="font-semibold mb-2">Who Can Qualify?</h3>
+                    <ul className="space-y-2">
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>Low-income adults</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>Children and teenagers up to age 19</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>Pregnant women</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>Elderly individuals</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>People with disabilities</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
                 <Link href="/eligibility">
                   <Button className="mt-4">Check Eligibility</Button>
                 </Link>
@@ -226,24 +275,65 @@ export default function Resources() {
                   Health Insurance Marketplace
                 </CardTitle>
                 <CardDescription>
-                  Compare and enroll in affordable health insurance plans
+                  Find and compare affordable health insurance plans
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <ul className="space-y-2">
-                  <li className="flex items-start gap-2">
-                    <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                    <span>Premium tax credits to lower monthly costs</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                    <span>Coverage for pre-existing conditions</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                    <span>Compare plans side-by-side</span>
-                  </li>
-                </ul>
+                <div className="space-y-6">
+                  <div>
+                    <h3 className="font-semibold mb-2">What is the Marketplace?</h3>
+                    <ul className="space-y-2">
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>Online platform to shop for and enroll in health insurance plans</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>Compare plans side-by-side based on price, benefits, and features</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>All plans cover essential health benefits, pre-existing conditions, and preventive services</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h3 className="font-semibold mb-2">Financial Help Available</h3>
+                    <ul className="space-y-2">
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>Premium tax credits to lower monthly insurance costs</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>Cost-sharing reductions to lower out-of-pocket costs</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>Savings based on income and household size</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h3 className="font-semibold mb-2">When to Enroll</h3>
+                    <ul className="space-y-2">
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>Annual Open Enrollment Period (usually November to January)</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>Special Enrollment Periods for qualifying life events (marriage, job loss, etc.)</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>Medicaid and CHIP enrollment is available year-round</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
                 <Button className="mt-4" variant="outline" asChild>
                   <a href="https://www.healthcare.gov" target="_blank" rel="noopener noreferrer">
                     Visit Healthcare.gov
