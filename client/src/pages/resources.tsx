@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, FileText, Heart, PiggyBank, Pill, Calendar, Shield, Phone } from "lucide-react";
+import { ArrowRight, FileText, Heart, PiggyBank, Pill, Calendar, Shield, Phone, Info } from "lucide-react";
 import { Link } from "wouter";
 
 export default function Resources() {
@@ -24,6 +24,170 @@ export default function Resources() {
 
         <TabsContent value="insurance">
           <div className="grid gap-6">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Info className="h-5 w-5 text-primary" />
+                  Understanding Health Insurance Plans
+                </CardTitle>
+                <CardDescription>
+                  Compare different types of health insurance plans and their features
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-6">
+                  <div>
+                    <h3 className="font-semibold mb-2">HMO (Health Maintenance Organization)</h3>
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <div>
+                        <p className="font-medium text-sm mb-1">Pros:</p>
+                        <ul className="space-y-1 text-sm">
+                          <li className="flex items-start gap-2">
+                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                            <span>Lower monthly premiums</span>
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                            <span>Lower out-of-pocket costs</span>
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                            <span>Primary care physician coordinates care</span>
+                          </li>
+                        </ul>
+                      </div>
+                      <div>
+                        <p className="font-medium text-sm mb-1">Cons:</p>
+                        <ul className="space-y-1 text-sm">
+                          <li className="flex items-start gap-2">
+                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                            <span>Limited network of providers</span>
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                            <span>Referral needed for specialists</span>
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                            <span>No out-of-network coverage</span>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3 className="font-semibold mb-2">PPO (Preferred Provider Organization)</h3>
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <div>
+                        <p className="font-medium text-sm mb-1">Pros:</p>
+                        <ul className="space-y-1 text-sm">
+                          <li className="flex items-start gap-2">
+                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                            <span>Large network of providers</span>
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                            <span>No referrals needed</span>
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                            <span>Out-of-network coverage available</span>
+                          </li>
+                        </ul>
+                      </div>
+                      <div>
+                        <p className="font-medium text-sm mb-1">Cons:</p>
+                        <ul className="space-y-1 text-sm">
+                          <li className="flex items-start gap-2">
+                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                            <span>Higher monthly premiums</span>
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                            <span>Higher out-of-pocket costs</span>
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                            <span>More expensive for families</span>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3 className="font-semibold mb-2">EPO (Exclusive Provider Organization)</h3>
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <div>
+                        <p className="font-medium text-sm mb-1">Pros:</p>
+                        <ul className="space-y-1 text-sm">
+                          <li className="flex items-start gap-2">
+                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                            <span>Lower premiums than PPO</span>
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                            <span>No referrals needed</span>
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                            <span>Good network of providers</span>
+                          </li>
+                        </ul>
+                      </div>
+                      <div>
+                        <p className="font-medium text-sm mb-1">Cons:</p>
+                        <ul className="space-y-1 text-sm">
+                          <li className="flex items-start gap-2">
+                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                            <span>No out-of-network coverage</span>
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                            <span>Network may be limited in some areas</span>
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                            <span>Emergency care might be limited</span>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="pt-4">
+                    <h3 className="font-semibold mb-2">Key Terms to Know</h3>
+                    <ul className="space-y-2 text-sm">
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                        <div>
+                          <span className="font-medium">Premium:</span> Monthly payment for insurance coverage
+                        </div>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                        <div>
+                          <span className="font-medium">Deductible:</span> Amount you pay before insurance begins coverage
+                        </div>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                        <div>
+                          <span className="font-medium">Copay:</span> Fixed amount you pay for covered services
+                        </div>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                        <div>
+                          <span className="font-medium">Coinsurance:</span> Percentage of costs you pay after deductible
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
