@@ -8,25 +8,33 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { InsertClinic, insertClinicSchema } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
+import { z } from "zod";
+
+const formSchema = insertClinicSchema.extend({
+  name: z.string().min(1, "Clinic name is required"),
+  type: z.string().min(1, "Clinic type is required"),
+  location: z.object({
+    address: z.string().min(1, "Address is required"),
+    lat: z.number().min(-90).max(90, "Invalid latitude"),
+    lng: z.number().min(-180).max(180, "Invalid longitude"),
+  }),
+  contact: z.string().min(1, "Contact information is required"),
+  specialties: z.array(z.string()).nonempty("At least one specialty is required"),
+  acceptedInsurance: z.array(z.string()).nonempty("At least one insurance provider is required"),
+  services: z.array(z.object({
+    service: z.string().min(1, "Service name is required"),
+    fee: z.number().min(0, "Fee must be non-negative")
+  })).nonempty("At least one service is required")
+});
+
+type FormValues = z.infer<typeof formSchema>;
 
 export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void }) {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  const form = useForm<InsertClinic>({
-    resolver: zodResolver(insertClinicSchema.extend({
-      name: insertClinicSchema.shape.name.min(1, "Clinic name is required"),
-      type: insertClinicSchema.shape.type.min(1, "Clinic type is required"),
-      location: insertClinicSchema.shape.location.extend({
-        address: insertClinicSchema.shape.location.shape.address.min(1, "Address is required"),
-        lat: insertClinicSchema.shape.location.shape.lat.min(-90).max(90, "Invalid latitude"),
-        lng: insertClinicSchema.shape.location.shape.lng.min(-180).max(180, "Invalid longitude")
-      }),
-      contact: insertClinicSchema.shape.contact.min(1, "Contact information is required"),
-      specialties: insertClinicSchema.shape.specialties.min(1, "At least one specialty is required"),
-      acceptedInsurance: insertClinicSchema.shape.acceptedInsurance.min(1, "At least one insurance provider is required"),
-      services: insertClinicSchema.shape.services.min(1, "At least one service is required")
-    })),
+  const form = useForm<FormValues>({
+    resolver: zodResolver(formSchema),
     defaultValues: {
       name: "",
       type: "",
@@ -39,7 +47,7 @@ export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void })
   });
 
   const mutation = useMutation({
-    mutationFn: async (data: InsertClinic) => {
+    mutationFn: async (data: FormValues) => {
       const response = await apiRequest("POST", "/api/clinics", data);
       if (!response.ok) {
         const error = await response.json();
@@ -122,7 +130,7 @@ export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void })
                     type="number" 
                     step="any" 
                     {...field} 
-                    onChange={e => field.onChange(parseFloat(e.target.value))} 
+                    onChange={e => field.onChange(parseFloat(e.target.value) || 0)} 
                   />
                 </FormControl>
                 <FormMessage />
@@ -141,7 +149,7 @@ export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void })
                     type="number" 
                     step="any" 
                     {...field} 
-                    onChange={e => field.onChange(parseFloat(e.target.value))} 
+                    onChange={e => field.onChange(parseFloat(e.target.value) || 0)} 
                   />
                 </FormControl>
                 <FormMessage />
@@ -167,14 +175,14 @@ export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void })
         <FormField
           control={form.control}
           name="specialties"
-          render={({ field }) => (
+          render={({ field: { value = [], onChange, ...field } }) => (
             <FormItem>
               <FormLabel>Specialties (comma-separated) <span className="text-red-500">*</span></FormLabel>
               <FormControl>
                 <Input 
-                  {...field} 
-                  value={field.value.join(", ")} 
-                  onChange={e => field.onChange(e.target.value.split(",").map(s => s.trim()).filter(Boolean))}
+                  {...field}
+                  value={value.join(", ")} 
+                  onChange={e => onChange(e.target.value.split(",").map(s => s.trim()).filter(Boolean))}
                   placeholder="e.g., Internal Medicine, Pediatrics"
                 />
               </FormControl>
@@ -186,14 +194,14 @@ export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void })
         <FormField
           control={form.control}
           name="acceptedInsurance"
-          render={({ field }) => (
+          render={({ field: { value = [], onChange, ...field } }) => (
             <FormItem>
               <FormLabel>Accepted Insurance (comma-separated) <span className="text-red-500">*</span></FormLabel>
               <FormControl>
                 <Input 
-                  {...field} 
-                  value={field.value.join(", ")} 
-                  onChange={e => field.onChange(e.target.value.split(",").map(s => s.trim()).filter(Boolean))}
+                  {...field}
+                  value={value.join(", ")} 
+                  onChange={e => onChange(e.target.value.split(",").map(s => s.trim()).filter(Boolean))}
                   placeholder="e.g., Medicare, Medicaid"
                 />
               </FormControl>
@@ -205,25 +213,25 @@ export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void })
         <FormField
           control={form.control}
           name="services"
-          render={({ field }) => (
+          render={({ field: { value = [], onChange, ...field } }) => (
             <FormItem>
               <FormLabel>Services (one per line, format: service:fee) <span className="text-red-500">*</span></FormLabel>
               <FormControl>
                 <Textarea 
-                  {...field} 
-                  value={field.value.map(s => `${s.service}:${s.fee}`).join("\n")} 
+                  {...field}
+                  value={value.map(s => `${s.service}:${s.fee}`).join("\n")} 
                   onChange={e => {
                     const services = e.target.value.split("\n")
                       .filter(line => line.trim())
                       .map(line => {
                         const [service, fee] = line.split(":");
                         return {
-                          service: service.trim(),
+                          service: service?.trim() || "",
                           fee: parseInt(fee?.trim() || "0", 10)
                         };
                       })
                       .filter(service => service.service); // Only include services with non-empty names
-                    field.onChange(services);
+                    onChange(services);
                   }}
                   placeholder="Primary Care:15&#10;Emergency Care:0&#10;Mental Health:20"
                   rows={4}
