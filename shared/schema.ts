@@ -10,6 +10,7 @@ export const clinics = pgTable("clinics", {
   location: jsonb("location").$type<{lat: number, lng: number, address: string}>().notNull(),
   contact: text("contact").notNull(),
   specialties: text("specialties").array().notNull(),
+  acceptedInsurance: text("accepted_insurance").array().notNull().default([]),
 });
 
 export const eligibilityPrograms = pgTable("eligibility_programs", {

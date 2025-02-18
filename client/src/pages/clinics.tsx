@@ -14,6 +14,7 @@ export default function Clinics() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedSpecialty, setSelectedSpecialty] = useState<string>("all");
   const [selectedType, setSelectedType] = useState<string>("all");
+  const [selectedInsurance, setSelectedInsurance] = useState<string>("all");
   const [maxPrice, setMaxPrice] = useState<number>(100);
 
   const { data: clinics, isLoading, error } = useQuery<Clinic[]>({
@@ -27,17 +28,22 @@ export default function Clinics() {
       clinic.location.address.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesSpecialty = selectedSpecialty === "all" || clinic.specialties.includes(selectedSpecialty);
     const matchesType = selectedType === "all" || clinic.type === selectedType;
+    const matchesInsurance = selectedInsurance === "all" || clinic.acceptedInsurance.includes(selectedInsurance);
     const matchesPrice = clinic.services.some(service => service.fee <= maxPrice);
-    return matchesSearch && matchesSpecialty && matchesType && matchesPrice;
+    return matchesSearch && matchesSpecialty && matchesType && matchesInsurance && matchesPrice;
   });
 
-  // Get unique specialties and types from all clinics
+  // Get unique specialties, types, and insurance providers from all clinics
   const specialties = Array.from(
     new Set(clinics?.flatMap((clinic) => clinic.specialties) || [])
   ).sort();
 
   const types = Array.from(
     new Set(clinics?.map((clinic) => clinic.type) || [])
+  ).sort();
+
+  const insuranceProviders = Array.from(
+    new Set(clinics?.flatMap((clinic) => clinic.acceptedInsurance) || [])
   ).sort();
 
   if (error) {
@@ -60,7 +66,7 @@ export default function Clinics() {
 
       <Card>
         <CardContent className="pt-6 space-y-4">
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-4">
             <div>
               <label className="text-sm font-medium mb-2 block">Search</label>
               <Input
@@ -96,6 +102,22 @@ export default function Clinics() {
                   {types.map((type) => (
                     <SelectItem key={type} value={type}>
                       {type}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <label className="text-sm font-medium mb-2 block">Insurance</label>
+              <Select value={selectedInsurance} onValueChange={setSelectedInsurance}>
+                <SelectTrigger>
+                  <SelectValue placeholder="All Insurance" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Insurance</SelectItem>
+                  {insuranceProviders.map((insurance) => (
+                    <SelectItem key={insurance} value={insurance}>
+                      {insurance}
                     </SelectItem>
                   ))}
                 </SelectContent>

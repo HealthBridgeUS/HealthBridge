@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { MapPin, Phone } from "lucide-react";
+import { MapPin, Phone, Shield } from "lucide-react";
 import type { Clinic } from "@shared/schema";
 
 interface ClinicCardProps {
@@ -12,7 +12,7 @@ export default function ClinicCard({ clinic }: ClinicCardProps) {
     <Card className="h-full">
       <CardHeader>
         <CardTitle>{clinic.name}</CardTitle>
-        <div className="flex gap-2 mt-2">
+        <div className="flex gap-2 mt-2 flex-wrap">
           {clinic.specialties.map((specialty) => (
             <Badge key={specialty} variant="secondary">
               {specialty}
@@ -29,6 +29,19 @@ export default function ClinicCard({ clinic }: ClinicCardProps) {
           <div className="flex items-center gap-2">
             <Phone className="h-5 w-5 text-muted-foreground" />
             <span>{clinic.contact}</span>
+          </div>
+          <div>
+            <div className="flex items-center gap-2 mb-2">
+              <Shield className="h-5 w-5 text-muted-foreground" />
+              <span className="font-semibold">Accepted Insurance</span>
+            </div>
+            <div className="flex gap-2 flex-wrap">
+              {clinic.acceptedInsurance.map((insurance) => (
+                <Badge key={insurance} variant="outline">
+                  {insurance}
+                </Badge>
+              ))}
+            </div>
           </div>
           <div className="mt-4">
             <h4 className="font-semibold mb-2">Services</h4>

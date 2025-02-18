@@ -16,7 +16,8 @@ export const mockClinics: Clinic[] = [
       address: "123 Healthcare Ave, New York, NY 10001"
     },
     contact: "(555) 123-4567",
-    specialties: ["Family Medicine", "Pediatrics"]
+    specialties: ["Family Medicine", "Pediatrics"],
+    acceptedInsurance: ["Medicare", "Medicaid", "Blue Cross", "Aetna"]
   },
   {
     id: 2,
@@ -32,7 +33,8 @@ export const mockClinics: Clinic[] = [
       address: "456 Medical Plaza, New York, NY 10002"
     },
     contact: "(555) 987-6543",
-    specialties: ["Mental Health", "Physical Therapy"]
+    specialties: ["Mental Health", "Physical Therapy"],
+    acceptedInsurance: ["Medicare", "United Healthcare", "Cigna"]
   },
   {
     id: 3,
@@ -49,7 +51,8 @@ export const mockClinics: Clinic[] = [
       address: "789 Family Health Blvd, New York, NY 10003"
     },
     contact: "(555) 234-5678",
-    specialties: ["Family Medicine", "Obstetrics", "Pediatrics"]
+    specialties: ["Family Medicine", "Obstetrics", "Pediatrics"],
+    acceptedInsurance: ["Medicare", "Medicaid", "Blue Cross", "Aetna", "United Healthcare"]
   },
   {
     id: 4,
@@ -66,7 +69,8 @@ export const mockClinics: Clinic[] = [
       address: "321 Vision Street, New York, NY 10004"
     },
     contact: "(555) 345-6789",
-    specialties: ["Dental Care", "Optometry"]
+    specialties: ["Dental Care", "Optometry"],
+    acceptedInsurance: ["Delta Dental", "VSP", "Blue Cross"]
   },
   {
     id: 5,
@@ -83,7 +87,8 @@ export const mockClinics: Clinic[] = [
       address: "567 Women's Health Way, New York, NY 10005"
     },
     contact: "(555) 456-7890",
-    specialties: ["Women's Health", "Obstetrics", "Gynecology"]
+    specialties: ["Women's Health", "Obstetrics", "Gynecology"],
+    acceptedInsurance: ["Medicare", "Medicaid", "Aetna", "United Healthcare"]
   },
   {
     id: 6,
@@ -100,75 +105,8 @@ export const mockClinics: Clinic[] = [
       address: "890 Emergency Lane, New York, NY 10006"
     },
     contact: "(555) 567-8901",
-    specialties: ["Urgent Care", "Emergency Medicine"]
-  },
-  {
-    id: 7,
-    name: "Pediatric Wellness Center",
-    type: "Primary Care",
-    services: [
-      { service: "Child Checkup", fee: 35 },
-      { service: "Child Immunization", fee: 20 },
-      { service: "Developmental Screening", fee: 40 }
-    ],
-    location: {
-      lat: 40.7234,
-      lng: -73.9873,
-      address: "789 Kids Health Lane, New York, NY 10007"
-    },
-    contact: "(555) 789-0123",
-    specialties: ["Pediatrics", "Child Development"]
-  },
-  {
-    id: 8,
-    name: "Cardiology & Diabetes Center",
-    type: "Specialty Care",
-    services: [
-      { service: "Heart Screening", fee: 75 },
-      { service: "Diabetes Management", fee: 55 },
-      { service: "Blood Pressure Monitoring", fee: 30 }
-    ],
-    location: {
-      lat: 40.7645,
-      lng: -73.9776,
-      address: "321 Heart Health Blvd, New York, NY 10008"
-    },
-    contact: "(555) 234-5678",
-    specialties: ["Cardiology", "Endocrinology"]
-  },
-  {
-    id: 9,
-    name: "Senior Care Specialists",
-    type: "Specialty Care",
-    services: [
-      { service: "Geriatric Assessment", fee: 65 },
-      { service: "Memory Care", fee: 70 },
-      { service: "Arthritis Treatment", fee: 55 }
-    ],
-    location: {
-      lat: 40.7820,
-      lng: -73.9591,
-      address: "567 Elder Care Way, New York, NY 10009"
-    },
-    contact: "(555) 345-6789",
-    specialties: ["Geriatrics", "Rheumatology"]
-  },
-  {
-    id: 10,
-    name: "Affordable Dental Care",
-    type: "Dental",
-    services: [
-      { service: "Basic Cleaning", fee: 45 },
-      { service: "Dental Exam", fee: 35 },
-      { service: "Emergency Dental Care", fee: 80 }
-    ],
-    location: {
-      lat: 40.7512,
-      lng: -73.9897,
-      address: "890 Smile Street, New York, NY 10010"
-    },
-    contact: "(555) 456-7890",
-    specialties: ["General Dentistry", "Emergency Dental"]
+    specialties: ["Urgent Care", "Emergency Medicine"],
+    acceptedInsurance: ["Medicare", "Blue Cross", "Aetna", "Cigna", "United Healthcare"]
   }
 ];
 
