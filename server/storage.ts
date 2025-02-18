@@ -7,6 +7,7 @@ export interface IStorage {
   getClinics(): Promise<Clinic[]>;
   getClinicById(id: number): Promise<Clinic | undefined>;
   getClinicsBySpecialty(specialty: string): Promise<Clinic[]>;
+  createClinic(clinic: InsertClinic): Promise<Clinic>;
   getEligibilityPrograms(): Promise<EligibilityProgram[]>;
   submitContactForm(submission: InsertContactSubmission): Promise<ContactSubmission>;
   getReviewsByClinicId(clinicId: number): Promise<Review[]>;
@@ -23,6 +24,14 @@ export class DatabaseStorage implements IStorage {
       console.error("Error fetching clinics:", error);
       throw error;
     }
+  }
+
+  async createClinic(clinic: InsertClinic): Promise<Clinic> {
+    const [result] = await db
+      .insert(clinics)
+      .values(clinic)
+      .returning();
+    return result;
   }
 
   async getClinicById(id: number): Promise<Clinic | undefined> {

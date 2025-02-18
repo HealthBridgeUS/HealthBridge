@@ -5,9 +5,12 @@ import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
-import { LayoutGrid, MapPin, Filter } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { LayoutGrid, MapPin, Filter, Plus } from "lucide-react";
 import ClinicCard from "@/components/ClinicCard";
 import ClinicMap from "@/components/ClinicMap";
+import AddClinicForm from "@/components/AddClinicForm";
 import type { Clinic } from "@shared/schema";
 
 export default function Clinics() {
@@ -16,6 +19,7 @@ export default function Clinics() {
   const [selectedType, setSelectedType] = useState<string>("all");
   const [selectedInsurance, setSelectedInsurance] = useState<string>("all");
   const [maxPrice, setMaxPrice] = useState<number>(100);
+  const [addClinicOpen, setAddClinicOpen] = useState(false);
 
   const { data: clinics, isLoading, error } = useQuery<Clinic[]>({
     queryKey: ['/api/clinics'],
@@ -57,11 +61,27 @@ export default function Clinics() {
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-4xl font-bold mb-4">Find a Clinic</h1>
-        <p className="text-lg text-muted-foreground">
-          Locate affordable healthcare providers in your area
-        </p>
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-4xl font-bold mb-4">Find a Clinic</h1>
+          <p className="text-lg text-muted-foreground">
+            Locate affordable healthcare providers in your area
+          </p>
+        </div>
+        <Dialog open={addClinicOpen} onOpenChange={setAddClinicOpen}>
+          <DialogTrigger asChild>
+            <Button>
+              <Plus className="h-4 w-4 mr-2" />
+              Add Clinic
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle>Add New Clinic</DialogTitle>
+            </DialogHeader>
+            <AddClinicForm onSuccess={() => setAddClinicOpen(false)} />
+          </DialogContent>
+        </Dialog>
       </div>
 
       <Card>

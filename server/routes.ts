@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertContactSubmissionSchema, insertReviewSchema } from "@shared/schema";
+import { insertClinicSchema, insertContactSubmissionSchema, insertReviewSchema } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   app.get('/api/clinics', async (_req, res) => {
@@ -11,6 +11,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Error fetching clinics:', error);
       res.status(500).json({ message: 'Failed to fetch clinics' });
+    }
+  });
+
+  app.post('/api/clinics', async (req, res) => {
+    try {
+      const clinic = insertClinicSchema.parse(req.body);
+      const result = await storage.createClinic(clinic);
+      res.status(201).json(result);
+    } catch (error) {
+      console.error('Error creating clinic:', error);
+      res.status(400).json({ message: 'Invalid clinic data' });
     }
   });
 
