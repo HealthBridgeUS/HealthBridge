@@ -447,7 +447,7 @@ export default function Resources() {
           </div>
         </TabsContent>
 
-        <TabsContent value="providers">
+        <TabsContent value="providers" className="pt-8">
           <div className="grid gap-6">
             <Card>
               <CardHeader>
@@ -510,7 +510,7 @@ export default function Resources() {
           </div>
         </TabsContent>
 
-        <TabsContent value="financial">
+        <TabsContent value="financial" className="pt-8">
           <div className="grid gap-6">
             <Card>
               <CardHeader>
@@ -539,38 +539,10 @@ export default function Resources() {
                 </ul>
               </CardContent>
             </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Phone className="h-5 w-5 text-primary" />
-                  Financial Counseling
-                </CardTitle>
-                <CardDescription>
-                  Get expert help understanding your options
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2">
-                  <li className="flex items-start gap-2">
-                    <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                    <span>Free financial counseling services</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                    <span>Help understanding medical bills</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                    <span>Assistance with insurance appeals</span>
-                  </li>
-                </ul>
-              </CardContent>
-            </Card>
           </div>
         </TabsContent>
 
-        <TabsContent value="prescriptions">
+        <TabsContent value="prescriptions" className="pt-8">
           <div className="grid gap-6">
             <Card>
               <CardHeader>
@@ -602,34 +574,6 @@ export default function Resources() {
                     Find Medication Assistance
                   </a>
                 </Button>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Heart className="h-5 w-5 text-primary" />
-                  Pharmacy Resources
-                </CardTitle>
-                <CardDescription>
-                  Tools to help manage your medications
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2">
-                  <li className="flex items-start gap-2">
-                    <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                    <span>Compare medication prices</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                    <span>Find generic alternatives</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                    <span>Medication safety information</span>
-                  </li>
-                </ul>
               </CardContent>
             </Card>
           </div>
