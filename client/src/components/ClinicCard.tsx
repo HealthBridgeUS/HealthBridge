@@ -1,8 +1,12 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { MapPin, Phone, Shield } from "lucide-react";
+import { MapPin, Phone, Shield, Edit2 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { useState } from "react";
 import ClinicReviews from "./ClinicReviews";
+import EditClinicForm from "./EditClinicForm";
 import type { Clinic } from "@shared/schema";
 
 interface ClinicCardProps {
@@ -10,10 +14,27 @@ interface ClinicCardProps {
 }
 
 export default function ClinicCard({ clinic }: ClinicCardProps) {
+  const [editDialogOpen, setEditDialogOpen] = useState(false);
+
   return (
     <Card className="h-full">
       <CardHeader>
-        <CardTitle>{clinic.name}</CardTitle>
+        <div className="flex justify-between items-start">
+          <CardTitle>{clinic.name}</CardTitle>
+          <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
+            <DialogTrigger asChild>
+              <Button variant="outline" size="icon">
+                <Edit2 className="h-4 w-4" />
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+              <DialogHeader>
+                <DialogTitle>Edit Clinic</DialogTitle>
+              </DialogHeader>
+              <EditClinicForm clinic={clinic} onSuccess={() => setEditDialogOpen(false)} />
+            </DialogContent>
+          </Dialog>
+        </div>
         <div className="flex gap-2 mt-2 flex-wrap">
           {clinic.specialties.map((specialty) => (
             <Badge key={specialty} variant="secondary">
