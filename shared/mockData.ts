@@ -101,6 +101,74 @@ export const mockClinics: Clinic[] = [
     },
     contact: "(555) 567-8901",
     specialties: ["Urgent Care", "Emergency Medicine"]
+  },
+  {
+    id: 7,
+    name: "Pediatric Wellness Center",
+    type: "Primary Care",
+    services: [
+      { service: "Child Checkup", fee: 35 },
+      { service: "Child Immunization", fee: 20 },
+      { service: "Developmental Screening", fee: 40 }
+    ],
+    location: {
+      lat: 40.7234,
+      lng: -73.9873,
+      address: "789 Kids Health Lane, New York, NY 10007"
+    },
+    contact: "(555) 789-0123",
+    specialties: ["Pediatrics", "Child Development"]
+  },
+  {
+    id: 8,
+    name: "Cardiology & Diabetes Center",
+    type: "Specialty Care",
+    services: [
+      { service: "Heart Screening", fee: 75 },
+      { service: "Diabetes Management", fee: 55 },
+      { service: "Blood Pressure Monitoring", fee: 30 }
+    ],
+    location: {
+      lat: 40.7645,
+      lng: -73.9776,
+      address: "321 Heart Health Blvd, New York, NY 10008"
+    },
+    contact: "(555) 234-5678",
+    specialties: ["Cardiology", "Endocrinology"]
+  },
+  {
+    id: 9,
+    name: "Senior Care Specialists",
+    type: "Specialty Care",
+    services: [
+      { service: "Geriatric Assessment", fee: 65 },
+      { service: "Memory Care", fee: 70 },
+      { service: "Arthritis Treatment", fee: 55 }
+    ],
+    location: {
+      lat: 40.7820,
+      lng: -73.9591,
+      address: "567 Elder Care Way, New York, NY 10009"
+    },
+    contact: "(555) 345-6789",
+    specialties: ["Geriatrics", "Rheumatology"]
+  },
+  {
+    id: 10,
+    name: "Affordable Dental Care",
+    type: "Dental",
+    services: [
+      { service: "Basic Cleaning", fee: 45 },
+      { service: "Dental Exam", fee: 35 },
+      { service: "Emergency Dental Care", fee: 80 }
+    ],
+    location: {
+      lat: 40.7512,
+      lng: -73.9897,
+      address: "890 Smile Street, New York, NY 10010"
+    },
+    contact: "(555) 456-7890",
+    specialties: ["General Dentistry", "Emergency Dental"]
   }
 ];
 

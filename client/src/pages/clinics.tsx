@@ -4,7 +4,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { LayoutGrid, MapPin } from "lucide-react";
+import { Slider } from "@/components/ui/slider";
+import { LayoutGrid, MapPin, Filter } from "lucide-react";
 import ClinicCard from "@/components/ClinicCard";
 import ClinicMap from "@/components/ClinicMap";
 import type { Clinic } from "@shared/schema";
@@ -12,6 +13,8 @@ import type { Clinic } from "@shared/schema";
 export default function Clinics() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedSpecialty, setSelectedSpecialty] = useState<string>("all");
+  const [selectedType, setSelectedType] = useState<string>("all");
+  const [maxPrice, setMaxPrice] = useState<number>(100);
 
   const { data: clinics, isLoading, error } = useQuery<Clinic[]>({
     queryKey: ['/api/clinics'],
@@ -23,12 +26,18 @@ export default function Clinics() {
     const matchesSearch = clinic.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       clinic.location.address.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesSpecialty = selectedSpecialty === "all" || clinic.specialties.includes(selectedSpecialty);
-    return matchesSearch && matchesSpecialty;
+    const matchesType = selectedType === "all" || clinic.type === selectedType;
+    const matchesPrice = clinic.services.some(service => service.fee <= maxPrice);
+    return matchesSearch && matchesSpecialty && matchesType && matchesPrice;
   });
 
-  // Get unique specialties from all clinics
+  // Get unique specialties and types from all clinics
   const specialties = Array.from(
     new Set(clinics?.flatMap((clinic) => clinic.specialties) || [])
+  ).sort();
+
+  const types = Array.from(
+    new Set(clinics?.map((clinic) => clinic.type) || [])
   ).sort();
 
   if (error) {
@@ -50,8 +59,8 @@ export default function Clinics() {
       </div>
 
       <Card>
-        <CardContent className="pt-6">
-          <div className="grid md:grid-cols-2 gap-4">
+        <CardContent className="pt-6 space-y-4">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
             <div>
               <label className="text-sm font-medium mb-2 block">Search</label>
               <Input
@@ -75,6 +84,32 @@ export default function Clinics() {
                   ))}
                 </SelectContent>
               </Select>
+            </div>
+            <div>
+              <label className="text-sm font-medium mb-2 block">Clinic Type</label>
+              <Select value={selectedType} onValueChange={setSelectedType}>
+                <SelectTrigger>
+                  <SelectValue placeholder="All Types" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Types</SelectItem>
+                  {types.map((type) => (
+                    <SelectItem key={type} value={type}>
+                      {type}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <label className="text-sm font-medium mb-2 block">Max Price: ${maxPrice}</label>
+              <Slider
+                value={[maxPrice]}
+                onValueChange={(value) => setMaxPrice(value[0])}
+                max={100}
+                step={5}
+                className="py-4"
+              />
             </div>
           </div>
         </CardContent>
