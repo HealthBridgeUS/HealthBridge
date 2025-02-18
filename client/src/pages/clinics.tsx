@@ -11,18 +11,18 @@ import type { Clinic } from "@shared/schema";
 
 export default function Clinics() {
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedSpecialty, setSelectedSpecialty] = useState<string>("");
+  const [selectedSpecialty, setSelectedSpecialty] = useState<string>("all");
 
   const { data: clinics, isLoading, error } = useQuery<Clinic[]>({
     queryKey: ['/api/clinics'],
+    retry: 1,
+    staleTime: 30000,
   });
-
-  console.log("Clinics data:", clinics); // Debug log
 
   const filteredClinics = clinics?.filter((clinic) => {
     const matchesSearch = clinic.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       clinic.location.address.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesSpecialty = !selectedSpecialty || clinic.specialties.includes(selectedSpecialty);
+    const matchesSpecialty = selectedSpecialty === "all" || clinic.specialties.includes(selectedSpecialty);
     return matchesSearch && matchesSpecialty;
   });
 
@@ -67,7 +67,7 @@ export default function Clinics() {
                   <SelectValue placeholder="All Specialties" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All Specialties</SelectItem>
+                  <SelectItem value="all">All Specialties</SelectItem>
                   {specialties.map((specialty) => (
                     <SelectItem key={specialty} value={specialty}>
                       {specialty}
