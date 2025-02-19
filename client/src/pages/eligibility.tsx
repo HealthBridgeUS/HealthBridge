@@ -9,6 +9,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import type { EligibilityProgram } from "@shared/schema";
+import { Separator } from "@/components/ui/separator";
+import { ExternalLink } from "lucide-react";
 
 const eligibilityFormSchema = z.object({
   income: z.string().min(1, "Income is required"),
@@ -39,7 +41,7 @@ export default function Eligibility() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8">
+    <div className="max-w-4xl mx-auto space-y-8 pb-16">
       <div>
         <h1 className="text-4xl font-bold mb-4">Check Your Eligibility</h1>
         <p className="text-lg text-muted-foreground">
@@ -123,22 +125,59 @@ export default function Eligibility() {
       </Card>
 
       {showResults && programs && (
-        <div className="space-y-4">
+        <div className="space-y-6">
           <h2 className="text-2xl font-semibold">Programs You May Qualify For</h2>
           {programs.map((program) => (
-            <Card key={program.id}>
+            <Card key={program.id} className="overflow-hidden">
               <CardHeader>
                 <CardTitle>{program.name}</CardTitle>
               </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground mb-4">{program.description}</p>
-                <div className="space-y-2">
-                  <h4 className="font-semibold">Required Documents:</h4>
-                  <ul className="list-disc list-inside">
+              <CardContent className="space-y-6">
+                <div>
+                  <p className="text-muted-foreground mb-4">{program.description}</p>
+
+                  <h4 className="font-semibold mb-2">Income Requirements:</h4>
+                  <p className="text-sm text-muted-foreground">
+                    Maximum Annual Income: ${program.requirements.maxIncome.toLocaleString()}
+                  </p>
+                </div>
+
+                <div>
+                  <h4 className="font-semibold mb-2">Required Documents:</h4>
+                  <ul className="list-disc list-inside text-sm text-muted-foreground">
                     {program.requirements.requiredDocuments.map((doc) => (
                       <li key={doc}>{doc}</li>
                     ))}
                   </ul>
+                </div>
+
+                <Separator />
+
+                <div>
+                  <h4 className="font-semibold mb-2">How to Apply:</h4>
+                  <ol className="list-decimal list-inside text-sm text-muted-foreground space-y-1">
+                    {program.applicationInstructions.map((instruction, index) => (
+                      <li key={index}>{instruction}</li>
+                    ))}
+                  </ol>
+                </div>
+
+                <div>
+                  <h4 className="font-semibold mb-2">Official Resources:</h4>
+                  <div className="space-y-2">
+                    {program.officialLinks.map((link, index) => (
+                      <a
+                        key={index}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center text-sm text-primary hover:underline"
+                      >
+                        <ExternalLink className="h-4 w-4 mr-1" />
+                        {link.title}
+                      </a>
+                    ))}
+                  </div>
                 </div>
               </CardContent>
             </Card>

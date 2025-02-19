@@ -969,7 +969,26 @@ export const mockEligibilityPrograms: EligibilityProgram[] = [
         "Proof of Income or No Income"
       ],
       eligibleStates: ["New York"]
-    }
+    },
+    applicationInstructions: [
+      "Visit the NYC Care website at www.nyccare.nyc",
+      "Call 646-NYC-CARE (646-692-2273) to schedule an enrollment appointment",
+      "Visit any NYC Health + Hospitals location with required documents"
+    ],
+    officialLinks: [
+      {
+        title: "NYC Care Official Website",
+        url: "https://www.nyccare.nyc"
+      },
+      {
+        title: "NYC Health + Hospitals Locations",
+        url: "https://www.nychealthandhospitals.org/locations"
+      },
+      {
+        title: "Online Application Portal",
+        url: "https://www.nyccare.nyc/apply"
+      }
+    ]
   },
   {
     id: 2,
@@ -985,6 +1004,27 @@ export const mockEligibilityPrograms: EligibilityProgram[] = [
         "Immigration Status Documentation"
       ],
       eligibleStates: ["New York"]
-    }
+    },
+    applicationInstructions: [
+      "Create an account on NY State of Health website",
+      "Complete the online application form",
+      "Upload required documents",
+      "Select a health plan",
+      "Submit your application"
+    ],
+    officialLinks: [
+      {
+        title: "NY State of Health Official Website",
+        url: "https://nystateofhealth.ny.gov"
+      },
+      {
+        title: "Essential Plan Information",
+        url: "https://info.nystateofhealth.ny.gov/essentialplan"
+      },
+      {
+        title: "Find an Enrollment Assistant",
+        url: "https://nystateofhealth.ny.gov/agent/hx_brokerSearch"
+      }
+    ]
   }
 ];
