@@ -955,7 +955,7 @@ export const mockClinics: Clinic[] = [
 ];
 
 // Real Eligibility Programs
-export const mockEligibilityPrograms = [
+export const mockEligibilityPrograms: EligibilityProgram[] = [
   {
     id: 1,
     name: "NYC Care",
@@ -964,18 +964,20 @@ export const mockEligibilityPrograms = [
       minIncome: 0,
       maxIncome: 25760,
       requiredDocuments: [
-        "Proof of Identity",
-        "Proof of NYC Residency",
-        "Proof of Income or No Income"
+        "Proof of Identity (government-issued photo ID)",
+        "Proof of NYC Residency (utility bill, lease, etc.)",
+        "Recent Pay Stubs or Proof of No Income",
+        "Any Existing Health Insurance Cards"
       ],
       eligibleStates: ["New York"]
     },
     applicationInstructions: [
-      "Visit the NYC Care website at www.nyccare.nyc",
-      "Call 646-NYC-CARE (646-692-2273) to schedule an enrollment appointment",
-      "Visit any NYC Health + Hospitals location with required documents",
-      "Complete the financial assessment",
-      "Receive your membership card within 2 weeks"
+      "1. Call 646-NYC-CARE (646-692-2273) to schedule an enrollment appointment",
+      "2. Gather all required documents before your appointment",
+      "3. Visit any NYC Health + Hospitals location for your scheduled appointment",
+      "4. Complete financial assessment with an enrollment specialist",
+      "5. Choose your primary care provider from the network",
+      "6. Receive your NYC Care membership card within 2 weeks"
     ],
     officialLinks: [
       {
@@ -983,11 +985,15 @@ export const mockEligibilityPrograms = [
         url: "https://www.nyccare.nyc"
       },
       {
-        title: "NYC Health + Hospitals Locations",
+        title: "Find a NYC Health + Hospitals Location",
         url: "https://www.nychealthandhospitals.org/locations"
       },
       {
-        title: "Online Application Portal",
+        title: "NYC Care Member Handbook",
+        url: "https://www.nyccare.nyc/member-resources"
+      },
+      {
+        title: "Schedule an Enrollment Appointment",
         url: "https://www.nyccare.nyc/apply"
       }
     ]
@@ -1000,21 +1006,23 @@ export const mockEligibilityPrograms = [
       minIncome: 0,
       maxIncome: 27180,
       requiredDocuments: [
-        "Proof of Identity",
-        "Proof of Income",
-        "Proof of NY Residency",
-        "Social Security Number",
-        "Immigration Status Documentation"
+        "Government-issued Photo ID",
+        "Proof of NY State Residency",
+        "Social Security Number or Documentation of Legal Immigration Status",
+        "Recent Pay Stubs or Tax Returns",
+        "Information about Current Health Insurance (if any)"
       ],
       eligibleStates: ["New York"]
     },
     applicationInstructions: [
-      "Create an account on NY State of Health website",
-      "Complete the online application form",
-      "Upload required documents",
-      "Select a health plan",
-      "Submit your application",
-      "Wait for eligibility determination (usually within 2-4 weeks)"
+      "1. Visit the NY State of Health website or call 1-855-355-5777",
+      "2. Create an account and verify your identity",
+      "3. Complete the online application with household and income information",
+      "4. Upload or submit copies of all required documents",
+      "5. Review available health plans in your area",
+      "6. Select your preferred health plan and primary care provider",
+      "7. Submit your application and wait for eligibility determination (2-4 weeks)",
+      "8. Once approved, pay your first monthly premium (if applicable)"
     ],
     officialLinks: [
       {
@@ -1026,12 +1034,16 @@ export const mockEligibilityPrograms = [
         url: "https://info.nystateofhealth.ny.gov/essentialplan"
       },
       {
-        title: "Find an Enrollment Assistant",
+        title: "Find an Enrollment Navigator",
         url: "https://nystateofhealth.ny.gov/agent/hx_brokerSearch"
       },
       {
-        title: "Compare Available Plans",
+        title: "Compare Available Health Plans",
         url: "https://nystateofhealth.ny.gov/individual/searchAnonymousPlan/search"
+      },
+      {
+        title: "Essential Plan Benefits and Costs",
+        url: "https://info.nystateofhealth.ny.gov/sites/default/files/Essential%20Plan%20Benefits%20and%20Cost-Sharing.pdf"
       }
     ]
   }
