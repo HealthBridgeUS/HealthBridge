@@ -7,13 +7,15 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Slider } from "@/components/ui/slider";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { LayoutGrid, MapPin, Filter, Plus } from "lucide-react";
+import { LayoutGrid, MapPin, Plus } from "lucide-react";
 import ClinicCard from "@/components/ClinicCard";
 import ClinicMap from "@/components/ClinicMap";
 import AddClinicForm from "@/components/AddClinicForm";
 import type { Clinic } from "@shared/schema";
+import { useTranslation } from "react-i18next";
 
 export default function Clinics() {
+  const { t } = useTranslation();
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedSpecialty, setSelectedSpecialty] = useState<string>("all");
   const [selectedType, setSelectedType] = useState<string>("all");
@@ -37,7 +39,6 @@ export default function Clinics() {
     return matchesSearch && matchesSpecialty && matchesType && matchesInsurance && matchesPrice;
   });
 
-  // Get unique specialties, types, and insurance providers from all clinics
   const specialties = Array.from(
     new Set(clinics?.flatMap((clinic) => clinic.specialties.filter(Boolean)) || [])
   ).sort();
@@ -54,7 +55,7 @@ export default function Clinics() {
     console.error("Error loading clinics:", error);
     return (
       <div className="p-4">
-        <p className="text-red-500">Error loading clinics. Please try again later.</p>
+        <p className="text-red-500">{t("Error loading clinics. Please try again later.")}</p>
       </div>
     );
   }
@@ -63,21 +64,21 @@ export default function Clinics() {
     <div className="space-y-8">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-4xl font-bold mb-4">Find a Clinic</h1>
+          <h1 className="text-4xl font-bold mb-4">{t("Find a Clinic")}</h1>
           <p className="text-lg text-muted-foreground">
-            Locate affordable healthcare providers in your area
+            {t("Locate affordable healthcare providers in your area")}
           </p>
         </div>
         <Dialog open={addClinicOpen} onOpenChange={setAddClinicOpen}>
           <DialogTrigger asChild>
             <Button>
               <Plus className="h-4 w-4 mr-2" />
-              Add Clinic
+              {t("Add Clinic")}
             </Button>
           </DialogTrigger>
           <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
             <DialogHeader>
-              <DialogTitle>Add New Clinic</DialogTitle>
+              <DialogTitle>{t("Add New Clinic")}</DialogTitle>
             </DialogHeader>
             <AddClinicForm onSuccess={() => setAddClinicOpen(false)} />
           </DialogContent>
@@ -88,21 +89,21 @@ export default function Clinics() {
         <CardContent className="pt-6 space-y-4">
           <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-4">
             <div>
-              <label className="text-sm font-medium mb-2 block">Search</label>
+              <label className="text-sm font-medium mb-2 block">{t("Search")}</label>
               <Input
-                placeholder="Search by name or location"
+                placeholder={t("Search by name or location")}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
             </div>
             <div>
-              <label className="text-sm font-medium mb-2 block">Specialty</label>
+              <label className="text-sm font-medium mb-2 block">{t("Specialty")}</label>
               <Select value={selectedSpecialty} onValueChange={setSelectedSpecialty}>
                 <SelectTrigger>
-                  <SelectValue placeholder="All Specialties" />
+                  <SelectValue placeholder={t("All Specialties")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Specialties</SelectItem>
+                  <SelectItem value="all">{t("All Specialties")}</SelectItem>
                   {specialties.map((specialty) => (
                     specialty && <SelectItem key={specialty} value={specialty}>
                       {specialty}
@@ -112,13 +113,13 @@ export default function Clinics() {
               </Select>
             </div>
             <div>
-              <label className="text-sm font-medium mb-2 block">Clinic Type</label>
+              <label className="text-sm font-medium mb-2 block">{t("Clinic Type")}</label>
               <Select value={selectedType} onValueChange={setSelectedType}>
                 <SelectTrigger>
-                  <SelectValue placeholder="All Types" />
+                  <SelectValue placeholder={t("All Types")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Types</SelectItem>
+                  <SelectItem value="all">{t("All Types")}</SelectItem>
                   {types.map((type) => (
                     type && <SelectItem key={type} value={type}>
                       {type}
@@ -128,13 +129,13 @@ export default function Clinics() {
               </Select>
             </div>
             <div>
-              <label className="text-sm font-medium mb-2 block">Insurance</label>
+              <label className="text-sm font-medium mb-2 block">{t("Insurance")}</label>
               <Select value={selectedInsurance} onValueChange={setSelectedInsurance}>
                 <SelectTrigger>
-                  <SelectValue placeholder="All Insurance" />
+                  <SelectValue placeholder={t("All Insurance")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Insurance</SelectItem>
+                  <SelectItem value="all">{t("All Insurance")}</SelectItem>
                   {insuranceProviders.map((insurance) => (
                     insurance && <SelectItem key={insurance} value={insurance}>
                       {insurance}
@@ -144,7 +145,7 @@ export default function Clinics() {
               </Select>
             </div>
             <div>
-              <label className="text-sm font-medium mb-2 block">Max Price: ${maxPrice}</label>
+              <label className="text-sm font-medium mb-2 block">{t("Max Price")}: ${maxPrice}</label>
               <Slider
                 value={[maxPrice]}
                 onValueChange={(value) => setMaxPrice(value[0])}
@@ -160,16 +161,16 @@ export default function Clinics() {
       <Tabs defaultValue="grid">
         <div className="flex items-center justify-between mb-4">
           <div className="text-sm text-muted-foreground">
-            {filteredClinics?.length || 0} clinics found
+            {filteredClinics?.length || 0} {t("clinics found")}
           </div>
           <TabsList>
             <TabsTrigger value="grid">
               <LayoutGrid className="h-4 w-4 mr-2" />
-              Grid View
+              {t("Grid View")}
             </TabsTrigger>
             <TabsTrigger value="map">
               <MapPin className="h-4 w-4 mr-2" />
-              Map View
+              {t("Map View")}
             </TabsTrigger>
           </TabsList>
         </div>

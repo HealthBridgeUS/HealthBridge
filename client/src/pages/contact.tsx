@@ -9,8 +9,10 @@ import { useMutation } from "@tanstack/react-query";
 import { insertContactSubmissionSchema } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "react-i18next";
 
 export default function Contact() {
+  const { t } = useTranslation();
   const { toast } = useToast();
 
   const form = useForm({
@@ -29,15 +31,15 @@ export default function Contact() {
     },
     onSuccess: () => {
       toast({
-        title: "Message Sent",
-        description: "We'll get back to you as soon as possible.",
+        title: t("Message Sent"),
+        description: t("We'll get back to you as soon as possible."),
       });
       form.reset();
     },
     onError: () => {
       toast({
-        title: "Error",
-        description: "There was a problem sending your message. Please try again.",
+        title: t("Error"),
+        description: t("There was a problem sending your message. Please try again."),
         variant: "destructive",
       });
     },
@@ -50,9 +52,9 @@ export default function Contact() {
   return (
     <div className="max-w-4xl mx-auto space-y-8">
       <div>
-        <h1 className="text-4xl font-bold mb-4">Contact Us</h1>
+        <h1 className="text-4xl font-bold mb-4">{t("Contact Us")}</h1>
         <p className="text-lg text-muted-foreground">
-          Have questions? We're here to help. Send us a message and we'll respond as soon as possible.
+          {t("Have questions?")} {t("We're here to help")}. {t("Send us a message and we'll respond as soon as possible")}.
         </p>
       </div>
 
@@ -65,9 +67,9 @@ export default function Contact() {
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Name</FormLabel>
+                    <FormLabel>{t("Name")}</FormLabel>
                     <FormControl>
-                      <Input placeholder="Your name" {...field} />
+                      <Input placeholder={t("Your name")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -79,9 +81,9 @@ export default function Contact() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email</FormLabel>
+                    <FormLabel>{t("Email")}</FormLabel>
                     <FormControl>
-                      <Input type="email" placeholder="your@email.com" {...field} />
+                      <Input type="email" placeholder={t("your@email.com")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -93,9 +95,9 @@ export default function Contact() {
                 name="subject"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Subject</FormLabel>
+                    <FormLabel>{t("Subject")}</FormLabel>
                     <FormControl>
-                      <Input placeholder="How can we help?" {...field} />
+                      <Input placeholder={t("How can we help?")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -107,10 +109,10 @@ export default function Contact() {
                 name="message"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Message</FormLabel>
+                    <FormLabel>{t("Message")}</FormLabel>
                     <FormControl>
                       <Textarea 
-                        placeholder="Tell us more about your inquiry..."
+                        placeholder={t("Tell us more about your inquiry...")}
                         className="min-h-[120px]"
                         {...field} 
                       />
@@ -125,7 +127,7 @@ export default function Contact() {
                 className="w-full"
                 disabled={mutation.isPending}
               >
-                {mutation.isPending ? "Sending..." : "Send Message"}
+                {mutation.isPending ? t("Sending...") : t("Send Message")}
               </Button>
             </form>
           </Form>

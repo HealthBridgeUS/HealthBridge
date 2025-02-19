@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import ClinicReviews from "./ClinicReviews";
 import EditClinicForm from "./EditClinicForm";
 import type { Clinic, ClinicChange } from "@shared/schema";
@@ -15,6 +16,7 @@ interface ClinicCardProps {
 }
 
 export default function ClinicCard({ clinic }: ClinicCardProps) {
+  const { t } = useTranslation();
   const [editDialogOpen, setEditDialogOpen] = useState(false);
 
   // Fetch pending changes for this clinic
@@ -35,7 +37,7 @@ export default function ClinicCard({ clinic }: ClinicCardProps) {
       return (
         <Badge variant="outline" className="bg-yellow-50 text-yellow-700 border-yellow-200">
           <Clock className="h-3 w-3 mr-1" />
-          Changes Pending Review
+          {t("Changes Pending Review")}
         </Badge>
       );
     }
@@ -45,21 +47,21 @@ export default function ClinicCard({ clinic }: ClinicCardProps) {
         return (
           <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
             <CheckCircle2 className="h-3 w-3 mr-1" />
-            Verified
+            {t("Verified")}
           </Badge>
         );
       case 'unverified':
         return (
           <Badge variant="outline" className="bg-red-50 text-red-700 border-red-200">
             <AlertCircle className="h-3 w-3 mr-1" />
-            Unverified
+            {t("Unverified")}
           </Badge>
         );
       default:
         return (
           <Badge variant="outline" className="bg-gray-50 text-gray-700 border-gray-200">
             <Clock className="h-3 w-3 mr-1" />
-            Pending Verification
+            {t("Pending Verification")}
           </Badge>
         );
     }
@@ -81,9 +83,9 @@ export default function ClinicCard({ clinic }: ClinicCardProps) {
             </DialogTrigger>
             <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
               <DialogHeader>
-                <DialogTitle>Edit Clinic</DialogTitle>
+                <DialogTitle>{t("Edit Clinic")}</DialogTitle>
                 <DialogDescription>
-                  Update the clinic's information. All fields marked with * are required.
+                  {t("Update the clinic's information")}. {t("All fields marked with * are required")}.
                 </DialogDescription>
               </DialogHeader>
               <EditClinicForm clinic={clinic} onSuccess={() => setEditDialogOpen(false)} />
@@ -101,8 +103,8 @@ export default function ClinicCard({ clinic }: ClinicCardProps) {
       <CardContent>
         <Tabs defaultValue="info">
           <TabsList className="mb-4">
-            <TabsTrigger value="info">Information</TabsTrigger>
-            <TabsTrigger value="reviews">Reviews</TabsTrigger>
+            <TabsTrigger value="info">{t("Information")}</TabsTrigger>
+            <TabsTrigger value="reviews">{t("Reviews")}</TabsTrigger>
           </TabsList>
 
           <TabsContent value="info">
@@ -118,7 +120,7 @@ export default function ClinicCard({ clinic }: ClinicCardProps) {
               <div>
                 <div className="flex items-center gap-2 mb-2">
                   <Shield className="h-5 w-5 text-muted-foreground" />
-                  <span className="font-semibold">Accepted Insurance</span>
+                  <span className="font-semibold">{t("Accepted Insurance")}</span>
                 </div>
                 <div className="flex gap-2 flex-wrap">
                   {clinic.acceptedInsurance.map((insurance) => (
@@ -129,7 +131,7 @@ export default function ClinicCard({ clinic }: ClinicCardProps) {
                 </div>
               </div>
               <div className="mt-4">
-                <h4 className="font-semibold mb-2">Services</h4>
+                <h4 className="font-semibold mb-2">{t("Services")}</h4>
                 <ul className="space-y-1">
                   {clinic.services.map((service) => (
                     <li key={service.service} className="flex justify-between">
