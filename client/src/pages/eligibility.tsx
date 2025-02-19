@@ -6,7 +6,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -44,6 +44,7 @@ export default function Eligibility() {
   });
 
   const onSubmit = (values: z.infer<typeof eligibilityFormSchema>) => {
+    console.log("Form values:", values);
     setShowResults(true);
   };
 
@@ -182,8 +183,8 @@ export default function Eligibility() {
                     <div>
                       <h4 className="font-semibold mb-2">Application Process</h4>
                       <ol className="list-decimal list-inside text-sm text-muted-foreground space-y-1 marker:text-primary">
-                        {program.applicationInstructions.map((instruction, index) => (
-                          <li key={index} className="pl-2">{instruction}</li>
+                        {program.applicationInstructions?.map((instruction, index) => (
+                          <li key={index}>{instruction}</li>
                         ))}
                       </ol>
                     </div>
@@ -191,7 +192,7 @@ export default function Eligibility() {
                     <div>
                       <h4 className="font-semibold mb-3">Official Resources</h4>
                       <div className="grid gap-3">
-                        {program.officialLinks.map((link, index) => (
+                        {program.officialLinks?.map((link, index) => (
                           <a
                             key={index}
                             href={link.url}
@@ -213,7 +214,7 @@ export default function Eligibility() {
         </div>
       )}
 
-      {showResults && programs?.length === 0 && (
+      {showResults && (!programs || programs.length === 0) && (
         <Alert>
           <AlertDescription>
             No programs found matching your criteria. Please adjust your information and try again.
