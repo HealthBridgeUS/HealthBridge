@@ -1,15 +1,23 @@
-import { clinics, pendingChanges, eligibilityPrograms, contactSubmissions, reviews, notifications, type Clinic, type PendingChange, type EligibilityProgram, type ContactSubmission, type Review, type Notification, type InsertClinic, type InsertPendingChange, type InsertEligibilityProgram, type InsertContactSubmission, type InsertReview, type InsertNotification } from "@shared/schema";
+import { clinics, clinicChanges, eligibilityPrograms, contactSubmissions, reviews, notifications, type Clinic, type ClinicChange, type EligibilityProgram, type ContactSubmission, type Review, type Notification, type InsertClinic, type InsertClinicChange, type InsertEligibilityProgram, type InsertContactSubmission, type InsertReview, type InsertNotification } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and } from "drizzle-orm";
 import { mockClinics, mockEligibilityPrograms } from "@shared/mockData";
 
 export interface IStorage {
-  // Existing methods
+  // Clinic management
   getClinics(): Promise<Clinic[]>;
   getClinicById(id: number): Promise<Clinic | undefined>;
   getClinicsBySpecialty(specialty: string): Promise<Clinic[]>;
   createClinic(clinic: InsertClinic): Promise<Clinic>;
-  updateClinic(id: number, clinic: InsertClinic): Promise<Clinic | undefined>;
+  updateClinic(id: number, clinic: Partial<InsertClinic>): Promise<Clinic | undefined>;
+
+  // Change management
+  submitClinicChange(change: InsertClinicChange): Promise<ClinicChange>;
+  getClinicChanges(status?: string): Promise<ClinicChange[]>;
+  getClinicChangeById(id: number): Promise<ClinicChange | undefined>;
+  reviewClinicChange(id: number, approve: boolean, reviewedBy: string, notes?: string): Promise<void>;
+
+  // Other operations
   getEligibilityPrograms(): Promise<EligibilityProgram[]>;
   submitContactForm(submission: InsertContactSubmission): Promise<ContactSubmission>;
   getReviewsByClinicId(clinicId: number): Promise<Review[]>;
@@ -17,21 +25,12 @@ export interface IStorage {
   createNotification(notification: InsertNotification): Promise<Notification>;
   getNotifications(clinicId?: number): Promise<Notification[]>;
   markNotificationAsRead(notificationId: number): Promise<void>;
-
-  // New methods for pending changes
-  submitPendingChange(change: InsertPendingChange): Promise<PendingChange>;
-  getPendingChanges(status?: string): Promise<PendingChange[]>;
-  getPendingChangeById(id: number): Promise<PendingChange | undefined>;
-  approvePendingChange(id: number, reviewedBy: string, notes?: string): Promise<void>;
-  rejectPendingChange(id: number, reviewedBy: string, notes?: string): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
-  // Existing methods remain unchanged...
   async getClinics(): Promise<Clinic[]> {
     try {
-      const result = await db.select().from(clinics);
-      return result;
+      return await db.select().from(clinics);
     } catch (error) {
       console.error("Error fetching clinics:", error);
       throw error;
@@ -41,34 +40,38 @@ export class DatabaseStorage implements IStorage {
   async createClinic(clinic: InsertClinic): Promise<Clinic> {
     const [result] = await db
       .insert(clinics)
-      .values(clinic)
+      .values({
+        ...clinic,
+        verificationStatus: 'pending'
+      })
       .returning();
 
-    // Create a notification for new clinic
     await this.createNotification({
       clinicId: result.id,
-      type: "CREATE",
-      message: `New clinic "${result.name}" has been added to the system.`,
+      type: "NEW_CLINIC",
+      message: `New clinic "${result.name}" has been added and is pending verification.`,
       isRead: false
     });
 
     return result;
   }
 
-  async updateClinic(id: number, clinic: InsertClinic): Promise<Clinic | undefined> {
+  async updateClinic(id: number, updates: Partial<InsertClinic>): Promise<Clinic | undefined> {
     try {
       const [updatedClinic] = await db
         .update(clinics)
-        .set(clinic)
+        .set({
+          ...updates,
+          verificationStatus: 'pending'
+        })
         .where(eq(clinics.id, id))
         .returning();
 
       if (updatedClinic) {
-        // Create a notification for clinic update
         await this.createNotification({
           clinicId: updatedClinic.id,
           type: "UPDATE",
-          message: `Clinic "${updatedClinic.name}" information has been updated.`,
+          message: `Clinic "${updatedClinic.name}" information has been updated and requires verification.`,
           isRead: false
         });
       }
@@ -86,8 +89,104 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getClinicsBySpecialty(specialty: string): Promise<Clinic[]> {
-    const allClinics = await db.select().from(clinics);
+    const allClinics = await this.getClinics();
     return allClinics.filter(clinic => clinic.specialties.includes(specialty));
+  }
+
+  async submitClinicChange(change: InsertClinicChange): Promise<ClinicChange> {
+    try {
+      const [result] = await db
+        .insert(clinicChanges)
+        .values(change)
+        .returning();
+
+      await this.createNotification({
+        clinicId: change.clinicId,
+        type: "CHANGE_SUBMITTED",
+        message: `New changes have been submitted for verification.`,
+        isRead: false
+      });
+
+      return result;
+    } catch (error) {
+      console.error("Error submitting clinic change:", error);
+      throw error;
+    }
+  }
+
+  async getClinicChanges(status?: string): Promise<ClinicChange[]> {
+    try {
+      let query = db.select().from(clinicChanges);
+      if (status) {
+        query = query.where(eq(clinicChanges.status, status));
+      }
+      return await query.orderBy(desc(clinicChanges.submittedAt));
+    } catch (error) {
+      console.error("Error fetching clinic changes:", error);
+      throw error;
+    }
+  }
+
+  async getClinicChangeById(id: number): Promise<ClinicChange | undefined> {
+    try {
+      const [change] = await db
+        .select()
+        .from(clinicChanges)
+        .where(eq(clinicChanges.id, id));
+      return change;
+    } catch (error) {
+      console.error("Error fetching clinic change:", error);
+      throw error;
+    }
+  }
+
+  async reviewClinicChange(id: number, approve: boolean, reviewedBy: string, notes?: string): Promise<void> {
+    try {
+      const change = await this.getClinicChangeById(id);
+      if (!change) {
+        throw new Error("Clinic change not found");
+      }
+
+      await db.transaction(async (tx) => {
+        // Update the change status
+        await tx
+          .update(clinicChanges)
+          .set({
+            status: approve ? 'approved' : 'rejected',
+            reviewedBy,
+            reviewedAt: new Date(),
+            reviewNotes: notes
+          })
+          .where(eq(clinicChanges.id, id));
+
+        if (approve) {
+          // Apply the change to the clinic
+          const updateData = { [change.fieldName]: change.newValue };
+          await tx
+            .update(clinics)
+            .set({
+              ...updateData,
+              verificationStatus: 'verified',
+              lastVerifiedAt: new Date(),
+              lastVerifiedBy: reviewedBy
+            })
+            .where(eq(clinics.id, change.clinicId));
+        }
+
+        // Create notification
+        await this.createNotification({
+          clinicId: change.clinicId,
+          type: approve ? "CHANGE_APPROVED" : "CHANGE_REJECTED",
+          message: approve
+            ? `Changes have been verified and approved.`
+            : `Changes have been rejected. See review notes for details.`,
+          isRead: false
+        });
+      });
+    } catch (error) {
+      console.error("Error reviewing clinic change:", error);
+      throw error;
+    }
   }
 
   async getEligibilityPrograms(): Promise<EligibilityProgram[]> {
@@ -133,16 +232,11 @@ export class DatabaseStorage implements IStorage {
 
   async getNotifications(clinicId?: number): Promise<Notification[]> {
     try {
-      let query = db
-        .select()
-        .from(notifications)
-        .orderBy(desc(notifications.createdAt));
-
+      let query = db.select().from(notifications);
       if (clinicId) {
         query = query.where(eq(notifications.clinicId, clinicId));
       }
-
-      return await query;
+      return await query.orderBy(desc(notifications.createdAt));
     } catch (error) {
       console.error("Error fetching notifications:", error);
       throw error;
@@ -157,131 +251,6 @@ export class DatabaseStorage implements IStorage {
         .where(eq(notifications.id, notificationId));
     } catch (error) {
       console.error("Error marking notification as read:", error);
-      throw error;
-    }
-  }
-
-  // New methods for pending changes
-  async submitPendingChange(change: InsertPendingChange): Promise<PendingChange> {
-    try {
-      const [result] = await db
-        .insert(pendingChanges)
-        .values(change)
-        .returning();
-
-      // Create a notification for the new pending change
-      await this.createNotification({
-        clinicId: change.clinicId,
-        type: "PENDING_CHANGE",
-        message: `New changes have been submitted for review.`,
-        isRead: false
-      });
-
-      return result;
-    } catch (error) {
-      console.error("Error submitting pending change:", error);
-      throw error;
-    }
-  }
-
-  async getPendingChanges(status?: string): Promise<PendingChange[]> {
-    try {
-      let query = db.select().from(pendingChanges);
-
-      if (status) {
-        query = query.where(eq(pendingChanges.status, status));
-      }
-
-      return await query.orderBy(desc(pendingChanges.submittedAt));
-    } catch (error) {
-      console.error("Error fetching pending changes:", error);
-      throw error;
-    }
-  }
-
-  async getPendingChangeById(id: number): Promise<PendingChange | undefined> {
-    try {
-      const [result] = await db
-        .select()
-        .from(pendingChanges)
-        .where(eq(pendingChanges.id, id));
-      return result;
-    } catch (error) {
-      console.error("Error fetching pending change:", error);
-      throw error;
-    }
-  }
-
-  async approvePendingChange(id: number, reviewedBy: string, notes?: string): Promise<void> {
-    try {
-      const [pendingChange] = await db
-        .select()
-        .from(pendingChanges)
-        .where(eq(pendingChanges.id, id));
-
-      if (!pendingChange) {
-        throw new Error("Pending change not found");
-      }
-
-      // Begin transaction
-      await db.transaction(async (tx) => {
-        // Update the clinic with approved changes
-        await tx
-          .update(clinics)
-          .set(pendingChange.changes)
-          .where(eq(clinics.id, pendingChange.clinicId));
-
-        // Update the pending change status
-        await tx
-          .update(pendingChanges)
-          .set({
-            status: 'approved',
-            reviewedBy,
-            reviewedAt: new Date(),
-            reviewNotes: notes
-          })
-          .where(eq(pendingChanges.id, id));
-
-        // Create notification for approval
-        await this.createNotification({
-          clinicId: pendingChange.clinicId,
-          type: "CHANGE_APPROVED",
-          message: `Changes have been approved and applied to the clinic information.`,
-          isRead: false
-        });
-      });
-    } catch (error) {
-      console.error("Error approving pending change:", error);
-      throw error;
-    }
-  }
-
-  async rejectPendingChange(id: number, reviewedBy: string, notes?: string): Promise<void> {
-    try {
-      const pendingChange = await this.getPendingChangeById(id);
-      if (!pendingChange) {
-        throw new Error("Pending change not found");
-      }
-
-      await db
-        .update(pendingChanges)
-        .set({
-          status: 'rejected',
-          reviewedBy,
-          reviewedAt: new Date(),
-          reviewNotes: notes
-        })
-        .where(eq(pendingChanges.id, id));
-
-      // Create notification for rejection
-      await this.createNotification({
-        clinicId: pendingChange.clinicId,
-        type: "CHANGE_REJECTED",
-        message: `Proposed changes have been rejected. See review notes for details.`,
-        isRead: false
-      });
-    } catch (error) {
-      console.error("Error rejecting pending change:", error);
       throw error;
     }
   }
@@ -301,25 +270,16 @@ async function initializeDatabase() {
       // Insert mock clinics
       const insertedClinics = await db.insert(clinics).values(
         mockClinics.map(clinic => ({
-          name: clinic.name,
-          type: clinic.type,
-          services: clinic.services,
-          location: clinic.location,
-          contact: clinic.contact,
-          specialties: clinic.specialties,
-          acceptedInsurance: clinic.acceptedInsurance
+          ...clinic,
+          verificationStatus: 'verified',
+          lastVerifiedAt: new Date(),
+          lastVerifiedBy: 'system'
         }))
       ).returning();
       console.log("Inserted clinics:", insertedClinics);
 
       // Insert mock eligibility programs
-      const insertedPrograms = await db.insert(eligibilityPrograms).values(
-        mockEligibilityPrograms.map(program => ({
-          name: program.name,
-          description: program.description,
-          requirements: program.requirements
-        }))
-      ).returning();
+      const insertedPrograms = await db.insert(eligibilityPrograms).values(mockEligibilityPrograms).returning();
       console.log("Inserted eligibility programs:", insertedPrograms);
     }
     console.log("Database initialization completed successfully");

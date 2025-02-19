@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertClinicSchema, insertContactSubmissionSchema, insertReviewSchema, insertPendingChangeSchema } from "@shared/schema";
+import { insertClinicSchema, insertContactSubmissionSchema, insertReviewSchema, insertClinicChangeSchema } from "@shared/schema";
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -127,39 +127,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // New routes for pending changes
-  app.post('/api/pending-changes', async (req, res) => {
+  // New routes for handling clinic changes
+  app.post('/api/clinic-changes', async (req, res) => {
     try {
-      const change = insertPendingChangeSchema.parse(req.body);
-      const result = await storage.submitPendingChange(change);
+      const change = insertClinicChangeSchema.parse(req.body);
+      const result = await storage.submitClinicChange(change);
       res.status(201).json(result);
     } catch (error) {
-      console.error('Error submitting pending change:', error);
+      console.error('Error submitting clinic change:', error);
       res.status(400).json({ message: 'Invalid change data' });
     }
   });
 
-  app.get('/api/pending-changes', async (req, res) => {
+  app.get('/api/clinic-changes', async (req, res) => {
     try {
       const status = req.query.status as string | undefined;
-      const changes = await storage.getPendingChanges(status);
+      const changes = await storage.getClinicChanges(status);
       res.json(changes);
     } catch (error) {
-      console.error('Error fetching pending changes:', error);
-      res.status(500).json({ message: 'Failed to fetch pending changes' });
+      console.error('Error fetching clinic changes:', error);
+      res.status(500).json({ message: 'Failed to fetch clinic changes' });
     }
   });
 
-  app.get('/api/pending-changes/:id', async (req, res) => {
+  app.get('/api/clinic-changes/:id', async (req, res) => {
     try {
-      const change = await storage.getPendingChangeById(Number(req.params.id));
+      const change = await storage.getClinicChangeById(Number(req.params.id));
       if (!change) {
-        return res.status(404).json({ message: 'Pending change not found' });
+        return res.status(404).json({ message: 'Clinic change not found' });
       }
       res.json(change);
     } catch (error) {
-      console.error('Error fetching pending change:', error);
-      res.status(500).json({ message: 'Failed to fetch pending change' });
+      console.error('Error fetching clinic change:', error);
+      res.status(500).json({ message: 'Failed to fetch clinic change' });
     }
   });
 
@@ -168,25 +168,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
     notes: z.string().optional()
   });
 
-  app.post('/api/pending-changes/:id/approve', async (req, res) => {
+  app.post('/api/clinic-changes/:id/approve', async (req, res) => {
     try {
       const { reviewedBy, notes } = reviewSchema.parse(req.body);
-      await storage.approvePendingChange(Number(req.params.id), reviewedBy, notes);
+      await storage.reviewClinicChange(Number(req.params.id), true, reviewedBy, notes);
       res.json({ message: 'Change approved and applied successfully' });
     } catch (error) {
-      console.error('Error approving pending change:', error);
-      res.status(500).json({ message: 'Failed to approve pending change' });
+      console.error('Error approving clinic change:', error);
+      res.status(500).json({ message: 'Failed to approve clinic change' });
     }
   });
 
-  app.post('/api/pending-changes/:id/reject', async (req, res) => {
+  app.post('/api/clinic-changes/:id/reject', async (req, res) => {
     try {
       const { reviewedBy, notes } = reviewSchema.parse(req.body);
-      await storage.rejectPendingChange(Number(req.params.id), reviewedBy, notes);
+      await storage.reviewClinicChange(Number(req.params.id), false, reviewedBy, notes);
       res.json({ message: 'Change rejected successfully' });
     } catch (error) {
-      console.error('Error rejecting pending change:', error);
-      res.status(500).json({ message: 'Failed to reject pending change' });
+      console.error('Error rejecting clinic change:', error);
+      res.status(500).json({ message: 'Failed to reject clinic change' });
     }
   });
 

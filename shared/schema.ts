@@ -11,18 +11,30 @@ export const clinics = pgTable("clinics", {
   contact: text("contact").notNull(),
   specialties: text("specialties").array().notNull(),
   acceptedInsurance: text("accepted_insurance").array().notNull().default([]),
+  verificationStatus: text("verification_status").notNull().default('unverified'),
+  lastVerifiedAt: timestamp("last_verified_at"),
+  lastVerifiedBy: text("last_verified_by"),
 });
 
-export const pendingChanges = pgTable("pending_changes", {
+export const clinicChanges = pgTable("clinic_changes", {
   id: serial("id").primaryKey(),
   clinicId: integer("clinic_id").notNull().references(() => clinics.id),
-  changes: jsonb("changes").$type<Partial<InsertClinic>>().notNull(),
-  status: text("status").notNull().default('pending'),
-  submittedBy: text("submitted_by").notNull(),
+  fieldName: text("field_name").notNull(),
+  oldValue: jsonb("old_value"),
+  newValue: jsonb("new_value").notNull(),
+  changeType: text("change_type").notNull(), // 'UPDATE', 'ADD', 'REMOVE'
+  status: text("status").notNull().default('pending'), // 'pending', 'approved', 'rejected'
   submittedAt: timestamp("submitted_at").defaultNow().notNull(),
-  reviewedBy: text("reviewed_by"),
+  submittedBy: text("submitted_by").notNull(),
   reviewedAt: timestamp("reviewed_at"),
+  reviewedBy: text("reviewed_by"),
   reviewNotes: text("review_notes"),
+  verificationDetails: jsonb("verification_details").$type<{
+    requiredDocuments: string[],
+    documentUrls: string[],
+    verificationSteps: string[],
+    completedSteps: string[]
+  }>(),
 });
 
 export const notifications = pgTable("notifications", {
@@ -63,15 +75,22 @@ export const contactSubmissions = pgTable("contact_submissions", {
   message: text("message").notNull(),
 });
 
-export const insertClinicSchema = createInsertSchema(clinics).omit({ id: true });
-export const insertPendingChangeSchema = createInsertSchema(pendingChanges).omit({ 
-  id: true, 
+export const insertClinicSchema = createInsertSchema(clinics).omit({ 
+  id: true,
+  verificationStatus: true,
+  lastVerifiedAt: true,
+  lastVerifiedBy: true
+});
+
+export const insertClinicChangeSchema = createInsertSchema(clinicChanges).omit({ 
+  id: true,
+  status: true,
   submittedAt: true,
   reviewedAt: true,
-  status: true,
   reviewedBy: true,
   reviewNotes: true
 });
+
 export const insertNotificationSchema = createInsertSchema(notifications).omit({ id: true, createdAt: true });
 export const insertReviewSchema = createInsertSchema(reviews).omit({ id: true, createdAt: true });
 export const insertEligibilityProgramSchema = createInsertSchema(eligibilityPrograms).omit({ id: true });
@@ -79,8 +98,8 @@ export const insertContactSubmissionSchema = createInsertSchema(contactSubmissio
 
 export type Clinic = typeof clinics.$inferSelect;
 export type InsertClinic = z.infer<typeof insertClinicSchema>;
-export type PendingChange = typeof pendingChanges.$inferSelect;
-export type InsertPendingChange = z.infer<typeof insertPendingChangeSchema>;
+export type ClinicChange = typeof clinicChanges.$inferSelect;
+export type InsertClinicChange = z.infer<typeof insertClinicChangeSchema>;
 export type Notification = typeof notifications.$inferSelect;
 export type InsertNotification = z.infer<typeof insertNotificationSchema>;
 export type Review = typeof reviews.$inferSelect;
