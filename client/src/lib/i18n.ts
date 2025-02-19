@@ -17,6 +17,7 @@ const enTranslations = {
   "Your Gateway to Healthcare Access": "Your Gateway to Healthcare Access",
   "Find Healthcare Resources": "Find Healthcare Resources",
   "Check Eligibility Now": "Check Eligibility Now",
+  "Check your eligibility": "Check your eligibility",
   "Locate Nearby Clinics": "Locate Nearby Clinics",
   "How It Works": "How It Works",
   "Get Started": "Get Started",
@@ -223,6 +224,7 @@ const esTranslations = {
   "Call the Marketplace Call Center: 1-800-318-2596": "Llame al Centro de Llamadas del Mercado: 1-800-318-2596",
   "Visit a local enrollment center for in-person help": "Visite un centro de inscripción local para ayuda en persona",
   "Check Eligibility": "Verificar Elegibilidad",
+  "Check your eligibility": "Verifique su elegibilidad",
   "Start Application": "Iniciar Solicitud"
 };
 
@@ -337,6 +339,7 @@ const zhTranslations = {
   "Call the Marketplace Call Center: 1-800-318-2596": "致电医疗保险市场呼叫中心：1-800-318-2596",
   "Visit a local enrollment center for in-person help": "访问当地注册中心获取面对面帮助",
   "Check Eligibility": "检查资格",
+  "Check your eligibility": "检查您的资格",
   "Start Application": "开始申请"
 };
 
