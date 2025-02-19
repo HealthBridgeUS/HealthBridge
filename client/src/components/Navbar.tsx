@@ -1,8 +1,11 @@
 import { Link } from "wouter";
 import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuLink } from "@/components/ui/navigation-menu";
 import LanguageSelector from "./LanguageSelector";
+import { useTranslation } from "react-i18next";
 
 export default function Navbar() {
+  const { t } = useTranslation();
+
   return (
     <header className="border-b bg-white">
       <div className="container mx-auto px-4">
@@ -10,32 +13,32 @@ export default function Navbar() {
           <Link href="/">
             <a className="text-2xl font-bold text-primary">HealthBridge</a>
           </Link>
-          
+
           <NavigationMenu>
             <NavigationMenuList className="hidden md:flex space-x-4">
               <NavigationMenuItem>
                 <Link href="/about">
-                  <NavigationMenuLink className="px-3 py-2">About</NavigationMenuLink>
+                  <NavigationMenuLink className="px-3 py-2">{t('About')}</NavigationMenuLink>
                 </Link>
               </NavigationMenuItem>
               <NavigationMenuItem>
                 <Link href="/resources">
-                  <NavigationMenuLink className="px-3 py-2">Resources</NavigationMenuLink>
+                  <NavigationMenuLink className="px-3 py-2">{t('Resources')}</NavigationMenuLink>
                 </Link>
               </NavigationMenuItem>
               <NavigationMenuItem>
                 <Link href="/eligibility">
-                  <NavigationMenuLink className="px-3 py-2">Eligibility</NavigationMenuLink>
+                  <NavigationMenuLink className="px-3 py-2">{t('Eligibility')}</NavigationMenuLink>
                 </Link>
               </NavigationMenuItem>
               <NavigationMenuItem>
                 <Link href="/clinics">
-                  <NavigationMenuLink className="px-3 py-2">Find Clinics</NavigationMenuLink>
+                  <NavigationMenuLink className="px-3 py-2">{t('Find Clinics')}</NavigationMenuLink>
                 </Link>
               </NavigationMenuItem>
               <NavigationMenuItem>
                 <Link href="/contact">
-                  <NavigationMenuLink className="px-3 py-2">Contact</NavigationMenuLink>
+                  <NavigationMenuLink className="px-3 py-2">{t('Contact')}</NavigationMenuLink>
                 </Link>
               </NavigationMenuItem>
             </NavigationMenuList>

@@ -10,6 +10,7 @@ import Eligibility from "@/pages/eligibility";
 import Clinics from "@/pages/clinics";
 import Contact from "@/pages/contact";
 import NotFound from "@/pages/not-found";
+import "./lib/i18n"; // Import i18n configuration
 
 function Router() {
   return (

@@ -1,5 +1,5 @@
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 const languages = [
   { code: "en", name: "English" },
@@ -8,10 +8,10 @@ const languages = [
 ];
 
 export default function LanguageSelector() {
-  const [language, setLanguage] = useState("en");
+  const { i18n } = useTranslation();
 
   return (
-    <Select value={language} onValueChange={setLanguage}>
+    <Select value={i18n.language} onValueChange={i18n.changeLanguage}>
       <SelectTrigger className="w-[120px]">
         <SelectValue placeholder="Language" />
       </SelectTrigger>
