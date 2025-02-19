@@ -114,8 +114,6 @@ export default function Eligibility() {
                       </FormControl>
                       <SelectContent>
                         <SelectItem value="NY">New York</SelectItem>
-                        <SelectItem value="CA">California</SelectItem>
-                        <SelectItem value="TX">Texas</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
@@ -192,6 +190,164 @@ export default function Eligibility() {
               </AccordionItem>
             ))}
           </Accordion>
+
+          {/* Application Process Section */}
+          <div className={showResults ? "space-y-6 mt-12" : "hidden"}>
+            <Card>
+              <CardContent className="pt-6">
+                <div className="space-y-4">
+                  <div className="flex items-center gap-2">
+                    <ClipboardList className="h-5 w-5 text-primary" />
+                    <h3 className="text-xl font-semibold">How to Apply for Health Insurance</h3>
+                  </div>
+                  <div className="grid gap-6">
+                    <div>
+                      <h4 className="font-semibold mb-2">Required Documents</h4>
+                      <ul className="space-y-2">
+                        <li className="flex items-start gap-2">
+                          <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                          <span>Government-issued photo ID for all adults in household</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                          <span>Recent pay stubs, W-2s, or tax returns for proof of income</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                          <span>Utility bills or lease agreement for proof of residence</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                          <span>Social Security cards or numbers for all household members</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                          <span>Immigration documentation (if applicable)</span>
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div>
+                      <h4 className="font-semibold mb-2">Application Steps</h4>
+                      <ol className="space-y-2">
+                        <li className="flex items-start gap-2">
+                          <div className="bg-primary text-primary-foreground w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5">1</div>
+                          <div>
+                            <span className="font-medium">Gather Documents</span>
+                            <p className="text-sm text-muted-foreground">Collect all required documentation before starting your application</p>
+                          </div>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <div className="bg-primary text-primary-foreground w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5">2</div>
+                          <div>
+                            <span className="font-medium">Complete Application</span>
+                            <p className="text-sm text-muted-foreground">Fill out the online application or visit a local office for assistance</p>
+                          </div>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <div className="bg-primary text-primary-foreground w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5">3</div>
+                          <div>
+                            <span className="font-medium">Submit Verification</span>
+                            <p className="text-sm text-muted-foreground">Upload or submit copies of your documentation</p>
+                          </div>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <div className="bg-primary text-primary-foreground w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5">4</div>
+                          <div>
+                            <span className="font-medium">Interview (if required)</span>
+                            <p className="text-sm text-muted-foreground">Some programs may require a phone or in-person interview</p>
+                          </div>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <div className="bg-primary text-primary-foreground w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5">5</div>
+                          <div>
+                            <span className="font-medium">Await Decision</span>
+                            <p className="text-sm text-muted-foreground">Receive determination within 30-45 days</p>
+                          </div>
+                        </li>
+                      </ol>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Official Resources Section */}
+            <Card>
+              <CardContent className="pt-6">
+                <div className="space-y-4">
+                  <div className="flex items-center gap-2">
+                    <Link2 className="h-5 w-5 text-primary" />
+                    <h3 className="text-xl font-semibold">Official Resources</h3>
+                  </div>
+                  <div className="grid gap-6">
+                    <div>
+                      <h4 className="font-semibold mb-2">Government Websites</h4>
+                      <ul className="space-y-3">
+                        <li>
+                          <a
+                            href="https://www.healthcare.gov"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-2 text-primary hover:underline"
+                          >
+                            <ExternalLink className="h-4 w-4" />
+                            HealthCare.gov - Official Health Insurance Marketplace
+                          </a>
+                        </li>
+                        <li>
+                          <a
+                            href="https://www.medicaid.gov"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-2 text-primary hover:underline"
+                          >
+                            <ExternalLink className="h-4 w-4" />
+                            Medicaid.gov - Official Medicaid Website
+                          </a>
+                        </li>
+                        <li>
+                          <a
+                            href="https://www.benefits.gov"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-2 text-primary hover:underline"
+                          >
+                            <ExternalLink className="h-4 w-4" />
+                            Benefits.gov - Government Benefits Finder
+                          </a>
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div>
+                      <h4 className="font-semibold mb-2">Need Help?</h4>
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        <div className="flex items-start gap-2 p-4 border rounded-lg">
+                          <Phone className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                          <div>
+                            <p className="font-medium">Marketplace Helpline</p>
+                            <a href="tel:1-800-318-2596" className="text-sm text-primary hover:underline">1-800-318-2596</a>
+                            <p className="text-xs text-muted-foreground mt-1">Available 24/7</p>
+                          </div>
+                        </div>
+                        <div className="flex items-start gap-2 p-4 border rounded-lg">
+                          <Info className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                          <div>
+                            <p className="font-medium">Local Assistance</p>
+                            <Link href="/contact" className="text-sm text-primary hover:underline">
+                              Find Local Help
+                            </Link>
+                            <p className="text-xs text-muted-foreground mt-1">Get in-person assistance</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
         </div>
       )}
 
