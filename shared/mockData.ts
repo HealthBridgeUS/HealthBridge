@@ -693,7 +693,7 @@ export const mockClinics: Clinic[] = [
     services: [
       { service: "Emergency Care", fee: 0 },
       { service: "Primary Care", fee: 20},
-      { service: "Specialty Care", fee: 40 },
+      { service:"Specialty Care", fee: 40 },
       { service: "Surgery", fee: 70 }
     ],
     location: {
@@ -973,7 +973,9 @@ export const mockEligibilityPrograms = [
     applicationInstructions: [
       "Visit the NYC Care website at www.nyccare.nyc",
       "Call 646-NYC-CARE (646-692-2273) to schedule an enrollment appointment",
-      "Visit any NYC Health + Hospitals location with required documents"
+      "Visit any NYC Health + Hospitals location with required documents",
+      "Complete the financial assessment",
+      "Receive your membership card within 2 weeks"
     ],
     officialLinks: [
       {
@@ -1011,7 +1013,8 @@ export const mockEligibilityPrograms = [
       "Complete the online application form",
       "Upload required documents",
       "Select a health plan",
-      "Submit your application"
+      "Submit your application",
+      "Wait for eligibility determination (usually within 2-4 weeks)"
     ],
     officialLinks: [
       {
@@ -1025,6 +1028,10 @@ export const mockEligibilityPrograms = [
       {
         title: "Find an Enrollment Assistant",
         url: "https://nystateofhealth.ny.gov/agent/hx_brokerSearch"
+      },
+      {
+        title: "Compare Available Plans",
+        url: "https://nystateofhealth.ny.gov/individual/searchAnonymousPlan/search"
       }
     ]
   }
