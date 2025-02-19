@@ -689,7 +689,7 @@ export const mockClinics: Clinic[] = [
   {
     id: 37,
     name: "Mount Sinai Beth Israel",
-    type: "Hospital",
+type: "Hospital",
     services: [
       { service: "EmergencyCare", fee: 0 },
       { service: "Primary Care", fee: 20},
@@ -987,16 +987,16 @@ export const mockEligibilityPrograms: EligibilityProgram[] = [
         url: "https://www.nyccare.nyc"
       },
       {
+        title: "Enroll in NYC Care",
+        url: "https://www.nyccare.nyc/enroll/"
+      },
+      {
         title: "Find Enrollment Locations",
         url: "https://www.nychealthandhospitals.org/locations"
       },
       {
         title: "NYC Care Member Resources",
         url: "https://www.nyccare.nyc/member-resources"
-      },
-      {
-        title: "Schedule Enrollment Appointment",
-        url: "https://www.nyccare.nyc/apply"
       }
     ]
   },
