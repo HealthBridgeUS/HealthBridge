@@ -154,7 +154,48 @@ const enTranslations = {
   "Available 24/7": "Available 24/7",
   "Local Assistance": "Local Assistance",
   "Find Local Help": "Find Local Help",
-  "Get in-person assistance": "Get in-person assistance"
+  "Get in-person assistance": "Get in-person assistance",
+
+  // Program Information
+  "Medicaid Program": "Medicaid Program",
+  "Federal and state program that provides health coverage": "Federal and state program that provides health coverage",
+  "Comprehensive health coverage including": "Comprehensive health coverage including",
+  "Doctor visits": "Doctor visits",
+  "Hospital stays": "Hospital stays",
+  "Preventive care": "Preventive care",
+  "Prescription drugs": "Prescription drugs",
+  "Dental and vision care": "Dental and vision care",
+  "Mental health services": "Mental health services",
+  "No or low-cost coverage": "No or low-cost coverage",
+  "Must meet income requirements": "Must meet income requirements",
+  "Immediate coverage possible": "Immediate coverage possible",
+  "Retroactive coverage available": "Retroactive coverage available",
+
+  "CHIP Program": "CHIP Program",
+  "Children's Health Insurance Program": "Children's Health Insurance Program",
+  "Low-cost health coverage for children": "Low-cost health coverage for children",
+  "Coverage for children under 19": "Coverage for children under 19",
+  "Regular check-ups": "Regular check-ups",
+  "Immunizations": "Immunizations",
+  "Emergency services": "Emergency services",
+  "Laboratory and X-ray services": "Laboratory and X-ray services",
+  "Low-cost or free based on income": "Low-cost or free based on income",
+
+  "Marketplace Insurance": "Marketplace Insurance",
+  "Private health insurance plans": "Private health insurance plans",
+  "Financial assistance available": "Financial assistance available",
+  "Choose your own doctors": "Choose your own doctors",
+  "Compare different plans": "Compare different plans",
+  "Essential health benefits covered": "Essential health benefits covered",
+  "Premium tax credits possible": "Premium tax credits possible",
+  "Cost-sharing reductions available": "Cost-sharing reductions available",
+
+  "Essential Plan": "Essential Plan",
+  "Basic health coverage at a lower cost": "Basic health coverage at a lower cost",
+  "Monthly premium": "Monthly premium",
+  "Annual deductible": "Annual deductible",
+  "Copayments for services": "Copayments for services",
+  "Income requirements apply": "Income requirements apply",
 };
 
 // Spanish translations
@@ -327,7 +368,48 @@ const esTranslations = {
   "Available 24/7": "Disponible 24/7",
   "Local Assistance": "Asistencia local",
   "Find Local Help": "Encontrar ayuda local",
-  "Get in-person assistance": "Obtener asistencia en persona"
+  "Get in-person assistance": "Obtener asistencia en persona",
+
+  // Program Information
+  "Medicaid Program": "Programa Medicaid",
+  "Federal and state program that provides health coverage": "Programa federal y estatal que proporciona cobertura médica",
+  "Comprehensive health coverage including": "Cobertura médica integral que incluye",
+  "Doctor visits": "Visitas al médico",
+  "Hospital stays": "Estadías hospitalarias",
+  "Preventive care": "Atención preventiva",
+  "Prescription drugs": "Medicamentos recetados",
+  "Dental and vision care": "Atención dental y de la vista",
+  "Mental health services": "Servicios de salud mental",
+  "No or low-cost coverage": "Cobertura gratuita o de bajo costo",
+  "Must meet income requirements": "Debe cumplir con los requisitos de ingresos",
+  "Immediate coverage possible": "Posible cobertura inmediata",
+  "Retroactive coverage available": "Cobertura retroactiva disponible",
+
+  "CHIP Program": "Programa CHIP",
+  "Children's Health Insurance Program": "Programa de Seguro Médico para Niños",
+  "Low-cost health coverage for children": "Cobertura médica de bajo costo para niños",
+  "Coverage for children under 19": "Cobertura para niños menores de 19 años",
+  "Regular check-ups": "Chequeos regulares",
+  "Immunizations": "Vacunas",
+  "Emergency services": "Servicios de emergencia",
+  "Laboratory and X-ray services": "Servicios de laboratorio y rayos X",
+  "Low-cost or free based on income": "Bajo costo o gratuito según los ingresos",
+
+  "Marketplace Insurance": "Seguro del Mercado",
+  "Private health insurance plans": "Planes de seguro médico privados",
+  "Financial assistance available": "Asistencia financiera disponible",
+  "Choose your own doctors": "Elija sus propios médicos",
+  "Compare different plans": "Compare diferentes planes",
+  "Essential health benefits covered": "Beneficios de salud esenciales cubiertos",
+  "Premium tax credits possible": "Posibles créditos fiscales para primas",
+  "Cost-sharing reductions available": "Reducciones de costos compartidos disponibles",
+
+  "Essential Plan": "Plan Esencial",
+  "Basic health coverage at a lower cost": "Cobertura médica básica a un costo más bajo",
+  "Monthly premium": "Prima mensual",
+  "Annual deductible": "Deducible anual",
+  "Copayments for services": "Copagos por servicios",
+  "Income requirements apply": "Se aplican requisitos de ingresos",
 };
 
 // Chinese translations
@@ -406,7 +488,7 @@ const zhTranslations = {
   "People with disabilities": "残疾人",
   "Health Insurance Marketplace": "医疗保险市场",
   "Find and compare affordable health insurance plans": "查找和比较经济实惠的医疗保险计划",
-  "What is the Marketplace?": "什么是医疗保险市场？",
+  "What is theMarketplace?": "什么是医疗保险市场？",
   "Online platform to shop for and enroll in health insurance plans": "在线平台，用于购买和注册医疗保险计划",
   "Compare plans side-by-side based on price, benefits, and features": "根据价格、福利和特点，并排比较各种计划",
   "All plans cover essential health benefits, pre-existing conditions, and preventive services": "所有计划都涵盖基本医疗福利、既有疾病和预防性服务",
@@ -500,7 +582,48 @@ const zhTranslations = {
   "Available 24/7": "24/7全天候服务",
   "Local Assistance": "本地援助",
   "Find Local Help": "查找本地帮助",
-  "Get in-person assistance": "获取面对面帮助"
+  "Get in-person assistance": "获取面对面帮助",
+
+  // Program Information
+  "Medicaid Program": "医疗补助计划",
+  "Federal and state program that provides health coverage": "联邦和州政府提供的医疗保险计划",
+  "Comprehensive health coverage including": "全面的医疗保险，包括",
+  "Doctor visits": "医生就诊",
+  "Hospital stays": "住院",
+  "Preventive care": "预防保健",
+  "Prescription drugs": "处方药",
+  "Dental and vision care": "牙科和视力保健",
+  "Mental health services": "心理健康服务",
+  "No or low-cost coverage": "免费或低成本保险",
+  "Must meet income requirements": "必须符合收入要求",
+  "Immediate coverage possible": "可能立即获得保险",
+  "Retroactive coverage available": "可获得追溯保险",
+
+  "CHIP Program": "儿童健康保险计划",
+  "Children's Health Insurance Program": "儿童健康保险计划",
+  "Low-cost health coverage for children": "儿童低成本医疗保险",
+  "Coverage for children under 19": "19岁以下儿童保险",
+  "Regular check-ups": "定期体检",
+  "Immunizations": "疫苗接种",
+  "Emergency services": "急诊服务",
+  "Laboratory and X-ray services": "实验室和X光服务",
+  "Low-cost or free based on income": "根据收入提供低成本或免费服务",
+
+  "Marketplace Insurance": "医疗保险市场",
+  "Private health insurance plans": "私人医疗保险计划",
+  "Financial assistance available": "可获得财务援助",
+  "Choose your own doctors": "自选医生",
+  "Compare different plans": "比较不同计划",
+  "Essential health benefits covered": "覆盖基本医疗福利",
+  "Premium tax credits possible": "可能获得保费税收抵免",
+  "Cost-sharing reductions available": "可获得费用分担减免",
+
+  "Essential Plan": "基本计划",
+  "Basic health coverage at a lower cost": "低成本基本医疗保险",
+  "Monthly premium": "月保费",
+  "Annual deductible": "年度自付额",
+  "Copayments for services": "服务共付额",
+  "Income requirements apply": "适用收入要求",
 };
 
 i18n
