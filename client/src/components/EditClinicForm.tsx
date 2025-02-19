@@ -65,16 +65,11 @@ export default function EditClinicForm({ clinic, onSuccess }: EditClinicFormProp
       });
 
       if (!response.ok) {
-        try {
-          const errorData = await response.json();
-          throw new Error(errorData.message || 'Failed to update clinic');
-        } catch (e) {
-          throw new Error(`Failed to update clinic: ${response.statusText}`);
-        }
+        const error = await response.json().catch(() => ({ message: response.statusText }));
+        throw new Error(error.message || 'Failed to update clinic');
       }
 
-      const result = await response.json();
-      return result;
+      return response.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/clinics'] });
@@ -85,7 +80,7 @@ export default function EditClinicForm({ clinic, onSuccess }: EditClinicFormProp
       onSuccess?.();
     },
     onError: (error: Error) => {
-      console.error("Mutation error:", error);
+      console.error("Update error:", error);
       toast({
         title: "Error",
         description: error.message || "Failed to update clinic. Please try again.",
@@ -94,17 +89,10 @@ export default function EditClinicForm({ clinic, onSuccess }: EditClinicFormProp
     },
   });
 
-  // Helper function to split comma-separated values while preserving internal commas
-  const splitCommaSeparated = (value: string): string[] => {
-    // Use regex to split on commas that are not within quotes
-    const parts = value.match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || [];
-    return parts
-      .map(part => {
-        // Remove any surrounding quotes and trim
-        const cleaned = part.replace(/^"|"$/g, '').trim();
-        return cleaned;
-      })
-      .filter(Boolean); // Remove empty strings
+  const parseList = (input: string): string[] => {
+    if (!input.trim()) return [];
+    // Split by comma, preserve all characters except leading/trailing spaces
+    return input.split(',').map(item => item.trim()).filter(Boolean);
   };
 
   return (
@@ -176,7 +164,7 @@ export default function EditClinicForm({ clinic, onSuccess }: EditClinicFormProp
                 <Textarea
                   {...field}
                   value={value.join(", ")}
-                  onChange={e => onChange(splitCommaSeparated(e.target.value))}
+                  onChange={e => onChange(parseList(e.target.value))}
                   placeholder="e.g., Internal Medicine, Pediatrics, Primary Care"
                   rows={3}
                 />
@@ -196,7 +184,7 @@ export default function EditClinicForm({ clinic, onSuccess }: EditClinicFormProp
                 <Textarea
                   {...field}
                   value={value.join(", ")}
-                  onChange={e => onChange(splitCommaSeparated(e.target.value))}
+                  onChange={e => onChange(parseList(e.target.value))}
                   placeholder="e.g., Medicare, Medicaid, Blue Cross Blue Shield"
                   rows={3}
                 />
@@ -218,22 +206,17 @@ export default function EditClinicForm({ clinic, onSuccess }: EditClinicFormProp
                   value={value.map(s => `${s.service}:${s.fee}`).join("\n")}
                   onChange={e => {
                     const services = e.target.value.split("\n")
-                      .filter(line => line.trim())
                       .map(line => {
-                        // Find the last occurrence of ':' to allow colons in service names
                         const lastColonIndex = line.lastIndexOf(':');
-                        if (lastColonIndex === -1) {
-                          return {
-                            service: line.trim(),
-                            fee: 0
-                          };
-                        }
-                        return {
-                          service: line.substring(0, lastColonIndex).trim(),
-                          fee: parseInt(line.substring(lastColonIndex + 1).trim() || "0", 10)
-                        };
+                        if (lastColonIndex === -1) return null;
+
+                        const service = line.substring(0, lastColonIndex).trim();
+                        const fee = parseInt(line.substring(lastColonIndex + 1).trim() || "0", 10);
+
+                        return service ? { service, fee } : null;
                       })
-                      .filter(service => service.service);
+                      .filter((s): s is { service: string, fee: number } => s !== null);
+
                     onChange(services);
                   }}
                   placeholder="Primary Care Visit:15&#10;Emergency Care:0&#10;Mental Health Consultation:20"
