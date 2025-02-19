@@ -12,12 +12,11 @@ const enTranslations = {
   "Contact": "Contact",
   "Language": "Language",
 
-  // Home Page
+  // Home Page and Common Actions
   "Welcome to HealthBridge": "Welcome to HealthBridge",
   "Your Gateway to Healthcare Access": "Your Gateway to Healthcare Access",
   "Find Healthcare Resources": "Find Healthcare Resources",
   "Check Eligibility Now": "Check Eligibility Now",
-  "Check your eligibility": "Check your eligibility",
   "Locate Nearby Clinics": "Locate Nearby Clinics",
   "How It Works": "How It Works",
   "Get Started": "Get Started",
@@ -123,6 +122,20 @@ const esTranslations = {
   "Contact": "Contacto",
   "Language": "Idioma",
 
+  // Home Page and Common Actions
+  "Welcome to HealthBridge": "Bienvenido a HealthBridge",
+  "Your Gateway to Healthcare Access": "Su Puerta de Acceso a la Atención Médica",
+  "Find Healthcare Resources": "Encontrar Recursos de Salud",
+  "Check Eligibility Now": "Verificar Elegibilidad Ahora",
+  "Check your eligibility": "Verifique su elegibilidad ahora",
+  "Locate Nearby Clinics": "Localizar Clínicas Cercanas",
+  "How It Works": "Cómo Funciona",
+  "Get Started": "Comenzar",
+  "Learn More": "Más Información",
+  "Find out if you qualify for free or low-cost health coverage.": "Averigüe si califica para cobertura médica gratuita o de bajo costo.",
+  "Locate affordable healthcare providers in your area.": "Encuentre proveedores de atención médica asequibles en su área.",
+  "Explore local health programs and support services.": "Explore programas de salud locales y servicios de apoyo.",
+
   // Resources Page
   "Healthcare Resources": "Recursos de Salud",
   "Access comprehensive information about healthcare programs, insurance options, and financial assistance.": "Acceda a información completa sobre programas de salud, opciones de seguro y asistencia financiera.",
@@ -224,7 +237,6 @@ const esTranslations = {
   "Call the Marketplace Call Center: 1-800-318-2596": "Llame al Centro de Llamadas del Mercado: 1-800-318-2596",
   "Visit a local enrollment center for in-person help": "Visite un centro de inscripción local para ayuda en persona",
   "Check Eligibility": "Verificar Elegibilidad",
-  "Check your eligibility": "Verifique su elegibilidad",
   "Start Application": "Iniciar Solicitud"
 };
 
@@ -237,6 +249,20 @@ const zhTranslations = {
   "Find Clinics": "查找诊所",
   "Contact": "联系我们",
   "Language": "语言",
+
+  // Home Page and Common Actions
+  "Welcome to HealthBridge": "欢迎来到HealthBridge",
+  "Your Gateway to Healthcare Access": "您的医疗保健通道",
+  "Find Healthcare Resources": "查找医疗资源",
+  "Check Eligibility Now": "立即检查资格",
+  "Check your eligibility": "立即检查您的资格",
+  "Locate Nearby Clinics": "查找附近诊所",
+  "How It Works": "如何运作",
+  "Get Started": "开始使用",
+  "Learn More": "了解更多",
+  "Find out if you qualify for free or low-cost health coverage.": "了解您是否有资格获得免费或低成本的医疗保险。",
+  "Locate affordable healthcare providers in your area.": "在您所在地区寻找价格合理的医疗保健提供者。",
+  "Explore local health programs and support services.": "探索当地健康计划和支持服务。",
 
   // Resources Page
   "Healthcare Resources": "医疗资源",
@@ -339,7 +365,6 @@ const zhTranslations = {
   "Call the Marketplace Call Center: 1-800-318-2596": "致电医疗保险市场呼叫中心：1-800-318-2596",
   "Visit a local enrollment center for in-person help": "访问当地注册中心获取面对面帮助",
   "Check Eligibility": "检查资格",
-  "Check your eligibility": "检查您的资格",
   "Start Application": "开始申请"
 };
 
