@@ -1,17 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="200" height="50" viewBox="0 0 200 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Circle background -->
+  <circle cx="100" cy="100" r="95" fill="white" stroke="black" stroke-width="2"/>
+
   <!-- Bridge Arc -->
-  <path d="M20 40 Q100 0 180 40" stroke="#2563eb" stroke-width="4" fill="none"/>
-  
-  <!-- Heart -->
-  <path d="M90 15 
-           A 5 5 0 0 1 100 25
-           A 5 5 0 0 1 110 15
-           Q 100 10 90 15" 
+  <path d="M40 140 Q100 60 160 140" stroke="black" stroke-width="4" fill="none"/>
+
+  <!-- Heart with EKG line -->
+  <path d="M85 80 
+           A 10 10 0 0 1 100 100
+           A 10 10 0 0 1 115 80
+           Q 100 70 85 80" 
         fill="#ef4444"/>
-  
+
+  <!-- EKG line in heart -->
+  <path d="M95 90 L98 90 L100 85 L102 95 L104 90 L107 90" 
+        stroke="white" 
+        stroke-width="1.5"
+        fill="none"/>
+
   <!-- Text -->
-  <text x="45" y="45" font-family="Arial" font-size="20" font-weight="bold" fill="#1e293b">
+  <text x="50" y="170" 
+        font-family="Arial" 
+        font-size="24" 
+        font-weight="bold" 
+        fill="#1e293b">
     HealthBridge
   </text>
 </svg>
