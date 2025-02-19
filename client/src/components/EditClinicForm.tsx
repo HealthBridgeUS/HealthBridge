@@ -80,7 +80,6 @@ export default function EditClinicForm({ clinic, onSuccess }: EditClinicFormProp
       onSuccess?.();
     },
     onError: (error: Error) => {
-      console.error("Update error:", error);
       toast({
         title: "Error",
         description: error.message || "Failed to update clinic. Please try again.",
@@ -88,12 +87,6 @@ export default function EditClinicForm({ clinic, onSuccess }: EditClinicFormProp
       });
     },
   });
-
-  const parseList = (input: string): string[] => {
-    if (!input.trim()) return [];
-    // Split by comma, preserve all characters except leading/trailing spaces
-    return input.split(',').map(item => item.trim()).filter(Boolean);
-  };
 
   return (
     <Form {...form}>
@@ -163,8 +156,12 @@ export default function EditClinicForm({ clinic, onSuccess }: EditClinicFormProp
               <FormControl>
                 <Textarea
                   {...field}
-                  value={value.join(", ")}
-                  onChange={e => onChange(parseList(e.target.value))}
+                  value={Array.isArray(value) ? value.join(", ") : ""}
+                  onChange={e => {
+                    const inputValue = e.target.value;
+                    const items = inputValue === "" ? [] : inputValue.split(",");
+                    onChange(items);
+                  }}
                   placeholder="e.g., Internal Medicine, Pediatrics, Primary Care"
                   rows={3}
                 />
@@ -183,8 +180,12 @@ export default function EditClinicForm({ clinic, onSuccess }: EditClinicFormProp
               <FormControl>
                 <Textarea
                   {...field}
-                  value={value.join(", ")}
-                  onChange={e => onChange(parseList(e.target.value))}
+                  value={Array.isArray(value) ? value.join(", ") : ""}
+                  onChange={e => {
+                    const inputValue = e.target.value;
+                    const items = inputValue === "" ? [] : inputValue.split(",");
+                    onChange(items);
+                  }}
                   placeholder="e.g., Medicare, Medicaid, Blue Cross Blue Shield"
                   rows={3}
                 />
