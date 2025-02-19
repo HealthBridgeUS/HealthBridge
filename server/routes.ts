@@ -25,7 +25,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Add PATCH endpoint for updating clinic information
   app.patch('/api/clinics/:id', async (req, res) => {
     try {
       const clinicId = Number(req.params.id);
@@ -103,6 +102,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Error submitting contact form:', error);
       res.status(400).json({ message: 'Invalid submission data' });
+    }
+  });
+
+  app.get('/api/notifications', async (req, res) => {
+    try {
+      const clinicId = req.query.clinicId ? Number(req.query.clinicId) : undefined;
+      const notifications = await storage.getNotifications(clinicId);
+      res.json(notifications);
+    } catch (error) {
+      console.error('Error fetching notifications:', error);
+      res.status(500).json({ message: 'Failed to fetch notifications' });
+    }
+  });
+
+  app.post('/api/notifications/:id/read', async (req, res) => {
+    try {
+      await storage.markNotificationAsRead(Number(req.params.id));
+      res.status(200).json({ message: 'Notification marked as read' });
+    } catch (error) {
+      console.error('Error marking notification as read:', error);
+      res.status(500).json({ message: 'Failed to mark notification as read' });
     }
   });
 

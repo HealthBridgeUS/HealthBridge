@@ -1,6 +1,6 @@
-import { clinics, eligibilityPrograms, contactSubmissions, reviews, type Clinic, type EligibilityProgram, type ContactSubmission, type Review, type InsertClinic, type InsertEligibilityProgram, type InsertContactSubmission, type InsertReview } from "@shared/schema";
+import { clinics, eligibilityPrograms, contactSubmissions, reviews, notifications, type Clinic, type EligibilityProgram, type ContactSubmission, type Review, type Notification, type InsertClinic, type InsertEligibilityProgram, type InsertContactSubmission, type InsertReview, type InsertNotification } from "@shared/schema";
 import { db } from "./db";
-import { eq, desc } from "drizzle-orm";
+import { eq, desc, and } from "drizzle-orm";
 import { mockClinics, mockEligibilityPrograms } from "@shared/mockData";
 
 export interface IStorage {
@@ -13,13 +13,17 @@ export interface IStorage {
   submitContactForm(submission: InsertContactSubmission): Promise<ContactSubmission>;
   getReviewsByClinicId(clinicId: number): Promise<Review[]>;
   submitReview(review: InsertReview): Promise<Review>;
+  // New notification methods
+  createNotification(notification: InsertNotification): Promise<Notification>;
+  getNotifications(clinicId?: number): Promise<Notification[]>;
+  markNotificationAsRead(notificationId: number): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
+  // Existing methods remain unchanged
   async getClinics(): Promise<Clinic[]> {
     try {
       const result = await db.select().from(clinics);
-      console.log("Fetched clinics:", result);
       return result;
     } catch (error) {
       console.error("Error fetching clinics:", error);
@@ -32,6 +36,15 @@ export class DatabaseStorage implements IStorage {
       .insert(clinics)
       .values(clinic)
       .returning();
+
+    // Create a notification for new clinic
+    await this.createNotification({
+      clinicId: result.id,
+      type: "CREATE",
+      message: `New clinic "${result.name}" has been added to the system.`,
+      isRead: false
+    });
+
     return result;
   }
 
@@ -42,6 +55,17 @@ export class DatabaseStorage implements IStorage {
         .set(clinic)
         .where(eq(clinics.id, id))
         .returning();
+
+      if (updatedClinic) {
+        // Create a notification for clinic update
+        await this.createNotification({
+          clinicId: updatedClinic.id,
+          type: "UPDATE",
+          message: `Clinic "${updatedClinic.name}" information has been updated.`,
+          isRead: false
+        });
+      }
+
       return updatedClinic;
     } catch (error) {
       console.error("Error updating clinic:", error);
@@ -86,9 +110,54 @@ export class DatabaseStorage implements IStorage {
       .returning();
     return result;
   }
+
+  // New notification methods
+  async createNotification(notification: InsertNotification): Promise<Notification> {
+    try {
+      const [result] = await db
+        .insert(notifications)
+        .values(notification)
+        .returning();
+      return result;
+    } catch (error) {
+      console.error("Error creating notification:", error);
+      throw error;
+    }
+  }
+
+  async getNotifications(clinicId?: number): Promise<Notification[]> {
+    try {
+      let query = db
+        .select()
+        .from(notifications)
+        .orderBy(desc(notifications.createdAt));
+
+      if (clinicId) {
+        query = query.where(eq(notifications.clinicId, clinicId));
+      }
+
+      return await query;
+    } catch (error) {
+      console.error("Error fetching notifications:", error);
+      throw error;
+    }
+  }
+
+  async markNotificationAsRead(notificationId: number): Promise<void> {
+    try {
+      await db
+        .update(notifications)
+        .set({ isRead: true })
+        .where(eq(notifications.id, notificationId));
+    } catch (error) {
+      console.error("Error marking notification as read:", error);
+      throw error;
+    }
+  }
 }
 
 export const storage = new DatabaseStorage();
+
 async function initializeDatabase() {
   try {
     console.log("Starting database initialization...");

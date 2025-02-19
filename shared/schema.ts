@@ -13,6 +13,15 @@ export const clinics = pgTable("clinics", {
   acceptedInsurance: text("accepted_insurance").array().notNull().default([]),
 });
 
+export const notifications = pgTable("notifications", {
+  id: serial("id").primaryKey(),
+  clinicId: integer("clinic_id").notNull().references(() => clinics.id),
+  type: text("type").notNull(), // e.g., "UPDATE", "CREATE", etc.
+  message: text("message").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  isRead: boolean("is_read").default(false).notNull(),
+});
+
 export const reviews = pgTable("reviews", {
   id: serial("id").primaryKey(),
   clinicId: integer("clinic_id").notNull().references(() => clinics.id),
@@ -44,6 +53,7 @@ export const contactSubmissions = pgTable("contact_submissions", {
 
 // Create insert schemas
 export const insertClinicSchema = createInsertSchema(clinics).omit({ id: true });
+export const insertNotificationSchema = createInsertSchema(notifications).omit({ id: true, createdAt: true });
 export const insertReviewSchema = createInsertSchema(reviews).omit({ id: true, createdAt: true });
 export const insertEligibilityProgramSchema = createInsertSchema(eligibilityPrograms).omit({ id: true });
 export const insertContactSubmissionSchema = createInsertSchema(contactSubmissions).omit({ id: true });
@@ -51,6 +61,8 @@ export const insertContactSubmissionSchema = createInsertSchema(contactSubmissio
 // Export types
 export type Clinic = typeof clinics.$inferSelect;
 export type InsertClinic = z.infer<typeof insertClinicSchema>;
+export type Notification = typeof notifications.$inferSelect;
+export type InsertNotification = z.infer<typeof insertNotificationSchema>;
 export type Review = typeof reviews.$inferSelect;
 export type InsertReview = z.infer<typeof insertReviewSchema>;
 export type EligibilityProgram = typeof eligibilityPrograms.$inferSelect;
