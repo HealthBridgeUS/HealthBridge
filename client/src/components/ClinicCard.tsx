@@ -3,7 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { MapPin, Phone, Shield, Edit2 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
 import { useState } from "react";
 import ClinicReviews from "./ClinicReviews";
 import EditClinicForm from "./EditClinicForm";
@@ -30,6 +30,9 @@ export default function ClinicCard({ clinic }: ClinicCardProps) {
             <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
               <DialogHeader>
                 <DialogTitle>Edit Clinic</DialogTitle>
+                <DialogDescription>
+                  Update the clinic's information. All fields marked with * are required.
+                </DialogDescription>
               </DialogHeader>
               <EditClinicForm clinic={clinic} onSuccess={() => setEditDialogOpen(false)} />
             </DialogContent>

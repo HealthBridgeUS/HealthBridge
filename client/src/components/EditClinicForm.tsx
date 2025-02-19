@@ -15,8 +15,8 @@ const formSchema = insertClinicSchema.extend({
   type: z.string().min(1, "Clinic type is required"),
   location: z.object({
     address: z.string().min(1, "Address is required"),
-    lat: z.number().optional(),
-    lng: z.number().optional(),
+    lat: z.number(),
+    lng: z.number(),
   }),
   contact: z.string().min(1, "Contact information is required"),
   specialties: z.array(z.string()),
@@ -44,7 +44,11 @@ export default function EditClinicForm({ clinic, onSuccess }: EditClinicFormProp
       name: clinic.name,
       type: clinic.type,
       services: clinic.services,
-      location: clinic.location,
+      location: {
+        ...clinic.location,
+        lat: clinic.location.lat || 0,
+        lng: clinic.location.lng || 0,
+      },
       contact: clinic.contact,
       specialties: clinic.specialties,
       acceptedInsurance: clinic.acceptedInsurance
@@ -53,12 +57,17 @@ export default function EditClinicForm({ clinic, onSuccess }: EditClinicFormProp
 
   const mutation = useMutation({
     mutationFn: async (data: FormValues) => {
-      const response = await apiRequest("PATCH", `/api/clinics/${clinic.id}`, data);
-      if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.message || "Failed to update clinic");
+      try {
+        const response = await apiRequest("PATCH", `/api/clinics/${clinic.id}`, data);
+        if (!response.ok) {
+          const error = await response.json();
+          throw new Error(error.message || "Failed to update clinic");
+        }
+        return response.json();
+      } catch (error) {
+        console.error("Update error:", error);
+        throw error;
       }
-      return response.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/clinics'] });
@@ -69,6 +78,7 @@ export default function EditClinicForm({ clinic, onSuccess }: EditClinicFormProp
       onSuccess?.();
     },
     onError: (error: Error) => {
+      console.error("Mutation error:", error);
       toast({
         title: "Error",
         description: error.message || "Failed to update clinic. Please try again.",
