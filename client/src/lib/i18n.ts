@@ -207,7 +207,7 @@ const enTranslations = {
   "All Specialties": "All Specialties",
   "Clinic Type": "Clinic Type",
   "All Types": "All Types",
-  "Insurance": "Insurance",
+  "InsuranceType": "Insurance",
   "All Insurance": "All Insurance",
   "Max Price": "Max Price",
   "Grid View": "Grid View",
@@ -243,7 +243,7 @@ const enTranslations = {
   "Message Sent": "Message Sent",
   "We'll get back to you as soon as possible.": "We'll get back to you as soon as possible.",
   "Error": "Error",
-  "There was a problem sending your message. Please try again.": "There was a problem sending your message. Please try again.",
+  "There was a problem sending your message. Please try again.": "There was a problem sending your message. Please try again."
 };
 
 // Spanish translations
@@ -469,7 +469,7 @@ const esTranslations = {
   "All Specialties": "Todas las Especialidades",
   "Clinic Type": "Tipo de Clínica",
   "All Types": "Todos los Tipos",
-  "Insurance": "Seguro",
+  "InsuranceType": "Seguro",
   "All Insurance": "Todos los Seguros",
   "Max Price": "Precio Máximo",
   "Grid View": "Vista de Cuadrícula",
@@ -505,7 +505,7 @@ const esTranslations = {
   "Message Sent": "Mensaje Enviado",
   "We'll get back to you as soon as possible.": "Nos pondremos en contacto con usted lo antes posible.",
   "Error": "Error",
-  "There was a problem sending your message. Please try again.": "Hubo un problema al enviar su mensaje. Por favor, inténtelo de nuevo.",
+  "There was a problem sending your message. Please try again.": "Hubo un problema al enviar su mensaje. Por favor, inténtelo de nuevo."
 };
 
 // Chinese translations
@@ -732,7 +732,7 @@ const zhTranslations = {
   "All Specialties": "所有专科",
   "Clinic Type": "诊所类型",
   "All Types": "所有类型",
-  "Insurance": "保险",
+  "InsuranceType": "保险",
   "All Insurance": "所有保险",
   "Max Price": "最高价格",
   "Grid View": "网格视图",
@@ -768,7 +768,7 @@ const zhTranslations = {
   "Message Sent": "消息已发送",
   "We'll get back to you as soon as possible.": "我们会尽快回复您。",
   "Error": "错误",
-  "There was a problem sending your message. Please try again.": "发送消息时出现问题。请重试。",
+  "There was a problem sending your message. Please try again.": "发送消息时出现问题。请重试。"
 };
 
 i18n
