@@ -136,19 +136,19 @@ export default function Eligibility() {
                 <div>
                   <p className="text-muted-foreground mb-4">{program.description}</p>
 
+                  <h4 className="font-semibold mb-2">Required Documents:</h4>
+                  <ul className="list-disc list-inside text-sm text-muted-foreground">
+                    {program.requirements.requiredDocuments.map((doc, index) => (
+                      <li key={index}>{doc}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
                   <h4 className="font-semibold mb-2">Income Requirements:</h4>
                   <p className="text-sm text-muted-foreground">
                     Maximum Annual Income: ${program.requirements.maxIncome.toLocaleString()}
                   </p>
-                </div>
-
-                <div>
-                  <h4 className="font-semibold mb-2">Required Documents:</h4>
-                  <ul className="list-disc list-inside text-sm text-muted-foreground">
-                    {program.requirements.requiredDocuments.map((doc) => (
-                      <li key={doc}>{doc}</li>
-                    ))}
-                  </ul>
                 </div>
 
                 <Separator />
