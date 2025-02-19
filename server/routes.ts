@@ -25,6 +25,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Add PATCH endpoint for updating clinic information
+  app.patch('/api/clinics/:id', async (req, res) => {
+    try {
+      const clinicId = Number(req.params.id);
+      const updateData = insertClinicSchema.parse(req.body);
+      const updatedClinic = await storage.updateClinic(clinicId, updateData);
+      if (!updatedClinic) {
+        return res.status(404).json({ message: 'Clinic not found' });
+      }
+      res.json(updatedClinic);
+    } catch (error) {
+      console.error('Error updating clinic:', error);
+      res.status(400).json({ message: 'Invalid clinic data' });
+    }
+  });
+
   app.get('/api/clinics/:id', async (req, res) => {
     try {
       const clinic = await storage.getClinicById(Number(req.params.id));

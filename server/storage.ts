@@ -8,6 +8,7 @@ export interface IStorage {
   getClinicById(id: number): Promise<Clinic | undefined>;
   getClinicsBySpecialty(specialty: string): Promise<Clinic[]>;
   createClinic(clinic: InsertClinic): Promise<Clinic>;
+  updateClinic(id: number, clinic: InsertClinic): Promise<Clinic | undefined>;
   getEligibilityPrograms(): Promise<EligibilityProgram[]>;
   submitContactForm(submission: InsertContactSubmission): Promise<ContactSubmission>;
   getReviewsByClinicId(clinicId: number): Promise<Review[]>;
@@ -32,6 +33,20 @@ export class DatabaseStorage implements IStorage {
       .values(clinic)
       .returning();
     return result;
+  }
+
+  async updateClinic(id: number, clinic: InsertClinic): Promise<Clinic | undefined> {
+    try {
+      const [updatedClinic] = await db
+        .update(clinics)
+        .set(clinic)
+        .where(eq(clinics.id, id))
+        .returning();
+      return updatedClinic;
+    } catch (error) {
+      console.error("Error updating clinic:", error);
+      throw error;
+    }
   }
 
   async getClinicById(id: number): Promise<Clinic | undefined> {
@@ -73,7 +88,7 @@ export class DatabaseStorage implements IStorage {
   }
 }
 
-// Initialize the database with mock data
+export const storage = new DatabaseStorage();
 async function initializeDatabase() {
   try {
     console.log("Starting database initialization...");
@@ -114,5 +129,4 @@ async function initializeDatabase() {
   }
 }
 
-export const storage = new DatabaseStorage();
 initializeDatabase().catch(console.error);
