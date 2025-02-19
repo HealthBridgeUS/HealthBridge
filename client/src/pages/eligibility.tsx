@@ -156,7 +156,7 @@ export default function Eligibility() {
             {programs.map((program) => (
               <AccordionItem key={program.id} value={program.id.toString()} className="border rounded-lg bg-card">
                 <AccordionTrigger className="px-6 py-4 hover:no-underline">
-                  <div className="flex flex-col items-start text-left">
+                  <div className="flex flex-col items-start text-left w-full">
                     <h3 className="text-xl font-semibold">{program.name}</h3>
                     <p className="text-sm text-muted-foreground mt-1">{program.description}</p>
                   </div>
@@ -206,6 +206,16 @@ export default function Eligibility() {
                           </a>
                         ))}
                       </div>
+                    </div>
+
+                    <div className="mt-6 flex flex-col gap-2">
+                      <h4 className="font-semibold">Ready to Apply?</h4>
+                      <Button className="w-full sm:w-auto" asChild>
+                        <a href={program.officialLinks?.[0]?.url ?? "https://www.healthcare.gov/apply-and-enroll/"}
+                           target="_blank" rel="noopener noreferrer">
+                          Apply for {program.name} →
+                        </a>
+                      </Button>
                     </div>
                   </div>
                 </AccordionContent>
