@@ -64,7 +64,12 @@ export const eligibilityPrograms = pgTable("eligibility_programs", {
     maxIncome: number,
     requiredDocuments: string[],
     eligibleStates: string[]
-  }>().notNull()
+  }>().notNull(),
+  applicationInstructions: text("application_instructions").array().notNull().default([]),
+  officialLinks: jsonb("official_links").$type<{
+    title: string,
+    url: string
+  }[]>().notNull().default([])
 });
 
 export const contactSubmissions = pgTable("contact_submissions", {

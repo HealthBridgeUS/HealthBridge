@@ -692,7 +692,7 @@ export const mockClinics: Clinic[] = [
     type: "Hospital",
     services: [
       { service: "Emergency Care", fee: 0 },
-      { service: "Primary Care", fee: 20 },
+      { service: "Primary Care", fee: 20},
       { service: "Specialty Care", fee: 40 },
       { service: "Surgery", fee: 70 }
     ],
@@ -955,7 +955,7 @@ export const mockClinics: Clinic[] = [
 ];
 
 // Real Eligibility Programs
-export const mockEligibilityPrograms: EligibilityProgram[] = [
+export const mockEligibilityPrograms = [
   {
     id: 1,
     name: "NYC Care",
@@ -999,8 +999,9 @@ export const mockEligibilityPrograms: EligibilityProgram[] = [
       maxIncome: 27180,
       requiredDocuments: [
         "Proof of Identity",
-        "Proof of NY State Residency",
         "Proof of Income",
+        "Proof of NY Residency",
+        "Social Security Number",
         "Immigration Status Documentation"
       ],
       eligibleStates: ["New York"]
