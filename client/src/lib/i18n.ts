@@ -122,7 +122,6 @@ const esTranslations = {
   "Contact": "Contacto",
   "Language": "Idioma",
 
-  // Same structure as English translations, with Spanish translations
   // Resources Page
   "Healthcare Resources": "Recursos de Salud",
   "Access comprehensive information about healthcare programs, insurance options, and financial assistance.": "Acceda a información completa sobre programas de salud, opciones de seguro y asistencia financiera.",
@@ -184,7 +183,6 @@ const esTranslations = {
   "Special Enrollment Periods for qualifying life events (marriage, job loss, etc.)": "Períodos de inscripción especiales para eventos de vida calificados (matrimonio, pérdida de empleo, etc.)",
   "Medicaid and CHIP enrollment is available year-round": "La inscripción en Medicaid y CHIP está disponible durante todo el año",
 
-
   // About Page
   "About HealthBridge": "Acerca de HealthBridge",
   "Our Mission": "Nuestra Misión",
@@ -208,7 +206,24 @@ const esTranslations = {
   "We envision a future": "Imaginamos un futuro donde cada individuo y familia tenga acceso a la atención médica que necesita, cuando la necesita, sin barreras financieras.",
   "Through our platform": "A través de nuestra plataforma, conectamos a individuos y familias con recursos de salud, programas y servicios de apoyo en sus comunidades locales.",
   "We serve individuals and families": "Servimos a individuos y familias que pueden estar luchando por acceder a la atención médica debido a limitaciones financieras, falta de seguro u otras barreras.",
-  "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options.": "Trabajamos estrechamente con centros de salud comunitarios, organizaciones sin fines de lucro y agencias gubernamentales para brindar apoyo integral a quienes buscan opciones de atención médica asequible."
+  "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options.": "Trabajamos estrechamente con centros de salud comunitarios, organizaciones sin fines de lucro y agencias gubernamentales para brindar apoyo integral a quienes buscan opciones de atención médica asequible.",
+  "How to Apply for Insurance": "Cómo Solicitar Seguro Médico",
+  "Step-by-step guide to applying for health insurance coverage": "Guía paso a paso para solicitar cobertura de seguro médico",
+  "Before You Apply": "Antes de Solicitar",
+  "Gather important documents (ID, proof of income, tax returns)": "Reúna documentos importantes (identificación, comprobante de ingresos, declaraciones de impuestos)",
+  "List all household members who need coverage": "Liste todos los miembros del hogar que necesitan cobertura",
+  "Estimate your yearly household income": "Estime el ingreso anual de su hogar",
+  "Application Steps": "Pasos de la Solicitud",
+  "Check your eligibility for Medicaid or CHIP first": "Primero verifique su elegibilidad para Medicaid o CHIP",
+  "Compare available plans in your area": "Compare los planes disponibles en su área",
+  "Submit your application during open enrollment": "Envíe su solicitud durante el período de inscripción abierta",
+  "Pay your first premium to activate coverage": "Pague su primera prima para activar la cobertura",
+  "Get Help": "Obtener Ayuda",
+  "Contact a local insurance navigator for free assistance": "Contacte a un navegador de seguros local para asistencia gratuita",
+  "Call the Marketplace Call Center: 1-800-318-2596": "Llame al Centro de Llamadas del Mercado: 1-800-318-2596",
+  "Visit a local enrollment center for in-person help": "Visite un centro de inscripción local para ayuda en persona",
+  "Check Eligibility": "Verificar Elegibilidad",
+  "Start Application": "Iniciar Solicitud"
 };
 
 // Chinese translations
@@ -305,7 +320,24 @@ const zhTranslations = {
   "We envision a future": "我们设想一个未来，在这个未来，每个个人和家庭都能在需要时获得所需的医疗保健，而无需承担经济负担。",
   "Through our platform": "通过我们的平台，我们将个人和家庭与当地社区的医疗保健资源、计划和支持服务联系起来。",
   "We serve individuals and families": "我们为那些可能因经济困难、缺乏保险或其他障碍而难以获得医疗保健的个人和家庭提供服务。",
-  "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options.": "我们与社区卫生中心、非营利组织和政府机构密切合作，为寻求价格合理的医疗保健选择的人提供全面支持。"
+  "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options.": "我们与社区卫生中心、非营利组织和政府机构密切合作，为寻求价格合理的医疗保健选择的人提供全面支持。",
+  "How to Apply for Insurance": "如何申请保险",
+  "Step-by-step guide to applying for health insurance coverage": "申请医疗保险覆盖的步骤指南",
+  "Before You Apply": "申请前准备",
+  "Gather important documents (ID, proof of income, tax returns)": "收集重要文件（身份证明、收入证明、税收申报表）",
+  "List all household members who need coverage": "列出需要保险的所有家庭成员",
+  "Estimate your yearly household income": "估算年度家庭收入",
+  "Application Steps": "申请步骤",
+  "Check your eligibility for Medicaid or CHIP first": "首先检查您是否符合医疗补助或儿童健康保险计划的资格",
+  "Compare available plans in your area": "比较您所在地区可用的保险计划",
+  "Submit your application during open enrollment": "在开放注册期间提交申请",
+  "Pay your first premium to activate coverage": "支付首期保费以激活保险",
+  "Get Help": "获取帮助",
+  "Contact a local insurance navigator for free assistance": "联系当地保险导航员获取免费帮助",
+  "Call the Marketplace Call Center: 1-800-318-2596": "致电医疗保险市场呼叫中心：1-800-318-2596",
+  "Visit a local enrollment center for in-person help": "访问当地注册中心获取面对面帮助",
+  "Check Eligibility": "检查资格",
+  "Start Application": "开始申请"
 };
 
 i18n
