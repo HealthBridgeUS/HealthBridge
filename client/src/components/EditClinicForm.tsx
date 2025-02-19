@@ -58,15 +58,33 @@ export default function EditClinicForm({ clinic, onSuccess }: EditClinicFormProp
   const mutation = useMutation({
     mutationFn: async (data: FormValues) => {
       try {
-        const response = await apiRequest("PATCH", `/api/clinics/${clinic.id}`, data);
+        // Ensure proper headers and handle the response appropriately
+        const response = await fetch(`/api/clinics/${clinic.id}`, {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(data)
+        });
+
+        // First check if the response is ok
         if (!response.ok) {
-          const error = await response.json();
-          throw new Error(error.message || "Failed to update clinic");
+          // Try to parse error message from JSON response
+          try {
+            const errorData = await response.json();
+            throw new Error(errorData.message || 'Failed to update clinic');
+          } catch (e) {
+            // If parsing JSON fails, use status text
+            throw new Error(`Failed to update clinic: ${response.statusText}`);
+          }
         }
-        return response.json();
+
+        // Parse successful response
+        const result = await response.json();
+        return result;
       } catch (error) {
         console.error("Update error:", error);
-        throw error;
+        throw error instanceof Error ? error : new Error('Failed to update clinic');
       }
     },
     onSuccess: () => {
