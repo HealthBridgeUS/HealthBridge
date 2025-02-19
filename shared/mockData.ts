@@ -691,7 +691,7 @@ export const mockClinics: Clinic[] = [
     name: "Mount Sinai Beth Israel",
     type: "Hospital",
     services: [
-      { service: "Emergency Care", fee: 0 },
+      { service: "EmergencyCare", fee: 0 },
       { service: "Primary Care", fee: 20},
       { service:"Specialty Care", fee: 40 },
       { service: "Surgery", fee: 70 }
@@ -1000,8 +1000,8 @@ export const mockEligibilityPrograms: EligibilityProgram[] = [
   },
   {
     id: 2,
-    name: "NY State of Health Essential Plan",
-    description: "Free or very low cost health insurance for lower income New Yorkers who don't qualify for Medicaid or Child Health Plus.",
+    name: "NY State Essential Plan",
+    description: "Affordable health insurance for eligible New Yorkers with low to moderate income who don't qualify for Medicaid or Child Health Plus.",
     requirements: {
       minIncome: 0,
       maxIncome: 27180,
@@ -1026,7 +1026,7 @@ export const mockEligibilityPrograms: EligibilityProgram[] = [
     ],
     officialLinks: [
       {
-        title: "NY State of Health Official Website",
+        title: "NY State of Health Portal",
         url: "https://nystateofhealth.ny.gov"
       },
       {
