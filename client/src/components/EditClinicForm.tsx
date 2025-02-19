@@ -19,12 +19,12 @@ const formSchema = insertClinicSchema.extend({
     lng: z.number(),
   }),
   contact: z.string().min(1, "Contact information is required"),
-  specialties: z.array(z.string()),
-  acceptedInsurance: z.array(z.string()),
+  specialties: z.array(z.string()).min(1, "At least one specialty is required"),
+  acceptedInsurance: z.array(z.string()).default([]),
   services: z.array(z.object({
     service: z.string().min(1, "Service name is required"),
     fee: z.number().min(0, "Fee must be non-negative")
-  }))
+  })).min(1, "At least one service is required")
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -58,7 +58,6 @@ export default function EditClinicForm({ clinic, onSuccess }: EditClinicFormProp
   const mutation = useMutation({
     mutationFn: async (data: FormValues) => {
       try {
-        // Ensure proper headers and handle the response appropriately
         const response = await fetch(`/api/clinics/${clinic.id}`, {
           method: 'PATCH',
           headers: {
@@ -67,19 +66,15 @@ export default function EditClinicForm({ clinic, onSuccess }: EditClinicFormProp
           body: JSON.stringify(data)
         });
 
-        // First check if the response is ok
         if (!response.ok) {
-          // Try to parse error message from JSON response
           try {
             const errorData = await response.json();
             throw new Error(errorData.message || 'Failed to update clinic');
           } catch (e) {
-            // If parsing JSON fails, use status text
             throw new Error(`Failed to update clinic: ${response.statusText}`);
           }
         }
 
-        // Parse successful response
         const result = await response.json();
         return result;
       } catch (error) {
@@ -169,13 +164,14 @@ export default function EditClinicForm({ clinic, onSuccess }: EditClinicFormProp
           name="specialties"
           render={({ field: { value = [], onChange, ...field } }) => (
             <FormItem>
-              <FormLabel>Specialties (comma-separated)</FormLabel>
+              <FormLabel>Specialties (comma-separated) <span className="text-red-500">*</span></FormLabel>
               <FormControl>
-                <Input 
+                <Textarea
                   {...field}
-                  value={value.join(", ")} 
+                  value={value.join(", ")}
                   onChange={e => onChange(e.target.value.split(",").map(s => s.trim()).filter(Boolean))}
                   placeholder="e.g., Internal Medicine, Pediatrics"
+                  rows={3}
                 />
               </FormControl>
               <FormMessage />
@@ -190,11 +186,12 @@ export default function EditClinicForm({ clinic, onSuccess }: EditClinicFormProp
             <FormItem>
               <FormLabel>Accepted Insurance (comma-separated)</FormLabel>
               <FormControl>
-                <Input 
+                <Textarea
                   {...field}
-                  value={value.join(", ")} 
+                  value={value.join(", ")}
                   onChange={e => onChange(e.target.value.split(",").map(s => s.trim()).filter(Boolean))}
                   placeholder="e.g., Medicare, Medicaid"
+                  rows={3}
                 />
               </FormControl>
               <FormMessage />
@@ -207,11 +204,11 @@ export default function EditClinicForm({ clinic, onSuccess }: EditClinicFormProp
           name="services"
           render={({ field: { value = [], onChange, ...field } }) => (
             <FormItem>
-              <FormLabel>Services (one per line, format: service:fee)</FormLabel>
+              <FormLabel>Services (one per line, format: service:fee) <span className="text-red-500">*</span></FormLabel>
               <FormControl>
                 <Textarea 
                   {...field}
-                  value={value.map(s => `${s.service}:${s.fee}`).join("\n")} 
+                  value={value.map(s => `${s.service}:${s.fee}`).join("\n")}
                   onChange={e => {
                     const services = e.target.value.split("\n")
                       .filter(line => line.trim())
@@ -226,7 +223,7 @@ export default function EditClinicForm({ clinic, onSuccess }: EditClinicFormProp
                     onChange(services);
                   }}
                   placeholder="Primary Care:15&#10;Emergency Care:0&#10;Mental Health:20"
-                  rows={4}
+                  rows={6}
                 />
               </FormControl>
               <FormMessage />
