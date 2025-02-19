@@ -142,7 +142,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get('/api/clinic-changes', async (req, res) => {
     try {
       const status = req.query.status as string | undefined;
-      const changes = await storage.getClinicChanges(status);
+      const clinicId = req.query.clinicId ? Number(req.query.clinicId) : undefined;
+
+      // First get all changes with the given status
+      let changes = await storage.getClinicChanges(status);
+
+      // Then filter by clinicId if provided
+      if (clinicId) {
+        changes = changes.filter(change => change.clinicId === clinicId);
+      }
+
       res.json(changes);
     } catch (error) {
       console.error('Error fetching clinic changes:', error);

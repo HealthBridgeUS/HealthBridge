@@ -1,13 +1,14 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { MapPin, Phone, Shield, Edit2 } from "lucide-react";
+import { MapPin, Phone, Shield, Edit2, AlertCircle, CheckCircle2, Clock } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import ClinicReviews from "./ClinicReviews";
 import EditClinicForm from "./EditClinicForm";
-import type { Clinic } from "@shared/schema";
+import type { Clinic, ClinicChange } from "@shared/schema";
 
 interface ClinicCardProps {
   clinic: Clinic;
@@ -16,11 +17,62 @@ interface ClinicCardProps {
 export default function ClinicCard({ clinic }: ClinicCardProps) {
   const [editDialogOpen, setEditDialogOpen] = useState(false);
 
+  // Fetch pending changes for this clinic
+  const { data: pendingChanges } = useQuery<ClinicChange[]>({
+    queryKey: ['/api/clinic-changes', clinic.id],
+    queryFn: async () => {
+      const response = await fetch(`/api/clinic-changes?status=pending&clinicId=${clinic.id}`);
+      if (!response.ok) throw new Error('Failed to fetch pending changes');
+      return response.json();
+    },
+    enabled: !!clinic.id,
+  });
+
+  const hasPendingChanges = pendingChanges && pendingChanges.length > 0;
+
+  const getVerificationBadge = () => {
+    if (hasPendingChanges) {
+      return (
+        <Badge variant="outline" className="bg-yellow-50 text-yellow-700 border-yellow-200">
+          <Clock className="h-3 w-3 mr-1" />
+          Changes Pending Review
+        </Badge>
+      );
+    }
+
+    switch (clinic.verificationStatus) {
+      case 'verified':
+        return (
+          <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
+            <CheckCircle2 className="h-3 w-3 mr-1" />
+            Verified
+          </Badge>
+        );
+      case 'unverified':
+        return (
+          <Badge variant="outline" className="bg-red-50 text-red-700 border-red-200">
+            <AlertCircle className="h-3 w-3 mr-1" />
+            Unverified
+          </Badge>
+        );
+      default:
+        return (
+          <Badge variant="outline" className="bg-gray-50 text-gray-700 border-gray-200">
+            <Clock className="h-3 w-3 mr-1" />
+            Pending Verification
+          </Badge>
+        );
+    }
+  };
+
   return (
     <Card className="h-full">
       <CardHeader>
         <div className="flex justify-between items-start">
-          <CardTitle>{clinic.name}</CardTitle>
+          <div className="space-y-2">
+            <CardTitle>{clinic.name}</CardTitle>
+            {getVerificationBadge()}
+          </div>
           <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
             <DialogTrigger asChild>
               <Button variant="outline" size="icon">

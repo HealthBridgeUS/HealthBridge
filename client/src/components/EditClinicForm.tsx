@@ -5,9 +5,11 @@ import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
 import { useToast } from "@/hooks/use-toast";
 import { Clinic, insertClinicSchema } from "@shared/schema";
 import { z } from "zod";
+import { Info } from "lucide-react";
 
 const formSchema = insertClinicSchema.extend({
   name: z.string().min(1, "Clinic name is required"),
@@ -56,33 +58,62 @@ export default function EditClinicForm({ clinic, onSuccess }: EditClinicFormProp
 
   const mutation = useMutation({
     mutationFn: async (data: FormValues) => {
-      const response = await fetch(`/api/clinics/${clinic.id}`, {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(data)
-      });
+      // Compare form data with current clinic data to determine changes
+      const changes = Object.entries(data).reduce<Array<{
+        fieldName: string;
+        oldValue: any;
+        newValue: any;
+        changeType: 'UPDATE';
+      }>>((acc, [key, value]) => {
+        // @ts-ignore - clinic[key] is valid
+        if (JSON.stringify(clinic[key]) !== JSON.stringify(value)) {
+          acc.push({
+            fieldName: key,
+            oldValue: clinic[key],
+            newValue: value,
+            changeType: 'UPDATE'
+          });
+        }
+        return acc;
+      }, []);
 
-      if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: response.statusText }));
-        throw new Error(error.message || 'Failed to update clinic');
+      if (changes.length === 0) {
+        throw new Error("No changes detected");
       }
 
-      return response.json();
+      // Submit each change individually
+      const changePromises = changes.map(change => 
+        fetch('/api/clinic-changes', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ...change,
+            clinicId: clinic.id,
+            submittedBy: 'user' // TODO: Replace with actual user ID
+          })
+        }).then(res => {
+          if (!res.ok) {
+            throw new Error('Failed to submit change');
+          }
+          return res.json();
+        })
+      );
+
+      await Promise.all(changePromises);
+      return { changes };
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/clinics'] });
       toast({
-        title: "Success",
-        description: "Clinic has been updated successfully",
+        title: "Changes Submitted",
+        description: "Your changes have been submitted for review.",
       });
       onSuccess?.();
     },
     onError: (error: Error) => {
       toast({
         title: "Error",
-        description: error.message || "Failed to update clinic. Please try again.",
+        description: error.message || "Failed to submit changes. Please try again.",
         variant: "destructive",
       });
     },
@@ -90,6 +121,14 @@ export default function EditClinicForm({ clinic, onSuccess }: EditClinicFormProp
 
   return (
     <Form {...form}>
+      <Alert className="mb-6">
+        <Info className="h-4 w-4" />
+        <AlertTitle>Verification Required</AlertTitle>
+        <AlertDescription>
+          Changes to clinic information require verification. Your updates will be reviewed before being published.
+        </AlertDescription>
+      </Alert>
+
       <form onSubmit={form.handleSubmit((data) => mutation.mutate(data))} className="space-y-4">
         <FormField
           control={form.control}
@@ -230,7 +269,7 @@ export default function EditClinicForm({ clinic, onSuccess }: EditClinicFormProp
         />
 
         <Button type="submit" disabled={mutation.isPending}>
-          {mutation.isPending ? "Updating..." : "Update Clinic"}
+          {mutation.isPending ? "Submitting Changes..." : "Submit Changes for Review"}
         </Button>
       </form>
     </Form>
