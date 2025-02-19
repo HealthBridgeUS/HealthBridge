@@ -113,7 +113,16 @@ const enTranslations = {
   "We envision a future": "We envision a future where every individual and family has access to the healthcare they need, when they need it, without financial barriers.",
   "Through our platform": "Through our platform, we connect individuals and families with healthcare resources, programs, and support services in their local communities.",
   "We serve individuals and families": "We serve individuals and families who may be struggling to access healthcare due to financial constraints, lack of insurance, or other barriers.",
-  "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options.": "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options."
+  "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options.": "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options.",
+  // Eligibility Quiz
+  "Annual Household Income": "Annual Household Income",
+  "Enter amount": "Enter amount",
+  "Household Size": "Household Size",
+  "Number of people": "Number of people",
+  "State of Residence": "State of Residence",
+  "Select your state": "Select your state",
+  "Age": "Age",
+  "Your age": "Your age"
 };
 
 // Spanish translations
@@ -245,7 +254,16 @@ const esTranslations = {
   "Call the Marketplace Call Center: 1-800-318-2596": "Llame al Centro de Llamadas del Mercado: 1-800-318-2596",
   "Visit a local enrollment center for in-person help": "Visite un centro de inscripción local para ayuda en persona",
   "Check Eligibility": "Verificar Elegibilidad",
-  "Start Application": "Iniciar Solicitud"
+  "Start Application": "Iniciar Solicitud",
+  // Eligibility Quiz
+  "Annual Household Income": "Ingreso Anual del Hogar",
+  "Enter amount": "Ingrese la cantidad",
+  "Household Size": "Tamaño del Hogar",
+  "Number of people": "Número de personas",
+  "State of Residence": "Estado de Residencia",
+  "Select your state": "Seleccione su estado",
+  "Age": "Edad",
+  "Your age": "Su edad"
 };
 
 // Chinese translations
@@ -377,7 +395,16 @@ const zhTranslations = {
   "Call the Marketplace Call Center: 1-800-318-2596": "致电医疗保险市场呼叫中心：1-800-318-2596",
   "Visit a local enrollment center for in-person help": "访问当地注册中心获取面对面帮助",
   "Check Eligibility": "检查资格",
-  "Start Application": "开始申请"
+  "Start Application": "开始申请",
+  // Eligibility Quiz
+  "Annual Household Income": "年度家庭收入",
+  "Enter amount": "输入金额",
+  "Household Size": "家庭人数",
+  "Number of people": "人数",
+  "State of Residence": "居住州",
+  "Select your state": "选择您的州",
+  "Age": "年龄",
+  "Your age": "您的年龄"
 };
 
 i18n
