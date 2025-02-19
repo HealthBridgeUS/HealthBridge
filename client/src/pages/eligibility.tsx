@@ -16,8 +16,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import type { EligibilityProgram } from "@shared/schema";
 import { Separator } from "@/components/ui/separator";
-import { ExternalLink, Loader2 } from "lucide-react";
+import { ExternalLink, Loader2, ArrowRight, ClipboardList, Link2 } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Link } from "wouter";
 
 const eligibilityFormSchema = z.object({
   income: z.string().min(1, "Income is required"),
@@ -211,6 +212,164 @@ export default function Eligibility() {
               </AccordionItem>
             ))}
           </Accordion>
+
+
+          {/* Application Process Section */}
+          <Card className="mt-6">
+            <CardContent className="pt-6">
+              <div className="space-y-4">
+                <div className="flex items-center gap-2">
+                  <ClipboardList className="h-5 w-5 text-primary" />
+                  <h3 className="text-xl font-semibold">Application Process</h3>
+                </div>
+                <div className="grid gap-4">
+                  <div>
+                    <h4 className="font-semibold mb-2">Required Documents</h4>
+                    <ul className="space-y-2">
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>Government-issued photo ID</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>Proof of income (pay stubs, tax returns)</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>Proof of residence (utility bills, lease)</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span>Social Security cards for all household members</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h4 className="font-semibold mb-2">Steps to Apply</h4>
+                    <ol className="space-y-2 list-decimal list-inside">
+                      <li className="flex items-start gap-2">
+                        <span className="text-primary font-medium">1.</span>
+                        <span>Gather all required documents</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-primary font-medium">2.</span>
+                        <span>Complete the online application or visit a local office</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-primary font-medium">3.</span>
+                        <span>Submit verification documents</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-primary font-medium">4.</span>
+                        <span>Attend an eligibility interview (if required)</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-primary font-medium">5.</span>
+                        <span>Receive determination within 30-45 days</span>
+                      </li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Official Resources Section */}
+          <Card>
+            <CardContent className="pt-6">
+              <div className="space-y-4">
+                <div className="flex items-center gap-2">
+                  <Link2 className="h-5 w-5 text-primary" />
+                  <h3 className="text-xl font-semibold">Official Resources</h3>
+                </div>
+                <div className="grid gap-4">
+                  <div>
+                    <h4 className="font-semibold mb-2">Government Websites</h4>
+                    <ul className="space-y-3">
+                      <li>
+                        <a
+                          href="https://www.healthcare.gov"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2 text-primary hover:underline"
+                        >
+                          <ExternalLink className="h-4 w-4" />
+                          HealthCare.gov - Official Health Insurance Marketplace
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          href="https://www.medicaid.gov"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2 text-primary hover:underline"
+                        >
+                          <ExternalLink className="h-4 w-4" />
+                          Medicaid.gov - Official Medicaid Website
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          href="https://www.benefits.gov"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2 text-primary hover:underline"
+                        >
+                          <ExternalLink className="h-4 w-4" />
+                          Benefits.gov - Government Benefits Finder
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h4 className="font-semibold mb-2">Additional Resources</h4>
+                    <ul className="space-y-3">
+                      <li>
+                        <a
+                          href="https://findahealthcenter.hrsa.gov"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2 text-primary hover:underline"
+                        >
+                          <ExternalLink className="h-4 w-4" />
+                          Find a Health Center
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          href="https://www.insurekidsnow.gov"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2 text-primary hover:underline"
+                        >
+                          <ExternalLink className="h-4 w-4" />
+                          InsureKidsNow - Children's Health Insurance
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="mt-4">
+                    <h4 className="font-semibold mb-2">Need Help?</h4>
+                    <div className="flex items-center gap-2">
+                      <Button variant="outline" asChild>
+                        <Link href="/contact">
+                          Contact Support
+                        </Link>
+                      </Button>
+                      <Button variant="outline" asChild>
+                        <a href="tel:1-800-318-2596">
+                          Call Marketplace: 1-800-318-2596
+                        </a>
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       )}
 
