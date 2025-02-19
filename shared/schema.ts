@@ -13,10 +13,22 @@ export const clinics = pgTable("clinics", {
   acceptedInsurance: text("accepted_insurance").array().notNull().default([]),
 });
 
+export const pendingChanges = pgTable("pending_changes", {
+  id: serial("id").primaryKey(),
+  clinicId: integer("clinic_id").notNull().references(() => clinics.id),
+  changes: jsonb("changes").$type<Partial<InsertClinic>>().notNull(),
+  status: text("status").notNull().default('pending'),
+  submittedBy: text("submitted_by").notNull(),
+  submittedAt: timestamp("submitted_at").defaultNow().notNull(),
+  reviewedBy: text("reviewed_by"),
+  reviewedAt: timestamp("reviewed_at"),
+  reviewNotes: text("review_notes"),
+});
+
 export const notifications = pgTable("notifications", {
   id: serial("id").primaryKey(),
   clinicId: integer("clinic_id").notNull().references(() => clinics.id),
-  type: text("type").notNull(), // e.g., "UPDATE", "CREATE", etc.
+  type: text("type").notNull(),
   message: text("message").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   isRead: boolean("is_read").default(false).notNull(),
@@ -51,16 +63,24 @@ export const contactSubmissions = pgTable("contact_submissions", {
   message: text("message").notNull(),
 });
 
-// Create insert schemas
 export const insertClinicSchema = createInsertSchema(clinics).omit({ id: true });
+export const insertPendingChangeSchema = createInsertSchema(pendingChanges).omit({ 
+  id: true, 
+  submittedAt: true,
+  reviewedAt: true,
+  status: true,
+  reviewedBy: true,
+  reviewNotes: true
+});
 export const insertNotificationSchema = createInsertSchema(notifications).omit({ id: true, createdAt: true });
 export const insertReviewSchema = createInsertSchema(reviews).omit({ id: true, createdAt: true });
 export const insertEligibilityProgramSchema = createInsertSchema(eligibilityPrograms).omit({ id: true });
 export const insertContactSubmissionSchema = createInsertSchema(contactSubmissions).omit({ id: true });
 
-// Export types
 export type Clinic = typeof clinics.$inferSelect;
 export type InsertClinic = z.infer<typeof insertClinicSchema>;
+export type PendingChange = typeof pendingChanges.$inferSelect;
+export type InsertPendingChange = z.infer<typeof insertPendingChangeSchema>;
 export type Notification = typeof notifications.$inferSelect;
 export type InsertNotification = z.infer<typeof insertNotificationSchema>;
 export type Review = typeof reviews.$inferSelect;

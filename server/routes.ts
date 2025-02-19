@@ -1,7 +1,8 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertClinicSchema, insertContactSubmissionSchema, insertReviewSchema } from "@shared/schema";
+import { insertClinicSchema, insertContactSubmissionSchema, insertReviewSchema, insertPendingChangeSchema } from "@shared/schema";
+import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   app.get('/api/clinics', async (_req, res) => {
@@ -123,6 +124,69 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Error marking notification as read:', error);
       res.status(500).json({ message: 'Failed to mark notification as read' });
+    }
+  });
+
+  // New routes for pending changes
+  app.post('/api/pending-changes', async (req, res) => {
+    try {
+      const change = insertPendingChangeSchema.parse(req.body);
+      const result = await storage.submitPendingChange(change);
+      res.status(201).json(result);
+    } catch (error) {
+      console.error('Error submitting pending change:', error);
+      res.status(400).json({ message: 'Invalid change data' });
+    }
+  });
+
+  app.get('/api/pending-changes', async (req, res) => {
+    try {
+      const status = req.query.status as string | undefined;
+      const changes = await storage.getPendingChanges(status);
+      res.json(changes);
+    } catch (error) {
+      console.error('Error fetching pending changes:', error);
+      res.status(500).json({ message: 'Failed to fetch pending changes' });
+    }
+  });
+
+  app.get('/api/pending-changes/:id', async (req, res) => {
+    try {
+      const change = await storage.getPendingChangeById(Number(req.params.id));
+      if (!change) {
+        return res.status(404).json({ message: 'Pending change not found' });
+      }
+      res.json(change);
+    } catch (error) {
+      console.error('Error fetching pending change:', error);
+      res.status(500).json({ message: 'Failed to fetch pending change' });
+    }
+  });
+
+  const reviewSchema = z.object({
+    reviewedBy: z.string().min(1, "Reviewer name is required"),
+    notes: z.string().optional()
+  });
+
+  app.post('/api/pending-changes/:id/approve', async (req, res) => {
+    try {
+      const { reviewedBy, notes } = reviewSchema.parse(req.body);
+      await storage.approvePendingChange(Number(req.params.id), reviewedBy, notes);
+      res.json({ message: 'Change approved and applied successfully' });
+    } catch (error) {
+      console.error('Error approving pending change:', error);
+      res.status(500).json({ message: 'Failed to approve pending change' });
+    }
+  });
+
+  app.post('/api/pending-changes/:id/reject', async (req, res) => {
+    try {
+      const { reviewedBy, notes } = reviewSchema.parse(req.body);
+      await storage.rejectPendingChange(Number(req.params.id), reviewedBy, notes);
+      res.json({ message: 'Change rejected successfully' });
+    } catch (error) {
+      console.error('Error rejecting pending change:', error);
+      res.status(500).json({ message: 'Failed to reject pending change' });
     }
   });
 
