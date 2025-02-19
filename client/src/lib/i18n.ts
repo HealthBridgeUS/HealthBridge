@@ -3,8 +3,8 @@ import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 
 // English translations
-const enTranslations = {
-  // Navigation
+const existingEnTranslations = {
+  // Navigation Section
   "About": "About",
   "Resources": "Resources",
   "Eligibility": "Eligibility",
@@ -21,6 +21,9 @@ const enTranslations = {
   "How It Works": "How It Works",
   "Get Started": "Get Started",
   "Learn More": "Learn More",
+  "Find out if you qualify for free or low-cost health coverage.": "Find out if you qualify for free or low-cost health coverage.",
+  "Locate affordable healthcare providers in your area.": "Locate affordable healthcare providers in your area.",
+  "Explore local health programs and support services.": "Explore local health programs and support services.",
 
   // About Page
   "About HealthBridge": "About HealthBridge",
@@ -32,6 +35,10 @@ const enTranslations = {
   "Join Our Mission": "Join Our Mission",
   "Making Healthcare Accessible": "Making Healthcare Accessible",
   "Empowering Communities": "Empowering Communities",
+  "Our mission is to make healthcare accessible": "Our mission is to make healthcare accessible to everyone, regardless of their financial situation. We believe that quality healthcare is a fundamental right, not a privilege.",
+  "We envision a future": "We envision a future where every individual and family has access to the healthcare they need, when they need it, without financial barriers.",
+  "Through our platform": "Through our platform, we connect individuals and families with healthcare resources, programs, and support services in their local communities.",
+  "We serve individuals and families": "We serve individuals and families who may be struggling to access healthcare due to financial constraints, lack of insurance, or other barriers.",
 
   // Resources Page
   "Healthcare Resources": "Healthcare Resources",
@@ -41,6 +48,19 @@ const enTranslations = {
   "Community Programs": "Community Programs",
   "Download Resources": "Download Resources",
   "View More": "View More",
+  "Understanding Health Insurance": "Understanding Health Insurance",
+  "Types of Health Coverage": "Types of Health Coverage",
+  "Medicaid Basics": "Medicaid Basics",
+  "Marketplace Insurance": "Marketplace Insurance",
+  "Medicare Information": "Medicare Information",
+  "Children's Health Insurance Program (CHIP)": "Children's Health Insurance Program (CHIP)",
+  "Premium Tax Credits": "Premium Tax Credits",
+  "Cost-Sharing Reductions": "Cost-Sharing Reductions",
+  "Prescription Assistance": "Prescription Assistance",
+  "Preventive Care Benefits": "Preventive Care Benefits",
+  "Find the right health coverage for you and your family": "Find the right health coverage for you and your family. Learn about different types of insurance, costs, and how to apply.",
+  "Learn about financial assistance programs": "Learn about financial assistance programs that can help you pay for healthcare and prescription medications.",
+  "Explore preventive care services": "Explore preventive care services covered by most health insurance plans at no additional cost to you.",
 
   // Clinics Page
   "Find Nearby Clinics": "Find Nearby Clinics",
@@ -55,6 +75,20 @@ const enTranslations = {
   "Call Clinic": "Call Clinic",
   "Hours of Operation": "Hours of Operation",
   "Available Services": "Available Services",
+  "Search by ZIP code": "Search by ZIP code",
+  "Enter your location": "Enter your location",
+  "Primary Care": "Primary Care",
+  "Dental Services": "Dental Services",
+  "Mental Health": "Mental Health",
+  "Women's Health": "Women's Health",
+  "Pediatrics": "Pediatrics",
+  "Immunizations": "Immunizations",
+  "Lab Services": "Lab Services",
+  "Sliding Scale Fees": "Sliding Scale Fees",
+  "Walk-in Available": "Walk-in Available",
+  "Appointments Required": "Appointments Required",
+  "No appointments available": "No appointments available",
+  "Next available appointment": "Next available appointment",
 
   // Contact Page
   "Contact Us": "Contact Us",
@@ -68,6 +102,12 @@ const enTranslations = {
   "Submit": "Submit",
   "Office Hours": "Office Hours",
   "Emergency Contact": "Emergency Contact",
+  "Questions about our services?": "Questions about our services?",
+  "Need assistance with applications?": "Need assistance with applications?",
+  "Our support team is here to help": "Our support team is here to help you navigate healthcare options and find the resources you need.",
+  "Response Time": "Response Time",
+  "We typically respond within 24 hours": "We typically respond within 24 hours during business days.",
+  "For immediate assistance": "For immediate assistance, please call our helpline.",
 
   // Eligibility Page
   "Check Your Eligibility": "Check Your Eligibility",
@@ -98,12 +138,26 @@ const enTranslations = {
   "Government Websites": "Government Websites",
   "HealthCare.gov - Official Health Insurance Marketplace": "HealthCare.gov - Official Health Insurance Marketplace",
   "Medicaid.gov - Official Medicaid Website": "Medicaid.gov - Official Medicaid Website",
-  "Benefits.gov - Government Benefits Finder": "Benefits.gov - Government Benefits Finder"
+  "Benefits.gov - Government Benefits Finder": "Benefits.gov - Government Benefits Finder",
+  "Government-issued photo ID for all adults in household": "Government-issued photo ID for all adults in household",
+  "Recent pay stubs, W-2s, or tax returns for proof of income": "Recent pay stubs, W-2s, or tax returns for proof of income",
+  "Utility bills or lease agreement for proof of residence": "Utility bills or lease agreement for proof of residence",
+  "Social Security cards or numbers for all household members": "Social Security cards or numbers for all household members",
+  "Immigration documentation (if applicable)": "Immigration documentation (if applicable)",
+  "Gather Documents": "Gather Documents",
+  "Complete Application": "Complete Application",
+  "Submit Verification": "Submit Verification",
+  "Interview (if required)": "Interview (if required)",
+  "Await Decision": "Await Decision",
+  "Collect all required documentation before starting your application": "Collect all required documentation before starting your application",
+  "Fill out the online application or visit a local office for assistance": "Fill out the online application or visit a local office for assistance",
+  "Upload or submit copies of your documentation": "Upload or submit copies of your documentation",
+  "Some programs may require a phone or in-person interview": "Some programs may require a phone or in-person interview",
+  "Receive determination within 30-45 days": "Receive determination within 30-45 days"
 };
 
-// Spanish translations
-const esTranslations = {
-  // Navigation
+const existingEsTranslations = {
+  // Navigation Section
   "About": "Acerca de",
   "Resources": "Recursos",
   "Eligibility": "Elegibilidad",
@@ -120,6 +174,9 @@ const esTranslations = {
   "How It Works": "Cómo Funciona",
   "Get Started": "Comenzar",
   "Learn More": "Más Información",
+  "Find out if you qualify for free or low-cost health coverage.": "Averigüe si califica para cobertura médica gratuita o de bajo costo.",
+  "Locate affordable healthcare providers in your area.": "Encuentre proveedores de atención médica asequibles en su área.",
+  "Explore local health programs and support services.": "Explore programas de salud locales y servicios de apoyo.",
 
   // About Page
   "About HealthBridge": "Acerca de HealthBridge",
@@ -131,6 +188,10 @@ const esTranslations = {
   "Join Our Mission": "Únase a Nuestra Misión",
   "Making Healthcare Accessible": "Haciendo Accesible la Atención Médica",
   "Empowering Communities": "Empoderando Comunidades",
+  "Our mission is to make healthcare accessible": "Nuestra misión es hacer que la atención médica sea accesible para todos, independientemente de su situación financiera. Creemos que la atención médica de calidad es un derecho fundamental, no un privilegio.",
+  "We envision a future": "Visualizamos un futuro donde cada individuo y familia tenga acceso a la atención médica que necesita, cuando la necesita, sin barreras financieras.",
+  "Through our platform": "A través de nuestra plataforma, conectamos a individuos y familias con recursos de atención médica, programas y servicios de apoyo en sus comunidades locales.",
+  "We serve individuals and families": "Servimos a individuos y familias que pueden estar luchando para acceder a la atención médica debido a limitaciones financieras, falta de seguro u otras barreras.",
 
   // Resources Page
   "Healthcare Resources": "Recursos de Salud",
@@ -140,6 +201,19 @@ const esTranslations = {
   "Community Programs": "Programas Comunitarios",
   "Download Resources": "Descargar Recursos",
   "View More": "Ver Más",
+  "Understanding Health Insurance": "Entendiendo el Seguro Médico",
+  "Types of Health Coverage": "Tipos de Cobertura Médica",
+  "Medicaid Basics": "Fundamentos de Medicaid",
+  "Marketplace Insurance": "Seguro del Mercado",
+  "Medicare Information": "Información de Medicare",
+  "Children's Health Insurance Program (CHIP)": "Programa de Seguro Médico para Niños (CHIP)",
+  "Premium Tax Credits": "Créditos Fiscales para Primas",
+  "Cost-Sharing Reductions": "Reducciones de Costos Compartidos",
+  "Prescription Assistance": "Asistencia para Medicamentos Recetados",
+  "Preventive Care Benefits": "Beneficios de Atención Preventiva",
+  "Find the right health coverage for you and your family": "Encuentre la cobertura de salud adecuada para usted y su familia. Aprenda sobre diferentes tipos de seguro, costos y cómo aplicar.",
+  "Learn about financial assistance programs": "Conozca los programas de asistencia financiera que pueden ayudarle a pagar la atención médica y los medicamentos recetados.",
+  "Explore preventive care services": "Explore los servicios de atención preventiva cubiertos por la mayoría de los planes de seguro médico sin costo adicional para usted.",
 
   // Clinics Page
   "Find Nearby Clinics": "Encontrar Clínicas Cercanas",
@@ -154,6 +228,20 @@ const esTranslations = {
   "Call Clinic": "Llamar a la Clínica",
   "Hours of Operation": "Horario de Atención",
   "Available Services": "Servicios Disponibles",
+  "Search by ZIP code": "Buscar por Código Postal",
+  "Enter your location": "Ingrese su ubicación",
+  "Primary Care": "Atención Primaria",
+  "Dental Services": "Servicios Dentales",
+  "Mental Health": "Salud Mental",
+  "Women's Health": "Salud de la Mujer",
+  "Pediatrics": "Pediatría",
+  "Immunizations": "Vacunas",
+  "Lab Services": "Servicios de Laboratorio",
+  "Sliding Scale Fees": "Tarifas Proporcionales",
+  "Walk-in Available": "Atención sin Cita Previa",
+  "Appointments Required": "Citas Requeridas",
+  "No appointments available": "No hay citas disponibles",
+  "Next available appointment": "Próxima cita disponible",
 
   // Contact Page
   "Contact Us": "Contáctenos",
@@ -167,6 +255,12 @@ const esTranslations = {
   "Submit": "Enviar",
   "Office Hours": "Horario de Oficina",
   "Emergency Contact": "Contacto de Emergencia",
+  "Questions about our services?": "¿Preguntas sobre nuestros servicios?",
+  "Need assistance with applications?": "¿Necesita ayuda con las solicitudes?",
+  "Our support team is here to help": "Nuestro equipo de soporte está aquí para ayudarle a navegar las opciones de atención médica y encontrar los recursos que necesita.",
+  "Response Time": "Tiempo de Respuesta",
+  "We typically respond within 24 hours": "Típicamente respondemos dentro de las 24 horas durante días hábiles.",
+  "For immediate assistance": "Para asistencia inmediata, por favor llame a nuestra línea de ayuda.",
 
   // Eligibility Page
   "Check Your Eligibility": "Verifique su Elegibilidad",
@@ -197,12 +291,26 @@ const esTranslations = {
   "Government Websites": "Sitios Web Gubernamentales",
   "HealthCare.gov - Official Health Insurance Marketplace": "HealthCare.gov - Mercado Oficial de Seguros Médicos",
   "Medicaid.gov - Official Medicaid Website": "Medicaid.gov - Sitio Web Oficial de Medicaid",
-  "Benefits.gov - Government Benefits Finder": "Benefits.gov - Buscador de Beneficios Gubernamentales"
+  "Benefits.gov - Government Benefits Finder": "Benefits.gov - Buscador de Beneficios Gubernamentales",
+  "Government-issued photo ID for all adults in household": "Identificación con foto emitida por el gobierno para todos los adultos en el hogar",
+  "Recent pay stubs, W-2s, or tax returns for proof of income": "Recibos de pago recientes, W-2s o declaraciones de impuestos como prueba de ingresos",
+  "Utility bills or lease agreement for proof of residence": "Facturas de servicios públicos o contrato de arrendamiento como prueba de residencia",
+  "Social Security cards or numbers for all household members": "Tarjetas de Seguro Social o números para todos los miembros del hogar",
+  "Immigration documentation (if applicable)": "Documentación de inmigración (si aplica)",
+  "Gather Documents": "Reunir Documentos",
+  "Complete Application": "Completar Solicitud",
+  "Submit Verification": "Enviar Verificación",
+  "Interview (if required)": "Entrevista (si se requiere)",
+  "Await Decision": "Esperar Decisión",
+  "Collect all required documentation before starting your application": "Reúna toda la documentación requerida antes de comenzar su solicitud",
+  "Fill out the online application or visit a local office for assistance": "Complete la solicitud en línea o visite una oficina local para obtener ayuda",
+  "Upload or submit copies of your documentation": "Cargue o envíe copias de su documentación",
+  "Some programs may require a phone or in-person interview": "Algunos programas pueden requerir una entrevista telefónica o en persona",
+  "Receive determination within 30-45 days": "Reciba la determinación dentro de 30-45 días"
 };
 
-// Chinese translations
-const zhTranslations = {
-  // Navigation
+const existingZhTranslations = {
+  // Navigation Section
   "About": "关于",
   "Resources": "资源",
   "Eligibility": "资格",
@@ -219,6 +327,9 @@ const zhTranslations = {
   "How It Works": "如何运作",
   "Get Started": "开始使用",
   "Learn More": "了解更多",
+  "Find out if you qualify for free or low-cost health coverage.": "了解您是否有资格获得免费或低成本的医疗保险。",
+  "Locate affordable healthcare providers in your area.": "在您所在地区寻找价格合理的医疗保健提供者。",
+  "Explore local health programs and support services.": "探索当地健康计划和支持服务。",
 
   // About Page
   "About HealthBridge": "关于 HealthBridge",
@@ -230,6 +341,10 @@ const zhTranslations = {
   "Join Our Mission": "加入我们的使命",
   "Making Healthcare Accessible": "让医疗保健更易获得",
   "Empowering Communities": "赋能社区",
+  "Our mission is to make healthcare accessible": "我们的使命是让每个人都能获得医疗保健，无论其经济状况如何。我们相信优质医疗保健是一项基本权利，而不是特权。",
+  "We envision a future": "我们展望一个未来，每个人和家庭都能在需要时获得所需的医疗保健，没有经济障碍。",
+  "Through our platform": "通过我们的平台，我们将个人和家庭与他们所在社区的医疗保健资源、计划和支持服务联系起来。",
+  "We serve individuals and families": "我们为那些因经济限制、缺乏保险或其他障碍而难以获得医疗保健的个人和家庭提供服务。",
 
   // Resources Page
   "Healthcare Resources": "医疗资源",
@@ -239,6 +354,19 @@ const zhTranslations = {
   "Community Programs": "社区项目",
   "Download Resources": "下载资源",
   "View More": "查看更多",
+  "Understanding Health Insurance": "理解医疗保险",
+  "Types of Health Coverage": "医疗保险类型",
+  "Medicaid Basics": "医疗补助基础知识",
+  "Marketplace Insurance": "医疗保险市场",
+  "Medicare Information": "老年医疗保险信息",
+  "Children's Health Insurance Program (CHIP)": "儿童健康保险计划 (CHIP)",
+  "Premium Tax Credits": "保费税收抵免",
+  "Cost-Sharing Reductions": "费用分担减免",
+  "Prescription Assistance": "处方药援助",
+  "Preventive Care Benefits": "预防保健福利",
+  "Find the right health coverage for you and your family": "为您和您的家人找到合适的医疗保险。了解不同类型的保险、费用和如何申请。",
+  "Learn about financial assistance programs": "了解可以帮助您支付医疗保健和处方药费用的财务援助计划。",
+  "Explore preventive care services": "探索大多数医疗保险计划免费提供的预防保健服务。",
 
   // Clinics Page
   "Find Nearby Clinics": "查找附近诊所",
@@ -253,6 +381,20 @@ const zhTranslations = {
   "Call Clinic": "致电诊所",
   "Hours of Operation": "营业时间",
   "Available Services": "可用服务",
+  "Search by ZIP code": "按邮编搜索",
+  "Enter your location": "输入您的位置",
+  "Primary Care": "基础医疗",
+  "Dental Services": "牙科服务",
+  "Mental Health": "心理健康",
+  "Women's Health": "妇女保健",
+  "Pediatrics": "儿科",
+  "Immunizations": "疫苗接种",
+  "Lab Services": "实验室服务",
+  "Sliding Scale Fees": "浮动收费标准",
+  "Walk-in Available": "接受无预约就诊",
+  "Appointments Required": "需要预约",
+  "No appointments available": "暂无可用预约",
+  "Next available appointment": "下一个可用预约时间",
 
   // Contact Page
   "Contact Us": "联系我们",
@@ -266,6 +408,12 @@ const zhTranslations = {
   "Submit": "提交",
   "Office Hours": "办公时间",
   "Emergency Contact": "紧急联系方式",
+  "Questions about our services?": "对我们的服务有疑问？",
+  "Need assistance with applications?": "需要申请帮助？",
+  "Our support team is here to help": "我们的支持团队随时为您提供帮助，协助您了解医疗保健选项并找到所需资源。",
+  "Response Time": "响应时间",
+  "We typically respond within 24 hours": "我们通常在工作日24小时内回复。",
+  "For immediate assistance": "如需立即帮助，请拨打我们的服务热线。",
 
   // Eligibility Page
   "Check Your Eligibility": "检查您的资格",
@@ -296,8 +444,68 @@ const zhTranslations = {
   "Government Websites": "政府网站",
   "HealthCare.gov - Official Health Insurance Marketplace": "HealthCare.gov - 官方医疗保险市场",
   "Medicaid.gov - Official Medicaid Website": "Medicaid.gov - 官方医疗补助网站",
-  "Benefits.gov - Government Benefits Finder": "Benefits.gov - 政府福利查找器"
+  "Benefits.gov - Government Benefits Finder": "Benefits.gov - 政府福利查找器",
+  "Government-issued photo ID for all adults in household": "所有家庭成年成员的政府颁发的带照片身份证",
+  "Recent pay stubs, W-2s, or tax returns for proof of income": "最近的工资单、W-2表格或纳税申报单作为收入证明",
+  "Utility bills or lease agreement for proof of residence": "水电费账单或租赁协议作为居住证明",
+  "Social Security cards or numbers for all household members": "所有家庭成员的社会安全卡或号码",
+  "Immigration documentation (if applicable)": "移民文件（如适用）",
+  "Gather Documents": "收集文件",
+  "Complete Application": "填写申请",
+  "Submit Verification": "提交验证",
+  "Interview (if required)": "面试（如需要）",
+  "Await Decision": "等待决定",
+  "Collect all required documentation before starting your application": "在开始申请之前收集所有必需的文件",
+  "Fill out the online application or visit a local office for assistance": "填写在线申请或访问当地办事处寻求帮助",
+  "Upload or submit copies of your documentation": "上传或提交您的文件副本",
+  "Some programs may require a phone or in-person interview": "某些计划可能需要电话或面对面面试",
+  "Receive determination within 30-45 days": "在30-45天内收到决定"
 };
+
+// Add new translations for About page content
+const aboutTranslations = {
+  // English
+  "Connect people with affordable healthcare options": "Connect people with affordable healthcare options",
+  "Provide guidance on insurance eligibility": "Provide guidance on insurance eligibility",
+  "Help locate free and low-cost clinics": "Help locate free and low-cost clinics",
+  "Offer resources in multiple languages": "Offer resources in multiple languages",
+  "Our Impact": "Our Impact",
+  "Thousands of families connected to care": "Thousands of families connected to care",
+  "Network of over 100 partner clinics": "Network of over 100 partner clinics",
+  "Resources available in multiple languages": "Resources available in multiple languages",
+  "Free eligibility checks and guidance": "Free eligibility checks and guidance",
+  "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options.": "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options.",
+
+  // Spanish
+  "Connect people with affordable healthcare options": "Conectar a las personas con opciones de atención médica asequible",
+  "Provide guidance on insurance eligibility": "Brindar orientación sobre elegibilidad para seguros",
+  "Help locate free and low-cost clinics": "Ayudar a localizar clínicas gratuitas y de bajo costo",
+  "Offer resources in multiple languages": "Ofrecer recursos en múltiples idiomas",
+  "Our Impact": "Nuestro Impacto",
+  "Thousands of families connected to care": "Miles de familias conectadas a la atención médica",
+  "Network of over 100 partner clinics": "Red de más de 100 clínicas asociadas",
+  "Resources available in multiple languages": "Recursos disponibles en múltiples idiomas",
+  "Free eligibility checks and guidance": "Verificaciones de elegibilidad y orientación gratuitas",
+  "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options.": "Trabajamos estrechamente con centros de salud comunitarios, organizaciones sin fines de lucro y agencias gubernamentales para brindar apoyo integral a quienes buscan opciones de atención médica asequible.",
+
+  // Chinese
+  "Connect people with affordable healthcare options": "为人们提供价格合理的医疗保健选择",
+  "Provide guidance on insurance eligibility": "提供保险资格指导",
+  "Help locate free and low-cost clinics": "帮助寻找免费和低成本诊所",
+  "Offer resources in multiple languages": "提供多语言资源",
+  "Our Impact": "我们的影响",
+  "Thousands of families connected to care": "数千个家庭获得医疗保健",
+  "Network of over 100 partner clinics": "超过100家合作诊所网络",
+  "Resources available in multiple languages": "提供多语言资源",
+  "Free eligibility checks and guidance": "免费的资格检查和指导",
+  "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options.": "我们与社区卫生中心、非营利组织和政府机构密切合作，为寻求价格合理的医疗保健选择的人提供全面支持。"
+};
+
+// Merge these translations with existing ones
+const enTranslations = { ...existingEnTranslations, ...aboutTranslations };
+const esTranslations = { ...existingEsTranslations, ...aboutTranslations };
+const zhTranslations = { ...existingZhTranslations, ...aboutTranslations };
+
 
 i18n
   .use(LanguageDetector)
