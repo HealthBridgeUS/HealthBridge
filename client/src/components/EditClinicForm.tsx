@@ -7,7 +7,6 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Clinic, insertClinicSchema } from "@shared/schema";
-import { apiRequest } from "@/lib/queryClient";
 import { z } from "zod";
 
 const formSchema = insertClinicSchema.extend({
@@ -57,30 +56,25 @@ export default function EditClinicForm({ clinic, onSuccess }: EditClinicFormProp
 
   const mutation = useMutation({
     mutationFn: async (data: FormValues) => {
-      try {
-        const response = await fetch(`/api/clinics/${clinic.id}`, {
-          method: 'PATCH',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(data)
-        });
+      const response = await fetch(`/api/clinics/${clinic.id}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)
+      });
 
-        if (!response.ok) {
-          try {
-            const errorData = await response.json();
-            throw new Error(errorData.message || 'Failed to update clinic');
-          } catch (e) {
-            throw new Error(`Failed to update clinic: ${response.statusText}`);
-          }
+      if (!response.ok) {
+        try {
+          const errorData = await response.json();
+          throw new Error(errorData.message || 'Failed to update clinic');
+        } catch (e) {
+          throw new Error(`Failed to update clinic: ${response.statusText}`);
         }
-
-        const result = await response.json();
-        return result;
-      } catch (error) {
-        console.error("Update error:", error);
-        throw error instanceof Error ? error : new Error('Failed to update clinic');
       }
+
+      const result = await response.json();
+      return result;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/clinics'] });
@@ -99,6 +93,19 @@ export default function EditClinicForm({ clinic, onSuccess }: EditClinicFormProp
       });
     },
   });
+
+  // Helper function to split comma-separated values while preserving internal commas
+  const splitCommaSeparated = (value: string): string[] => {
+    // Use regex to split on commas that are not within quotes
+    const parts = value.match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || [];
+    return parts
+      .map(part => {
+        // Remove any surrounding quotes and trim
+        const cleaned = part.replace(/^"|"$/g, '').trim();
+        return cleaned;
+      })
+      .filter(Boolean); // Remove empty strings
+  };
 
   return (
     <Form {...form}>
@@ -169,8 +176,8 @@ export default function EditClinicForm({ clinic, onSuccess }: EditClinicFormProp
                 <Textarea
                   {...field}
                   value={value.join(", ")}
-                  onChange={e => onChange(e.target.value.split(",").map(s => s.trim()).filter(Boolean))}
-                  placeholder="e.g., Internal Medicine, Pediatrics"
+                  onChange={e => onChange(splitCommaSeparated(e.target.value))}
+                  placeholder="e.g., Internal Medicine, Pediatrics, Primary Care"
                   rows={3}
                 />
               </FormControl>
@@ -189,8 +196,8 @@ export default function EditClinicForm({ clinic, onSuccess }: EditClinicFormProp
                 <Textarea
                   {...field}
                   value={value.join(", ")}
-                  onChange={e => onChange(e.target.value.split(",").map(s => s.trim()).filter(Boolean))}
-                  placeholder="e.g., Medicare, Medicaid"
+                  onChange={e => onChange(splitCommaSeparated(e.target.value))}
+                  placeholder="e.g., Medicare, Medicaid, Blue Cross Blue Shield"
                   rows={3}
                 />
               </FormControl>
@@ -213,16 +220,23 @@ export default function EditClinicForm({ clinic, onSuccess }: EditClinicFormProp
                     const services = e.target.value.split("\n")
                       .filter(line => line.trim())
                       .map(line => {
-                        const [service, fee] = line.split(":");
+                        // Find the last occurrence of ':' to allow colons in service names
+                        const lastColonIndex = line.lastIndexOf(':');
+                        if (lastColonIndex === -1) {
+                          return {
+                            service: line.trim(),
+                            fee: 0
+                          };
+                        }
                         return {
-                          service: service?.trim() || "",
-                          fee: parseInt(fee?.trim() || "0", 10)
+                          service: line.substring(0, lastColonIndex).trim(),
+                          fee: parseInt(line.substring(lastColonIndex + 1).trim() || "0", 10)
                         };
                       })
                       .filter(service => service.service);
                     onChange(services);
                   }}
-                  placeholder="Primary Care:15&#10;Emergency Care:0&#10;Mental Health:20"
+                  placeholder="Primary Care Visit:15&#10;Emergency Care:0&#10;Mental Health Consultation:20"
                   rows={6}
                 />
               </FormControl>
