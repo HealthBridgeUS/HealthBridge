@@ -975,10 +975,11 @@ export const mockEligibilityPrograms: EligibilityProgram[] = [
     applicationInstructions: [
       "Call 646-NYC-CARE (646-692-2273) to speak with an enrollment specialist",
       "Schedule an in-person enrollment appointment at any NYC Health + Hospitals location",
-      "Bring all required documents to your appointment",
-      "Meet with a financial counselor to determine your fees",
-      "Choose your primary care provider",
-      "Get your NYC Care card and welcome packet"
+      "Gather and bring all required documents to your appointment",
+      "Complete financial assessment with a counselor",
+      "Choose your primary care provider from the NYC Care network",
+      "Receive your NYC Care membership card and welcome packet",
+      "Schedule your first appointment with your chosen provider"
     ],
     officialLinks: [
       {
@@ -986,22 +987,22 @@ export const mockEligibilityPrograms: EligibilityProgram[] = [
         url: "https://www.nyccare.nyc"
       },
       {
-        title: "Find Your Nearest Enrollment Location",
+        title: "Find Enrollment Locations",
         url: "https://www.nychealthandhospitals.org/locations"
       },
       {
-        title: "Program Benefits Overview",
-        url: "https://www.nyccare.nyc/about"
+        title: "NYC Care Member Resources",
+        url: "https://www.nyccare.nyc/member-resources"
       },
       {
-        title: "Frequently Asked Questions",
-        url: "https://www.nyccare.nyc/faq"
+        title: "Schedule Enrollment Appointment",
+        url: "https://www.nyccare.nyc/apply"
       }
     ]
   },
   {
     id: 2,
-    name: "Essential Plan",
+    name: "NY State Essential Plan",
     description: "A New York State program offering comprehensive health coverage for eligible residents with low to moderate income who don't qualify for Medicaid.",
     requirements: {
       minIncome: 0,
@@ -1016,17 +1017,19 @@ export const mockEligibilityPrograms: EligibilityProgram[] = [
       eligibleStates: ["New York"]
     },
     applicationInstructions: [
-      "Visit the NY State of Health website or call 1-855-355-5777",
-      "Create an account on the NY State of Health Marketplace",
-      "Fill out the online application with your household information",
-      "Upload or mail copies of required documents",
-      "Review your plan options and monthly premiums",
-      "Select a health plan and enroll",
-      "Pay your first premium if required"
+      "Visit the NY State of Health website (nystateofhealth.ny.gov)",
+      "Create an account and verify your identity",
+      "Complete the online application with household and income information",
+      "Upload all required documentation to verify eligibility",
+      "Review available health plans in your area",
+      "Select your preferred health plan and primary care provider",
+      "Submit your application and await eligibility determination (2-4 weeks)",
+      "Once approved, pay your first monthly premium if applicable",
+      "Receive your health insurance card and welcome packet"
     ],
     officialLinks: [
       {
-        title: "NY State of Health Marketplace",
+        title: "NY State of Health Portal",
         url: "https://nystateofhealth.ny.gov"
       },
       {
@@ -1034,19 +1037,19 @@ export const mockEligibilityPrograms: EligibilityProgram[] = [
         url: "https://info.nystateofhealth.ny.gov/essentialplan"
       },
       {
-        title: "Find Local Enrollment Help",
-        url: "https://info.nystateofhealth.ny.gov/findassistor"
+        title: "Find an Enrollment Navigator",
+        url: "https://nystateofhealth.ny.gov/agent/hx_brokerSearch"
       },
       {
-        title: "Plan Comparison Tool",
-        url: "https://nystateofhealth.ny.gov/individual/searchAnonymousPlan"
+        title: "Essential Plan Benefits Guide",
+        url: "https://info.nystateofhealth.ny.gov/sites/default/files/Essential%20Plan%20Benefits%20and%20Cost-Sharing.pdf"
       }
     ]
   },
   {
     id: 3,
     name: "Medicaid",
-    description: "A joint federal and state program that provides free or low-cost health coverage to eligible low-income New York residents.",
+    description: "A comprehensive health coverage program for eligible low-income New York residents, offering free or very low-cost healthcare services.",
     requirements: {
       minIncome: 0,
       maxIncome: 18754,
@@ -1062,23 +1065,23 @@ export const mockEligibilityPrograms: EligibilityProgram[] = [
       eligibleStates: ["New York"]
     },
     applicationInstructions: [
-      "Visit your local Department of Social Services office or apply online",
-      "Create an account on NY State of Health website",
-      "Complete the Medicaid application form",
-      "Provide all required documentation",
-      "Submit your application",
-      "Attend any required interviews",
-      "Receive your determination letter",
-      "Choose a Medicaid managed care plan if approved"
+      "Choose your application method: online, by phone, or in person at your local Department of Social Services",
+      "If applying online, create an account at NY State of Health website",
+      "Fill out the complete Medicaid application form with personal and financial information",
+      "Gather and submit all required documentation",
+      "Complete a face-to-face interview if required by your local office",
+      "Receive your eligibility determination (usually within 45 days)",
+      "If approved, select a Medicaid managed care plan",
+      "Schedule an appointment with your chosen primary care provider"
     ],
     officialLinks: [
       {
         title: "NY Medicaid Program",
-        url: "https://www.health.ny.gov/health_care/medicaid"
+        url: "https://www.health.ny.gov/health_care/medicaid/"
       },
       {
         title: "Apply for Medicaid Online",
-        url: "https://nystateofhealth.ny.gov"
+        url: "https://nystateofhealth.ny.gov/apply"
       },
       {
         title: "Find Local Department of Social Services",
@@ -1087,6 +1090,10 @@ export const mockEligibilityPrograms: EligibilityProgram[] = [
       {
         title: "Medicaid Managed Care Plans",
         url: "https://www.health.ny.gov/health_care/managed_care/plans/mcp_dir_by_cnty.htm"
+      },
+      {
+        title: "Medicaid Member Handbook",
+        url: "https://www.health.ny.gov/health_care/medicaid/program/medicaid_health_homes/docs/hh_mbr_handbook.pdf"
       }
     ]
   }
