@@ -13,7 +13,7 @@ export default function Navbar() {
           <Link href="/">
             <a className="flex items-center">
               <img 
-                src="/assets/HealthBridge.jpg" 
+                src="/HealthBridge.jpg" 
                 alt="HealthBridge Logo" 
                 className="h-10 w-auto"
               />
