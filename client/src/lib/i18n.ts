@@ -24,6 +24,10 @@ const enTranslations = {
   "Find out if you qualify for free or low-cost health coverage.": "Find out if you qualify for free or low-cost health coverage.",
   "Locate affordable healthcare providers in your area.": "Locate affordable healthcare providers in your area.",
   "Explore local health programs and support services.": "Explore local health programs and support services.",
+  "Check Your Eligibility": "Check Your Eligibility",
+  "check_your_eligibility": "Check your eligibility",
+  "check.your.eligibility": "Check your eligibility",
+  "Find out which healthcare programs you may qualify for by completing the form below.": "Find out which healthcare programs you may qualify for by completing the form below.",
 
   // Resources Page
   "Healthcare Resources": "Healthcare Resources",
@@ -135,6 +139,10 @@ const esTranslations = {
   "Find out if you qualify for free or low-cost health coverage.": "Averigüe si califica para cobertura médica gratuita o de bajo costo.",
   "Locate affordable healthcare providers in your area.": "Encuentre proveedores de atención médica asequibles en su área.",
   "Explore local health programs and support services.": "Explore programas de salud locales y servicios de apoyo.",
+  "Check Your Eligibility": "Verifique Su Elegibilidad",
+  "check_your_eligibility": "Verifique su elegibilidad",
+  "check.your.eligibility": "Verifique su elegibilidad",
+  "Find out which healthcare programs you may qualify for by completing the form below.": "Descubra para qué programas de salud puede calificar completando el formulario a continuación.",
 
   // Resources Page
   "Healthcare Resources": "Recursos de Salud",
@@ -263,6 +271,10 @@ const zhTranslations = {
   "Find out if you qualify for free or low-cost health coverage.": "了解您是否有资格获得免费或低成本的医疗保险。",
   "Locate affordable healthcare providers in your area.": "在您所在地区寻找价格合理的医疗保健提供者。",
   "Explore local health programs and support services.": "探索当地健康计划和支持服务。",
+  "Check Your Eligibility": "检查您的资格",
+  "check_your_eligibility": "检查您的资格",
+  "check.your.eligibility": "检查您的资格",
+  "Find out which healthcare programs you may qualify for by completing the form below.": "填写以下表格，了解您可能符合哪些医疗保健计划的资格。",
 
   // Resources Page
   "Healthcare Resources": "医疗资源",
