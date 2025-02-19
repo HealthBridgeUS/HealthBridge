@@ -689,7 +689,7 @@ export const mockClinics: Clinic[] = [
   {
     id: 37,
     name: "Mount Sinai Beth Israel",
-type: "Hospital",
+    type: "Hospital",
     services: [
       { service: "EmergencyCare", fee: 0 },
       { service: "Primary Care", fee: 20},
@@ -959,27 +959,28 @@ export const mockEligibilityPrograms: EligibilityProgram[] = [
   {
     id: 1,
     name: "NYC Care",
-    description: "A healthcare access program that guarantees low-cost and no-cost services offered by NYC Health + Hospitals to New Yorkers who do not qualify for or cannot afford health insurance.",
+    description: "A healthcare access program that guarantees low-cost and no-cost services to New Yorkers who do not qualify for or cannot afford health insurance. Available regardless of immigration status.",
     requirements: {
       minIncome: 0,
       maxIncome: 25760,
       requiredDocuments: [
-        "Government-issued photo ID",
-        "Proof of NYC residency (utility bill, lease, etc.)",
-        "Proof of household income or no income",
+        "Photo ID (IDNYC, passport, driver's license, or other government ID)",
+        "Proof of NYC residency (utility bill, lease agreement, rent receipt)",
+        "Proof of household income (pay stubs, tax returns, or letter from employer)",
+        "Completed NYC Care application form",
         "Social Security card (if you have one)",
-        "Insurance cards (if you have any)"
+        "Any existing health insurance cards"
       ],
       eligibleStates: ["New York"]
     },
     applicationInstructions: [
-      "Call 646-NYC-CARE (646-692-2273) to speak with an enrollment specialist",
-      "Schedule an in-person enrollment appointment at any NYC Health + Hospitals location",
-      "Gather and bring all required documents to your appointment",
-      "Complete financial assessment with a counselor",
-      "Choose your primary care provider from the NYC Care network",
-      "Receive your NYC Care membership card and welcome packet",
-      "Schedule your first appointment with your chosen provider"
+      "Call 646-NYC-CARE (646-692-2273) to start your enrollment",
+      "Schedule an in-person appointment at any NYC Health + Hospitals location",
+      "Bring all required documents to your appointment",
+      "Meet with a financial counselor to determine your fees",
+      "Select your primary care provider from the NYC Care network",
+      "Receive your NYC Care membership card within 2 weeks",
+      "Schedule your first primary care appointment"
     ],
     officialLinks: [
       {
@@ -991,7 +992,7 @@ export const mockEligibilityPrograms: EligibilityProgram[] = [
         url: "https://www.nyccare.nyc/enroll/"
       },
       {
-        title: "Find Enrollment Locations",
+        title: "Find NYC Health + Hospitals Locations",
         url: "https://www.nychealthandhospitals.org/locations"
       },
       {
@@ -1003,45 +1004,45 @@ export const mockEligibilityPrograms: EligibilityProgram[] = [
   {
     id: 2,
     name: "NY State Essential Plan",
-    description: "A New York State program offering comprehensive health coverage for eligible residents with low to moderate income who don't qualify for Medicaid.",
+    description: "A low-cost health insurance plan for eligible New Yorkers with income too high for Medicaid but under 200% of the federal poverty level. Monthly premiums are $0 or $20 depending on income.",
     requirements: {
       minIncome: 0,
       maxIncome: 27180,
       requiredDocuments: [
         "Government-issued photo ID",
-        "Proof of NYS residency",
-        "Social Security number or immigration documents",
-        "Recent pay stubs or tax returns",
-        "Birth certificates for all applying children"
+        "Proof of NYS residency (utility bill, lease, etc.)",
+        "Social Security card or documentation of legal immigration status",
+        "Recent pay stubs or tax returns showing income",
+        "Birth certificates for all applying children",
+        "Information about any current health insurance"
       ],
       eligibleStates: ["New York"]
     },
     applicationInstructions: [
-      "Visit the NY State of Health website (nystateofhealth.ny.gov)",
+      "Visit the NY State of Health website or call 1-855-355-5777",
       "Create an account and verify your identity",
       "Complete the online application with household and income information",
-      "Upload all required documentation to verify eligibility",
+      "Upload or submit copies of all required documents",
       "Review available health plans in your area",
       "Select your preferred health plan and primary care provider",
-      "Submit your application and await eligibility determination (2-4 weeks)",
-      "Once approved, pay your first monthly premium if applicable",
-      "Receive your health insurance card and welcome packet"
+      "Pay your first monthly premium if applicable ($0 or $20)",
+      "Wait for your health insurance card to arrive"
     ],
     officialLinks: [
-      {
-        title: "NY State of Health Portal",
-        url: "https://nystateofhealth.ny.gov"
-      },
       {
         title: "Essential Plan Information",
         url: "https://info.nystateofhealth.ny.gov/essentialplan"
       },
       {
-        title: "Find an Enrollment Navigator",
-        url: "https://nystateofhealth.ny.gov/agent/hx_brokerSearch"
+        title: "NY State of Health Application Portal",
+        url: "https://nystateofhealth.ny.gov"
       },
       {
-        title: "Essential Plan Benefits Guide",
+        title: "Find an Enrollment Navigator",
+        url: "https://info.nystateofhealth.ny.gov/IPANavigatorSiteLocations"
+      },
+      {
+        title: "Essential Plan Benefits and Costs",
         url: "https://info.nystateofhealth.ny.gov/sites/default/files/Essential%20Plan%20Benefits%20and%20Cost-Sharing.pdf"
       }
     ]
