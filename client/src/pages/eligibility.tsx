@@ -128,33 +128,35 @@ export default function Eligibility() {
         <div className="space-y-6">
           <h2 className="text-2xl font-semibold">Programs You May Qualify For</h2>
           {programs.map((program) => (
-            <Card key={program.id} className="overflow-hidden">
+            <Card key={program.id}>
               <CardHeader>
-                <CardTitle>{program.name}</CardTitle>
+                <CardTitle className="text-xl">{program.name}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div>
                   <p className="text-muted-foreground mb-4">{program.description}</p>
+                </div>
 
-                  <h4 className="font-semibold mb-2">Required Documents:</h4>
-                  <ul className="list-disc list-inside text-sm text-muted-foreground">
+                <div>
+                  <h4 className="font-semibold mb-2">Income Requirements</h4>
+                  <p className="text-sm text-muted-foreground">
+                    Maximum Annual Income: ${program.requirements.maxIncome.toLocaleString()}
+                  </p>
+                </div>
+
+                <div>
+                  <h4 className="font-semibold mb-2">Required Documents</h4>
+                  <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
                     {program.requirements.requiredDocuments.map((doc, index) => (
                       <li key={index}>{doc}</li>
                     ))}
                   </ul>
                 </div>
 
-                <div>
-                  <h4 className="font-semibold mb-2">Income Requirements:</h4>
-                  <p className="text-sm text-muted-foreground">
-                    Maximum Annual Income: ${program.requirements.maxIncome.toLocaleString()}
-                  </p>
-                </div>
-
                 <Separator />
 
                 <div>
-                  <h4 className="font-semibold mb-2">How to Apply:</h4>
+                  <h4 className="font-semibold mb-2">How to Apply</h4>
                   <ol className="list-decimal list-inside text-sm text-muted-foreground space-y-1">
                     {program.applicationInstructions.map((instruction, index) => (
                       <li key={index}>{instruction}</li>
@@ -163,8 +165,8 @@ export default function Eligibility() {
                 </div>
 
                 <div>
-                  <h4 className="font-semibold mb-2">Official Resources:</h4>
-                  <div className="space-y-2">
+                  <h4 className="font-semibold mb-2">Official Resources</h4>
+                  <div className="grid gap-2">
                     {program.officialLinks.map((link, index) => (
                       <a
                         key={index}
@@ -173,7 +175,7 @@ export default function Eligibility() {
                         rel="noopener noreferrer"
                         className="flex items-center text-sm text-primary hover:underline"
                       >
-                        <ExternalLink className="h-4 w-4 mr-1" />
+                        <ExternalLink className="h-4 w-4 mr-2" />
                         {link.title}
                       </a>
                     ))}
