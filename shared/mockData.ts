@@ -959,45 +959,37 @@ export const mockEligibilityPrograms: EligibilityProgram[] = [
   {
     id: 1,
     name: "NYC Care",
-    description: "A healthcare access program that guarantees low-cost and no-cost services to New Yorkers who do not qualify for or cannot afford health insurance. Available regardless of immigration status.",
+    description: "NYC Care is a health care access program that guarantees low-cost and no-cost health care services offered by NYC Health + Hospitals to New Yorkers who do not qualify for or cannot afford health insurance. Program services are provided through NYC Health + Hospitals facilities throughout New York City.",
     requirements: {
       minIncome: 0,
       maxIncome: 25760,
       requiredDocuments: [
-        "Photo ID (IDNYC, passport, driver's license, or other government ID)",
-        "Proof of NYC residency (utility bill, lease agreement, rent receipt)",
-        "Proof of household income (pay stubs, tax returns, or letter from employer)",
-        "Completed NYC Care application form",
-        "Social Security card (if you have one)",
-        "Any existing health insurance cards"
+        "Proof of Identity: Photo ID, Passport, or NYC ID (IDNYC)",
+        "Proof of New York City Residency: Rent receipt, utility bill, or other current document that shows you live in NYC",
+        "Proof of Income: Pay stubs, letter from employer, or other documents that show your current household income"
       ],
       eligibleStates: ["New York"]
     },
     applicationInstructions: [
-      "Call 646-NYC-CARE (646-692-2273) to start your enrollment",
-      "Schedule an in-person appointment at any NYC Health + Hospitals location",
-      "Bring all required documents to your appointment",
-      "Meet with a financial counselor to determine your fees",
-      "Select your primary care provider from the NYC Care network",
-      "Receive your NYC Care membership card within 2 weeks",
-      "Schedule your first primary care appointment"
+      "Call 1-646-NYC-CARE (1-646-692-2273) to begin your enrollment",
+      "Speak with our enrollment specialists available 24/7 in multiple languages",
+      "Schedule an in-person appointment at an NYC Health + Hospitals facility",
+      "Bring required documents (identity, residency, and income proof) to your appointment",
+      "Complete enrollment process and receive your membership card",
+      "Start accessing health care services immediately after enrollment"
     ],
     officialLinks: [
       {
-        title: "NYC Care Official Website",
-        url: "https://www.nyccare.nyc"
-      },
-      {
-        title: "Enroll in NYC Care",
+        title: "NYC Care Enrollment",
         url: "https://www.nyccare.nyc/enroll/"
       },
       {
-        title: "Find NYC Health + Hospitals Locations",
+        title: "NYC Health + Hospitals Locations",
         url: "https://www.nychealthandhospitals.org/locations"
       },
       {
-        title: "NYC Care Member Resources",
-        url: "https://www.nyccare.nyc/member-resources"
+        title: "Program Benefits",
+        url: "https://www.nyccare.nyc/about/"
       }
     ]
   },
