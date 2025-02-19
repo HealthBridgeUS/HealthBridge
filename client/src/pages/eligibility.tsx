@@ -1,5 +1,11 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,7 +16,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import type { EligibilityProgram } from "@shared/schema";
 import { Separator } from "@/components/ui/separator";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Loader2 } from "lucide-react";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 
 const eligibilityFormSchema = z.object({
   income: z.string().min(1, "Income is required"),
@@ -22,7 +29,7 @@ const eligibilityFormSchema = z.object({
 export default function Eligibility() {
   const [showResults, setShowResults] = useState(false);
 
-  const { data: programs } = useQuery<EligibilityProgram[]>({
+  const { data: programs, isLoading, error } = useQuery<EligibilityProgram[]>({
     queryKey: ['/api/eligibility-programs'],
   });
 
@@ -40,8 +47,18 @@ export default function Eligibility() {
     setShowResults(true);
   };
 
+  if (error) {
+    return (
+      <Alert variant="destructive" className="max-w-4xl mx-auto mt-8">
+        <AlertDescription>
+          Failed to load eligibility programs. Please try again later.
+        </AlertDescription>
+      </Alert>
+    );
+  }
+
   return (
-    <div className="max-w-4xl mx-auto space-y-8 pb-16">
+    <div className="max-w-4xl mx-auto space-y-8 pb-16 px-4">
       <div>
         <h1 className="text-4xl font-bold mb-4">Check Your Eligibility</h1>
         <p className="text-lg text-muted-foreground">
@@ -124,67 +141,84 @@ export default function Eligibility() {
         </CardContent>
       </Card>
 
-      {showResults && programs && (
+      {isLoading && showResults && (
+        <div className="flex justify-center items-center py-12">
+          <Loader2 className="h-8 w-8 animate-spin" />
+        </div>
+      )}
+
+      {showResults && programs && programs.length > 0 && (
         <div className="space-y-6">
           <h2 className="text-2xl font-semibold">Programs You May Qualify For</h2>
-          {programs.map((program) => (
-            <Card key={program.id}>
-              <CardHeader>
-                <CardTitle className="text-xl">{program.name}</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <div>
-                  <p className="text-muted-foreground mb-4">{program.description}</p>
-                </div>
-
-                <div>
-                  <h4 className="font-semibold mb-2">Income Requirements</h4>
-                  <p className="text-sm text-muted-foreground">
-                    Maximum Annual Income: ${program.requirements.maxIncome.toLocaleString()}
-                  </p>
-                </div>
-
-                <div>
-                  <h4 className="font-semibold mb-2">Required Documents</h4>
-                  <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
-                    {program.requirements.requiredDocuments.map((doc, index) => (
-                      <li key={index}>{doc}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                <Separator />
-
-                <div>
-                  <h4 className="font-semibold mb-2">How to Apply</h4>
-                  <ol className="list-decimal list-inside text-sm text-muted-foreground space-y-1">
-                    {program.applicationInstructions.map((instruction, index) => (
-                      <li key={index}>{instruction}</li>
-                    ))}
-                  </ol>
-                </div>
-
-                <div>
-                  <h4 className="font-semibold mb-2">Official Resources</h4>
-                  <div className="grid gap-2">
-                    {program.officialLinks.map((link, index) => (
-                      <a
-                        key={index}
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center text-sm text-primary hover:underline"
-                      >
-                        <ExternalLink className="h-4 w-4 mr-2" />
-                        {link.title}
-                      </a>
-                    ))}
+          <Accordion type="single" collapsible className="space-y-4">
+            {programs.map((program) => (
+              <AccordionItem key={program.id} value={program.id.toString()} className="border rounded-lg bg-card">
+                <AccordionTrigger className="px-6 py-4 hover:no-underline">
+                  <div className="flex flex-col items-start text-left">
+                    <h3 className="text-xl font-semibold">{program.name}</h3>
+                    <p className="text-sm text-muted-foreground mt-1">{program.description}</p>
                   </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+                </AccordionTrigger>
+                <AccordionContent className="px-6 pb-4 pt-2">
+                  <div className="space-y-6">
+                    <div>
+                      <h4 className="font-semibold mb-2">Income Requirements</h4>
+                      <p className="text-sm text-muted-foreground">
+                        Maximum Annual Income: ${program.requirements.maxIncome.toLocaleString()}
+                      </p>
+                    </div>
+
+                    <div>
+                      <h4 className="font-semibold mb-2">Required Documents</h4>
+                      <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1 marker:text-primary">
+                        {program.requirements.requiredDocuments.map((doc, index) => (
+                          <li key={index}>{doc}</li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <Separator />
+
+                    <div>
+                      <h4 className="font-semibold mb-2">Application Process</h4>
+                      <ol className="list-decimal list-inside text-sm text-muted-foreground space-y-1 marker:text-primary">
+                        {program.applicationInstructions.map((instruction, index) => (
+                          <li key={index} className="pl-2">{instruction}</li>
+                        ))}
+                      </ol>
+                    </div>
+
+                    <div>
+                      <h4 className="font-semibold mb-3">Official Resources</h4>
+                      <div className="grid gap-3">
+                        {program.officialLinks.map((link, index) => (
+                          <a
+                            key={index}
+                            href={link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center text-sm text-primary hover:underline group"
+                          >
+                            <ExternalLink className="h-4 w-4 mr-2 transition-transform group-hover:translate-x-1" />
+                            {link.title}
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
         </div>
+      )}
+
+      {showResults && programs?.length === 0 && (
+        <Alert>
+          <AlertDescription>
+            No programs found matching your criteria. Please adjust your information and try again.
+          </AlertDescription>
+        </Alert>
       )}
     </div>
   );
