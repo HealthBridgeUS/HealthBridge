@@ -3,6 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "wouter";
 import { ClipboardList, Stethoscope, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import VisitCounter from "@/components/VisitCounter";
 
 export default function Home() {
   const { t } = useTranslation();
@@ -11,9 +12,18 @@ export default function Home() {
     <div className="space-y-12">
       <section className="text-center max-w-4xl mx-auto py-12">
         <h1 className="text-4xl font-bold mb-6">{t('Welcome to HealthBridge')}</h1>
-        <p className="text-xl text-muted-foreground mb-8">
+        <p className="text-xl text-muted-foreground mb-4">
           {t('Your Gateway to Healthcare Access')}
         </p>
+        
+        <div className="flex justify-center mb-8">
+          <div className="bg-muted px-4 py-2 rounded-full flex items-center gap-2">
+            <span className="font-medium text-primary">{t('Trusted by')}</span>
+            <VisitCounter />
+            <span className="font-medium text-primary">{t('people')}</span>
+          </div>
+        </div>
+        
         <div className="flex gap-4 justify-center">
           <Link href="/eligibility">
             <Button size="lg">{t('Check Eligibility Now')}</Button>

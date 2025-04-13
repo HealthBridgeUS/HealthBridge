@@ -12,6 +12,8 @@ const enTranslations = {
   "Contact": "Contact",
   "Language": "Language",
   "Visitors": "Visitors",
+  "Trusted by": "Trusted by",
+  "people": "people",
 
   // Home Page and Common Actions
   "Welcome to HealthBridge": "Welcome to HealthBridge",
@@ -257,6 +259,8 @@ const esTranslations = {
   "Contact": "Contacto",
   "Language": "Idioma",
   "Visitors": "Visitantes",
+  "Trusted by": "Confiado por",
+  "people": "personas",
 
   // Home Page and Common Actions
   "Welcome to HealthBridge": "Bienvenido a HealthBridge",
