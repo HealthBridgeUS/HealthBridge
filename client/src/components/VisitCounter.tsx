@@ -7,7 +7,7 @@ import { SiteMetric } from "@shared/schema";
 
 export default function VisitCounter() {
   const { t } = useTranslation();
-  const { data: metricData, isLoading, error } = useQuery({
+  const { data: metricData, isLoading, error } = useQuery<SiteMetric>({
     queryKey: ['/api/metrics/total_visits'],
     retry: 1,
   });

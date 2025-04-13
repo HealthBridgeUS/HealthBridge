@@ -11,6 +11,7 @@ const enTranslations = {
   "Find Clinics": "Find Clinics",
   "Contact": "Contact",
   "Language": "Language",
+  "Visitors": "Visitors",
 
   // Home Page and Common Actions
   "Welcome to HealthBridge": "Welcome to HealthBridge",
@@ -255,6 +256,7 @@ const esTranslations = {
   "Find Clinics": "Encontrar Clínicas",
   "Contact": "Contacto",
   "Language": "Idioma",
+  "Visitors": "Visitantes",
 
   // Home Page and Common Actions
   "Welcome to HealthBridge": "Bienvenido a HealthBridge",
