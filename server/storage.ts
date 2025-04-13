@@ -1,4 +1,4 @@
-import { clinics, clinicChanges, eligibilityPrograms, contactSubmissions, reviews, notifications, type Clinic, type ClinicChange, type EligibilityProgram, type ContactSubmission, type Review, type Notification, type InsertClinic, type InsertClinicChange, type InsertEligibilityProgram, type InsertContactSubmission, type InsertReview, type InsertNotification } from "@shared/schema";
+import { clinics, clinicChanges, eligibilityPrograms, contactSubmissions, reviews, notifications, siteMetrics, type Clinic, type ClinicChange, type EligibilityProgram, type ContactSubmission, type Review, type Notification, type InsertClinic, type InsertClinicChange, type InsertEligibilityProgram, type InsertContactSubmission, type InsertReview, type InsertNotification, type SiteMetric } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and } from "drizzle-orm";
 import { mockClinics, mockEligibilityPrograms } from "@shared/mockData";
@@ -17,6 +17,10 @@ export interface IStorage {
   getClinicChangeById(id: number): Promise<ClinicChange | undefined>;
   reviewClinicChange(id: number, approve: boolean, reviewedBy: string, notes?: string): Promise<void>;
 
+  // Site metrics management
+  getMetric(metricName: string): Promise<SiteMetric | undefined>;
+  incrementMetric(metricName: string, incrementBy?: number): Promise<SiteMetric>;
+  
   // Other operations
   getEligibilityPrograms(): Promise<EligibilityProgram[]>;
   submitContactForm(submission: InsertContactSubmission): Promise<ContactSubmission>;
@@ -251,6 +255,59 @@ export class DatabaseStorage implements IStorage {
         .where(eq(notifications.id, notificationId));
     } catch (error) {
       console.error("Error marking notification as read:", error);
+      throw error;
+    }
+  }
+  
+  async getMetric(metricName: string): Promise<SiteMetric | undefined> {
+    try {
+      const [metric] = await db
+        .select()
+        .from(siteMetrics)
+        .where(eq(siteMetrics.metricName, metricName));
+      return metric;
+    } catch (error) {
+      console.error(`Error fetching metric ${metricName}:`, error);
+      throw error;
+    }
+  }
+  
+  async incrementMetric(metricName: string, incrementBy: number = 1): Promise<SiteMetric> {
+    try {
+      // Using transaction to ensure atomic operation
+      return await db.transaction(async (tx) => {
+        // Get current metric
+        const [currentMetric] = await tx
+          .select()
+          .from(siteMetrics)
+          .where(eq(siteMetrics.metricName, metricName));
+          
+        if (currentMetric) {
+          // Update existing metric
+          const [updatedMetric] = await tx
+            .update(siteMetrics)
+            .set({ 
+              metricValue: currentMetric.metricValue + incrementBy,
+              lastUpdated: new Date()
+            })
+            .where(eq(siteMetrics.metricName, metricName))
+            .returning();
+          return updatedMetric;
+        } else {
+          // Create new metric if it doesn't exist
+          const [newMetric] = await tx
+            .insert(siteMetrics)
+            .values({
+              metricName,
+              metricValue: incrementBy,
+              lastUpdated: new Date()
+            })
+            .returning();
+          return newMetric;
+        }
+      });
+    } catch (error) {
+      console.error(`Error incrementing metric ${metricName}:`, error);
       throw error;
     }
   }

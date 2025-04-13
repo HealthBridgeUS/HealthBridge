@@ -1,4 +1,4 @@
-import { pgTable, text, serial, integer, jsonb, boolean, timestamp } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, jsonb, boolean, timestamp, bigint } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -80,6 +80,13 @@ export const contactSubmissions = pgTable("contact_submissions", {
   message: text("message").notNull(),
 });
 
+export const siteMetrics = pgTable("site_metrics", {
+  id: serial("id").primaryKey(),
+  metricName: text("metric_name").notNull().unique(),
+  metricValue: bigint("metric_value", { mode: "number" }).notNull().default(0),
+  lastUpdated: timestamp("last_updated").defaultNow().notNull(),
+});
+
 export const insertClinicSchema = createInsertSchema(clinics).omit({ 
   id: true,
   verificationStatus: true,
@@ -113,3 +120,4 @@ export type EligibilityProgram = typeof eligibilityPrograms.$inferSelect;
 export type InsertEligibilityProgram = z.infer<typeof insertEligibilityProgramSchema>;
 export type ContactSubmission = typeof contactSubmissions.$inferSelect;
 export type InsertContactSubmission = z.infer<typeof insertContactSubmissionSchema>;
+export type SiteMetric = typeof siteMetrics.$inferSelect;
