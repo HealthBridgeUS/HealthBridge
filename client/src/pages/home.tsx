@@ -12,25 +12,25 @@ export default function Home() {
     <div className="space-y-12">
       <section className="text-center max-w-4xl mx-auto py-12">
         <h1 className="text-4xl font-bold mb-6">{t('Welcome to HealthBridge')}</h1>
-        <p className="text-xl text-muted-foreground mb-4">
+        <p className="text-xl text-muted-foreground mb-8">
           {t('Your Gateway to Healthcare Access')}
         </p>
         
-        <div className="flex justify-center mb-8">
-          <div className="bg-muted px-4 py-2 rounded-full flex items-center gap-2">
-            <span className="font-medium text-primary">{t('Trusted by')}</span>
-            <VisitCounter />
-            <span className="font-medium text-primary">{t('people')}</span>
-          </div>
-        </div>
-        
-        <div className="flex gap-4 justify-center">
+        <div className="flex gap-4 justify-center mb-10">
           <Link href="/eligibility">
             <Button size="lg">{t('Check Eligibility Now')}</Button>
           </Link>
           <Link href="/clinics">
             <Button size="lg" variant="outline">{t('Locate Nearby Clinics')}</Button>
           </Link>
+        </div>
+        
+        <div className="flex justify-center">
+          <div className="bg-muted px-4 py-2 rounded-full flex items-center gap-2">
+            <span className="font-medium text-primary">{t('Trusted by')}</span>
+            <VisitCounter />
+            <span className="font-medium text-primary">{t('people')}</span>
+          </div>
         </div>
       </section>
 
