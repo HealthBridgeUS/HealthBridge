@@ -7,7 +7,7 @@ export default function Navbar() {
   const { t } = useTranslation();
 
   return (
-    <header className="border-b bg-white">
+    <header className="border-b bg-white sticky top-0 z-50 shadow-sm">
       <div className="container mx-auto px-4">
         <div className="flex h-48 items-center justify-between">
           <Link href="/">
