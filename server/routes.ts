@@ -5,6 +5,17 @@ import { insertClinicSchema, insertContactSubmissionSchema, insertReviewSchema, 
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Add a middleware to count page visits
+  app.use((req, res, next) => {
+    // Only count GET requests for page loads (not API calls or static assets)
+    if (req.method === 'GET' && !req.path.startsWith('/api/') && !req.path.includes('.')) {
+      storage.incrementMetric('total_visits').catch(error => {
+        console.error('Error incrementing visit count:', error);
+      });
+    }
+    next();
+  });
+
   app.get('/api/clinics', async (_req, res) => {
     try {
       const clinics = await storage.getClinics();
@@ -196,6 +207,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Error rejecting clinic change:', error);
       res.status(500).json({ message: 'Failed to reject clinic change' });
+    }
+  });
+
+  // Site metrics routes
+  app.get('/api/metrics/:metricName', async (req, res) => {
+    try {
+      const metric = await storage.getMetric(req.params.metricName);
+      if (!metric) {
+        return res.status(404).json({ message: 'Metric not found' });
+      }
+      res.json(metric);
+    } catch (error) {
+      console.error('Error fetching metric:', error);
+      res.status(500).json({ message: 'Failed to fetch metric' });
+    }
+  });
+
+  app.post('/api/metrics/:metricName/increment', async (req, res) => {
+    try {
+      const incrementBy = req.body.incrementBy ? Number(req.body.incrementBy) : 1;
+      const updatedMetric = await storage.incrementMetric(req.params.metricName, incrementBy);
+      res.json(updatedMetric);
+    } catch (error) {
+      console.error('Error incrementing metric:', error);
+      res.status(500).json({ message: 'Failed to increment metric' });
     }
   });
 

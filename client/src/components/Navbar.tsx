@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuLink } from "@/components/ui/navigation-menu";
 import LanguageSelector from "./LanguageSelector";
+import VisitCounter from "./VisitCounter";
 import { useTranslation } from "react-i18next";
 
 export default function Navbar() {
@@ -50,7 +51,10 @@ export default function Navbar() {
             </NavigationMenuList>
           </NavigationMenu>
 
-          <LanguageSelector />
+          <div className="flex items-center gap-4">
+            <VisitCounter />
+            <LanguageSelector />
+          </div>
         </div>
       </div>
     </header>
