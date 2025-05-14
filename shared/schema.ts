@@ -14,6 +14,10 @@ export const clinics = pgTable("clinics", {
   verificationStatus: text("verification_status").notNull().default('unverified'),
   lastVerifiedAt: timestamp("last_verified_at"),
   lastVerifiedBy: text("last_verified_by"),
+  isLocked: boolean("is_locked").default(false).notNull(),
+  lockedReason: text("locked_reason"),
+  lockedBy: text("locked_by"),
+  lockedAt: timestamp("locked_at"),
 });
 
 export const clinicChanges = pgTable("clinic_changes", {
@@ -91,6 +95,30 @@ export const siteMetrics = pgTable("site_metrics", {
   lastUpdated: timestamp("last_updated").defaultNow().notNull(),
 });
 
+export const pageViews = pgTable("page_views", {
+  id: serial("id").primaryKey(),
+  path: text("path").notNull(),
+  referrer: text("referrer"),
+  userAgent: text("user_agent"),
+  deviceType: text("device_type"),
+  browser: text("browser"),
+  os: text("os"),
+  country: text("country"),
+  city: text("city"),
+  viewDuration: integer("view_duration"),
+  timestamp: timestamp("timestamp").defaultNow().notNull(),
+  sessionId: text("session_id"),
+});
+
+export const siteSettings = pgTable("site_settings", {
+  id: serial("id").primaryKey(),
+  settingName: text("setting_name").notNull().unique(),
+  settingValue: text("setting_value"),
+  description: text("description"),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+  updatedBy: text("updated_by"),
+});
+
 export const insertClinicSchema = createInsertSchema(clinics).omit({ 
   id: true,
   verificationStatus: true,
@@ -117,6 +145,16 @@ export const insertContactSubmissionSchema = createInsertSchema(contactSubmissio
   respondedAt: true 
 });
 
+export const insertPageViewSchema = createInsertSchema(pageViews).omit({ 
+  id: true,
+  timestamp: true 
+});
+
+export const insertSiteSettingSchema = createInsertSchema(siteSettings).omit({
+  id: true,
+  updatedAt: true
+});
+
 export type Clinic = typeof clinics.$inferSelect;
 export type InsertClinic = z.infer<typeof insertClinicSchema>;
 export type ClinicChange = typeof clinicChanges.$inferSelect;
@@ -130,3 +168,7 @@ export type InsertEligibilityProgram = z.infer<typeof insertEligibilityProgramSc
 export type ContactSubmission = typeof contactSubmissions.$inferSelect;
 export type InsertContactSubmission = z.infer<typeof insertContactSubmissionSchema>;
 export type SiteMetric = typeof siteMetrics.$inferSelect;
+export type PageView = typeof pageViews.$inferSelect;
+export type InsertPageView = z.infer<typeof insertPageViewSchema>;
+export type SiteSetting = typeof siteSettings.$inferSelect;
+export type InsertSiteSetting = z.infer<typeof insertSiteSettingSchema>;

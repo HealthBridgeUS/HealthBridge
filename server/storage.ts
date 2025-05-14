@@ -1,4 +1,4 @@
-import { clinics, clinicChanges, eligibilityPrograms, contactSubmissions, reviews, notifications, siteMetrics, type Clinic, type ClinicChange, type EligibilityProgram, type ContactSubmission, type Review, type Notification, type InsertClinic, type InsertClinicChange, type InsertEligibilityProgram, type InsertContactSubmission, type InsertReview, type InsertNotification, type SiteMetric } from "@shared/schema";
+import { clinics, clinicChanges, eligibilityPrograms, contactSubmissions, reviews, notifications, siteMetrics, pageViews, siteSettings, type Clinic, type ClinicChange, type EligibilityProgram, type ContactSubmission, type Review, type Notification, type InsertClinic, type InsertClinicChange, type InsertEligibilityProgram, type InsertContactSubmission, type InsertReview, type InsertNotification, type SiteMetric, type PageView, type InsertPageView, type SiteSetting, type InsertSiteSetting } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, count } from "drizzle-orm";
 import { mockClinics, mockEligibilityPrograms } from "@shared/mockData";
@@ -10,6 +10,9 @@ export interface IStorage {
   getClinicsBySpecialty(specialty: string): Promise<Clinic[]>;
   createClinic(clinic: InsertClinic): Promise<Clinic>;
   updateClinic(id: number, clinic: Partial<InsertClinic>): Promise<Clinic | undefined>;
+  lockClinic(id: number, lockedBy: string, reason?: string): Promise<Clinic | undefined>;
+  unlockClinic(id: number): Promise<Clinic | undefined>;
+  getLockedClinics(): Promise<Clinic[]>;
 
   // Change management
   submitClinicChange(change: InsertClinicChange): Promise<ClinicChange>;
@@ -17,12 +20,23 @@ export interface IStorage {
   getClinicChangeById(id: number): Promise<ClinicChange | undefined>;
   reviewClinicChange(id: number, approve: boolean, reviewedBy: string, notes?: string): Promise<void>;
 
-  // Site metrics management
+  // Site analytics
   getMetric(metricName: string): Promise<SiteMetric | undefined>;
   incrementMetric(metricName: string, incrementBy?: number): Promise<SiteMetric>;
+  logPageView(pageView: InsertPageView): Promise<PageView>;
+  getPageViews(limit?: number): Promise<PageView[]>;
+  getPageViewsByPath(path: string): Promise<PageView[]>;
+  getTopPaths(limit?: number): Promise<{path: string, count: number}[]>;
+  getReferrers(limit?: number): Promise<{referrer: string, count: number}[]>;
+  getBrowserStats(): Promise<{browser: string, count: number}[]>;
+  getDeviceStats(): Promise<{deviceType: string, count: number}[]>;
   
-  // Other operations
-  getEligibilityPrograms(): Promise<EligibilityProgram[]>;
+  // Site settings
+  getSiteSettings(): Promise<SiteSetting[]>;
+  getSiteSetting(name: string): Promise<SiteSetting | undefined>;
+  updateSiteSetting(name: string, value: string, updatedBy: string): Promise<SiteSetting>;
+  
+  // Contact management
   submitContactForm(submission: InsertContactSubmission): Promise<ContactSubmission>;
   getContactSubmissions(): Promise<ContactSubmission[]>;
   getContactSubmissionById(id: number): Promise<ContactSubmission | undefined>;
@@ -30,6 +44,9 @@ export interface IStorage {
   respondToContactSubmission(id: number, responseMessage: string): Promise<ContactSubmission | undefined>;
   getNewContactSubmissionsCount(): Promise<number>;
   deleteContactSubmission(id: number): Promise<void>;
+  
+  // Other operations
+  getEligibilityPrograms(): Promise<EligibilityProgram[]>;
   getReviewsByClinicId(clinicId: number): Promise<Review[]>;
   submitReview(review: InsertReview): Promise<Review>;
   createNotification(notification: InsertNotification): Promise<Notification>;
