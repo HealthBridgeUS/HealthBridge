@@ -85,6 +85,12 @@ export class DatabaseStorage implements IStorage {
 
   async updateClinic(id: number, updates: Partial<InsertClinic>): Promise<Clinic | undefined> {
     try {
+      // Check if clinic is locked
+      const [clinic] = await db.select().from(clinics).where(eq(clinics.id, id));
+      if (clinic?.isLocked) {
+        throw new Error(`Cannot update clinic: it is locked by ${clinic.lockedBy}. Reason: ${clinic.lockedReason}`);
+      }
+      
       const [updatedClinic] = await db
         .update(clinics)
         .set({
@@ -107,6 +113,75 @@ export class DatabaseStorage implements IStorage {
     } catch (error) {
       console.error("Error updating clinic:", error);
       throw error;
+    }
+  }
+  
+  async lockClinic(id: number, lockedBy: string, reason?: string): Promise<Clinic | undefined> {
+    try {
+      const [updatedClinic] = await db
+        .update(clinics)
+        .set({
+          isLocked: true,
+          lockedBy,
+          lockedReason: reason || 'Under review',
+          lockedAt: new Date()
+        })
+        .where(eq(clinics.id, id))
+        .returning();
+      
+      // Create a notification about the lock
+      await this.createNotification({
+        clinicId: id,
+        type: "CLINIC_LOCKED",
+        message: `Clinic "${updatedClinic.name}" has been locked by ${lockedBy}. Reason: ${reason || 'Under review'}`,
+        isRead: false
+      });
+      
+      return updatedClinic;
+    } catch (error) {
+      console.error(`Error locking clinic with ID ${id}:`, error);
+      throw error;
+    }
+  }
+
+  async unlockClinic(id: number): Promise<Clinic | undefined> {
+    try {
+      const [updatedClinic] = await db
+        .update(clinics)
+        .set({
+          isLocked: false,
+          lockedBy: null,
+          lockedReason: null,
+          lockedAt: null
+        })
+        .where(eq(clinics.id, id))
+        .returning();
+      
+      // Create a notification about the unlock
+      await this.createNotification({
+        clinicId: id,
+        type: "CLINIC_UNLOCKED",
+        message: `Clinic "${updatedClinic.name}" has been unlocked and is now available for editing.`,
+        isRead: false
+      });
+      
+      return updatedClinic;
+    } catch (error) {
+      console.error(`Error unlocking clinic with ID ${id}:`, error);
+      throw error;
+    }
+  }
+
+  async getLockedClinics(): Promise<Clinic[]> {
+    try {
+      return await db
+        .select()
+        .from(clinics)
+        .where(eq(clinics.isLocked, true))
+        .orderBy(desc(clinics.lockedAt));
+    } catch (error) {
+      console.error("Error fetching locked clinics:", error);
+      return [];
     }
   }
 
@@ -391,6 +466,206 @@ export class DatabaseStorage implements IStorage {
       });
     } catch (error) {
       console.error(`Error incrementing metric ${metricName}:`, error);
+      throw error;
+    }
+  }
+  
+  async logPageView(pageView: InsertPageView): Promise<PageView> {
+    try {
+      const [result] = await db
+        .insert(pageViews)
+        .values(pageView)
+        .returning();
+        
+      // Increment total page views metric
+      await this.incrementMetric('total_page_views');
+      
+      // If this is a unique path, increment unique pages viewed metric
+      const pathCount = await db
+        .select({ count: count() })
+        .from(pageViews)
+        .where(eq(pageViews.path, pageView.path));
+        
+      if (pathCount[0].count === 1) {
+        await this.incrementMetric('unique_pages_viewed');
+      }
+      
+      return result;
+    } catch (error) {
+      console.error("Error logging page view:", error);
+      throw error;
+    }
+  }
+  
+  async getPageViews(limit: number = 100): Promise<PageView[]> {
+    try {
+      return await db
+        .select()
+        .from(pageViews)
+        .orderBy(desc(pageViews.timestamp))
+        .limit(limit);
+    } catch (error) {
+      console.error("Error fetching page views:", error);
+      return [];
+    }
+  }
+  
+  async getPageViewsByPath(path: string): Promise<PageView[]> {
+    try {
+      return await db
+        .select()
+        .from(pageViews)
+        .where(eq(pageViews.path, path))
+        .orderBy(desc(pageViews.timestamp));
+    } catch (error) {
+      console.error(`Error fetching page views for path ${path}:`, error);
+      return [];
+    }
+  }
+  
+  async getTopPaths(limit: number = 10): Promise<{path: string, count: number}[]> {
+    try {
+      const result = await db
+        .select({
+          path: pageViews.path,
+          count: count()
+        })
+        .from(pageViews)
+        .groupBy(pageViews.path)
+        .orderBy(desc(count()))
+        .limit(limit);
+        
+      return result;
+    } catch (error) {
+      console.error("Error fetching top paths:", error);
+      return [];
+    }
+  }
+  
+  async getReferrers(limit: number = 10): Promise<{referrer: string, count: number}[]> {
+    try {
+      const result = await db
+        .select({
+          referrer: pageViews.referrer,
+          count: count()
+        })
+        .from(pageViews)
+        .where(
+          pageViews.referrer !== null,
+          pageViews.referrer !== ''
+        )
+        .groupBy(pageViews.referrer)
+        .orderBy(desc(count()))
+        .limit(limit);
+        
+      return result;
+    } catch (error) {
+      console.error("Error fetching referrers:", error);
+      return [];
+    }
+  }
+  
+  async getBrowserStats(): Promise<{browser: string, count: number}[]> {
+    try {
+      const result = await db
+        .select({
+          browser: pageViews.browser,
+          count: count()
+        })
+        .from(pageViews)
+        .where(
+          pageViews.browser !== null,
+          pageViews.browser !== ''
+        )
+        .groupBy(pageViews.browser)
+        .orderBy(desc(count()));
+        
+      return result;
+    } catch (error) {
+      console.error("Error fetching browser stats:", error);
+      return [];
+    }
+  }
+  
+  async getDeviceStats(): Promise<{deviceType: string, count: number}[]> {
+    try {
+      const result = await db
+        .select({
+          deviceType: pageViews.deviceType,
+          count: count()
+        })
+        .from(pageViews)
+        .where(
+          pageViews.deviceType !== null,
+          pageViews.deviceType !== ''
+        )
+        .groupBy(pageViews.deviceType)
+        .orderBy(desc(count()));
+        
+      return result;
+    } catch (error) {
+      console.error("Error fetching device stats:", error);
+      return [];
+    }
+  }
+  
+  async getSiteSettings(): Promise<SiteSetting[]> {
+    try {
+      return await db
+        .select()
+        .from(siteSettings)
+        .orderBy(siteSettings.settingName);
+    } catch (error) {
+      console.error("Error fetching site settings:", error);
+      return [];
+    }
+  }
+  
+  async getSiteSetting(name: string): Promise<SiteSetting | undefined> {
+    try {
+      const [setting] = await db
+        .select()
+        .from(siteSettings)
+        .where(eq(siteSettings.settingName, name));
+      return setting;
+    } catch (error) {
+      console.error(`Error fetching site setting ${name}:`, error);
+      return undefined;
+    }
+  }
+  
+  async updateSiteSetting(name: string, value: string, updatedBy: string): Promise<SiteSetting> {
+    try {
+      // First check if the setting exists
+      const existing = await this.getSiteSetting(name);
+      
+      if (existing) {
+        // Update existing setting
+        const [updated] = await db
+          .update(siteSettings)
+          .set({
+            settingValue: value,
+            updatedAt: new Date(),
+            updatedBy
+          })
+          .where(eq(siteSettings.settingName, name))
+          .returning();
+        return updated;
+      } else {
+        // Create new setting
+        const [created] = await db
+          .insert(siteSettings)
+          .values({
+            settingName: name,
+            settingValue: value,
+            updatedAt: new Date(),
+            updatedBy
+          })
+          .returning();
+        return created;
+      }
+    } catch (error) {
+      console.error(`Error updating site setting ${name}:`, error);
       throw error;
     }
   }

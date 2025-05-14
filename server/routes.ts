@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertClinicSchema, insertContactSubmissionSchema, insertReviewSchema, insertClinicChangeSchema } from "@shared/schema";
+import { insertClinicSchema, insertContactSubmissionSchema, insertReviewSchema, insertClinicChangeSchema, insertPageViewSchema, insertSiteSettingSchema } from "@shared/schema";
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -319,6 +319,150 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Error incrementing metric:', error);
       res.status(500).json({ message: 'Failed to increment metric' });
+    }
+  });
+
+  // Analytics routes
+  app.post('/api/analytics/page-view', async (req, res) => {
+    try {
+      const pageView = insertPageViewSchema.parse(req.body);
+      const result = await storage.logPageView(pageView);
+      res.status(201).json(result);
+    } catch (error) {
+      console.error('Error logging page view:', error);
+      res.status(400).json({ message: 'Invalid page view data' });
+    }
+  });
+
+  app.get('/api/analytics/page-views', async (req, res) => {
+    try {
+      const limit = req.query.limit ? Number(req.query.limit) : undefined;
+      const pageViews = await storage.getPageViews(limit);
+      res.json(pageViews);
+    } catch (error) {
+      console.error('Error fetching page views:', error);
+      res.status(500).json({ message: 'Failed to fetch page views' });
+    }
+  });
+
+  app.get('/api/analytics/top-paths', async (req, res) => {
+    try {
+      const limit = req.query.limit ? Number(req.query.limit) : undefined;
+      const topPaths = await storage.getTopPaths(limit);
+      res.json(topPaths);
+    } catch (error) {
+      console.error('Error fetching top paths:', error);
+      res.status(500).json({ message: 'Failed to fetch top paths' });
+    }
+  });
+
+  app.get('/api/analytics/referrers', async (req, res) => {
+    try {
+      const limit = req.query.limit ? Number(req.query.limit) : undefined;
+      const referrers = await storage.getReferrers(limit);
+      res.json(referrers);
+    } catch (error) {
+      console.error('Error fetching referrers:', error);
+      res.status(500).json({ message: 'Failed to fetch referrers' });
+    }
+  });
+
+  app.get('/api/analytics/browser-stats', async (req, res) => {
+    try {
+      const browserStats = await storage.getBrowserStats();
+      res.json(browserStats);
+    } catch (error) {
+      console.error('Error fetching browser stats:', error);
+      res.status(500).json({ message: 'Failed to fetch browser stats' });
+    }
+  });
+
+  app.get('/api/analytics/device-stats', async (req, res) => {
+    try {
+      const deviceStats = await storage.getDeviceStats();
+      res.json(deviceStats);
+    } catch (error) {
+      console.error('Error fetching device stats:', error);
+      res.status(500).json({ message: 'Failed to fetch device stats' });
+    }
+  });
+
+  // Site settings routes
+  app.get('/api/settings', async (req, res) => {
+    try {
+      const settings = await storage.getSiteSettings();
+      res.json(settings);
+    } catch (error) {
+      console.error('Error fetching site settings:', error);
+      res.status(500).json({ message: 'Failed to fetch site settings' });
+    }
+  });
+
+  app.get('/api/settings/:name', async (req, res) => {
+    try {
+      const setting = await storage.getSiteSetting(req.params.name);
+      if (!setting) {
+        return res.status(404).json({ message: 'Setting not found' });
+      }
+      res.json(setting);
+    } catch (error) {
+      console.error('Error fetching site setting:', error);
+      res.status(500).json({ message: 'Failed to fetch site setting' });
+    }
+  });
+
+  app.put('/api/settings/:name', async (req, res) => {
+    try {
+      const { value, updatedBy } = req.body;
+      if (!value || !updatedBy) {
+        return res.status(400).json({ message: 'Value and updatedBy are required' });
+      }
+      const setting = await storage.updateSiteSetting(req.params.name, value, updatedBy);
+      res.json(setting);
+    } catch (error) {
+      console.error('Error updating site setting:', error);
+      res.status(500).json({ message: 'Failed to update site setting' });
+    }
+  });
+
+  // Clinic locking routes
+  app.post('/api/clinics/:id/lock', async (req, res) => {
+    try {
+      const { lockedBy, reason } = req.body;
+      if (!lockedBy) {
+        return res.status(400).json({ message: 'lockedBy is required' });
+      }
+      const clinic = await storage.lockClinic(Number(req.params.id), lockedBy, reason);
+      if (!clinic) {
+        return res.status(404).json({ message: 'Clinic not found' });
+      }
+      res.json(clinic);
+    } catch (error) {
+      console.error('Error locking clinic:', error);
+      res.status(500).json({ message: 'Failed to lock clinic' });
+    }
+  });
+
+  app.post('/api/clinics/:id/unlock', async (req, res) => {
+    try {
+      const clinic = await storage.unlockClinic(Number(req.params.id));
+      if (!clinic) {
+        return res.status(404).json({ message: 'Clinic not found' });
+      }
+      res.json(clinic);
+    } catch (error) {
+      console.error('Error unlocking clinic:', error);
+      res.status(500).json({ message: 'Failed to unlock clinic' });
+    }
+  });
+
+  app.get('/api/clinics/locked', async (req, res) => {
+    try {
+      const lockedClinics = await storage.getLockedClinics();
+      res.json(lockedClinics);
+    } catch (error) {
+      console.error('Error fetching locked clinics:', error);
+      res.status(500).json({ message: 'Failed to fetch locked clinics' });
     }
   });
 
