@@ -78,7 +78,10 @@ export const contactSubmissions = pgTable("contact_submissions", {
   email: text("email").notNull(),
   subject: text("subject").notNull(),
   message: text("message").notNull(),
+  status: text("status").notNull().default('new'), // 'new', 'read', 'replied', 'archived'
   submittedAt: timestamp("submitted_at").defaultNow().notNull(),
+  responseMessage: text("response_message"),
+  respondedAt: timestamp("responded_at"),
 });
 
 export const siteMetrics = pgTable("site_metrics", {
@@ -107,7 +110,12 @@ export const insertClinicChangeSchema = createInsertSchema(clinicChanges).omit({
 export const insertNotificationSchema = createInsertSchema(notifications).omit({ id: true, createdAt: true });
 export const insertReviewSchema = createInsertSchema(reviews).omit({ id: true, createdAt: true });
 export const insertEligibilityProgramSchema = createInsertSchema(eligibilityPrograms).omit({ id: true });
-export const insertContactSubmissionSchema = createInsertSchema(contactSubmissions).omit({ id: true });
+export const insertContactSubmissionSchema = createInsertSchema(contactSubmissions).omit({ 
+  id: true, 
+  status: true,
+  responseMessage: true,
+  respondedAt: true 
+});
 
 export type Clinic = typeof clinics.$inferSelect;
 export type InsertClinic = z.infer<typeof insertClinicSchema>;
