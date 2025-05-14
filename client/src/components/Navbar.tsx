@@ -12,11 +12,11 @@ export default function Navbar() {
       <div className="container mx-auto px-4">
         <div className="flex h-32 items-center justify-between">
           <Link href="/">
-            <a className="flex items-center">
+            <a className="flex items-center -mt-2">
               <img 
                 src="/assets/HealthBridgeLogo_Cropped.png" 
                 alt="HealthBridge Logo" 
-                className="h-[112px] w-auto object-contain object-top mix-blend-multiply"
+                className="h-[120px] w-auto object-contain mix-blend-multiply"
               />
             </a>
           </Link>
