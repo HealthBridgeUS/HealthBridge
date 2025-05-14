@@ -151,9 +151,18 @@ export default function AdminPage() {
                         <div className="flex justify-between items-start mb-2">
                           <div>
                             <h3 className="font-bold">{submission.subject}</h3>
-                            <p className="text-sm text-muted-foreground">
-                              From: {submission.name} ({submission.email})
-                            </p>
+                            <div className="flex items-center mt-1">
+                              <p className="text-sm">
+                                From: <span className="font-medium">{submission.name}</span>
+                              </p>
+                              <Button 
+                                variant="link" 
+                                className="text-sm p-0 h-auto ml-2 text-primary"
+                                onClick={() => window.open(`mailto:${submission.email}?subject=Re: ${submission.subject}`, '_blank')}
+                              >
+                                <span className="font-medium underline">{submission.email}</span>
+                              </Button>
+                            </div>
                           </div>
                           <p className="text-xs text-muted-foreground">
                             {submission.submittedAt ? 
@@ -164,7 +173,26 @@ export default function AdminPage() {
                         <Separator className="my-2" />
                         <p className="whitespace-pre-wrap">{submission.message}</p>
                       </CardContent>
-                      <CardFooter className="bg-muted/30 py-2 px-4 flex justify-end">
+                      <CardFooter className="bg-muted/30 py-2 px-4 flex justify-between">
+                        <Button 
+                          variant="outline" 
+                          size="sm" 
+                          className="text-primary" 
+                          onClick={() => {
+                            const emailBody = `
+Hello ${submission.name},
+
+Thank you for contacting us regarding "${submission.subject}".
+
+[Your response here]
+
+Best regards,
+HealthBridge Team`;
+                            window.open(`mailto:${submission.email}?subject=Re: ${submission.subject}&body=${encodeURIComponent(emailBody)}`, '_blank');
+                          }}
+                        >
+                          Reply via Email
+                        </Button>
                         <AlertDialog>
                           <AlertDialogTrigger asChild>
                             <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive">

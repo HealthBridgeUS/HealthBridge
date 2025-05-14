@@ -16,7 +16,7 @@ export function useAdminAuth() {
 
   const login = (password: string): boolean => {
     // Simple password check - for a real app, use proper server-side authentication
-    const correctPassword = 'HealthBridge2025'; // This is a simple password, in production use environment variables
+    const correctPassword = 'Healthbridge2025'; // This is a simple password, in production use environment variables
     
     if (password === correctPassword) {
       localStorage.setItem('admin_auth', 'true');
