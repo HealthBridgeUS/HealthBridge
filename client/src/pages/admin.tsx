@@ -406,7 +406,7 @@ function LockedClinicsList() {
       await apiRequest('POST', `/api/clinics/${id}/unlock`);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/admin/clinics/locked"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/clinics/locked"] });
       toast({
         title: "Clinic Unlocked",
         description: "The clinic has been unlocked successfully.",
@@ -423,16 +423,17 @@ function LockedClinicsList() {
   
   const lockAllClinics = useMutation({
     mutationFn: async (reason: string) => {
-      return await apiRequest('POST', `/api/clinics/lock-all`, {
+      const response = await apiRequest('POST', `/api/clinics/lock-all`, {
         lockedBy: "Admin",
         reason: reason || "Administrative lock"
       });
+      return await response.json();
     },
-    onSuccess: (data) => {
-      queryClient.invalidateQueries({ queryKey: ["/api/admin/clinics/locked"] });
+    onSuccess: (data: any) => {
+      queryClient.invalidateQueries({ queryKey: ["/api/clinics/locked"] });
       toast({
         title: "Clinics Locked",
-        description: `Successfully locked ${data.count} clinics.`,
+        description: `Successfully locked ${data.count || 0} clinics.`,
       });
       setLockReason("");
       setShowLockAllDialog(false);
