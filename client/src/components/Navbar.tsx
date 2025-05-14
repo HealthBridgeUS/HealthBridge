@@ -42,13 +42,13 @@ export default function Navbar() {
       <div className="container mx-auto px-4">
         <div className="flex h-24 sm:h-32 items-center justify-between">
           <Link href="/">
-            <a className="flex items-center">
+            <span className="flex items-center cursor-pointer">
               <img 
                 src="/assets/HealthBridgeLogo.png" 
                 alt="HealthBridge Logo" 
                 className={`${logoHeight} w-auto mt-2 object-contain mix-blend-multiply`}
               />
-            </a>
+            </span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -57,9 +57,9 @@ export default function Navbar() {
               {navItems.map(item => (
                 <NavigationMenuItem key={item.path}>
                   <Link href={item.path}>
-                    <NavigationMenuLink className={`px-3 py-2 text-lg ${
+                    <span className={`px-3 py-2 text-lg cursor-pointer hover:text-primary/80 transition-colors ${
                       location === item.path ? 'font-medium text-primary' : ''
-                    }`}>{item.label}</NavigationMenuLink>
+                    }`}>{item.label}</span>
                   </Link>
                 </NavigationMenuItem>
               ))}
@@ -80,16 +80,16 @@ export default function Navbar() {
             <VisitCounter />
             <LanguageSelector />
             <Link href="/settings">
-              <a className="flex items-center gap-1 ml-2 p-2 hover:bg-gray-100 rounded-full" title="Settings">
+              <span className="flex items-center gap-1 ml-2 p-2 hover:bg-gray-100 rounded-full cursor-pointer" title="Settings">
                 <Settings size={20} />
-              </a>
+              </span>
             </Link>
             {!isPWA && (
               <Link href="/settings#install">
-                <a className="hidden md:flex items-center gap-2 ml-2 px-3 py-2 bg-primary text-white hover:bg-primary/90 rounded-md transition-colors text-sm font-medium">
+                <span className="hidden md:flex items-center gap-2 ml-2 px-3 py-2 bg-primary text-white hover:bg-primary/90 rounded-md transition-colors text-sm font-medium cursor-pointer">
                   <Download size={14} />
                   <span>Download App</span>
-                </a>
+                </span>
               </Link>
             )}
           </div>
