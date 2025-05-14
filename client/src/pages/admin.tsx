@@ -392,16 +392,18 @@ function LockedClinicItem({ clinic, onUnlock }: {
 function LockedClinicsList() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const [lockReason, setLockReason] = useState("");
+  const [showLockAllDialog, setShowLockAllDialog] = useState(false);
   
   const { data: clinics = [], isLoading } = useQuery({
-    queryKey: ["/api/admin/clinics/locked"],
+    queryKey: ["/api/clinics/locked"],
     queryFn: getQueryFn<Clinic[]>({ on401: "throw" }),
     enabled: true,
   });
   
   const unlockClinic = useMutation({
     mutationFn: async (id: number) => {
-      await apiRequest('POST', `/api/admin/clinics/${id}/unlock`);
+      await apiRequest('POST', `/api/clinics/${id}/unlock`);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/clinics/locked"] });
@@ -419,8 +421,37 @@ function LockedClinicsList() {
     },
   });
   
+  const lockAllClinics = useMutation({
+    mutationFn: async (reason: string) => {
+      return await apiRequest('POST', `/api/clinics/lock-all`, {
+        lockedBy: "Admin",
+        reason: reason || "Administrative lock"
+      });
+    },
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/clinics/locked"] });
+      toast({
+        title: "Clinics Locked",
+        description: `Successfully locked ${data.count} clinics.`,
+      });
+      setLockReason("");
+      setShowLockAllDialog(false);
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to lock clinics. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+  
   const handleUnlock = (id: number) => {
     unlockClinic.mutate(id);
+  };
+  
+  const handleLockAll = () => {
+    lockAllClinics.mutate(lockReason);
   };
   
   if (isLoading) {
@@ -429,6 +460,53 @@ function LockedClinicsList() {
   
   return (
     <div className="space-y-4">
+      <div className="flex justify-between items-center mb-4">
+        <h3 className="text-lg font-medium">Locked Clinics</h3>
+        <AlertDialog open={showLockAllDialog} onOpenChange={setShowLockAllDialog}>
+          <AlertDialogTrigger asChild>
+            <Button 
+              variant="destructive" 
+              className="flex items-center gap-2"
+              disabled={lockAllClinics.isPending}
+            >
+              <Lock className="h-4 w-4" />
+              Lock All Clinics
+            </Button>
+          </AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Lock All Unlocked Clinics</AlertDialogTitle>
+              <AlertDialogDescription>
+                This will lock all currently unlocked clinics. This action prevents users from making 
+                changes to these clinics until they are unlocked again.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <div className="py-4">
+              <Label htmlFor="lockReason">Reason for locking (optional)</Label>
+              <Textarea 
+                id="lockReason"
+                placeholder="Enter a reason for locking all clinics"
+                value={lockReason}
+                onChange={(e) => setLockReason(e.target.value)}
+                className="mt-2"
+              />
+            </div>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogAction 
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleLockAll();
+                }}
+                disabled={lockAllClinics.isPending}
+              >
+                {lockAllClinics.isPending ? "Locking..." : "Lock All Clinics"}
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+      </div>
+      
       {clinics.length === 0 ? (
         <div className="text-center py-8 text-muted-foreground">
           No locked clinics at the moment.

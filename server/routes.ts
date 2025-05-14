@@ -465,6 +465,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ message: 'Failed to fetch locked clinics' });
     }
   });
+  
+  // Lock all clinics at once
+  app.post('/api/clinics/lock-all', async (req, res) => {
+    try {
+      const { lockedBy, reason } = req.body;
+      
+      if (!lockedBy) {
+        return res.status(400).json({ message: 'lockedBy is required' });
+      }
+      
+      const results = await storage.lockAllClinics(lockedBy, reason);
+      res.json({ 
+        message: 'All clinics locked successfully', 
+        count: results.length,
+        clinics: results
+      });
+    } catch (error) {
+      console.error('Error locking all clinics:', error);
+      res.status(500).json({ message: 'Failed to lock all clinics' });
+    }
+  });
 
   const httpServer = createServer(app);
   return httpServer;
