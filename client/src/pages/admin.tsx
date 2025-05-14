@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -9,13 +9,407 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
-import { ContactSubmission } from "@shared/schema";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { ContactSubmission, ClinicChange, PageView, Clinic, SiteMetric } from "@shared/schema";
 import { getQueryFn, apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { formatDistance } from "date-fns";
+import { format, formatDistance } from "date-fns";
 import { useAdminAuth } from "@/hooks/useAdminAuth";
-import { Trash2, Mail, CheckCircle, AlertCircle, Archive, RefreshCw } from "lucide-react";
+import { Trash2, Mail, CheckCircle, AlertCircle, Archive, RefreshCw, Lock, Unlock, BarChart4, Activity, Globe, Settings, Clock, Users, List, MapPin, ThumbsUp, ThumbsDown, Eye, MonitorSmartphone, ChevronDown, ChevronUp } from "lucide-react";
 import NotificationBadge from "@/components/NotificationBadge";
+import { BarChart, PieChart, Cell, Bar, Pie, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
+
+// Analytics Components
+function UseMetric({ metricName, icon }: { metricName: string, icon: React.ReactNode }) {
+  const { data: metric, isLoading } = useQuery({
+    queryKey: [`/api/metrics/${metricName}`],
+    queryFn: getQueryFn<SiteMetric>({ on401: "throw" }),
+    enabled: true,
+  });
+
+  return (
+    <div className="flex items-center justify-between">
+      <div className="text-2xl font-bold">
+        {isLoading ? "..." : metric?.value ?? 0}
+      </div>
+      <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center">
+        {icon}
+      </div>
+    </div>
+  );
+}
+
+function TopPagesChart() {
+  const { data: topPages = [], isLoading } = useQuery({
+    queryKey: ["/api/analytics/top-paths"],
+    queryFn: getQueryFn<{path: string, count: number}[]>({ on401: "throw" }),
+    enabled: true,
+  });
+
+  const COLORS = ['#3d88ef', '#5ca3ff', '#80bbff', '#add3ff'];
+
+  if (isLoading) {
+    return <div className="h-[300px] flex items-center justify-center">Loading chart data...</div>;
+  }
+
+  const chartData = topPages.map(item => ({
+    name: item.path === '/' ? 'Home' : item.path.replace('/', ''),
+    value: item.count
+  })).slice(0, 5);
+  
+  return (
+    <div className="h-[300px]">
+      {chartData.length > 0 ? (
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart
+            data={chartData}
+            margin={{ top: 5, right: 20, left: 0, bottom: 5 }}
+          >
+            <CartesianGrid strokeDasharray="3 3" />
+            <XAxis dataKey="name" />
+            <YAxis />
+            <Tooltip />
+            <Legend />
+            <Bar dataKey="value" name="Views" fill="#3d88ef" />
+          </BarChart>
+        </ResponsiveContainer>
+      ) : (
+        <div className="h-full flex items-center justify-center text-muted-foreground">
+          No page view data available yet
+        </div>
+      )}
+    </div>
+  );
+}
+
+function DeviceChart() {
+  const { data: deviceStats = [], isLoading } = useQuery({
+    queryKey: ["/api/analytics/devices"],
+    queryFn: getQueryFn<{deviceType: string, count: number}[]>({ on401: "throw" }),
+    enabled: true,
+  });
+  
+  const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042'];
+  
+  if (isLoading) {
+    return <div className="h-[300px] flex items-center justify-center">Loading chart data...</div>;
+  }
+  
+  const chartData = deviceStats.map(item => ({
+    name: item.deviceType || 'Unknown',
+    value: item.count
+  }));
+  
+  return (
+    <div className="h-[300px]">
+      {chartData.length > 0 ? (
+        <ResponsiveContainer width="100%" height="100%">
+          <PieChart>
+            <Pie
+              data={chartData}
+              cx="50%"
+              cy="50%"
+              labelLine={true}
+              label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(0)}%`}
+              outerRadius={80}
+              fill="#8884d8"
+              dataKey="value"
+            >
+              {chartData.map((entry, index) => (
+                <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+              ))}
+            </Pie>
+            <Tooltip />
+            <Legend />
+          </PieChart>
+        </ResponsiveContainer>
+      ) : (
+        <div className="h-full flex items-center justify-center text-muted-foreground">
+          No device data available yet
+        </div>
+      )}
+    </div>
+  );
+}
+
+function RecentPageViews() {
+  const { data: pageViews = [], isLoading } = useQuery({
+    queryKey: ["/api/analytics/page-views"],
+    queryFn: getQueryFn<PageView[]>({ on401: "throw" }),
+    enabled: true,
+  });
+  
+  if (isLoading) {
+    return <div className="py-4 text-center">Loading recent page views...</div>;
+  }
+  
+  return (
+    <div className="overflow-x-auto">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Path</TableHead>
+            <TableHead>Browser</TableHead>
+            <TableHead>Device</TableHead>
+            <TableHead>Referrer</TableHead>
+            <TableHead>Time</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {pageViews.length === 0 ? (
+            <TableRow>
+              <TableCell colSpan={5} className="text-center h-32">No page views recorded yet</TableCell>
+            </TableRow>
+          ) : (
+            pageViews.map((view) => (
+              <TableRow key={view.id}>
+                <TableCell className="font-medium">{view.path}</TableCell>
+                <TableCell>{view.browser || 'Unknown'}</TableCell>
+                <TableCell>{view.deviceType || 'Unknown'}</TableCell>
+                <TableCell className="max-w-[200px] truncate">{view.referrer || 'Direct'}</TableCell>
+                <TableCell>{view.timestamp ? format(new Date(view.timestamp), 'MMM d, h:mm a') : 'Unknown'}</TableCell>
+              </TableRow>
+            ))
+          )}
+        </TableBody>
+      </Table>
+    </div>
+  );
+}
+
+// Clinic Moderation Components
+function ClinicChangesReview() {
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+  
+  const { data: changes = [], isLoading } = useQuery({
+    queryKey: ["/api/admin/clinic-changes"],
+    queryFn: getQueryFn<ClinicChange[]>({ on401: "throw" }),
+    enabled: true,
+  });
+  
+  const reviewChange = useMutation({
+    mutationFn: async ({ id, approve, notes }: { id: number, approve: boolean, notes?: string }) => {
+      await apiRequest('POST', `/api/admin/clinic-changes/${id}/review`, {
+        approve,
+        reviewedBy: 'Admin',
+        notes
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/clinic-changes"] });
+      toast({
+        title: "Change Reviewed",
+        description: "The clinic change has been processed.",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to process the clinic change. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+  
+  const [expandedChanges, setExpandedChanges] = useState<Record<number, boolean>>({});
+  
+  const toggleExpand = (id: number) => {
+    setExpandedChanges(prev => ({
+      ...prev,
+      [id]: !prev[id]
+    }));
+  };
+  
+  const getChangeTypeLabel = (type: string) => {
+    switch (type) {
+      case 'update': return 'Update';
+      case 'add': return 'New Field';
+      case 'remove': return 'Remove Field';
+      case 'verification': return 'Verification';
+      default: return type;
+    }
+  };
+  
+  if (isLoading) {
+    return <div className="py-8 text-center">Loading change requests...</div>;
+  }
+  
+  const pendingChanges = changes.filter(change => change.status === 'pending');
+  
+  return (
+    <div className="space-y-4">
+      {pendingChanges.length === 0 ? (
+        <div className="text-center py-8 text-muted-foreground">
+          No pending clinic changes to review.
+        </div>
+      ) : (
+        pendingChanges.map((change) => (
+          <Card key={change.id} className="overflow-hidden">
+            <CardContent className="p-4">
+              <div 
+                className="flex justify-between items-center cursor-pointer" 
+                onClick={() => toggleExpand(change.id)}
+              >
+                <div>
+                  <div className="flex items-center gap-2">
+                    <Badge variant="outline" className="bg-blue-50 text-blue-600 hover:bg-blue-50">
+                      {getChangeTypeLabel(change.changeType)}
+                    </Badge>
+                    <h3 className="font-medium">
+                      {change.fieldName}
+                    </h3>
+                  </div>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    Submitted by {change.submittedBy} • {change.submittedAt ? 
+                      formatDistance(new Date(change.submittedAt), new Date(), { addSuffix: true }) : 
+                      "Time not recorded"}
+                  </p>
+                </div>
+                <div>
+                  {expandedChanges[change.id] ? 
+                    <ChevronUp className="h-5 w-5 text-muted-foreground" /> : 
+                    <ChevronDown className="h-5 w-5 text-muted-foreground" />}
+                </div>
+              </div>
+              
+              {expandedChanges[change.id] && (
+                <div className="mt-4">
+                  <Separator className="my-2" />
+                  
+                  <div className="grid grid-cols-2 gap-4 mb-4">
+                    <div>
+                      <h4 className="text-sm font-medium mb-2">Current Value</h4>
+                      <div className="p-3 rounded bg-muted/30 text-sm overflow-auto max-h-[200px]">
+                        <pre className="whitespace-pre-wrap">
+                          {change.oldValue ? 
+                            JSON.stringify(change.oldValue, null, 2) : 
+                            "None (New Field)"}
+                        </pre>
+                      </div>
+                    </div>
+                    <div>
+                      <h4 className="text-sm font-medium mb-2">Proposed Change</h4>
+                      <div className="p-3 rounded bg-muted/30 text-sm overflow-auto max-h-[200px]">
+                        <pre className="whitespace-pre-wrap">
+                          {JSON.stringify(change.newValue, null, 2)}
+                        </pre>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex justify-end gap-2 mt-4">
+                    <Button 
+                      variant="destructive" 
+                      size="sm"
+                      onClick={() => reviewChange.mutate({ id: change.id, approve: false })}
+                      disabled={reviewChange.isPending}
+                    >
+                      <ThumbsDown className="h-4 w-4 mr-1" />
+                      Reject
+                    </Button>
+                    <Button 
+                      size="sm"
+                      onClick={() => reviewChange.mutate({ id: change.id, approve: true })}
+                      disabled={reviewChange.isPending}
+                    >
+                      <ThumbsUp className="h-4 w-4 mr-1" />
+                      Approve
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        ))
+      )}
+    </div>
+  );
+}
+
+function LockedClinicsList() {
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+  
+  const { data: clinics = [], isLoading } = useQuery({
+    queryKey: ["/api/admin/clinics/locked"],
+    queryFn: getQueryFn<Clinic[]>({ on401: "throw" }),
+    enabled: true,
+  });
+  
+  const unlockClinic = useMutation({
+    mutationFn: async (id: number) => {
+      await apiRequest('POST', `/api/admin/clinics/${id}/unlock`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/clinics/locked"] });
+      toast({
+        title: "Clinic Unlocked",
+        description: "The clinic has been unlocked successfully.",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to unlock the clinic. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+  
+  if (isLoading) {
+    return <div className="py-8 text-center">Loading locked clinics...</div>;
+  }
+  
+  return (
+    <div className="space-y-4">
+      {clinics.length === 0 ? (
+        <div className="text-center py-8 text-muted-foreground">
+          No locked clinics at the moment.
+        </div>
+      ) : (
+        clinics.map((clinic) => (
+          <Card key={clinic.id} className="overflow-hidden">
+            <CardContent className="p-4">
+              <div className="flex justify-between items-start">
+                <div>
+                  <h3 className="font-medium">{clinic.name}</h3>
+                  <div className="flex items-center mt-1">
+                    <Badge variant="outline" className="bg-red-50 text-red-600 hover:bg-red-50">
+                      <Lock className="h-3 w-3 mr-1" /> Locked
+                    </Badge>
+                    <p className="text-sm ml-2">
+                      by <span className="font-medium">{clinic.lockedBy}</span>
+                    </p>
+                  </div>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    {clinic.lockReason || "No reason provided"}
+                  </p>
+                  {clinic.lockedAt && (
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Locked {formatDistance(new Date(clinic.lockedAt), new Date(), { addSuffix: true })}
+                    </p>
+                  )}
+                </div>
+                
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  className="text-red-500"
+                  onClick={() => unlockClinic.mutate(clinic.id)}
+                  disabled={unlockClinic.isPending}
+                >
+                  <Unlock className="h-4 w-4 mr-1" />
+                  Unlock
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        ))
+      )}
+    </div>
+  );
+}
 
 export default function AdminPage() {
   const { toast } = useToast();
@@ -175,12 +569,114 @@ export default function AdminPage() {
       </div>
 
       <Tabs value={tab} onValueChange={setTab} className="w-full">
-        <TabsList className="grid w-full grid-cols-1 mb-4">
+        <TabsList className="grid w-full grid-cols-3 mb-4">
           <TabsTrigger value="contact" className="relative">
             Contact Submissions
             <NotificationBadge className="absolute -top-2 -right-2" />
           </TabsTrigger>
+          <TabsTrigger value="analytics">
+            Analytics
+          </TabsTrigger>
+          <TabsTrigger value="moderation">
+            Clinic Moderation
+          </TabsTrigger>
         </TabsList>
+
+        <TabsContent value="analytics">
+          <div className="grid grid-cols-4 gap-4 mb-4">
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm font-medium">Total Visits</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <UseMetric metricName="total_visits" icon={<Eye className="h-4 w-4 text-muted-foreground" />} />
+              </CardContent>
+            </Card>
+            
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm font-medium">Unique Pages Viewed</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <UseMetric metricName="unique_pages_viewed" icon={<Globe className="h-4 w-4 text-muted-foreground" />} />
+              </CardContent>
+            </Card>
+            
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm font-medium">Total Page Views</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <UseMetric metricName="total_page_views" icon={<BarChart4 className="h-4 w-4 text-muted-foreground" />} />
+              </CardContent>
+            </Card>
+            
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm font-medium">Contact Submissions</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <UseMetric metricName="total_contact_forms" icon={<Mail className="h-4 w-4 text-muted-foreground" />} />
+              </CardContent>
+            </Card>
+          </div>
+          
+          <div className="grid grid-cols-2 gap-4 mb-4">
+            <Card className="col-span-1">
+              <CardHeader>
+                <CardTitle>Most Visited Pages</CardTitle>
+                <CardDescription>Top pages by visit count</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <TopPagesChart />
+              </CardContent>
+            </Card>
+            
+            <Card className="col-span-1">
+              <CardHeader>
+                <CardTitle>Device Usage</CardTitle>
+                <CardDescription>Visitors by device type</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <DeviceChart />
+              </CardContent>
+            </Card>
+          </div>
+          
+          <Card>
+            <CardHeader>
+              <CardTitle>Recent Page Views</CardTitle>
+              <CardDescription>Latest visitor activity</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <RecentPageViews />
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="moderation">
+          <div className="flex gap-6">
+            <Card className="flex-1">
+              <CardHeader>
+                <CardTitle>Clinic Change Requests</CardTitle>
+                <CardDescription>Review and approve submitted changes to clinic data</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ClinicChangesReview />
+              </CardContent>
+            </Card>
+            
+            <Card className="flex-1">
+              <CardHeader>
+                <CardTitle>Locked Clinics</CardTitle>
+                <CardDescription>Currently locked clinics requiring attention</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <LockedClinicsList />
+              </CardContent>
+            </Card>
+          </div>
+        </TabsContent>
 
         <TabsContent value="contact">
           <Card>
