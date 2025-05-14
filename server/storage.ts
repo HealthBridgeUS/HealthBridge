@@ -85,6 +85,242 @@ export interface IStorage {
 }
 
 export class DatabaseStorage implements IStorage {
+  // User Management Methods
+  async getUser(id: string): Promise<User | undefined> {
+    try {
+      const [user] = await db.select().from(users).where(eq(users.id, id));
+      return user;
+    } catch (error) {
+      console.error("Error fetching user:", error);
+      return undefined;
+    }
+  }
+
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    try {
+      const [user] = await db.select().from(users).where(eq(users.email, email));
+      return user;
+    } catch (error) {
+      console.error("Error fetching user by email:", error);
+      return undefined;
+    }
+  }
+
+  async createUser(user: InsertUser): Promise<User> {
+    try {
+      const [newUser] = await db.insert(users).values(user).returning();
+      return newUser;
+    } catch (error) {
+      console.error("Error creating user:", error);
+      throw error;
+    }
+  }
+
+  async updateUser(id: string, updates: Partial<InsertUser>): Promise<User | undefined> {
+    try {
+      const [updatedUser] = await db
+        .update(users)
+        .set({
+          ...updates,
+          updatedAt: new Date(),
+        })
+        .where(eq(users.id, id))
+        .returning();
+      return updatedUser;
+    } catch (error) {
+      console.error("Error updating user:", error);
+      return undefined;
+    }
+  }
+
+  // Email Subscription Methods
+  async getEmailSubscriptions(userId: string): Promise<EmailSubscription[]> {
+    try {
+      return await db
+        .select()
+        .from(emailSubscriptions)
+        .where(eq(emailSubscriptions.userId, userId));
+    } catch (error) {
+      console.error("Error fetching email subscriptions:", error);
+      return [];
+    }
+  }
+
+  async createEmailSubscription(subscription: InsertEmailSubscription): Promise<EmailSubscription> {
+    try {
+      const [newSubscription] = await db
+        .insert(emailSubscriptions)
+        .values(subscription)
+        .returning();
+      return newSubscription;
+    } catch (error) {
+      console.error("Error creating email subscription:", error);
+      throw error;
+    }
+  }
+
+  async updateEmailSubscription(
+    id: number,
+    updates: Partial<InsertEmailSubscription>
+  ): Promise<EmailSubscription | undefined> {
+    try {
+      const [updatedSubscription] = await db
+        .update(emailSubscriptions)
+        .set({
+          ...updates,
+          updatedAt: new Date(),
+        })
+        .where(eq(emailSubscriptions.id, id))
+        .returning();
+      return updatedSubscription;
+    } catch (error) {
+      console.error("Error updating email subscription:", error);
+      return undefined;
+    }
+  }
+
+  async deleteEmailSubscription(id: number): Promise<void> {
+    try {
+      await db.delete(emailSubscriptions).where(eq(emailSubscriptions.id, id));
+    } catch (error) {
+      console.error("Error deleting email subscription:", error);
+      throw error;
+    }
+  }
+
+  async getSubscribedUsersByClinic(clinicId: number): Promise<{ userId: string; email: string }[]> {
+    try {
+      const result = await db
+        .select({
+          userId: users.id,
+          email: users.email,
+        })
+        .from(emailSubscriptions)
+        .innerJoin(users, eq(emailSubscriptions.userId, users.id))
+        .where(
+          and(
+            eq(emailSubscriptions.subscribedToClinicId, clinicId),
+            eq(emailSubscriptions.enabled, true)
+          )
+        );
+      
+      return result.filter((item): item is { userId: string; email: string } => 
+        item.userId !== null && item.email !== null
+      );
+    } catch (error) {
+      console.error("Error fetching subscribed users by clinic:", error);
+      return [];
+    }
+  }
+
+  // Appointment Methods
+  async getAppointments(userId: string): Promise<Appointment[]> {
+    try {
+      return await db
+        .select()
+        .from(appointments)
+        .where(eq(appointments.userId, userId))
+        .orderBy(desc(appointments.appointmentDate));
+    } catch (error) {
+      console.error("Error fetching appointments:", error);
+      return [];
+    }
+  }
+
+  async getAppointmentsByClinic(clinicId: number): Promise<Appointment[]> {
+    try {
+      return await db
+        .select()
+        .from(appointments)
+        .where(eq(appointments.clinicId, clinicId))
+        .orderBy(desc(appointments.appointmentDate));
+    } catch (error) {
+      console.error("Error fetching appointments by clinic:", error);
+      return [];
+    }
+  }
+
+  async getAppointmentById(id: number): Promise<Appointment | undefined> {
+    try {
+      const [appointment] = await db
+        .select()
+        .from(appointments)
+        .where(eq(appointments.id, id));
+      return appointment;
+    } catch (error) {
+      console.error("Error fetching appointment:", error);
+      return undefined;
+    }
+  }
+
+  async createAppointment(appointment: InsertAppointment): Promise<Appointment> {
+    try {
+      const [newAppointment] = await db
+        .insert(appointments)
+        .values(appointment)
+        .returning();
+      return newAppointment;
+    } catch (error) {
+      console.error("Error creating appointment:", error);
+      throw error;
+    }
+  }
+
+  async updateAppointment(
+    id: number,
+    updates: Partial<InsertAppointment>
+  ): Promise<Appointment | undefined> {
+    try {
+      const [updatedAppointment] = await db
+        .update(appointments)
+        .set({
+          ...updates,
+          updatedAt: new Date(),
+        })
+        .where(eq(appointments.id, id))
+        .returning();
+      return updatedAppointment;
+    } catch (error) {
+      console.error("Error updating appointment:", error);
+      return undefined;
+    }
+  }
+
+  async cancelAppointment(id: number): Promise<Appointment | undefined> {
+    try {
+      const [cancelledAppointment] = await db
+        .update(appointments)
+        .set({
+          status: "cancelled",
+          updatedAt: new Date(),
+        })
+        .where(eq(appointments.id, id))
+        .returning();
+      return cancelledAppointment;
+    } catch (error) {
+      console.error("Error cancelling appointment:", error);
+      return undefined;
+    }
+  }
+
+  async getUpcomingAppointments(): Promise<Appointment[]> {
+    try {
+      const now = new Date();
+      return await db
+        .select()
+        .from(appointments)
+        .where(
+          and(
+            appointments.appointmentDate > now,
+            eq(appointments.status, "scheduled")
+          )
+        )
+        .orderBy(appointments.appointmentDate);
+    } catch (error) {
+      console.error("Error fetching upcoming appointments:", error);
+      return [];
+    }
+  }
   async getClinics(): Promise<Clinic[]> {
     try {
       return await db.select().from(clinics);

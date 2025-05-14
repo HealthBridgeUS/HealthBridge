@@ -45,15 +45,23 @@ export async function sendEmail(params: EmailParams): Promise<boolean> {
 
     const fromEmail = 'notifications@healthbridgeus.com'; // Replace with your actual sending email
 
-    await mailService.send({
+    const emailData: any = {
       to: params.to,
       from: fromEmail,
-      subject: params.subject,
-      text: params.text,
-      html: params.html,
-      templateId: params.templateId,
-      dynamicTemplateData: params.dynamicTemplateData,
-    });
+      subject: params.subject
+    };
+    
+    if (params.templateId) {
+      emailData.templateId = params.templateId;
+      if (params.dynamicTemplateData) {
+        emailData.dynamicTemplateData = params.dynamicTemplateData;
+      }
+    } else {
+      emailData.text = params.text || '';
+      emailData.html = params.html || '';
+    }
+    
+    await mailService.send(emailData);
     
     return true;
   } catch (error) {

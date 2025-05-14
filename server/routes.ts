@@ -1,7 +1,12 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertClinicSchema, insertContactSubmissionSchema, insertReviewSchema, insertClinicChangeSchema, insertPageViewSchema, insertSiteSettingSchema } from "@shared/schema";
+import { 
+  insertClinicSchema, insertContactSubmissionSchema, insertReviewSchema, 
+  insertClinicChangeSchema, insertPageViewSchema, insertSiteSettingSchema,
+  insertUserSchema, insertEmailSubscriptionSchema, insertAppointmentSchema
+} from "@shared/schema";
+import { sendWelcomeEmail, sendClinicUpdateNotification, sendAppointmentReminder } from "./email";
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
