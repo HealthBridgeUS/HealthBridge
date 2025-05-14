@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <!-- Background circle -->
+  <circle cx="96" cy="96" r="96" fill="#4a90e2"/>
+  
+  <!-- Building icon -->
+  <rect x="55" y="45" width="82" height="102" rx="4" fill="white"/>
+  
+  <!-- Windows -->
+  <rect x="65" y="55" width="15" height="15" rx="2" fill="#4a90e2"/>
+  <rect x="88.5" y="55" width="15" height="15" rx="2" fill="#4a90e2"/>
+  <rect x="112" y="55" width="15" height="15" rx="2" fill="#4a90e2"/>
+  
+  <rect x="65" y="80" width="15" height="15" rx="2" fill="#4a90e2"/>
+  <rect x="88.5" y="80" width="15" height="15" rx="2" fill="#4a90e2"/>
+  <rect x="112" y="80" width="15" height="15" rx="2" fill="#4a90e2"/>
+  
+  <!-- Door -->
+  <rect x="82" y="110" width="28" height="37" rx="2" fill="#4a90e2"/>
+  
+  <!-- Health cross symbol -->
+  <rect x="90" y="117" width="12" height="22" rx="2" fill="white"/>
+  <rect x="85" y="122" width="22" height="12" rx="2" fill="white"/>
+</svg>
