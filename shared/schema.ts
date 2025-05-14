@@ -78,6 +78,7 @@ export const contactSubmissions = pgTable("contact_submissions", {
   email: text("email").notNull(),
   subject: text("subject").notNull(),
   message: text("message").notNull(),
+  submittedAt: timestamp("submitted_at").defaultNow().notNull(),
 });
 
 export const siteMetrics = pgTable("site_metrics", {

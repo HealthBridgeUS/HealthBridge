@@ -9,6 +9,7 @@ import Resources from "@/pages/resources";
 import Eligibility from "@/pages/eligibility";
 import Clinics from "@/pages/clinics";
 import Contact from "@/pages/contact";
+import AdminPage from "@/pages/admin";
 import NotFound from "@/pages/not-found";
 import "./lib/i18n"; // Import i18n configuration
 
@@ -24,6 +25,7 @@ function Router() {
           <Route path="/eligibility" component={Eligibility} />
           <Route path="/clinics" component={Clinics} />
           <Route path="/contact" component={Contact} />
+          <Route path="/admin" component={AdminPage} />
           <Route component={NotFound} />
         </Switch>
       </main>
