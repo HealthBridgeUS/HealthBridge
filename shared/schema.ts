@@ -119,6 +119,45 @@ export const siteSettings = pgTable("site_settings", {
   updatedBy: text("updated_by"),
 });
 
+export const users = pgTable("users", {
+  id: text("id").primaryKey(),
+  email: text("email").unique(),
+  firstName: text("first_name"),
+  lastName: text("last_name"),
+  profileImageUrl: text("profile_image_url"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+  preferredLanguage: text("preferred_language").default("en"),
+  phoneNumber: text("phone_number"),
+  isEmailVerified: boolean("is_email_verified").default(false),
+  isPhoneVerified: boolean("is_phone_verified").default(false),
+});
+
+export const emailSubscriptions = pgTable("email_subscriptions", {
+  id: serial("id").primaryKey(),
+  userId: text("user_id").notNull().references(() => users.id),
+  subscribedToClinicId: integer("subscribed_to_clinic_id").references(() => clinics.id),
+  notificationType: text("notification_type").notNull(), // 'clinic_updates', 'appointment_reminders', 'newsletters', etc.
+  frequency: text("frequency").notNull().default('immediate'), // 'immediate', 'daily', 'weekly'
+  enabled: boolean("enabled").notNull().default(true),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const appointments = pgTable("appointments", {
+  id: serial("id").primaryKey(),
+  userId: text("user_id").notNull().references(() => users.id),
+  clinicId: integer("clinic_id").notNull().references(() => clinics.id),
+  appointmentDate: timestamp("appointment_date").notNull(),
+  status: text("status").notNull().default('scheduled'), // 'scheduled', 'completed', 'cancelled', 'no-show'
+  notes: text("notes"),
+  providerName: text("provider_name"),
+  serviceType: text("service_type"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+  reminderSent: boolean("reminder_sent").default(false),
+});
+
 export const insertClinicSchema = createInsertSchema(clinics).omit({ 
   id: true,
   verificationStatus: true,
