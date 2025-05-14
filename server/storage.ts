@@ -1,4 +1,11 @@
-import { clinics, clinicChanges, eligibilityPrograms, contactSubmissions, reviews, notifications, siteMetrics, pageViews, siteSettings, type Clinic, type ClinicChange, type EligibilityProgram, type ContactSubmission, type Review, type Notification, type InsertClinic, type InsertClinicChange, type InsertEligibilityProgram, type InsertContactSubmission, type InsertReview, type InsertNotification, type SiteMetric, type PageView, type InsertPageView, type SiteSetting, type InsertSiteSetting } from "@shared/schema";
+import { 
+  clinics, clinicChanges, eligibilityPrograms, contactSubmissions, reviews, notifications, siteMetrics, pageViews, siteSettings,
+  users, emailSubscriptions, appointments,
+  type Clinic, type ClinicChange, type EligibilityProgram, type ContactSubmission, type Review, type Notification, 
+  type InsertClinic, type InsertClinicChange, type InsertEligibilityProgram, type InsertContactSubmission, type InsertReview, type InsertNotification, 
+  type SiteMetric, type PageView, type InsertPageView, type SiteSetting, type InsertSiteSetting,
+  type User, type InsertUser, type EmailSubscription, type InsertEmailSubscription, type Appointment, type InsertAppointment
+} from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, count } from "drizzle-orm";
 import { mockClinics, mockEligibilityPrograms } from "@shared/mockData";
@@ -20,6 +27,28 @@ export interface IStorage {
   getClinicChanges(status?: string): Promise<ClinicChange[]>;
   getClinicChangeById(id: number): Promise<ClinicChange | undefined>;
   reviewClinicChange(id: number, approve: boolean, reviewedBy: string, notes?: string): Promise<void>;
+  
+  // User management
+  getUser(id: string): Promise<User | undefined>;
+  getUserByEmail(email: string): Promise<User | undefined>;
+  createUser(user: InsertUser): Promise<User>;
+  updateUser(id: string, user: Partial<InsertUser>): Promise<User | undefined>;
+  
+  // Email subscriptions
+  getEmailSubscriptions(userId: string): Promise<EmailSubscription[]>;
+  createEmailSubscription(subscription: InsertEmailSubscription): Promise<EmailSubscription>;
+  updateEmailSubscription(id: number, subscription: Partial<InsertEmailSubscription>): Promise<EmailSubscription | undefined>;
+  deleteEmailSubscription(id: number): Promise<void>;
+  getSubscribedUsersByClinic(clinicId: number): Promise<{userId: string, email: string}[]>;
+  
+  // Appointments
+  getAppointments(userId: string): Promise<Appointment[]>;
+  getAppointmentsByClinic(clinicId: number): Promise<Appointment[]>;
+  getAppointmentById(id: number): Promise<Appointment | undefined>;
+  createAppointment(appointment: InsertAppointment): Promise<Appointment>;
+  updateAppointment(id: number, appointment: Partial<InsertAppointment>): Promise<Appointment | undefined>;
+  cancelAppointment(id: number): Promise<Appointment | undefined>;
+  getUpcomingAppointments(): Promise<Appointment[]>;
 
   // Site analytics
   getMetric(metricName: string): Promise<SiteMetric | undefined>;
