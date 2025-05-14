@@ -7,7 +7,7 @@ interface NotificationBadgeProps {
 }
 
 export default function NotificationBadge({ className }: NotificationBadgeProps) {
-  const { data } = useQuery({
+  const { data } = useQuery<{count: number}>({
     queryKey: ['/api/admin/contact/count'],
     refetchInterval: 30000, // Refetch every 30 seconds
   });
