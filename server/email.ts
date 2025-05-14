@@ -178,3 +178,41 @@ export async function sendWelcomeEmail(email: string, firstName: string = ''): P
     `
   });
 }
+
+/**
+ * Send a notification when a new contact form is submitted
+ */
+export async function sendContactFormNotification(
+  recipientEmail: string,
+  submission: {
+    name: string;
+    email: string;
+    subject: string;
+    message: string;
+  }
+): Promise<boolean> {
+  return await sendEmail({
+    to: recipientEmail,
+    subject: `New Contact Form Submission: ${submission.subject}`,
+    html: `
+      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+        <div style="background-color: #4a90e2; padding: 20px; text-align: center;">
+          <h1 style="color: white; margin: 0;">Health Bridge</h1>
+        </div>
+        <div style="padding: 20px; border: 1px solid #e0e0e0; border-top: none;">
+          <p>Hello Admin,</p>
+          <p>A new contact form submission has been received:</p>
+          <div style="background-color: #f8f8f8; padding: 15px; margin: 15px 0; border-left: 4px solid #4a90e2;">
+            <p><strong>Name:</strong> ${submission.name}</p>
+            <p><strong>Email:</strong> ${submission.email}</p>
+            <p><strong>Subject:</strong> ${submission.subject}</p>
+            <p><strong>Message:</strong></p>
+            <p style="white-space: pre-line;">${submission.message}</p>
+          </div>
+          <p>Please log in to the admin dashboard to respond to this message.</p>
+          <a href="https://healthbridgeus.com/admin/contact" style="background-color: #4a90e2; color: white; padding: 10px 15px; text-decoration: none; border-radius: 4px; display: inline-block; margin-top: 10px;">View in Admin Dashboard</a>
+        </div>
+      </div>
+    `
+  });
+}

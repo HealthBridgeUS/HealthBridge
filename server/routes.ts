@@ -119,6 +119,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const submission = insertContactSubmissionSchema.parse(req.body);
       const result = await storage.submitContactForm(submission);
+      
+      // Import the sendContactFormNotification function
+      const { sendContactFormNotification } = await import('./email');
+      
+      // Send email notification to admin
+      const adminEmail = 'your-email@example.com'; // Please change this to your actual email
+      
+      sendContactFormNotification(adminEmail, {
+        name: submission.name,
+        email: submission.email,
+        subject: submission.subject,
+        message: submission.message
+      })
+      .then(success => {
+        if (success) {
+          console.log(`Contact form notification sent to ${adminEmail}`);
+        } else {
+          console.warn(`Failed to send contact form notification to ${adminEmail}`);
+        }
+      })
+      .catch(err => {
+        console.error('Error sending contact form notification:', err);
+      });
+      
       res.json(result);
     } catch (error) {
       console.error('Error submitting contact form:', error);
