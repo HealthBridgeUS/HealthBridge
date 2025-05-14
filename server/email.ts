@@ -43,7 +43,7 @@ export async function sendEmail(params: EmailParams): Promise<boolean> {
       return false;
     }
 
-    const fromEmail = 'notifications@healthbridgeus.com'; // Replace with your actual sending email
+    const fromEmail = 'support@healthbridgeus.com'; // Using a verified sender from healthbridgeus.com domain
 
     const emailData: any = {
       to: params.to,
