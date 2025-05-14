@@ -16,7 +16,7 @@ export default function Navbar() {
               <img 
                 src="/assets/HealthBridgeLogo.png" 
                 alt="HealthBridge Logo" 
-                className="h-[250px] w-auto mt-4 object-contain mix-blend-multiply"
+                className="h-[180px] w-auto mt-2 object-contain mix-blend-multiply"
               />
             </a>
           </Link>
