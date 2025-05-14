@@ -1,4 +1,5 @@
-const { MailService } = require('@sendgrid/mail');
+import pkg from '@sendgrid/mail';
+const { MailService } = pkg;
 
 // Check if SENDGRID_API_KEY is set
 if (!process.env.SENDGRID_API_KEY) {
@@ -13,7 +14,7 @@ mailService.setApiKey(process.env.SENDGRID_API_KEY);
 
 // Set up the email data
 const fromEmail = 'notifications@healthbridgeus.com';
-const testEmail = 'your-actual-email@example.com'; // Please replace with your actual email before running
+const testEmail = 'support@healthbridgeus.com'; // Admin email that will receive notifications
 const msg = {
   to: testEmail,
   from: fromEmail,
