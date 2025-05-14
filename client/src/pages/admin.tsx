@@ -16,7 +16,7 @@ export default function AdminPage() {
   // Fetch contact submissions
   const { data: contactSubmissions = [], isLoading: loadingContacts } = useQuery<ContactSubmission[]>({
     queryKey: ["/api/admin/contact"],
-    queryFn: getQueryFn({ on401: "throw" }),
+    queryFn: getQueryFn<ContactSubmission[]>({ on401: "throw" }),
   });
 
   if (loadingContacts) {

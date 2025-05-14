@@ -116,6 +116,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(400).json({ message: 'Invalid submission data' });
     }
   });
+  
+  // Admin endpoint to get all contact submissions
+  app.get('/api/admin/contact', async (req, res) => {
+    try {
+      const submissions = await storage.getContactSubmissions();
+      res.json(submissions);
+    } catch (error) {
+      console.error('Error fetching contact submissions:', error);
+      res.status(500).json({ message: 'Failed to fetch contact submissions' });
+    }
+  });
 
   app.get('/api/notifications', async (req, res) => {
     try {

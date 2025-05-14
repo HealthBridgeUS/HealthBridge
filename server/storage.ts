@@ -24,6 +24,7 @@ export interface IStorage {
   // Other operations
   getEligibilityPrograms(): Promise<EligibilityProgram[]>;
   submitContactForm(submission: InsertContactSubmission): Promise<ContactSubmission>;
+  getContactSubmissions(): Promise<ContactSubmission[]>;
   getReviewsByClinicId(clinicId: number): Promise<Review[]>;
   submitReview(review: InsertReview): Promise<Review>;
   createNotification(notification: InsertNotification): Promise<Notification>;
@@ -203,6 +204,13 @@ export class DatabaseStorage implements IStorage {
       .values(submission)
       .returning();
     return result;
+  }
+  
+  async getContactSubmissions(): Promise<ContactSubmission[]> {
+    return await db
+      .select()
+      .from(contactSubmissions)
+      .orderBy(desc(contactSubmissions.submittedAt));
   }
 
   async getReviewsByClinicId(clinicId: number): Promise<Review[]> {
