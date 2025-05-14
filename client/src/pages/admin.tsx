@@ -19,8 +19,8 @@ import { Trash2, Mail, CheckCircle, AlertCircle, Archive, RefreshCw, Lock, Unloc
 import NotificationBadge from "@/components/NotificationBadge";
 import { BarChart, PieChart, Cell, Bar, Pie, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
 
-// Analytics Components
-function UseMetric({ metricName, icon }: { metricName: string, icon: React.ReactNode }) {
+// Metric display component
+function MetricCard({ metricName, icon, title }: { metricName: string, icon: React.ReactNode, title: string }) {
   const { data: metric, isLoading } = useQuery({
     queryKey: [`/api/metrics/${metricName}`],
     queryFn: getQueryFn<SiteMetric>({ on401: "throw" }),
@@ -28,25 +28,31 @@ function UseMetric({ metricName, icon }: { metricName: string, icon: React.React
   });
 
   return (
-    <div className="flex items-center justify-between">
-      <div className="text-2xl font-bold">
-        {isLoading ? "..." : metric?.value ?? 0}
-      </div>
-      <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center">
-        {icon}
-      </div>
-    </div>
+    <Card>
+      <CardHeader className="pb-2">
+        <CardTitle className="text-sm font-medium">{title}</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <div className="flex items-center justify-between">
+          <div className="text-2xl font-bold">
+            {isLoading ? "..." : metric?.metricValue ?? 0}
+          </div>
+          <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center">
+            {icon}
+          </div>
+        </div>
+      </CardContent>
+    </Card>
   );
 }
 
+// Page Views Chart Component
 function TopPagesChart() {
   const { data: topPages = [], isLoading } = useQuery({
     queryKey: ["/api/analytics/top-paths"],
     queryFn: getQueryFn<{path: string, count: number}[]>({ on401: "throw" }),
     enabled: true,
   });
-
-  const COLORS = ['#3d88ef', '#5ca3ff', '#80bbff', '#add3ff'];
 
   if (isLoading) {
     return <div className="h-[300px] flex items-center justify-center">Loading chart data...</div>;
@@ -82,6 +88,7 @@ function TopPagesChart() {
   );
 }
 
+// Device Usage Chart
 function DeviceChart() {
   const { data: deviceStats = [], isLoading } = useQuery({
     queryKey: ["/api/analytics/devices"],
@@ -132,6 +139,7 @@ function DeviceChart() {
   );
 }
 
+// Recent Page Views Table
 function RecentPageViews() {
   const { data: pageViews = [], isLoading } = useQuery({
     queryKey: ["/api/analytics/page-views"],
@@ -177,7 +185,102 @@ function RecentPageViews() {
   );
 }
 
-// Clinic Moderation Components
+// Clinic Change Item component
+function ClinicChangeItem({ change, onReview }: { 
+  change: ClinicChange, 
+  onReview: (id: number, approve: boolean) => void 
+}) {
+  const [expanded, setExpanded] = useState(false);
+  
+  const getChangeTypeLabel = (type: string) => {
+    switch (type) {
+      case 'update': return 'Update';
+      case 'add': return 'New Field';
+      case 'remove': return 'Remove Field';
+      case 'verification': return 'Verification';
+      default: return type;
+    }
+  };
+  
+  return (
+    <Card key={change.id} className="overflow-hidden">
+      <CardContent className="p-4">
+        <div 
+          className="flex justify-between items-center cursor-pointer" 
+          onClick={() => setExpanded(!expanded)}
+        >
+          <div>
+            <div className="flex items-center gap-2">
+              <Badge variant="outline" className="bg-blue-50 text-blue-600 hover:bg-blue-50">
+                {getChangeTypeLabel(change.changeType)}
+              </Badge>
+              <h3 className="font-medium">
+                {change.fieldName}
+              </h3>
+            </div>
+            <p className="text-sm text-muted-foreground mt-1">
+              Submitted by {change.submittedBy} • {change.submittedAt ? 
+                formatDistance(new Date(change.submittedAt), new Date(), { addSuffix: true }) : 
+                "Time not recorded"}
+            </p>
+          </div>
+          <div>
+            {expanded ? 
+              <ChevronUp className="h-5 w-5 text-muted-foreground" /> : 
+              <ChevronDown className="h-5 w-5 text-muted-foreground" />}
+          </div>
+        </div>
+        
+        {expanded && (
+          <div className="mt-4">
+            <Separator className="my-2" />
+            
+            <div className="grid grid-cols-2 gap-4 mb-4">
+              <div>
+                <h4 className="text-sm font-medium mb-2">Current Value</h4>
+                <div className="p-3 rounded bg-muted/30 text-sm overflow-auto max-h-[200px]">
+                  <pre className="whitespace-pre-wrap">
+                    {change.oldValue ? 
+                      JSON.stringify(change.oldValue, null, 2) : 
+                      "None (New Field)"}
+                  </pre>
+                </div>
+              </div>
+              <div>
+                <h4 className="text-sm font-medium mb-2">Proposed Change</h4>
+                <div className="p-3 rounded bg-muted/30 text-sm overflow-auto max-h-[200px]">
+                  <pre className="whitespace-pre-wrap">
+                    {JSON.stringify(change.newValue, null, 2)}
+                  </pre>
+                </div>
+              </div>
+            </div>
+            
+            <div className="flex justify-end gap-2 mt-4">
+              <Button 
+                variant="destructive" 
+                size="sm"
+                onClick={() => onReview(change.id, false)}
+              >
+                <ThumbsDown className="h-4 w-4 mr-1" />
+                Reject
+              </Button>
+              <Button 
+                size="sm"
+                onClick={() => onReview(change.id, true)}
+              >
+                <ThumbsUp className="h-4 w-4 mr-1" />
+                Approve
+              </Button>
+            </div>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+// Clinic Changes Review Component
 function ClinicChangesReview() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -212,23 +315,8 @@ function ClinicChangesReview() {
     },
   });
   
-  const [expandedChanges, setExpandedChanges] = useState<Record<number, boolean>>({});
-  
-  const toggleExpand = (id: number) => {
-    setExpandedChanges(prev => ({
-      ...prev,
-      [id]: !prev[id]
-    }));
-  };
-  
-  const getChangeTypeLabel = (type: string) => {
-    switch (type) {
-      case 'update': return 'Update';
-      case 'add': return 'New Field';
-      case 'remove': return 'Remove Field';
-      case 'verification': return 'Verification';
-      default: return type;
-    }
+  const handleReview = (id: number, approve: boolean) => {
+    reviewChange.mutate({ id, approve });
   };
   
   if (isLoading) {
@@ -245,88 +333,62 @@ function ClinicChangesReview() {
         </div>
       ) : (
         pendingChanges.map((change) => (
-          <Card key={change.id} className="overflow-hidden">
-            <CardContent className="p-4">
-              <div 
-                className="flex justify-between items-center cursor-pointer" 
-                onClick={() => toggleExpand(change.id)}
-              >
-                <div>
-                  <div className="flex items-center gap-2">
-                    <Badge variant="outline" className="bg-blue-50 text-blue-600 hover:bg-blue-50">
-                      {getChangeTypeLabel(change.changeType)}
-                    </Badge>
-                    <h3 className="font-medium">
-                      {change.fieldName}
-                    </h3>
-                  </div>
-                  <p className="text-sm text-muted-foreground mt-1">
-                    Submitted by {change.submittedBy} • {change.submittedAt ? 
-                      formatDistance(new Date(change.submittedAt), new Date(), { addSuffix: true }) : 
-                      "Time not recorded"}
-                  </p>
-                </div>
-                <div>
-                  {expandedChanges[change.id] ? 
-                    <ChevronUp className="h-5 w-5 text-muted-foreground" /> : 
-                    <ChevronDown className="h-5 w-5 text-muted-foreground" />}
-                </div>
-              </div>
-              
-              {expandedChanges[change.id] && (
-                <div className="mt-4">
-                  <Separator className="my-2" />
-                  
-                  <div className="grid grid-cols-2 gap-4 mb-4">
-                    <div>
-                      <h4 className="text-sm font-medium mb-2">Current Value</h4>
-                      <div className="p-3 rounded bg-muted/30 text-sm overflow-auto max-h-[200px]">
-                        <pre className="whitespace-pre-wrap">
-                          {change.oldValue ? 
-                            JSON.stringify(change.oldValue, null, 2) : 
-                            "None (New Field)"}
-                        </pre>
-                      </div>
-                    </div>
-                    <div>
-                      <h4 className="text-sm font-medium mb-2">Proposed Change</h4>
-                      <div className="p-3 rounded bg-muted/30 text-sm overflow-auto max-h-[200px]">
-                        <pre className="whitespace-pre-wrap">
-                          {JSON.stringify(change.newValue, null, 2)}
-                        </pre>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <div className="flex justify-end gap-2 mt-4">
-                    <Button 
-                      variant="destructive" 
-                      size="sm"
-                      onClick={() => reviewChange.mutate({ id: change.id, approve: false })}
-                      disabled={reviewChange.isPending}
-                    >
-                      <ThumbsDown className="h-4 w-4 mr-1" />
-                      Reject
-                    </Button>
-                    <Button 
-                      size="sm"
-                      onClick={() => reviewChange.mutate({ id: change.id, approve: true })}
-                      disabled={reviewChange.isPending}
-                    >
-                      <ThumbsUp className="h-4 w-4 mr-1" />
-                      Approve
-                    </Button>
-                  </div>
-                </div>
-              )}
-            </CardContent>
-          </Card>
+          <ClinicChangeItem 
+            key={change.id} 
+            change={change} 
+            onReview={handleReview} 
+          />
         ))
       )}
     </div>
   );
 }
 
+// Locked Clinic Item
+function LockedClinicItem({ clinic, onUnlock }: { 
+  clinic: Clinic, 
+  onUnlock: (id: number) => void 
+}) {
+  return (
+    <Card key={clinic.id} className="overflow-hidden">
+      <CardContent className="p-4">
+        <div className="flex justify-between items-start">
+          <div>
+            <h3 className="font-medium">{clinic.name}</h3>
+            <div className="flex items-center mt-1">
+              <Badge variant="outline" className="bg-red-50 text-red-600 hover:bg-red-50">
+                <Lock className="h-3 w-3 mr-1" /> Locked
+              </Badge>
+              <p className="text-sm ml-2">
+                by <span className="font-medium">{clinic.lockedBy}</span>
+              </p>
+            </div>
+            <p className="text-sm text-muted-foreground mt-1">
+              {clinic.lockedReason || "No reason provided"}
+            </p>
+            {clinic.lockedAt && (
+              <p className="text-xs text-muted-foreground mt-1">
+                Locked {formatDistance(new Date(clinic.lockedAt), new Date(), { addSuffix: true })}
+              </p>
+            )}
+          </div>
+          
+          <Button 
+            variant="outline" 
+            size="sm"
+            className="text-red-500"
+            onClick={() => onUnlock(clinic.id)}
+          >
+            <Unlock className="h-4 w-4 mr-1" />
+            Unlock
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+// Locked Clinics List
 function LockedClinicsList() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -357,6 +419,10 @@ function LockedClinicsList() {
     },
   });
   
+  const handleUnlock = (id: number) => {
+    unlockClinic.mutate(id);
+  };
+  
   if (isLoading) {
     return <div className="py-8 text-center">Loading locked clinics...</div>;
   }
@@ -369,65 +435,242 @@ function LockedClinicsList() {
         </div>
       ) : (
         clinics.map((clinic) => (
-          <Card key={clinic.id} className="overflow-hidden">
-            <CardContent className="p-4">
-              <div className="flex justify-between items-start">
-                <div>
-                  <h3 className="font-medium">{clinic.name}</h3>
-                  <div className="flex items-center mt-1">
-                    <Badge variant="outline" className="bg-red-50 text-red-600 hover:bg-red-50">
-                      <Lock className="h-3 w-3 mr-1" /> Locked
-                    </Badge>
-                    <p className="text-sm ml-2">
-                      by <span className="font-medium">{clinic.lockedBy}</span>
-                    </p>
-                  </div>
-                  <p className="text-sm text-muted-foreground mt-1">
-                    {clinic.lockReason || "No reason provided"}
-                  </p>
-                  {clinic.lockedAt && (
-                    <p className="text-xs text-muted-foreground mt-1">
-                      Locked {formatDistance(new Date(clinic.lockedAt), new Date(), { addSuffix: true })}
-                    </p>
-                  )}
-                </div>
-                
-                <Button 
-                  variant="outline" 
-                  size="sm"
-                  className="text-red-500"
-                  onClick={() => unlockClinic.mutate(clinic.id)}
-                  disabled={unlockClinic.isPending}
-                >
-                  <Unlock className="h-4 w-4 mr-1" />
-                  Unlock
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+          <LockedClinicItem
+            key={clinic.id}
+            clinic={clinic}
+            onUnlock={handleUnlock}
+          />
         ))
       )}
     </div>
   );
 }
 
-export default function AdminPage() {
+// Contact Submission Item Component
+function ContactSubmissionItem({ 
+  submission, 
+  onStatusUpdate,
+  onRespond,
+  onDelete,
+}: { 
+  submission: ContactSubmission;
+  onStatusUpdate: (id: number, status: string) => void;
+  onRespond: (id: number, message: string) => void;
+  onDelete: (id: number) => void;
+}) {
+  const [isReplying, setIsReplying] = useState(false);
+  const [responseText, setResponseText] = useState('');
   const { toast } = useToast();
-  const [tab, setTab] = useState<string>("contact");
-  const [password, setPassword] = useState("");
+  
+  const getStatusBadge = () => {
+    switch (submission.status) {
+      case 'new':
+        return <Badge className="bg-blue-500">New</Badge>;
+      case 'read':
+        return <Badge variant="outline" className="text-amber-500 border-amber-500">Read</Badge>;
+      case 'replied':
+        return <Badge variant="outline" className="text-green-500 border-green-500">Replied</Badge>;
+      case 'archived':
+        return <Badge variant="outline" className="text-gray-500 border-gray-500">Archived</Badge>;
+      default:
+        return null;
+    }
+  };
+  
+  const handleSubmitResponse = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (responseText.trim() === '') {
+      toast({
+        title: "Empty Response",
+        description: "Please enter a response message.",
+        variant: "destructive"
+      });
+      return;
+    }
+    
+    onRespond(submission.id, responseText);
+    setIsReplying(false);
+    setResponseText('');
+  };
+  
+  return (
+    <Card key={submission.id} className="overflow-hidden">
+      <CardContent className="p-4">
+        <div className="flex justify-between items-start mb-2">
+          <div>
+            <div className="flex items-center gap-2">
+              <h3 className="font-bold">{submission.subject}</h3>
+              {getStatusBadge()}
+            </div>
+            <div className="flex items-center mt-1">
+              <p className="text-sm">
+                From: <span className="font-medium">{submission.name}</span>
+              </p>
+              <Button 
+                variant="link" 
+                className="text-sm p-0 h-auto ml-2 text-primary"
+                onClick={() => window.open(`mailto:${submission.email}?subject=Re: ${submission.subject}`, '_blank')}
+              >
+                <span className="font-medium underline">{submission.email}</span>
+              </Button>
+            </div>
+          </div>
+          <p className="text-xs text-muted-foreground">
+            {submission.submittedAt ? 
+              formatDistance(new Date(submission.submittedAt), new Date(), { addSuffix: true }) : 
+              "Time not recorded"}
+          </p>
+        </div>
+        <Separator className="my-2" />
+        <p className="whitespace-pre-wrap">{submission.message}</p>
+        
+        {submission.responseMessage && (
+          <div className="mt-4 border-l-4 border-primary pl-4 py-2 bg-muted/30 rounded">
+            <p className="text-sm font-medium mb-1">Your response:</p>
+            <p className="whitespace-pre-wrap">{submission.responseMessage}</p>
+            <p className="text-xs text-muted-foreground mt-1">
+              {submission.respondedAt ? 
+                formatDistance(new Date(submission.respondedAt), new Date(), { addSuffix: true }) : 
+                ""}
+            </p>
+          </div>
+        )}
+        
+        {isReplying && (
+          <div className="mt-4">
+            <form onSubmit={handleSubmitResponse}>
+              <Textarea
+                placeholder="Type your response here..."
+                className="min-h-[120px] mb-2"
+                value={responseText}
+                onChange={(e) => setResponseText(e.target.value)}
+              />
+              <div className="flex justify-end gap-2">
+                <Button 
+                  type="button" 
+                  variant="outline" 
+                  size="sm"
+                  onClick={() => setIsReplying(false)}
+                >
+                  Cancel
+                </Button>
+                <Button 
+                  type="submit" 
+                  size="sm"
+                >
+                  Send Response
+                </Button>
+              </div>
+            </form>
+          </div>
+        )}
+      </CardContent>
+      <CardFooter className="bg-muted/30 py-2 px-4 flex justify-between flex-wrap gap-2">
+        <div className="flex gap-2">
+          {submission.status === 'new' && (
+            <Button 
+              variant="outline" 
+              size="sm"
+              onClick={() => onStatusUpdate(submission.id, 'read')}
+            >
+              <CheckCircle className="h-4 w-4 mr-1" />
+              Mark as Read
+            </Button>
+          )}
+          
+          {!isReplying && submission.status !== 'replied' && (
+            <Button 
+              variant="outline" 
+              size="sm" 
+              className="text-primary"
+              onClick={() => {
+                if (submission.status === 'new') {
+                  onStatusUpdate(submission.id, 'read');
+                }
+                setIsReplying(true);
+              }}
+            >
+              <Mail className="h-4 w-4 mr-1" />
+              {submission.responseMessage ? "Update Response" : "Respond"}
+            </Button>
+          )}
+          
+          <Button 
+            variant="outline" 
+            size="sm" 
+            className="text-amber-500" 
+            onClick={() => {
+              const emailBody = `
+Hello ${submission.name},
+
+Thank you for contacting us regarding "${submission.subject}".
+
+${submission.responseMessage ? submission.responseMessage : "[Your response here]"}
+
+Best regards,
+HealthBridge Team`;
+              window.open(`mailto:${submission.email}?subject=Re: ${submission.subject}&body=${encodeURIComponent(emailBody)}`, '_blank');
+            }}
+          >
+            <Mail className="h-4 w-4 mr-1" />
+            Email
+          </Button>
+          
+          {submission.status !== 'archived' && (
+            <Button 
+              variant="outline" 
+              size="sm"
+              className="text-gray-500"
+              onClick={() => onStatusUpdate(submission.id, 'archived')}
+            >
+              <Archive className="h-4 w-4 mr-1" />
+              Archive
+            </Button>
+          )}
+        </div>
+        
+        <AlertDialog>
+          <AlertDialogTrigger asChild>
+            <Button variant="outline" size="sm" className="text-red-500">
+              <Trash2 className="h-4 w-4 mr-1" />
+              Delete
+            </Button>
+          </AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+              <AlertDialogDescription>
+                This action cannot be undone. This will permanently delete this contact submission.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogAction 
+                className="bg-red-500 hover:bg-red-600" 
+                onClick={() => onDelete(submission.id)}
+              >
+                Delete
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+      </CardFooter>
+    </Card>
+  );
+}
+
+// Contact Form Tab
+function ContactSubmissionsTab() {
+  const { toast } = useToast();
   const queryClient = useQueryClient();
   
-  // Admin authentication
-  const { isAuthenticated, isLoading: authLoading, login, logout } = useAdminAuth();
-
-  // Fetch contact submissions
-  const { data: contactSubmissions = [], isLoading: loadingContacts } = useQuery<ContactSubmission[]>({
+  const { data: contactSubmissions = [], isLoading } = useQuery<ContactSubmission[]>({
     queryKey: ["/api/admin/contact"],
     queryFn: getQueryFn<ContactSubmission[]>({ on401: "throw" }),
-    enabled: isAuthenticated,
+    enabled: true,
   });
-
-  // Contact submission mutations
+  
   const deleteSubmission = useMutation({
     mutationFn: async (id: number) => {
       await apiRequest('DELETE', `/api/admin/contact/${id}`);
@@ -490,8 +733,182 @@ export default function AdminPage() {
       });
     },
   });
+  
+  const handleStatusUpdate = (id: number, status: string) => {
+    updateSubmissionStatus.mutate({ id, status });
+  };
+  
+  const handleRespond = (id: number, message: string) => {
+    respondToSubmission.mutate({ id, responseMessage: message });
+  };
+  
+  const handleDelete = (id: number) => {
+    deleteSubmission.mutate(id);
+  };
+  
+  if (isLoading) {
+    return <div className="py-8 text-center">Loading submissions...</div>;
+  }
+  
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Contact Form Submissions</CardTitle>
+      </CardHeader>
+      <CardContent>
+        {contactSubmissions.length === 0 ? (
+          <p className="text-center py-8 text-muted-foreground">
+            No contact submissions yet.
+          </p>
+        ) : (
+          <div className="space-y-4">
+            {contactSubmissions.map((submission) => (
+              <ContactSubmissionItem 
+                key={submission.id} 
+                submission={submission}
+                onStatusUpdate={handleStatusUpdate}
+                onRespond={handleRespond}
+                onDelete={handleDelete}
+              />
+            ))}
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
 
-  const handleLogin = () => {
+// Analytics Dashboard Tab
+function AnalyticsTab() {
+  return (
+    <>
+      <div className="grid grid-cols-4 gap-4 mb-4">
+        <MetricCard
+          metricName="total_visits"
+          title="Total Visits"
+          icon={<Eye className="h-4 w-4 text-muted-foreground" />}
+        />
+        <MetricCard
+          metricName="unique_pages_viewed"
+          title="Unique Pages Viewed"
+          icon={<Globe className="h-4 w-4 text-muted-foreground" />}
+        />
+        <MetricCard
+          metricName="total_page_views"
+          title="Total Page Views"
+          icon={<BarChart4 className="h-4 w-4 text-muted-foreground" />}
+        />
+        <MetricCard
+          metricName="total_contact_forms"
+          title="Contact Submissions"
+          icon={<Mail className="h-4 w-4 text-muted-foreground" />}
+        />
+      </div>
+      
+      <div className="grid grid-cols-2 gap-4 mb-4">
+        <Card className="col-span-1">
+          <CardHeader>
+            <CardTitle>Most Visited Pages</CardTitle>
+            <CardDescription>Top pages by visit count</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <TopPagesChart />
+          </CardContent>
+        </Card>
+        
+        <Card className="col-span-1">
+          <CardHeader>
+            <CardTitle>Device Usage</CardTitle>
+            <CardDescription>Visitors by device type</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <DeviceChart />
+          </CardContent>
+        </Card>
+      </div>
+      
+      <Card>
+        <CardHeader>
+          <CardTitle>Recent Page Views</CardTitle>
+          <CardDescription>Latest visitor activity</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <RecentPageViews />
+        </CardContent>
+      </Card>
+    </>
+  );
+}
+
+// Clinic Moderation Tab
+function ModerationTab() {
+  return (
+    <div className="flex gap-6">
+      <Card className="flex-1">
+        <CardHeader>
+          <CardTitle>Clinic Change Requests</CardTitle>
+          <CardDescription>Review and approve submitted changes to clinic data</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <ClinicChangesReview />
+        </CardContent>
+      </Card>
+      
+      <Card className="flex-1">
+        <CardHeader>
+          <CardTitle>Locked Clinics</CardTitle>
+          <CardDescription>Currently locked clinics requiring attention</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <LockedClinicsList />
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
+// Login Component
+function LoginForm({ onLogin }: { onLogin: (password: string) => void }) {
+  const [password, setPassword] = useState("");
+  
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    onLogin(password);
+  };
+  
+  return (
+    <div className="max-w-md mx-auto mt-16 p-6">
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-center">Admin Login</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="password">Password</Label>
+              <Input 
+                id="password" 
+                type="password" 
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter admin password" 
+              />
+            </div>
+            <Button className="w-full" type="submit">Login</Button>
+          </form>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
+// Main Admin Page
+export default function AdminPage() {
+  const { toast } = useToast();
+  const [tab, setTab] = useState<string>("contact");
+  const { isAuthenticated, isLoading: authLoading, login, logout } = useAdminAuth();
+
+  const handleLogin = (password: string) => {
     if (login(password)) {
       toast({
         title: "Welcome",
@@ -504,7 +921,6 @@ export default function AdminPage() {
         variant: "destructive",
       });
     }
-    setPassword("");
   };
 
   const handleLogout = () => {
@@ -525,40 +941,7 @@ export default function AdminPage() {
   }
 
   if (!isAuthenticated) {
-    return (
-      <div className="max-w-md mx-auto mt-16 p-6">
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-center">Admin Login</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="password">Password</Label>
-                <Input 
-                  id="password" 
-                  type="password" 
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  onKeyDown={(e) => e.key === 'Enter' && handleLogin()}
-                  placeholder="Enter admin password" 
-                />
-              </div>
-              <Button className="w-full" onClick={handleLogin}>Login</Button>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
-
-  if (loadingContacts) {
-    return (
-      <div className="max-w-6xl mx-auto p-6">
-        <h1 className="text-3xl font-bold mb-6">Admin Dashboard</h1>
-        <p>Loading submissions...</p>
-      </div>
-    );
+    return <LoginForm onLogin={handleLogin} />;
   }
 
   return (
@@ -583,327 +966,15 @@ export default function AdminPage() {
         </TabsList>
 
         <TabsContent value="analytics">
-          <div className="grid grid-cols-4 gap-4 mb-4">
-            <Card>
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-medium">Total Visits</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <UseMetric metricName="total_visits" icon={<Eye className="h-4 w-4 text-muted-foreground" />} />
-              </CardContent>
-            </Card>
-            
-            <Card>
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-medium">Unique Pages Viewed</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <UseMetric metricName="unique_pages_viewed" icon={<Globe className="h-4 w-4 text-muted-foreground" />} />
-              </CardContent>
-            </Card>
-            
-            <Card>
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-medium">Total Page Views</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <UseMetric metricName="total_page_views" icon={<BarChart4 className="h-4 w-4 text-muted-foreground" />} />
-              </CardContent>
-            </Card>
-            
-            <Card>
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-medium">Contact Submissions</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <UseMetric metricName="total_contact_forms" icon={<Mail className="h-4 w-4 text-muted-foreground" />} />
-              </CardContent>
-            </Card>
-          </div>
-          
-          <div className="grid grid-cols-2 gap-4 mb-4">
-            <Card className="col-span-1">
-              <CardHeader>
-                <CardTitle>Most Visited Pages</CardTitle>
-                <CardDescription>Top pages by visit count</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <TopPagesChart />
-              </CardContent>
-            </Card>
-            
-            <Card className="col-span-1">
-              <CardHeader>
-                <CardTitle>Device Usage</CardTitle>
-                <CardDescription>Visitors by device type</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <DeviceChart />
-              </CardContent>
-            </Card>
-          </div>
-          
-          <Card>
-            <CardHeader>
-              <CardTitle>Recent Page Views</CardTitle>
-              <CardDescription>Latest visitor activity</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <RecentPageViews />
-            </CardContent>
-          </Card>
+          <AnalyticsTab />
         </TabsContent>
 
         <TabsContent value="moderation">
-          <div className="flex gap-6">
-            <Card className="flex-1">
-              <CardHeader>
-                <CardTitle>Clinic Change Requests</CardTitle>
-                <CardDescription>Review and approve submitted changes to clinic data</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ClinicChangesReview />
-              </CardContent>
-            </Card>
-            
-            <Card className="flex-1">
-              <CardHeader>
-                <CardTitle>Locked Clinics</CardTitle>
-                <CardDescription>Currently locked clinics requiring attention</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <LockedClinicsList />
-              </CardContent>
-            </Card>
-          </div>
+          <ModerationTab />
         </TabsContent>
 
         <TabsContent value="contact">
-          <Card>
-            <CardHeader>
-              <CardTitle>Contact Form Submissions</CardTitle>
-            </CardHeader>
-            <CardContent>
-              {contactSubmissions.length === 0 ? (
-                <p className="text-center py-8 text-muted-foreground">
-                  No contact submissions yet.
-                </p>
-              ) : (
-                <div className="space-y-4">
-                  {contactSubmissions.map((submission: ContactSubmission) => {
-                    const [isReplying, setIsReplying] = useState(false);
-                    const [responseText, setResponseText] = useState('');
-                    
-                    const getStatusBadge = () => {
-                      switch (submission.status) {
-                        case 'new':
-                          return <Badge className="bg-blue-500">New</Badge>;
-                        case 'read':
-                          return <Badge variant="outline" className="text-amber-500 border-amber-500">Read</Badge>;
-                        case 'replied':
-                          return <Badge variant="outline" className="text-green-500 border-green-500">Replied</Badge>;
-                        case 'archived':
-                          return <Badge variant="outline" className="text-gray-500 border-gray-500">Archived</Badge>;
-                        default:
-                          return null;
-                      }
-                    };
-                    
-                    const handleSubmitResponse = (e: React.FormEvent) => {
-                      e.preventDefault();
-                      
-                      if (responseText.trim() === '') {
-                        toast({
-                          title: "Empty Response",
-                          description: "Please enter a response message.",
-                          variant: "destructive"
-                        });
-                        return;
-                      }
-                      
-                      respondToSubmission.mutate(
-                        { id: submission.id, responseMessage: responseText },
-                        { onSuccess: () => {
-                          setIsReplying(false);
-                          setResponseText('');
-                        }}
-                      );
-                    };
-                    
-                    return (
-                      <Card key={submission.id} className="overflow-hidden">
-                        <CardContent className="p-4">
-                          <div className="flex justify-between items-start mb-2">
-                            <div>
-                              <div className="flex items-center gap-2">
-                                <h3 className="font-bold">{submission.subject}</h3>
-                                {getStatusBadge()}
-                              </div>
-                              <div className="flex items-center mt-1">
-                                <p className="text-sm">
-                                  From: <span className="font-medium">{submission.name}</span>
-                                </p>
-                                <Button 
-                                  variant="link" 
-                                  className="text-sm p-0 h-auto ml-2 text-primary"
-                                  onClick={() => window.open(`mailto:${submission.email}?subject=Re: ${submission.subject}`, '_blank')}
-                                >
-                                  <span className="font-medium underline">{submission.email}</span>
-                                </Button>
-                              </div>
-                            </div>
-                            <p className="text-xs text-muted-foreground">
-                              {submission.submittedAt ? 
-                                formatDistance(new Date(submission.submittedAt), new Date(), { addSuffix: true }) : 
-                                "Time not recorded"}
-                            </p>
-                          </div>
-                          <Separator className="my-2" />
-                          <p className="whitespace-pre-wrap">{submission.message}</p>
-                          
-                          {submission.responseMessage && (
-                            <div className="mt-4 border-l-4 border-primary pl-4 py-2 bg-muted/30 rounded">
-                              <p className="text-sm font-medium mb-1">Your response:</p>
-                              <p className="whitespace-pre-wrap">{submission.responseMessage}</p>
-                              <p className="text-xs text-muted-foreground mt-1">
-                                {submission.respondedAt ? 
-                                  formatDistance(new Date(submission.respondedAt), new Date(), { addSuffix: true }) : 
-                                  ""}
-                              </p>
-                            </div>
-                          )}
-                          
-                          {isReplying && (
-                            <div className="mt-4">
-                              <form onSubmit={handleSubmitResponse}>
-                                <Textarea
-                                  placeholder="Type your response here..."
-                                  className="min-h-[120px] mb-2"
-                                  value={responseText}
-                                  onChange={(e) => setResponseText(e.target.value)}
-                                />
-                                <div className="flex justify-end gap-2">
-                                  <Button 
-                                    type="button" 
-                                    variant="outline" 
-                                    size="sm"
-                                    onClick={() => setIsReplying(false)}
-                                  >
-                                    Cancel
-                                  </Button>
-                                  <Button 
-                                    type="submit" 
-                                    size="sm"
-                                    disabled={respondToSubmission.isPending}
-                                  >
-                                    {respondToSubmission.isPending ? "Sending..." : "Send Response"}
-                                  </Button>
-                                </div>
-                              </form>
-                            </div>
-                          )}
-                        </CardContent>
-                        <CardFooter className="bg-muted/30 py-2 px-4 flex justify-between flex-wrap gap-2">
-                          <div className="flex gap-2">
-                            {submission.status === 'new' && (
-                              <Button 
-                                variant="outline" 
-                                size="sm"
-                                onClick={() => updateSubmissionStatus.mutate({ id: submission.id, status: 'read' })}
-                              >
-                                <CheckCircle className="h-4 w-4 mr-1" />
-                                Mark as Read
-                              </Button>
-                            )}
-                            
-                            {!isReplying && submission.status !== 'replied' && (
-                              <Button 
-                                variant="outline" 
-                                size="sm" 
-                                className="text-primary"
-                                onClick={() => {
-                                  if (submission.status === 'new') {
-                                    updateSubmissionStatus.mutate(
-                                      { id: submission.id, status: 'read' },
-                                      { onSuccess: () => setIsReplying(true) }
-                                    );
-                                  } else {
-                                    setIsReplying(true);
-                                  }
-                                }}
-                              >
-                                <Mail className="h-4 w-4 mr-1" />
-                                {submission.responseMessage ? "Update Response" : "Respond"}
-                              </Button>
-                            )}
-                            
-                            <Button 
-                              variant="outline" 
-                              size="sm" 
-                              className="text-amber-500" 
-                              onClick={() => {
-                                const emailBody = `
-Hello ${submission.name},
-
-Thank you for contacting us regarding "${submission.subject}".
-
-${submission.responseMessage ? submission.responseMessage : "[Your response here]"}
-
-Best regards,
-HealthBridge Team`;
-                                window.open(`mailto:${submission.email}?subject=Re: ${submission.subject}&body=${encodeURIComponent(emailBody)}`, '_blank');
-                              }}
-                            >
-                              <Mail className="h-4 w-4 mr-1" />
-                              Email
-                            </Button>
-                            
-                            {submission.status !== 'archived' && (
-                              <Button 
-                                variant="outline" 
-                                size="sm"
-                                className="text-gray-500"
-                                onClick={() => updateSubmissionStatus.mutate({ id: submission.id, status: 'archived' })}
-                              >
-                                <Archive className="h-4 w-4 mr-1" />
-                                Archive
-                              </Button>
-                            )}
-                          </div>
-                          
-                          <AlertDialog>
-                            <AlertDialogTrigger asChild>
-                              <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive">
-                                <Trash2 className="h-4 w-4 mr-1" />
-                                Delete
-                              </Button>
-                            </AlertDialogTrigger>
-                            <AlertDialogContent>
-                              <AlertDialogHeader>
-                                <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                                <AlertDialogDescription>
-                                  This will permanently delete this contact submission. This action cannot be undone.
-                                </AlertDialogDescription>
-                              </AlertDialogHeader>
-                              <AlertDialogFooter>
-                                <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                <AlertDialogAction
-                                  onClick={() => deleteSubmission.mutate(submission.id)}
-                                  className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-                                >
-                                  Delete
-                                </AlertDialogAction>
-                              </AlertDialogFooter>
-                            </AlertDialogContent>
-                          </AlertDialog>
-                        </CardFooter>
-                      </Card>
-                    );
-                  })}
-                </div>
-              )}
-            </CardContent>
-          </Card>
+          <ContactSubmissionsTab />
         </TabsContent>
       </Tabs>
     </div>
