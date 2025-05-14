@@ -2,11 +2,14 @@
   "name": "Health Bridge",
   "short_name": "HealthBridge",
   "description": "Healthcare resources and clinic finder for low-income individuals and families",
-  "start_url": "/",
+  "start_url": "/?source=pwa",
+  "id": "/",
+  "scope": "/",
   "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "browser"],
   "background_color": "#ffffff",
   "theme_color": "#4f46e5",
-  "orientation": "portrait-primary",
+  "orientation": "any",
   "icons": [
     {
       "src": "/assets/icon-192x192.svg",

@@ -166,7 +166,9 @@ export default function SettingsPage() {
                 size="sm" 
                 className="flex gap-2 items-center"
                 onClick={() => {
+                  console.log('Install button clicked');
                   if (window.deferredPrompt) {
+                    console.log('Using deferred prompt');
                     window.deferredPrompt.prompt();
                     window.deferredPrompt.userChoice.then((choiceResult) => {
                       if (choiceResult.outcome === 'accepted') {
@@ -179,11 +181,29 @@ export default function SettingsPage() {
                       window.deferredPrompt = null;
                     });
                   } else {
+                    console.log('No deferred prompt available, showing instructions');
+                    // Display installation instructions instead
                     toast({
-                      title: "Installation not available",
-                      description: "Please use your browser's menu to install Health Bridge app",
-                      variant: "destructive",
+                      title: "Manual installation required",
+                      description: "You can install this app by following these steps in your browser settings",
                     });
+                    
+                    // Show a dialog with browser-specific instructions
+                    const userAgent = navigator.userAgent.toLowerCase();
+                    let installInstructions = '';
+                    
+                    if (userAgent.includes('chrome')) {
+                      installInstructions = 'Click the menu button (⋮) in the top right, then select "Install Health Bridge..."';
+                    } else if (userAgent.includes('firefox')) {
+                      installInstructions = 'Click the menu button (≡) in the top right, then click on the "+" icon in the address bar';
+                    } else if (userAgent.includes('safari')) {
+                      installInstructions = 'Click the Share button (□↑) and select "Add to Home Screen"';
+                    } else {
+                      installInstructions = 'Use your browser menu to find "Add to Home Screen" or "Install" option';
+                    }
+                    
+                    // Alert with proper instructions
+                    alert(`Installation instructions:\n\n${installInstructions}`);
                   }
                 }}
               >

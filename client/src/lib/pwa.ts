@@ -42,11 +42,13 @@ export function isAppInstalled(): boolean {
 
 // Listen for beforeinstallprompt event and store it for later use
 export function setupInstallPrompt() {
+  console.log('Setting up install prompt listener');
   window.deferredPrompt = null;
   
   window.addEventListener('beforeinstallprompt', (e: Event) => {
     // Prevent Chrome 67+ from automatically showing the prompt
     e.preventDefault();
+    console.log('Before install prompt fired!');
     // Stash the event so it can be triggered later
     window.deferredPrompt = e as BeforeInstallPromptEvent;
   });
