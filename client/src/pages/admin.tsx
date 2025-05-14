@@ -64,7 +64,7 @@ export default function AdminPage() {
                           <p className="text-xs text-muted-foreground">
                             {submission.submittedAt ? 
                               formatDistance(new Date(submission.submittedAt), new Date(), { addSuffix: true }) : 
-                              "Recently"}
+                              "Time not recorded"}
                           </p>
                         </div>
                         <Separator className="my-2" />
