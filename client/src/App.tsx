@@ -70,8 +70,8 @@ function Router() {
           <Route path="/contact" component={Contact} />
           <Route path="/admin" component={AdminPage} />
           <Route path="/settings" component={SettingsPage} />
-          <Route path="/appointments" component={() => <div>{t('Appointments Coming Soon')}</div>} />
-          <Route path="/profile" component={() => <div>{t('User Profile Coming Soon')}</div>} />
+          <Route path="/appointments" component={() => import('./pages/appointments').then(module => ({ default: module.default }))} />
+          <Route path="/profile" component={() => import('./pages/profile').then(module => ({ default: module.default }))} />
           <Route component={NotFound} />
         </Switch>
       </main>

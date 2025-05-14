@@ -274,5 +274,3 @@ export function InstallPrompt({ onClose }: InstallPromptProps) {
 }
 
 export default InstallPrompt;
-
-export default InstallPrompt;
