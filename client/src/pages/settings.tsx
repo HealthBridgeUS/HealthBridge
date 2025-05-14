@@ -147,10 +147,13 @@ export default function SettingsPage() {
         </CardContent>
       </Card>
       
-      <Card>
+      <Card id="install">
         <CardHeader>
-          <CardTitle>App Information</CardTitle>
-          <CardDescription>Manage application data and updates</CardDescription>
+          <CardTitle className="flex items-center gap-2">
+            <Download size={20} />
+            Download Health Bridge App
+          </CardTitle>
+          <CardDescription>Install the app on your device for offline access</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex items-center justify-between">
@@ -162,8 +165,8 @@ export default function SettingsPage() {
             </div>
             {!isAppInstalled && (
               <Button 
-                variant="outline" 
-                size="sm" 
+                variant="primary" 
+                size="default" 
                 className="flex gap-2 items-center"
                 onClick={() => {
                   console.log('Install button clicked');

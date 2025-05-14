@@ -1,7 +1,7 @@
 import React from 'react';
 import { useLocation, Link } from 'wouter';
 import { 
-  Home, Info, Map, FileText, Phone, User, Settings
+  Home, Info, Map, FileText, Phone, User, Settings, Download
 } from 'lucide-react';
 
 export function MobileNavigation() {
@@ -13,7 +13,7 @@ export function MobileNavigation() {
     { path: '/', label: 'Home', icon: Home },
     { path: '/clinics', label: 'Clinics', icon: Map },
     { path: '/resources', label: 'Resources', icon: FileText },
-    { path: '/contact', label: 'Contact', icon: Phone },
+    { path: '/settings#install', label: 'Get App', icon: Download },
     { path: '/settings', label: 'Settings', icon: Settings }
   ];
 
