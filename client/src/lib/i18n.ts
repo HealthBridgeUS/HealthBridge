@@ -777,6 +777,10 @@ const zhTranslations = {
   "There was a problem sending your message. Please try again.": "发送消息时出现问题。请重试。"
 };
 
+// Create empty translation placeholders for the new languages
+// These would be filled with actual translations in a production environment
+const emptyTranslation = {};
+
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
@@ -784,7 +788,23 @@ i18n
     resources: {
       en: { translation: enTranslations },
       es: { translation: esTranslations },
-      zh: { translation: zhTranslations }
+      zh: { translation: zhTranslations },
+      // Add 15 more languages with fallback to English
+      fr: { translation: emptyTranslation },
+      ar: { translation: emptyTranslation },
+      hi: { translation: emptyTranslation },
+      bn: { translation: emptyTranslation },
+      ru: { translation: emptyTranslation },
+      pt: { translation: emptyTranslation },
+      ja: { translation: emptyTranslation },
+      de: { translation: emptyTranslation },
+      ko: { translation: emptyTranslation },
+      it: { translation: emptyTranslation },
+      vi: { translation: emptyTranslation },
+      tl: { translation: emptyTranslation },
+      ur: { translation: emptyTranslation },
+      pl: { translation: emptyTranslation },
+      ha: { translation: emptyTranslation }
     },
     fallbackLng: 'en',
     debug: true,
