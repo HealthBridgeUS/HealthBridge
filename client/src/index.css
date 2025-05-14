@@ -9,6 +9,6 @@
 
   body {
     @apply font-sans antialiased text-foreground;
-    background-color: #ffff00;
+    background-color: #f7f7f2;
   }
 }
