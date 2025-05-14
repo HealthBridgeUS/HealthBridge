@@ -843,8 +843,216 @@ const frTranslations = {
   "View More": "Voir plus"
 };
 
-// Create empty translation placeholders for the remaining new languages
+// Create basic translations for Arabic
+const arTranslations = {
+  "About": "حول",
+  "Resources": "موارد",
+  "Eligibility": "الأهلية",
+  "Find Clinics": "البحث عن عيادات",
+  "Contact": "اتصل بنا",
+  "Language": "اللغة",
+  "Welcome to HealthBridge": "مرحبًا بك في HealthBridge",
+  "Your Gateway to Healthcare Access": "بوابتك للوصول إلى الرعاية الصحية",
+  "Insurance Information": "معلومات التأمين",
+  "Find Nearby Clinics": "البحث عن عيادات قريبة",
+  "Community Programs": "برامج المجتمع",
+  "View More": "عرض المزيد"
+};
+
+// Create basic translations for Hindi
+const hiTranslations = {
+  "About": "हमारे बारे में",
+  "Resources": "संसाधन",
+  "Eligibility": "पात्रता",
+  "Find Clinics": "क्लिनिक ढूंढें",
+  "Contact": "संपर्क करें",
+  "Language": "भाषा",
+  "Welcome to HealthBridge": "HealthBridge में आपका स्वागत है",
+  "Your Gateway to Healthcare Access": "स्वास्थ्य देखभाल तक पहुंच के लिए आपका प्रवेशद्वार",
+  "Insurance Information": "बीमा जानकारी",
+  "Find Nearby Clinics": "पास के क्लिनिक ढूंढें",
+  "Community Programs": "सामुदायिक कार्यक्रम",
+  "View More": "और देखें"
+};
+
+// Create basic translations for Bengali
+const bnTranslations = {
+  "About": "সম্পর্কে",
+  "Resources": "সম্পদ",
+  "Eligibility": "যোগ্যতা",
+  "Find Clinics": "ক্লিনিক খুঁজুন",
+  "Contact": "যোগাযোগ করুন",
+  "Language": "ভাষা",
+  "Welcome to HealthBridge": "HealthBridge এ স্বাগতম",
+  "Your Gateway to Healthcare Access": "স্বাস্থ্যসেবা অ্যাক্সেসের জন্য আপনার প্রবেশদ্বার",
+  "Insurance Information": "বীমা তথ্য",
+  "Find Nearby Clinics": "কাছাকাছি ক্লিনিক খুঁজুন",
+  "Community Programs": "সম্প্রদায় প্রোগ্রাম",
+  "View More": "আরো দেখুন"
+};
+
+// Create basic translations for Russian
+const ruTranslations = {
+  "About": "О нас",
+  "Resources": "Ресурсы",
+  "Eligibility": "Право на участие",
+  "Find Clinics": "Найти клиники",
+  "Contact": "Контакты",
+  "Language": "Язык",
+  "Welcome to HealthBridge": "Добро пожаловать в HealthBridge",
+  "Your Gateway to Healthcare Access": "Ваш доступ к медицинскому обслуживанию",
+  "Insurance Information": "Информация о страховании",
+  "Find Nearby Clinics": "Найти ближайшие клиники",
+  "Community Programs": "Общественные программы",
+  "View More": "Подробнее"
+};
+
+// Create basic translations for Portuguese
+const ptTranslations = {
+  "About": "Sobre",
+  "Resources": "Recursos",
+  "Eligibility": "Elegibilidade",
+  "Find Clinics": "Encontrar Clínicas",
+  "Contact": "Contato",
+  "Language": "Idioma",
+  "Welcome to HealthBridge": "Bem-vindo ao HealthBridge",
+  "Your Gateway to Healthcare Access": "Seu portal de acesso aos cuidados de saúde",
+  "Insurance Information": "Informações sobre Seguro",
+  "Find Nearby Clinics": "Encontrar Clínicas Próximas",
+  "Community Programs": "Programas Comunitários",
+  "View More": "Ver Mais"
+};
+
+// Create basic translations for Japanese
+const jaTranslations = {
+  "About": "について",
+  "Resources": "リソース",
+  "Eligibility": "適格性",
+  "Find Clinics": "クリニックを探す",
+  "Contact": "お問い合わせ",
+  "Language": "言語",
+  "Welcome to HealthBridge": "HealthBridgeへようこそ",
+  "Your Gateway to Healthcare Access": "医療へのアクセスの入り口",
+  "Insurance Information": "保険情報",
+  "Find Nearby Clinics": "近くのクリニックを探す",
+  "Community Programs": "コミュニティプログラム",
+  "View More": "もっと見る"
+};
+
+// Create basic translations for German
+const deTranslations = {
+  "About": "Über uns",
+  "Resources": "Ressourcen",
+  "Eligibility": "Berechtigung",
+  "Find Clinics": "Kliniken finden",
+  "Contact": "Kontakt",
+  "Language": "Sprache",
+  "Welcome to HealthBridge": "Willkommen bei HealthBridge",
+  "Your Gateway to Healthcare Access": "Ihr Zugang zur Gesundheitsversorgung",
+  "Insurance Information": "Versicherungsinformationen",
+  "Find Nearby Clinics": "Kliniken in der Nähe finden",
+  "Community Programs": "Gemeinschaftsprogramme",
+  "View More": "Mehr anzeigen"
+};
+
+// Create basic translations for Korean
+const koTranslations = {
+  "About": "소개",
+  "Resources": "리소스",
+  "Eligibility": "자격 요건",
+  "Find Clinics": "클리닉 찾기",
+  "Contact": "연락처",
+  "Language": "언어",
+  "Welcome to HealthBridge": "HealthBridge에 오신 것을 환영합니다",
+  "Your Gateway to Healthcare Access": "의료 서비스 접근을 위한 게이트웨이",
+  "Insurance Information": "보험 정보",
+  "Find Nearby Clinics": "주변 클리닉 찾기",
+  "Community Programs": "커뮤니티 프로그램",
+  "View More": "더보기"
+};
+
+// Create basic translations for Vietnamese
+const viTranslations = {
+  "About": "Giới thiệu",
+  "Resources": "Tài nguyên",
+  "Eligibility": "Điều kiện",
+  "Find Clinics": "Tìm phòng khám",
+  "Contact": "Liên hệ",
+  "Language": "Ngôn ngữ",
+  "Welcome to HealthBridge": "Chào mừng đến với HealthBridge",
+  "Your Gateway to Healthcare Access": "Cổng thông tin chăm sóc sức khỏe của bạn",
+  "Insurance Information": "Thông tin bảo hiểm",
+  "Find Nearby Clinics": "Tìm phòng khám gần đây",
+  "Community Programs": "Chương trình cộng đồng",
+  "View More": "Xem thêm"
+};
+
+// Create basic translations for Tagalog
+const tlTranslations = {
+  "About": "Tungkol sa",
+  "Resources": "Mga Mapagkukunan",
+  "Eligibility": "Pagiging Karapat-dapat",
+  "Find Clinics": "Maghanap ng mga Klinika",
+  "Contact": "Makipag-ugnayan",
+  "Language": "Wika",
+  "Welcome to HealthBridge": "Maligayang pagdating sa HealthBridge",
+  "Your Gateway to Healthcare Access": "Ang iyong daan patungo sa pangangalagang pangkalusugan",
+  "Insurance Information": "Impormasyon sa Insurance",
+  "Find Nearby Clinics": "Maghanap ng mga Klinika sa Malapit",
+  "Community Programs": "Mga Programa ng Komunidad",
+  "View More": "Tingnan pa"
+};
+
+// Create basic translations for Urdu
+const urTranslations = {
+  "About": "ہمارے بارے میں",
+  "Resources": "وسائل",
+  "Eligibility": "اہلیت",
+  "Find Clinics": "کلینک تلاش کریں",
+  "Contact": "رابطہ کریں",
+  "Language": "زبان",
+  "Welcome to HealthBridge": "HealthBridge میں خوش آمدید",
+  "Your Gateway to Healthcare Access": "صحت کی دیکھ بھال تک رسائی کا آپ کا ذریعہ",
+  "Insurance Information": "انشورنس کی معلومات",
+  "Find Nearby Clinics": "قریبی کلینک تلاش کریں",
+  "Community Programs": "کمیونٹی پروگرامز",
+  "View More": "مزید دیکھیں"
+};
+
+// Create basic translations for Polish
+const plTranslations = {
+  "About": "O nas",
+  "Resources": "Zasoby",
+  "Eligibility": "Kwalifikacje",
+  "Find Clinics": "Znajdź kliniki",
+  "Contact": "Kontakt",
+  "Language": "Język",
+  "Welcome to HealthBridge": "Witamy w HealthBridge",
+  "Your Gateway to Healthcare Access": "Twoja brama do opieki zdrowotnej",
+  "Insurance Information": "Informacje o ubezpieczeniu",
+  "Find Nearby Clinics": "Znajdź pobliskie kliniki",
+  "Community Programs": "Programy społecznościowe",
+  "View More": "Zobacz więcej"
+};
+
+// Create empty translation object for any missing keys
 const emptyTranslation = {};
+
+// Create basic translations for Hausa
+const haTranslations = {
+  "About": "Game da",
+  "Resources": "Albarkatu",
+  "Eligibility": "Cancanta",
+  "Find Clinics": "Nemo Asibiti",
+  "Contact": "Tuntuɓi mu",
+  "Language": "Harshe",
+  "Welcome to HealthBridge": "Barka da zuwa HealthBridge",
+  "Your Gateway to Healthcare Access": "Hanyarku zuwa samun kula da lafiya",
+  "Insurance Information": "Bayanin Inshora",
+  "Find Nearby Clinics": "Nemo Asibiti na kusa",
+  "Community Programs": "Shirye-shiryen Al'umma",
+  "View More": "Duba Ƙari"
+};
 
 i18n
   .use(LanguageDetector)
@@ -856,20 +1064,20 @@ i18n
       zh: { translation: zhTranslations },
       // Add 15 more languages with fallback to English
       fr: { translation: frTranslations },
-      ar: { translation: emptyTranslation },
-      hi: { translation: emptyTranslation },
-      bn: { translation: emptyTranslation },
-      ru: { translation: emptyTranslation },
-      pt: { translation: emptyTranslation },
-      ja: { translation: emptyTranslation },
-      de: { translation: emptyTranslation },
-      ko: { translation: emptyTranslation },
+      ar: { translation: arTranslations },
+      hi: { translation: hiTranslations },
+      bn: { translation: bnTranslations },
+      ru: { translation: ruTranslations },
+      pt: { translation: ptTranslations },
+      ja: { translation: jaTranslations },
+      de: { translation: deTranslations },
+      ko: { translation: koTranslations },
       it: { translation: itTranslations },
-      vi: { translation: emptyTranslation },
-      tl: { translation: emptyTranslation },
-      ur: { translation: emptyTranslation },
-      pl: { translation: emptyTranslation },
-      ha: { translation: emptyTranslation }
+      vi: { translation: viTranslations },
+      tl: { translation: tlTranslations },
+      ur: { translation: urTranslations },
+      pl: { translation: plTranslations },
+      ha: { translation: haTranslations }
     },
     fallbackLng: 'en',
     debug: true,

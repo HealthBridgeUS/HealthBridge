@@ -27,7 +27,7 @@ export default function LanguageSelector() {
 
   return (
     <Select value={i18n.language} onValueChange={i18n.changeLanguage}>
-      <SelectTrigger className="w-[140px]">
+      <SelectTrigger className="w-[160px]">
         <SelectValue placeholder="Language" />
       </SelectTrigger>
       <SelectContent>
