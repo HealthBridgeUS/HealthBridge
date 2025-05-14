@@ -25,27 +25,27 @@ export default function Navbar() {
             <NavigationMenuList className="hidden md:flex space-x-4">
               <NavigationMenuItem>
                 <Link href="/about">
-                  <NavigationMenuLink className="px-3 py-2">{t('About')}</NavigationMenuLink>
+                  <NavigationMenuLink className="px-3 py-2 text-lg">{t('About')}</NavigationMenuLink>
                 </Link>
               </NavigationMenuItem>
               <NavigationMenuItem>
                 <Link href="/resources">
-                  <NavigationMenuLink className="px-3 py-2">{t('Resources')}</NavigationMenuLink>
+                  <NavigationMenuLink className="px-3 py-2 text-lg">{t('Resources')}</NavigationMenuLink>
                 </Link>
               </NavigationMenuItem>
               <NavigationMenuItem>
                 <Link href="/eligibility">
-                  <NavigationMenuLink className="px-3 py-2">{t('Eligibility')}</NavigationMenuLink>
+                  <NavigationMenuLink className="px-3 py-2 text-lg">{t('Eligibility')}</NavigationMenuLink>
                 </Link>
               </NavigationMenuItem>
               <NavigationMenuItem>
                 <Link href="/clinics">
-                  <NavigationMenuLink className="px-3 py-2">{t('Find Clinics')}</NavigationMenuLink>
+                  <NavigationMenuLink className="px-3 py-2 text-lg">{t('Find Clinics')}</NavigationMenuLink>
                 </Link>
               </NavigationMenuItem>
               <NavigationMenuItem>
                 <Link href="/contact">
-                  <NavigationMenuLink className="px-3 py-2">{t('Contact')}</NavigationMenuLink>
+                  <NavigationMenuLink className="px-3 py-2 text-lg">{t('Contact')}</NavigationMenuLink>
                 </Link>
               </NavigationMenuItem>
             </NavigationMenuList>
