@@ -25,6 +25,7 @@ export interface IStorage {
   getEligibilityPrograms(): Promise<EligibilityProgram[]>;
   submitContactForm(submission: InsertContactSubmission): Promise<ContactSubmission>;
   getContactSubmissions(): Promise<ContactSubmission[]>;
+  deleteContactSubmission(id: number): Promise<void>;
   getReviewsByClinicId(clinicId: number): Promise<Review[]>;
   submitReview(review: InsertReview): Promise<Review>;
   createNotification(notification: InsertNotification): Promise<Notification>;
@@ -211,6 +212,12 @@ export class DatabaseStorage implements IStorage {
       .select()
       .from(contactSubmissions)
       .orderBy(desc(contactSubmissions.submittedAt));
+  }
+  
+  async deleteContactSubmission(id: number): Promise<void> {
+    await db
+      .delete(contactSubmissions)
+      .where(eq(contactSubmissions.id, id));
   }
 
   async getReviewsByClinicId(clinicId: number): Promise<Review[]> {

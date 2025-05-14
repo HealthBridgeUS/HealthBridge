@@ -127,6 +127,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ message: 'Failed to fetch contact submissions' });
     }
   });
+  
+  // Admin endpoint to delete a contact submission
+  app.delete('/api/admin/contact/:id', async (req, res) => {
+    try {
+      const id = Number(req.params.id);
+      await storage.deleteContactSubmission(id);
+      res.json({ success: true });
+    } catch (error) {
+      console.error('Error deleting contact submission:', error);
+      res.status(500).json({ message: 'Failed to delete contact submission' });
+    }
+  });
 
   app.get('/api/notifications', async (req, res) => {
     try {
