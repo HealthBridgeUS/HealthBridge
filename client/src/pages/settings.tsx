@@ -1,246 +1,221 @@
-import { useState, useEffect } from 'react';
-import { getUserSettings, saveUserSettings, requestNotificationPermission } from '@/lib/offlineStorage';
-import { Button } from '@/components/ui/button';
-import { Switch } from '@/components/ui/switch';
-import { Label } from '@/components/ui/label';
-import { Separator } from '@/components/ui/separator';
-import { useToast } from '@/hooks/use-toast';
+import React, { useState, useEffect } from 'react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
+import { useToast } from "@/hooks/use-toast";
+import { Trash2, Download, RefreshCw } from "lucide-react";
 
 export default function SettingsPage() {
-  const [settings, setSettings] = useState({
-    language: 'en',
-    notificationsEnabled: false,
-    dataPreferences: {
-      saveSearches: true,
-      saveClinics: true,
-      offlineModeEnabled: true
-    }
-  });
-  
-  const [loading, setLoading] = useState(true);
-  const [notificationPermission, setNotificationPermission] = useState<
-    'granted' | 'denied' | 'default' | null
-  >(null);
-  
+  const [offlineEnabled, setOfflineEnabled] = useState(true);
+  const [notificationsEnabled, setNotificationsEnabled] = useState(false);
+  const [dataUsage, setDataUsage] = useState<number | null>(null);
+  const [isAppInstalled, setIsAppInstalled] = useState(false);
   const { toast } = useToast();
-  
-  // Load user settings on mount
+
   useEffect(() => {
-    const loadSettings = async () => {
-      try {
-        const userSettings = await getUserSettings();
-        if (userSettings) {
-          setSettings(userSettings);
-        }
-        
-        // Check notification permission status
-        if ('Notification' in window) {
-          setNotificationPermission(Notification.permission as 'granted' | 'denied' | 'default');
-        }
-        
-        setLoading(false);
-      } catch (error) {
-        console.error('Error loading settings:', error);
-        setLoading(false);
-      }
-    };
+    // Check if app is installed as PWA
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || 
+                         (window.navigator as any).standalone === true;
+    setIsAppInstalled(isStandalone);
     
-    loadSettings();
+    // Get stored preferences
+    const storedOfflinePreference = localStorage.getItem('offlineEnabled');
+    if (storedOfflinePreference !== null) {
+      setOfflineEnabled(storedOfflinePreference === 'true');
+    }
+    
+    const storedNotificationPreference = localStorage.getItem('notificationsEnabled');
+    if (storedNotificationPreference !== null) {
+      setNotificationsEnabled(storedNotificationPreference === 'true');
+    }
+    
+    // Estimate cached data usage
+    if ('navigator' in window && 'storage' in navigator) {
+      navigator.storage.estimate().then((estimate) => {
+        if (estimate.usage) {
+          setDataUsage(Math.round(estimate.usage / (1024 * 1024))); // Convert to MB
+        }
+      });
+    }
   }, []);
-  
-  // Handle toggling notifications
-  const handleToggleNotifications = async () => {
-    if (!settings.notificationsEnabled) {
-      // Request permission if not already granted
-      const permission = await requestNotificationPermission();
-      
-      setNotificationPermission(permission as 'granted' | 'denied' | 'default');
-      
-      if (permission === 'granted') {
-        updateSettings({ ...settings, notificationsEnabled: true });
-      } else {
+
+  const handleOfflineToggle = (enabled: boolean) => {
+    setOfflineEnabled(enabled);
+    localStorage.setItem('offlineEnabled', enabled.toString());
+    toast({
+      title: enabled ? "Offline mode enabled" : "Offline mode disabled",
+      description: enabled 
+        ? "Content will be cached for offline use" 
+        : "Content will not be available offline",
+    });
+  };
+
+  const handleNotificationsToggle = (enabled: boolean) => {
+    setNotificationsEnabled(enabled);
+    localStorage.setItem('notificationsEnabled', enabled.toString());
+    
+    if (enabled && 'Notification' in window) {
+      Notification.requestPermission().then((permission) => {
+        if (permission !== 'granted') {
+          setNotificationsEnabled(false);
+          localStorage.setItem('notificationsEnabled', 'false');
+          toast({
+            title: "Notifications blocked",
+            description: "Please enable notifications in your browser settings",
+            variant: "destructive",
+          });
+        }
+      });
+    }
+  };
+
+  const clearAllData = () => {
+    if ('caches' in window) {
+      caches.keys().then((keyList) => {
+        return Promise.all(keyList.map((key) => caches.delete(key)));
+      }).then(() => {
+        localStorage.clear();
+        sessionStorage.clear();
         toast({
-          title: 'Notification permission denied',
-          description: 'Please enable notifications in your browser settings to receive updates.',
-          variant: 'destructive'
+          title: "All data cleared",
+          description: "Your cached data has been removed",
         });
-      }
-    } else {
-      // Just turn off notifications in our settings
-      updateSettings({ ...settings, notificationsEnabled: false });
-    }
-  };
-  
-  // Handle changing other settings
-  const handleToggleSetting = (settingPath: string) => {
-    const newSettings = { ...settings };
-    
-    // This uses a simple way to access nested properties based on a path string
-    if (settingPath.includes('.')) {
-      const [parent, child] = settingPath.split('.');
-      if (parent === 'dataPreferences') {
-        newSettings.dataPreferences = {
-          ...newSettings.dataPreferences,
-          [child]: !newSettings.dataPreferences[child as keyof typeof newSettings.dataPreferences]
-        };
-      }
-    }
-    
-    updateSettings(newSettings);
-  };
-  
-  // Save settings to storage
-  const updateSettings = async (newSettings: typeof settings) => {
-    try {
-      setSettings(newSettings);
-      await saveUserSettings(newSettings);
-      
-      toast({
-        title: 'Settings updated',
-        description: 'Your preferences have been saved.',
-      });
-    } catch (error) {
-      console.error('Error saving settings:', error);
-      toast({
-        title: 'Error saving settings',
-        description: 'There was a problem saving your preferences. Please try again.',
-        variant: 'destructive'
+        // Refresh data usage
+        navigator.storage.estimate().then((estimate) => {
+          if (estimate.usage) {
+            setDataUsage(Math.round(estimate.usage / (1024 * 1024)));
+          }
+        });
       });
     }
   };
-  
-  if (loading) {
-    return (
-      <div className="flex justify-center items-center h-screen">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary"></div>
-      </div>
-    );
-  }
-  
+
+  const updateApp = () => {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistration().then((registration) => {
+        if (registration) {
+          registration.update().then(() => {
+            toast({
+              title: "App updated",
+              description: "The latest version has been downloaded",
+            });
+          });
+        }
+      });
+    }
+  };
+
   return (
-    <div className="container max-w-2xl mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold mb-6">App Settings</h1>
+    <div className="space-y-6">
+      <h1 className="text-3xl font-bold">Settings</h1>
       
-      <div className="space-y-6">
-        {/* Notifications section */}
-        <div>
-          <h2 className="text-xl font-semibold mb-4">Notifications</h2>
-          
+      <Card>
+        <CardHeader>
+          <CardTitle>App Preferences</CardTitle>
+          <CardDescription>Manage your application settings</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
           <div className="flex items-center justify-between">
-            <div>
-              <Label htmlFor="notifications" className="text-base">
-                Enable Notifications
-              </Label>
+            <div className="space-y-1">
+              <Label htmlFor="offline-toggle">Offline Mode</Label>
               <p className="text-sm text-muted-foreground">
-                Receive updates about appointments and important information.
+                Cache content for offline use
               </p>
             </div>
-            <Switch
-              id="notifications"
-              checked={settings.notificationsEnabled}
-              onCheckedChange={handleToggleNotifications}
-              disabled={notificationPermission === 'denied'}
+            <Switch 
+              id="offline-toggle" 
+              checked={offlineEnabled}
+              onCheckedChange={handleOfflineToggle}
             />
           </div>
           
-          {notificationPermission === 'denied' && (
-            <div className="mt-2 p-3 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-300 rounded-md text-sm">
-              Notifications are blocked by your browser. Please update your browser settings to enable notifications.
+          <div className="flex items-center justify-between">
+            <div className="space-y-1">
+              <Label htmlFor="notifications-toggle">Notifications</Label>
+              <p className="text-sm text-muted-foreground">
+                Receive updates about clinics and services
+              </p>
             </div>
-          )}
-        </div>
-        
-        <Separator />
-        
-        {/* Offline Data section */}
-        <div>
-          <h2 className="text-xl font-semibold mb-4">Offline Data</h2>
+            <Switch 
+              id="notifications-toggle" 
+              checked={notificationsEnabled}
+              onCheckedChange={handleNotificationsToggle}
+            />
+          </div>
+        </CardContent>
+      </Card>
+      
+      <Card>
+        <CardHeader>
+          <CardTitle>App Information</CardTitle>
+          <CardDescription>Manage application data and updates</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="flex items-center justify-between">
+            <div className="space-y-1">
+              <Label>Installation Status</Label>
+              <p className="text-sm text-muted-foreground">
+                {isAppInstalled ? 'Installed as an app' : 'Running in browser'}
+              </p>
+            </div>
+            {!isAppInstalled && (
+              <Button variant="outline" size="sm" className="flex gap-2 items-center">
+                <Download size={16} />
+                <span>Install App</span>
+              </Button>
+            )}
+          </div>
           
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <Label htmlFor="offline-mode" className="text-base">
-                  Enable Offline Mode
-                </Label>
-                <p className="text-sm text-muted-foreground">
-                  Store data for offline access when you don't have an internet connection.
-                </p>
-              </div>
-              <Switch
-                id="offline-mode"
-                checked={settings.dataPreferences.offlineModeEnabled}
-                onCheckedChange={() => handleToggleSetting('dataPreferences.offlineModeEnabled')}
-              />
+          <Separator />
+          
+          <div className="flex items-center justify-between">
+            <div className="space-y-1">
+              <Label>Cached Data</Label>
+              <p className="text-sm text-muted-foreground">
+                {dataUsage ? `${dataUsage} MB used` : 'Calculating...'}
+              </p>
             </div>
-            
-            <div className="flex items-center justify-between">
-              <div>
-                <Label htmlFor="save-clinics" className="text-base">
-                  Save Clinic Information
-                </Label>
-                <p className="text-sm text-muted-foreground">
-                  Store clinic details for offline viewing.
-                </p>
-              </div>
-              <Switch
-                id="save-clinics"
-                checked={settings.dataPreferences.saveClinics}
-                onCheckedChange={() => handleToggleSetting('dataPreferences.saveClinics')}
-                disabled={!settings.dataPreferences.offlineModeEnabled}
-              />
-            </div>
-            
-            <div className="flex items-center justify-between">
-              <div>
-                <Label htmlFor="save-searches" className="text-base">
-                  Save Recent Searches
-                </Label>
-                <p className="text-sm text-muted-foreground">
-                  Remember your recent searches for quicker access.
-                </p>
-              </div>
-              <Switch
-                id="save-searches"
-                checked={settings.dataPreferences.saveSearches}
-                onCheckedChange={() => handleToggleSetting('dataPreferences.saveSearches')}
-                disabled={!settings.dataPreferences.offlineModeEnabled}
-              />
+            <div className="flex gap-2">
+              <Button 
+                variant="outline" 
+                size="sm"
+                onClick={updateApp}
+                className="flex gap-2 items-center"
+              >
+                <RefreshCw size={16} />
+                <span>Update App</span>
+              </Button>
+              <Button 
+                variant="destructive" 
+                size="sm"
+                onClick={clearAllData}
+                className="flex gap-2 items-center"
+              >
+                <Trash2 size={16} />
+                <span>Clear Data</span>
+              </Button>
             </div>
           </div>
-        </div>
-        
-        <Separator />
-        
-        {/* Storage Management */}
-        <div>
-          <h2 className="text-xl font-semibold mb-4">Storage Management</h2>
-          <p className="text-sm text-muted-foreground mb-4">
-            Clear locally stored data to free up space on your device.
+        </CardContent>
+      </Card>
+      
+      <Card>
+        <CardHeader>
+          <CardTitle>About</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p className="text-sm text-muted-foreground">
+            Health Bridge App v1.0<br />
+            A comprehensive healthcare resource platform providing extensive multilingual 
+            digital solutions for health information and service navigation.
           </p>
-          
-          <div className="flex flex-col md:flex-row gap-4">
-            <Button variant="outline" onClick={() => {
-              // This would actually clear the data, but for now we'll just show a toast
-              toast({
-                title: 'Cache cleared',
-                description: 'All cached data has been removed from your device.',
-              });
-            }}>
-              Clear Cache
-            </Button>
-            
-            <Button variant="destructive" onClick={() => {
-              // This would actually clear all data, but for now we'll just show a toast
-              toast({
-                title: 'All data cleared',
-                description: 'All locally stored data has been removed from your device.',
-              });
-            }}>
-              Clear All App Data
-            </Button>
-          </div>
-        </div>
-      </div>
+          <p className="text-sm text-muted-foreground mt-2">
+            © 2025 Health Bridge
+          </p>
+        </CardContent>
+      </Card>
     </div>
   );
 }

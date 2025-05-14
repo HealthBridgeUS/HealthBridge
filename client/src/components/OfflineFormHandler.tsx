@@ -52,7 +52,7 @@ export function OfflineFormHandler() {
             toast({
               title: "Submissions complete",
               description: "Your offline submissions have been successfully sent.",
-              variant: "success"
+              variant: "default"
             });
             setPendingForms(0);
           }
@@ -103,7 +103,7 @@ export function OfflineFormHandler() {
         toast({
           title: "Submissions complete",
           description: "Your submissions have been sent.",
-          variant: "success"
+          variant: "default"
         });
       }, 2000);
     }

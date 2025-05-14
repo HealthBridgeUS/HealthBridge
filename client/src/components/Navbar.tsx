@@ -3,6 +3,7 @@ import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuL
 import LanguageSelector from "./LanguageSelector";
 import VisitCounter from "./VisitCounter";
 import { useTranslation } from "react-i18next";
+import { Settings } from "lucide-react";
 
 export default function Navbar() {
   const { t } = useTranslation();
@@ -54,6 +55,11 @@ export default function Navbar() {
           <div className="flex items-center gap-4">
             <VisitCounter />
             <LanguageSelector />
+            <Link href="/settings">
+              <a className="flex items-center gap-1 ml-2 p-2 hover:bg-gray-100 rounded-full" title="Settings">
+                <Settings size={20} />
+              </a>
+            </Link>
           </div>
         </div>
       </div>
