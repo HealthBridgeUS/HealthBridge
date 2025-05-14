@@ -3,13 +3,17 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { 
   insertClinicSchema, insertContactSubmissionSchema, insertReviewSchema, 
-  insertClinicChangeSchema, insertPageViewSchema, insertSiteSettingSchema,
-  insertUserSchema, insertEmailSubscriptionSchema, insertAppointmentSchema
+  insertClinicChangeSchema, insertPageViewSchema, insertSiteSettingSchema
 } from "@shared/schema";
-import { sendWelcomeEmail, sendClinicUpdateNotification, sendAppointmentReminder } from "./email";
 import { z } from "zod";
+import { registerUserRoutes } from "./userRoutes";
+import { registerAppointmentRoutes } from "./appointmentRoutes";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Register routes from separate modules
+  registerUserRoutes(app);
+  registerAppointmentRoutes(app);
+  
   // Add a middleware to count page visits
   app.use((req, res, next) => {
     // Only count GET requests for page loads (not API calls or static assets)
