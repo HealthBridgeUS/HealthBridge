@@ -1,6 +1,6 @@
 import { clinics, clinicChanges, eligibilityPrograms, contactSubmissions, reviews, notifications, siteMetrics, type Clinic, type ClinicChange, type EligibilityProgram, type ContactSubmission, type Review, type Notification, type InsertClinic, type InsertClinicChange, type InsertEligibilityProgram, type InsertContactSubmission, type InsertReview, type InsertNotification, type SiteMetric } from "@shared/schema";
 import { db } from "./db";
-import { eq, desc, and } from "drizzle-orm";
+import { eq, desc, and, count } from "drizzle-orm";
 import { mockClinics, mockEligibilityPrograms } from "@shared/mockData";
 
 export interface IStorage {
@@ -25,6 +25,10 @@ export interface IStorage {
   getEligibilityPrograms(): Promise<EligibilityProgram[]>;
   submitContactForm(submission: InsertContactSubmission): Promise<ContactSubmission>;
   getContactSubmissions(): Promise<ContactSubmission[]>;
+  getContactSubmissionById(id: number): Promise<ContactSubmission | undefined>;
+  updateContactSubmissionStatus(id: number, status: string): Promise<ContactSubmission | undefined>;
+  respondToContactSubmission(id: number, responseMessage: string): Promise<ContactSubmission | undefined>;
+  getNewContactSubmissionsCount(): Promise<number>;
   deleteContactSubmission(id: number): Promise<void>;
   getReviewsByClinicId(clinicId: number): Promise<Review[]>;
   submitReview(review: InsertReview): Promise<Review>;
@@ -204,6 +208,14 @@ export class DatabaseStorage implements IStorage {
       .insert(contactSubmissions)
       .values(submission)
       .returning();
+    
+    // Create a notification entry for the new contact submission
+    try {
+      await this.incrementMetric('total_contact_forms');
+    } catch (error) {
+      console.error('Error incrementing contact form metric:', error);
+    }
+    
     return result;
   }
   
@@ -212,6 +224,45 @@ export class DatabaseStorage implements IStorage {
       .select()
       .from(contactSubmissions)
       .orderBy(desc(contactSubmissions.submittedAt));
+  }
+  
+  async getContactSubmissionById(id: number): Promise<ContactSubmission | undefined> {
+    const [submission] = await db
+      .select()
+      .from(contactSubmissions)
+      .where(eq(contactSubmissions.id, id));
+    return submission;
+  }
+  
+  async updateContactSubmissionStatus(id: number, status: string): Promise<ContactSubmission | undefined> {
+    const [submission] = await db
+      .update(contactSubmissions)
+      .set({ status })
+      .where(eq(contactSubmissions.id, id))
+      .returning();
+    return submission;
+  }
+  
+  async respondToContactSubmission(id: number, responseMessage: string): Promise<ContactSubmission | undefined> {
+    const respondedAt = new Date();
+    const [submission] = await db
+      .update(contactSubmissions)
+      .set({ 
+        responseMessage, 
+        respondedAt, 
+        status: 'replied' 
+      })
+      .where(eq(contactSubmissions.id, id))
+      .returning();
+    return submission;
+  }
+  
+  async getNewContactSubmissionsCount(): Promise<number> {
+    const result = await db
+      .select({ count: count() })
+      .from(contactSubmissions)
+      .where(eq(contactSubmissions.status, 'new'));
+    return result[0].count;
   }
   
   async deleteContactSubmission(id: number): Promise<void> {

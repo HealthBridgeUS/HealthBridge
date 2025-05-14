@@ -7,12 +7,15 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Badge } from "@/components/ui/badge";
+import { Textarea } from "@/components/ui/textarea";
 import { ContactSubmission } from "@shared/schema";
 import { getQueryFn, apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { formatDistance } from "date-fns";
 import { useAdminAuth } from "@/hooks/useAdminAuth";
-import { Trash2 } from "lucide-react";
+import { Trash2, Mail, CheckCircle, AlertCircle, Archive, RefreshCw } from "lucide-react";
+import NotificationBadge from "@/components/NotificationBadge";
 
 export default function AdminPage() {
   const { toast } = useToast();

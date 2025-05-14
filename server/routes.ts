@@ -117,6 +117,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
   
+  // Get the count of new contact submissions
+  app.get('/api/admin/contact/count', async (req, res) => {
+    try {
+      const count = await storage.getNewContactSubmissionsCount();
+      res.json({ count });
+    } catch (error) {
+      console.error('Error fetching new contact submissions count:', error);
+      res.status(500).json({ message: 'Failed to fetch count' });
+    }
+  });
+  
   // Admin endpoint to get all contact submissions
   app.get('/api/admin/contact', async (req, res) => {
     try {
@@ -125,6 +136,59 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Error fetching contact submissions:', error);
       res.status(500).json({ message: 'Failed to fetch contact submissions' });
+    }
+  });
+  
+  // Get a specific contact submission
+  app.get('/api/admin/contact/:id', async (req, res) => {
+    try {
+      const id = Number(req.params.id);
+      const submission = await storage.getContactSubmissionById(id);
+      if (!submission) {
+        return res.status(404).json({ message: 'Submission not found' });
+      }
+      res.json(submission);
+    } catch (error) {
+      console.error('Error fetching contact submission:', error);
+      res.status(500).json({ message: 'Failed to fetch submission' });
+    }
+  });
+  
+  // Update the status of a contact submission
+  app.patch('/api/admin/contact/:id/status', async (req, res) => {
+    try {
+      const id = Number(req.params.id);
+      const { status } = req.body;
+      if (!status || !['new', 'read', 'replied', 'archived'].includes(status)) {
+        return res.status(400).json({ message: 'Invalid status' });
+      }
+      const submission = await storage.updateContactSubmissionStatus(id, status);
+      if (!submission) {
+        return res.status(404).json({ message: 'Submission not found' });
+      }
+      res.json(submission);
+    } catch (error) {
+      console.error('Error updating submission status:', error);
+      res.status(500).json({ message: 'Failed to update status' });
+    }
+  });
+  
+  // Respond to a contact submission
+  app.post('/api/admin/contact/:id/respond', async (req, res) => {
+    try {
+      const id = Number(req.params.id);
+      const { responseMessage } = req.body;
+      if (!responseMessage) {
+        return res.status(400).json({ message: 'Response message is required' });
+      }
+      const submission = await storage.respondToContactSubmission(id, responseMessage);
+      if (!submission) {
+        return res.status(404).json({ message: 'Submission not found' });
+      }
+      res.json(submission);
+    } catch (error) {
+      console.error('Error responding to submission:', error);
+      res.status(500).json({ message: 'Failed to respond to submission' });
     }
   });
   
