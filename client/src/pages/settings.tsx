@@ -161,7 +161,32 @@ export default function SettingsPage() {
               </p>
             </div>
             {!isAppInstalled && (
-              <Button variant="outline" size="sm" className="flex gap-2 items-center">
+              <Button 
+                variant="outline" 
+                size="sm" 
+                className="flex gap-2 items-center"
+                onClick={() => {
+                  if (window.deferredPrompt) {
+                    window.deferredPrompt.prompt();
+                    window.deferredPrompt.userChoice.then((choiceResult) => {
+                      if (choiceResult.outcome === 'accepted') {
+                        setIsAppInstalled(true);
+                        toast({
+                          title: "App installed",
+                          description: "Health Bridge has been added to your device",
+                        });
+                      }
+                      window.deferredPrompt = null;
+                    });
+                  } else {
+                    toast({
+                      title: "Installation not available",
+                      description: "Please use your browser's menu to install Health Bridge app",
+                      variant: "destructive",
+                    });
+                  }
+                }}
+              >
                 <Download size={16} />
                 <span>Install App</span>
               </Button>
