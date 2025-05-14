@@ -777,8 +777,73 @@ const zhTranslations = {
   "There was a problem sending your message. Please try again.": "发送消息时出现问题。请重试。"
 };
 
-// Create empty translation placeholders for the new languages
-// These would be filled with actual translations in a production environment
+// Create Italian translations for demonstration
+const itTranslations = {
+  // Navigation Section
+  "About": "Chi Siamo",
+  "Resources": "Risorse",
+  "Eligibility": "Idoneità",
+  "Find Clinics": "Trova Cliniche",
+  "Contact": "Contatto",
+  "Language": "Lingua",
+  "Visitors": "Visitatori",
+  "Trusted by": "Fidati da",
+  "people": "persone",
+
+  // Home Page and Common Actions
+  "Welcome to HealthBridge": "Benvenuti a HealthBridge",
+  "Your Gateway to Healthcare Access": "Il tuo accesso all'assistenza sanitaria",
+  "Find Healthcare Resources": "Trova risorse sanitarie",
+  "Check Eligibility Now": "Verifica l'idoneità ora",
+  "Locate Nearby Clinics": "Trova cliniche nelle vicinanze",
+  "How It Works": "Come funziona",
+  "Get Started": "Inizia ora",
+  "Learn More": "Scopri di più",
+  "Find out if you qualify for free or low-cost health coverage.": "Scopri se hai diritto a copertura sanitaria gratuita o a basso costo.",
+  "Locate affordable healthcare providers in your area.": "Trova fornitori di assistenza sanitaria a prezzi accessibili nella tua zona.",
+  "Explore local health programs and support services.": "Esplora programmi sanitari locali e servizi di supporto.",
+  
+  // Common text on homepage
+  "Insurance Information": "Informazioni sull'assicurazione",
+  "Find Nearby Clinics": "Trova cliniche vicine",
+  "Community Programs": "Programmi comunitari",
+  "View More": "Visualizza altro"
+};
+
+// Create French translations as another example
+const frTranslations = {
+  // Navigation Section
+  "About": "À propos",
+  "Resources": "Ressources",
+  "Eligibility": "Éligibilité",
+  "Find Clinics": "Trouver des cliniques",
+  "Contact": "Contact",
+  "Language": "Langue",
+  "Visitors": "Visiteurs",
+  "Trusted by": "Utilisé par",
+  "people": "personnes",
+
+  // Home Page and Common Actions
+  "Welcome to HealthBridge": "Bienvenue à HealthBridge",
+  "Your Gateway to Healthcare Access": "Votre accès aux soins de santé",
+  "Find Healthcare Resources": "Trouver des ressources de santé",
+  "Check Eligibility Now": "Vérifier l'éligibilité maintenant",
+  "Locate Nearby Clinics": "Localiser les cliniques à proximité",
+  "How It Works": "Comment ça marche",
+  "Get Started": "Commencer",
+  "Learn More": "En savoir plus",
+  "Find out if you qualify for free or low-cost health coverage.": "Découvrez si vous êtes éligible à une couverture santé gratuite ou à faible coût.",
+  "Locate affordable healthcare providers in your area.": "Trouvez des prestataires de soins abordables dans votre région.",
+  "Explore local health programs and support services.": "Explorez les programmes de santé locaux et les services de soutien.",
+  
+  // Common text on homepage
+  "Insurance Information": "Informations sur l'assurance",
+  "Find Nearby Clinics": "Trouver des cliniques à proximité",
+  "Community Programs": "Programmes communautaires",
+  "View More": "Voir plus"
+};
+
+// Create empty translation placeholders for the remaining new languages
 const emptyTranslation = {};
 
 i18n
@@ -790,7 +855,7 @@ i18n
       es: { translation: esTranslations },
       zh: { translation: zhTranslations },
       // Add 15 more languages with fallback to English
-      fr: { translation: emptyTranslation },
+      fr: { translation: frTranslations },
       ar: { translation: emptyTranslation },
       hi: { translation: emptyTranslation },
       bn: { translation: emptyTranslation },
@@ -799,7 +864,7 @@ i18n
       ja: { translation: emptyTranslation },
       de: { translation: emptyTranslation },
       ko: { translation: emptyTranslation },
-      it: { translation: emptyTranslation },
+      it: { translation: itTranslations },
       vi: { translation: emptyTranslation },
       tl: { translation: emptyTranslation },
       ur: { translation: emptyTranslation },
