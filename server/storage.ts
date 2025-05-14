@@ -13,6 +13,7 @@ export interface IStorage {
   lockClinic(id: number, lockedBy: string, reason?: string): Promise<Clinic | undefined>;
   unlockClinic(id: number): Promise<Clinic | undefined>;
   getLockedClinics(): Promise<Clinic[]>;
+  lockAllClinics(lockedBy: string, reason?: string): Promise<Clinic[]>;
 
   // Change management
   submitClinicChange(change: InsertClinicChange): Promise<ClinicChange>;
@@ -181,6 +182,25 @@ export class DatabaseStorage implements IStorage {
         .orderBy(desc(clinics.lockedAt));
     } catch (error) {
       console.error("Error fetching locked clinics:", error);
+      return [];
+    }
+  }
+  
+  async lockAllClinics(lockedBy: string, reason?: string): Promise<Clinic[]> {
+    try {
+      const now = new Date();
+      return await db
+        .update(clinics)
+        .set({
+          isLocked: true,
+          lockedBy,
+          lockedReason: reason,
+          lockedAt: now
+        })
+        .where(eq(clinics.isLocked, false))
+        .returning();
+    } catch (error) {
+      console.error("Error locking all clinics:", error);
       return [];
     }
   }
