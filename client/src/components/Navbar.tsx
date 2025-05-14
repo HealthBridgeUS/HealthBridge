@@ -10,13 +10,13 @@ export default function Navbar() {
   return (
     <header className="border-b bg-white sticky top-0 z-50 shadow-sm">
       <div className="container mx-auto px-4">
-        <div className="flex h-40 items-center justify-between">
+        <div className="flex h-24 items-center justify-between">
           <Link href="/">
             <a className="flex items-center">
               <img 
                 src="/assets/HealthBridgeLogo.png" 
                 alt="HealthBridge Logo" 
-                className="h-[300px] w-auto object-contain mix-blend-multiply"
+                className="h-24 w-auto object-contain object-center mix-blend-multiply"
               />
             </a>
           </Link>
