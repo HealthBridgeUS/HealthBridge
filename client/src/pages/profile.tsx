@@ -1,4 +1,5 @@
-import React from 'react';
+// Make sure we have proper React imports
+import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { User, Bell, Calendar, Heart, Settings, Shield, LogOut, FileText } from 'lucide-react';
 import { Button } from '@/components/ui/button';

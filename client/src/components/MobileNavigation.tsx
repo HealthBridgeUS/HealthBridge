@@ -71,23 +71,23 @@ export function MobileNavigation() {
           
           return (
             <Link key={item.path} href={item.path}>
-              <a className={`flex flex-col items-center justify-center p-2 rounded-lg transition-colors ${
+              <span className={`flex flex-col items-center justify-center p-2 rounded-lg transition-colors cursor-pointer ${
                 active ? 'text-primary bg-primary/10' : 'text-muted-foreground hover:bg-muted/50'
               }`}>
                 <Icon size={22} className={active ? 'animate-pulse' : ''} />
                 <span className="text-xs mt-1 font-medium">{item.label}</span>
-              </a>
+              </span>
             </Link>
           );
         })}
         
         <Link href="/settings">
-          <a className={`flex flex-col items-center justify-center p-2 rounded-lg transition-colors ${
+          <span className={`flex flex-col items-center justify-center p-2 rounded-lg transition-colors cursor-pointer ${
             isActive('/settings') ? 'text-primary bg-primary/10' : 'text-muted-foreground hover:bg-muted/50'
           }`}>
             <Settings size={22} className={isActive('/settings') ? 'animate-pulse' : ''} />
             <span className="text-xs mt-1 font-medium">{t('Settings')}</span>
-          </a>
+          </span>
         </Link>
       </div>
       
