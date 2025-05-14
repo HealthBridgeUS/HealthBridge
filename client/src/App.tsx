@@ -24,27 +24,43 @@ import ProfilePage from "@/pages/profile";
 // PWA components enabled
 
 function Router() {
-  const [location] = useLocation();
-  const { t } = useTranslation();
+  // Get current location
+  const [location, navigate] = useLocation();
+  
+  // Get translation function with error handling
+  let t;
+  try {
+    const translation = useTranslation();
+    t = translation.t;
+  } catch(e) {
+    console.error("Error using translation hook:", e);
+    t = (key: string) => key;
+  }
+  
+  // Local state
   const [showInstallPrompt, setShowInstallPrompt] = useState(false);
   const [isPWA, setIsPWA] = useState(false);
 
   useEffect(() => {
-    // Check if the app is running as a PWA
-    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || 
-                        (window.navigator as any).standalone === true;
-    setIsPWA(isStandalone);
-
-    // Only show the install prompt on the homepage and if not already installed
-    if (location === '/' && !isStandalone) {
-      // Delay showing the prompt to not overwhelm users immediately
-      const timer = setTimeout(() => {
-        setShowInstallPrompt(true);
-      }, 3000);
-      
-      return () => clearTimeout(timer);
-    } else {
-      setShowInstallPrompt(false);
+    try {
+      // Check if the app is running as a PWA
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || 
+                          (window.navigator as any).standalone === true;
+      setIsPWA(isStandalone);
+  
+      // Only show the install prompt on the homepage and if not already installed
+      if (location === '/' && !isStandalone) {
+        // Delay showing the prompt to not overwhelm users immediately
+        const timer = setTimeout(() => {
+          setShowInstallPrompt(true);
+        }, 3000);
+        
+        return () => clearTimeout(timer);
+      } else {
+        setShowInstallPrompt(false);
+      }
+    } catch(e) {
+      console.error("Error in Router useEffect:", e);
     }
   }, [location]);
 

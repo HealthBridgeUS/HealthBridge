@@ -7,38 +7,54 @@ import {
 import { useTranslation } from 'react-i18next';
 
 export function MobileNavigation() {
-  const [location] = useLocation();
-  const { t } = useTranslation();
+  // Get current location
+  const [location, navigate] = useLocation();
+  
+  // Get translation function
+  let t;
+  try {
+    const translation = useTranslation();
+    t = translation.t;
+  } catch(e) {
+    console.error("Error using translation hook:", e);
+    t = (key: string) => key;
+  }
+  
+  // Local state
   const [isPortrait, setIsPortrait] = useState(true);
   const [isPWA, setIsPWA] = useState(false);
 
   useEffect(() => {
-    // Check if the app is running as a PWA
-    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || 
-                        (window.navigator as any).standalone === true;
-    setIsPWA(isStandalone);
-    
-    // Check if device is in portrait mode
-    const checkOrientation = () => {
-      setIsPortrait(window.innerHeight > window.innerWidth);
-    };
-    
-    // Initial check
-    checkOrientation();
-    
-    // Add event listener for orientation changes
-    window.addEventListener('resize', checkOrientation);
-    
-    return () => {
-      window.removeEventListener('resize', checkOrientation);
-    };
+    try {
+      // Check if the app is running as a PWA
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || 
+                          (window.navigator as any).standalone === true;
+      setIsPWA(isStandalone);
+      
+      // Check if device is in portrait mode
+      const checkOrientation = () => {
+        setIsPortrait(window.innerHeight > window.innerWidth);
+      };
+      
+      // Initial check
+      checkOrientation();
+      
+      // Add event listener for orientation changes
+      window.addEventListener('resize', checkOrientation);
+      
+      return () => {
+        window.removeEventListener('resize', checkOrientation);
+      };
+    } catch(e) {
+      console.error("Error in MobileNavigation useEffect:", e);
+    }
   }, []);
 
   const isActive = (path: string) => {
     if (path === '/') {
       return location === path;
     }
-    return location.startsWith(path);
+    return typeof location === 'string' && location.startsWith(path);
   };
 
   // Main navigation items
