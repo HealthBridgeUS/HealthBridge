@@ -52,10 +52,10 @@ export function MobileNavigation() {
       {showAppButton && (
         <div className="fixed bottom-16 left-0 right-0 p-2 bg-transparent z-50 md:hidden">
           <Link href="/settings">
-            <a className="flex items-center justify-center gap-2 p-3 bg-primary text-white rounded-full shadow-lg mx-auto w-48">
+            <div className="flex items-center justify-center gap-2 p-3 bg-primary text-white rounded-full shadow-lg mx-auto w-48 cursor-pointer">
               <Download size={18} />
               <span className="font-medium">Get the App</span>
-            </a>
+            </div>
           </Link>
         </div>
       )}
@@ -67,12 +67,12 @@ export function MobileNavigation() {
             
             return (
               <Link key={item.path} href={item.path}>
-                <a className={`flex flex-col items-center p-2 w-full ${
+                <div className={`flex flex-col items-center p-2 w-full cursor-pointer ${
                   active ? 'text-primary' : 'text-muted-foreground'
                 }`}>
                   <Icon size={20} />
                   <span className="text-xs mt-1">{item.label}</span>
-                </a>
+                </div>
               </Link>
             );
           })}
