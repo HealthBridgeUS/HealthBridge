@@ -13,13 +13,13 @@ export default function Navbar() {
       <div className="container mx-auto px-4">
         <div className="flex h-32 items-center justify-between">
           <Link href="/">
-            <a className="flex items-center">
+            <div className="flex items-center cursor-pointer">
               <img 
                 src="/assets/HealthBridgeLogo.png" 
                 alt="HealthBridge Logo" 
                 className="h-[180px] w-auto mt-2 object-contain mix-blend-multiply"
               />
-            </a>
+            </div>
           </Link>
 
           <NavigationMenu>
@@ -56,15 +56,15 @@ export default function Navbar() {
             <VisitCounter />
             <LanguageSelector />
             <Link href="/settings">
-              <a className="flex items-center gap-1 ml-2 p-2 hover:bg-gray-100 rounded-full" title="Settings">
+              <div className="flex items-center gap-1 ml-2 p-2 hover:bg-gray-100 rounded-full cursor-pointer" title="Settings">
                 <Settings size={20} />
-              </a>
+              </div>
             </Link>
             <Link href="/settings">
-              <a className="hidden md:flex items-center gap-2 ml-2 px-3 py-2 bg-primary text-white hover:bg-primary/90 rounded-md transition-colors text-sm font-medium">
+              <div className="hidden md:flex items-center gap-2 ml-2 px-3 py-2 bg-primary text-white hover:bg-primary/90 rounded-md transition-colors text-sm font-medium cursor-pointer">
                 <Download size={14} />
                 <span>Download App</span>
-              </a>
+              </div>
             </Link>
           </div>
         </div>
