@@ -192,8 +192,8 @@ export function InstallPrompt({ onClose }: InstallPromptProps) {
           <li>On desktop: Use Chrome or Edge and click the install icon in the address bar</li>
         </ul>
         <p className="text-sm mt-2">
-          <Link href="/settings#install" className="text-primary underline cursor-pointer">
-            View detailed instructions
+          <Link href="/settings#install">
+            <a className="text-primary underline">View detailed instructions</a>
           </Link>
         </p>
       </div>
