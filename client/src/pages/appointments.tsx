@@ -1,5 +1,4 @@
-// Make sure we have proper React imports
-import { useState, useEffect } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { CalendarDays, ClipboardCheck, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';

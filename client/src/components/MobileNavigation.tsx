@@ -38,7 +38,7 @@ export function MobileNavigation() {
     if (path === '/') {
       return location === path;
     }
-    return typeof location === 'string' && location.startsWith(path);
+    return location.startsWith(path);
   };
 
   // Main navigation items
@@ -71,21 +71,23 @@ export function MobileNavigation() {
           
           return (
             <Link key={item.path} href={item.path}>
-              <span className={`flex flex-col items-center justify-center p-2 rounded-lg transition-colors cursor-pointer ${
+              <a className={`flex flex-col items-center justify-center p-2 rounded-lg transition-colors ${
                 active ? 'text-primary bg-primary/10' : 'text-muted-foreground hover:bg-muted/50'
               }`}>
                 <Icon size={22} className={active ? 'animate-pulse' : ''} />
                 <span className="text-xs mt-1 font-medium">{item.label}</span>
-              </span>
+              </a>
             </Link>
           );
         })}
         
-        <Link href="/settings" className={`flex flex-col items-center justify-center p-2 rounded-lg transition-colors cursor-pointer ${
+        <Link href="/settings">
+          <a className={`flex flex-col items-center justify-center p-2 rounded-lg transition-colors ${
             isActive('/settings') ? 'text-primary bg-primary/10' : 'text-muted-foreground hover:bg-muted/50'
           }`}>
             <Settings size={22} className={isActive('/settings') ? 'animate-pulse' : ''} />
             <span className="text-xs mt-1 font-medium">{t('Settings')}</span>
+          </a>
         </Link>
       </div>
       

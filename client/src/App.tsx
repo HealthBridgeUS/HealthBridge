@@ -18,8 +18,6 @@ import MobileNavigation from "@/components/MobileNavigation";
 import OfflineBanner from "@/components/OfflineBanner";
 import InstallPrompt from "@/components/InstallPrompt";
 import { useTranslation } from "react-i18next";
-import AppointmentsPage from "@/pages/appointments";
-import ProfilePage from "@/pages/profile";
 
 // PWA components enabled
 
@@ -56,12 +54,9 @@ function Router() {
       <Navbar />
       <OfflineBanner />
       
-      {/* App install prompt will be shown after content loads */}
       {showInstallPrompt && (
-        <div className="fixed bottom-0 left-0 right-0 z-50 px-4 pb-4 pointer-events-none">
-          <div className="pointer-events-auto max-w-xl mx-auto shadow-lg rounded-lg overflow-hidden">
-            <InstallPrompt onClose={() => setShowInstallPrompt(false)} />
-          </div>
+        <div className="px-4 mb-4">
+          <InstallPrompt onClose={() => setShowInstallPrompt(false)} />
         </div>
       )}
       
@@ -75,8 +70,8 @@ function Router() {
           <Route path="/contact" component={Contact} />
           <Route path="/admin" component={AdminPage} />
           <Route path="/settings" component={SettingsPage} />
-          <Route path="/appointments" component={AppointmentsPage} />
-          <Route path="/profile" component={ProfilePage} />
+          <Route path="/appointments" component={() => import('./pages/appointments').then(module => ({ default: module.default }))} />
+          <Route path="/profile" component={() => import('./pages/profile').then(module => ({ default: module.default }))} />
           <Route component={NotFound} />
         </Switch>
       </main>
@@ -89,7 +84,7 @@ function Router() {
 
 function App() {
   useEffect(() => {
-    // Register service worker for PWA support
+    // Register service worker
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('/sw.js')
