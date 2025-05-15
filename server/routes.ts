@@ -7,12 +7,12 @@ import {
 } from "@shared/schema";
 import { z } from "zod";
 import { registerUserRoutes } from "./userRoutes";
-import { registerAppointmentRoutes } from "./appointmentRoutes";
+// Removed appointments routes to prevent crashing
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Register routes from separate modules
   registerUserRoutes(app);
-  registerAppointmentRoutes(app);
+  // Removed appointment routes
   
   // Add a middleware to count page visits
   app.use((req, res, next) => {
