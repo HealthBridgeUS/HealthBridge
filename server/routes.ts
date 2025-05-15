@@ -117,6 +117,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post('/api/contact', async (req, res) => {
     try {
+      // Check if contact submissions are enabled
+      const setting = await storage.getSiteSetting('contact_submissions_enabled');
+      
+      // If the setting exists and is set to 'false', reject the submission
+      if (setting && setting.settingValue === 'false') {
+        return res.status(503).json({ 
+          message: 'Customer service submissions are temporarily disabled. Please try again later.'
+        });
+      }
+      
       const submission = insertContactSubmissionSchema.parse(req.body);
       const result = await storage.submitContactForm(submission);
       
@@ -234,6 +244,64 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Error deleting contact submission:', error);
       res.status(500).json({ message: 'Failed to delete contact submission' });
+    }
+  });
+  
+  // Toggle contact submissions on/off
+  app.post('/api/admin/contact/toggle-submissions', async (req, res) => {
+    try {
+      const { enabled, updatedBy } = req.body;
+      
+      if (typeof enabled !== 'boolean' || !updatedBy) {
+        return res.status(400).json({ 
+          message: 'Invalid request. Required parameters: enabled (boolean), updatedBy (string)' 
+        });
+      }
+      
+      // Update the site setting
+      const setting = await storage.updateSiteSetting(
+        'contact_submissions_enabled', 
+        enabled.toString(),
+        updatedBy
+      );
+      
+      res.json({ 
+        success: true,
+        message: `Contact submissions ${enabled ? 'enabled' : 'disabled'} successfully`,
+        setting
+      });
+    } catch (error) {
+      console.error('Error toggling contact submissions:', error);
+      res.status(500).json({ message: 'Failed to toggle contact submissions' });
+    }
+  });
+  
+  // Get contact submissions status
+  app.get('/api/admin/contact/submissions-status', async (req, res) => {
+    try {
+      const setting = await storage.getSiteSetting('contact_submissions_enabled');
+      
+      // If setting doesn't exist, create it with default value 'true'
+      if (!setting) {
+        const newSetting = await storage.updateSiteSetting(
+          'contact_submissions_enabled',
+          'true',
+          'system'
+        );
+        
+        return res.json({
+          enabled: true,
+          setting: newSetting
+        });
+      }
+      
+      res.json({
+        enabled: setting.settingValue === 'true',
+        setting
+      });
+    } catch (error) {
+      console.error('Error fetching contact submissions status:', error);
+      res.status(500).json({ message: 'Failed to fetch contact submissions status' });
     }
   });
 
