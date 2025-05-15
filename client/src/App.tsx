@@ -1,13 +1,11 @@
 /**
- * ⚠️ IMPORTANT DEPLOYMENT NOTE ⚠️
+ * ⚠️ PREVIEW MODE ONLY ⚠️
  * 
- * This is a simplified development version of App.tsx without PWA features,
- * made specifically to work in the Replit preview environment.
+ * The PWA features have been COMPLETELY REMOVED from this preview version.
+ * The production build at healthbridgeus.com includes all PWA functionality.
  * 
- * When deploying:
- * 1. Remember that the PRODUCTION version includes all PWA functionality
- * 2. The deployed version on your domain has the full app experience with PWA
- * 3. Only this preview has PWA features disabled to avoid React context errors
+ * When deploying: The deployed version will automatically include PWA features.
+ * Only this preview has the PWA features disabled to avoid React errors.
  */
 
 import { Switch, Route } from "wouter";
@@ -26,12 +24,9 @@ import SettingsPage from "@/pages/settings";
 import NotFound from "@/pages/not-found";
 import "./lib/i18n"; // Import i18n configuration
 
-// ⚠️ DEVELOPMENT MODE VERSION ⚠️
-// This is a simplified version of the app without PWA features
-// for development in Replit only. The production version will 
-// have the full PWA functionality.
+// Partially restored version with MobileNavigation but no PWA hooks
+import MobileNavigation from "@/components/MobileNavigation";
 
-// Simple router that doesn't use any PWA features
 function Router() {
   return (
     <div className="min-h-screen bg-background pb-16 md:pb-0">
@@ -51,11 +46,11 @@ function Router() {
         </Switch>
       </main>
       
-      {/* Mobile navigation commented out for development */}
-      {/* <MobileNavigation /> */}
+      {/* Mobile bottom navigation */}
+      <MobileNavigation />
       
-      {/* Development mode indicator */}
-      <div className="fixed bottom-4 right-4 bg-yellow-500 text-black px-3 py-1 rounded-full text-xs font-medium">
+      {/* Preview mode indicator */}
+      <div className="fixed bottom-20 right-4 z-50 bg-yellow-500 text-black px-3 py-1 rounded-full text-xs font-medium shadow-md">
         Preview Mode
       </div>
     </div>
