@@ -21,6 +21,21 @@ export function MobileNavigation() {
   // Only show on mobile devices
   return (
     <>
+      {/* Mobile header when navbar is hidden */}
+      <header className="md:hidden bg-white border-b py-3 px-4 shadow-sm fixed top-0 left-0 right-0 z-50">
+        <div className="flex items-center">
+          <img 
+            src="/assets/HealthBridgeLogo.png" 
+            alt="HealthBridge Logo" 
+            className="h-12 w-auto object-contain mix-blend-multiply"
+          />
+          <div className="ml-auto flex items-center gap-2">
+            {/* You can add other mobile header items here */}
+          </div>
+        </div>
+      </header>
+      
+      {/* Bottom navigation */}
       <nav className="fixed bottom-0 left-0 right-0 bg-background border-t border-border z-40 md:hidden">
         <div className="flex justify-between items-center">
           {navItems.map((item) => {
@@ -29,7 +44,7 @@ export function MobileNavigation() {
             
             return (
               <Link key={item.path} href={item.path}>
-                <div className={`flex flex-col items-center p-2 w-full cursor-pointer ${
+                <div className={`flex flex-col items-center p-3 w-full cursor-pointer ${
                   active ? 'text-primary' : 'text-muted-foreground'
                 }`}>
                   <Icon size={20} />
