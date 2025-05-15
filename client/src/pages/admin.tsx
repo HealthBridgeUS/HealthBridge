@@ -750,6 +750,13 @@ function ContactSubmissionsTab() {
     enabled: true,
   });
   
+  // Get the current status of contact submissions
+  const { data: submissionsStatus, isLoading: statusLoading } = useQuery({
+    queryKey: ["/api/admin/contact/submissions-status"],
+    queryFn: getQueryFn({ on401: "throw" }),
+    enabled: true,
+  });
+  
   const deleteSubmission = useMutation({
     mutationFn: async (id: number) => {
       await apiRequest('DELETE', `/api/admin/contact/${id}`);
@@ -813,6 +820,33 @@ function ContactSubmissionsTab() {
     },
   });
   
+  // Mutation to toggle contact submissions
+  const toggleSubmissions = useMutation({
+    mutationFn: async (enabled: boolean) => {
+      await apiRequest('POST', '/api/admin/contact/toggle-submissions', { 
+        enabled,
+        updatedBy: 'Admin'
+      });
+    },
+    onSuccess: (_, enabled) => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/contact/submissions-status"] });
+      toast({
+        title: enabled ? "Submissions Enabled" : "Submissions Disabled",
+        description: enabled 
+          ? "Customer service submissions are now enabled." 
+          : "Customer service submissions have been disabled.",
+        variant: enabled ? "default" : "destructive",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to update submissions status. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+  
   const handleStatusUpdate = (id: number, status: string) => {
     updateSubmissionStatus.mutate({ id, status });
   };
@@ -829,10 +863,49 @@ function ContactSubmissionsTab() {
     return <div className="py-8 text-center">Loading submissions...</div>;
   }
   
+  // Function to handle toggling submissions
+  const handleToggleSubmissions = () => {
+    if (submissionsStatus?.enabled !== undefined) {
+      toggleSubmissions.mutate(!submissionsStatus.enabled);
+    }
+  };
+
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>Contact Form Submissions</CardTitle>
+      <CardHeader className="flex flex-row justify-between items-center">
+        <div>
+          <CardTitle>Contact Form Submissions</CardTitle>
+          <CardDescription>
+            Manage customer service requests
+          </CardDescription>
+        </div>
+        <div className="flex items-center gap-2">
+          {statusLoading ? (
+            <div className="text-sm text-muted-foreground">Loading...</div>
+          ) : (
+            <>
+              <div className={`text-sm ${submissionsStatus?.enabled ? 'text-green-600' : 'text-red-600'}`}>
+                {submissionsStatus?.enabled ? 'Submissions Enabled' : 'Submissions Disabled'}
+              </div>
+              <Button
+                variant={submissionsStatus?.enabled ? "destructive" : "default"}
+                onClick={handleToggleSubmissions}
+                disabled={toggleSubmissions.isPending}
+                size="sm"
+                className="flex items-center gap-1"
+              >
+                {toggleSubmissions.isPending ? (
+                  <RefreshCw className="h-3 w-3 animate-spin" />
+                ) : submissionsStatus?.enabled ? (
+                  <AlertCircle className="h-3 w-3" />
+                ) : (
+                  <CheckCircle className="h-3 w-3" />
+                )}
+                {submissionsStatus?.enabled ? 'Disable Submissions' : 'Enable Submissions'}
+              </Button>
+            </>
+          )}
+        </div>
       </CardHeader>
       <CardContent>
         {contactSubmissions.length === 0 ? (
