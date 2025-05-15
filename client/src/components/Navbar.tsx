@@ -3,7 +3,7 @@ import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuL
 import LanguageSelector from "./LanguageSelector";
 import VisitCounter from "./VisitCounter";
 import { useTranslation } from "react-i18next";
-import { Settings, Download } from "lucide-react";
+import { Settings, Download, Heart } from "lucide-react";
 
 export default function Navbar() {
   const { t } = useTranslation();
@@ -47,6 +47,14 @@ export default function Navbar() {
               <NavigationMenuItem>
                 <Link href="/contact">
                   <NavigationMenuLink className="px-3 py-2 text-lg">{t('Contact')}</NavigationMenuLink>
+                </Link>
+              </NavigationMenuItem>
+              <NavigationMenuItem>
+                <Link href="/donate">
+                  <NavigationMenuLink className="px-3 py-2 text-lg flex items-center">
+                    <Heart className="mr-1 h-4 w-4" />
+                    {t('Donate')}
+                  </NavigationMenuLink>
                 </Link>
               </NavigationMenuItem>
             </NavigationMenuList>

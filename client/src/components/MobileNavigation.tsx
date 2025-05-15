@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation, Link } from 'wouter';
 import { 
-  Home, Info, Map, Phone
+  Home, Info, Map, Phone, Heart
 } from 'lucide-react';
 
 export function MobileNavigation() {
@@ -9,13 +9,13 @@ export function MobileNavigation() {
 
   const isActive = (path: string) => location === path;
 
-  // Only show 4 nav items to avoid overflow
-  // Removed appointments to fix crashing issue
+  // Mobile navigation items
   const navItems = [
     { path: '/', label: 'Home', icon: Home },
     { path: '/about', label: 'About', icon: Info },
     { path: '/clinics', label: 'Clinics', icon: Map },
-    { path: '/contact', label: 'Contact', icon: Phone }
+    { path: '/contact', label: 'Contact', icon: Phone },
+    { path: '/donate', label: 'Donate', icon: Heart }
   ];
 
   // Only show on mobile devices
