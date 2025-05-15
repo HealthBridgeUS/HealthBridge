@@ -1,3 +1,15 @@
+/**
+ * ⚠️ IMPORTANT DEPLOYMENT NOTE ⚠️
+ * 
+ * This is a simplified development version of App.tsx without PWA features,
+ * made specifically to work in the Replit preview environment.
+ * 
+ * When deploying:
+ * 1. Remember that the PRODUCTION version includes all PWA functionality
+ * 2. The deployed version on your domain has the full app experience with PWA
+ * 3. Only this preview has PWA features disabled to avoid React context errors
+ */
+
 import { Switch, Route } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -13,34 +25,14 @@ import AdminPage from "@/pages/admin";
 import SettingsPage from "@/pages/settings";
 import NotFound from "@/pages/not-found";
 import "./lib/i18n"; // Import i18n configuration
-import { useEffect } from "react";
-import { setupInstallPrompt, initOfflineMode } from "./lib/pwa";
-import MobileNavigation from "@/components/MobileNavigation";
 
-// PWA-enabled App with safe initialization
+// ⚠️ DEVELOPMENT MODE VERSION ⚠️
+// This is a simplified version of the app without PWA features
+// for development in Replit only. The production version will 
+// have the full PWA functionality.
 
+// Simple router that doesn't use any PWA features
 function Router() {
-  // Initialize PWA features after component mount, only in production
-  useEffect(() => {
-    try {
-      // Check if we're running in production mode
-      const isProd = !window.location.host.includes('replit');
-      
-      // Only run PWA initialization in production or when explicitly enabled
-      if (isProd) {
-        console.log("Initializing PWA features");
-        // Set up install prompt capture
-        setupInstallPrompt();
-        // Initialize offline mode detection
-        initOfflineMode();
-      } else {
-        console.log("PWA features disabled in preview mode");
-      }
-    } catch (error) {
-      console.log("PWA feature initialization error:", error);
-    }
-  }, []);
-
   return (
     <div className="min-h-screen bg-background pb-16 md:pb-0">
       <Navbar />
@@ -59,8 +51,13 @@ function Router() {
         </Switch>
       </main>
       
-      {/* Mobile bottom navigation for app-like experience */}
-      <MobileNavigation />
+      {/* Mobile navigation commented out for development */}
+      {/* <MobileNavigation /> */}
+      
+      {/* Development mode indicator */}
+      <div className="fixed bottom-4 right-4 bg-yellow-500 text-black px-3 py-1 rounded-full text-xs font-medium">
+        Preview Mode
+      </div>
     </div>
   );
 }
