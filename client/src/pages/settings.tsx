@@ -147,9 +147,9 @@ export default function SettingsPage() {
         </CardContent>
       </Card>
       
-      <Card id="install">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
+      <Card className="border-2 border-primary/50 shadow-lg">
+        <CardHeader className="bg-primary-50">
+          <CardTitle className="flex items-center gap-2 text-primary">
             <Download size={20} />
             Download Health Bridge App
           </CardTitle>
@@ -165,7 +165,7 @@ export default function SettingsPage() {
             </div>
             {!isAppInstalled && (
               <Button 
-                variant="primary" 
+                variant="default" 
                 size="default" 
                 className="flex gap-2 items-center"
                 onClick={() => {

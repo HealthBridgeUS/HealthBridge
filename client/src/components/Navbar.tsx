@@ -60,7 +60,7 @@ export default function Navbar() {
                 <Settings size={20} />
               </a>
             </Link>
-            <Link href="/settings#install">
+            <Link href="/settings">
               <a className="hidden md:flex items-center gap-2 ml-2 px-3 py-2 bg-primary text-white hover:bg-primary/90 rounded-md transition-colors text-sm font-medium">
                 <Download size={14} />
                 <span>Download App</span>
