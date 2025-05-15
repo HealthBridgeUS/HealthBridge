@@ -3,16 +3,29 @@ import { useLocation, Link } from 'wouter';
 import { 
   Home, Info, Map, FileText, Phone, User, Settings, Download
 } from 'lucide-react';
+import { isAppInstalled } from '../lib/pwa';
 
 export function MobileNavigation() {
   const [location] = useLocation();
   const [showAppButton, setShowAppButton] = useState(false);
   
   useEffect(() => {
-    // Only show Get App button if it's not already installed
-    const isAppInstalled = window.matchMedia('(display-mode: standalone)').matches || 
-                    (window.navigator as any).standalone === true;
-    setShowAppButton(!isAppInstalled);
+    try {
+      // Use our improved PWA utility to check installation status
+      const appInstalled = isAppInstalled();
+      setShowAppButton(!appInstalled);
+      
+      // Listen for app installation to hide the button if installed
+      const handleAppInstalled = () => setShowAppButton(false);
+      window.addEventListener('app-installed', handleAppInstalled);
+      
+      return () => {
+        window.removeEventListener('app-installed', handleAppInstalled);
+      };
+    } catch (error) {
+      console.error("Error checking PWA installation status:", error);
+      setShowAppButton(false);
+    }
   }, []);
 
   const isActive = (path: string) => location === path;

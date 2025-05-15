@@ -13,12 +13,27 @@ import AdminPage from "@/pages/admin";
 import SettingsPage from "@/pages/settings";
 import NotFound from "@/pages/not-found";
 import "./lib/i18n"; // Import i18n configuration
+import { useEffect } from "react";
+import { setupInstallPrompt, initOfflineMode } from "./lib/pwa";
+import MobileNavigation from "@/components/MobileNavigation";
 
-// Note: PWA Components temporarily disabled to fix React hook errors
+// PWA-enabled App with safe initialization
 
 function Router() {
+  // Initialize PWA features after component mount
+  useEffect(() => {
+    try {
+      // Set up install prompt capture
+      setupInstallPrompt();
+      // Initialize offline mode detection
+      initOfflineMode();
+    } catch (error) {
+      console.log("PWA feature initialization error:", error);
+    }
+  }, []);
+
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background pb-16 md:pb-0">
       <Navbar />
       
       <main className="container mx-auto px-4 py-8">
@@ -34,6 +49,9 @@ function Router() {
           <Route component={NotFound} />
         </Switch>
       </main>
+      
+      {/* Mobile bottom navigation for app-like experience */}
+      <MobileNavigation />
     </div>
   );
 }
