@@ -1,13 +1,3 @@
-/**
- * ⚠️ PREVIEW MODE ONLY ⚠️
- * 
- * The PWA features have been COMPLETELY REMOVED from this preview version.
- * The production build at healthbridgeus.com includes all PWA functionality.
- * 
- * When deploying: The deployed version will automatically include PWA features.
- * Only this preview has the PWA features disabled to avoid React errors.
- */
-
 import { Switch, Route } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -24,12 +14,10 @@ import SettingsPage from "@/pages/settings";
 import NotFound from "@/pages/not-found";
 import "./lib/i18n"; // Import i18n configuration
 
-// Partially restored version with MobileNavigation but no PWA hooks
-import MobileNavigation from "@/components/MobileNavigation";
-
+// Desktop-focused version - no mobile navigation or PWA features
 function Router() {
   return (
-    <div className="min-h-screen bg-background pb-16 md:pb-0">
+    <div className="min-h-screen bg-background">
       <Navbar />
       
       <main className="container mx-auto px-4 py-8">
@@ -46,12 +34,9 @@ function Router() {
         </Switch>
       </main>
       
-      {/* Mobile bottom navigation */}
-      <MobileNavigation />
-      
-      {/* Preview mode indicator */}
-      <div className="fixed bottom-20 right-4 z-50 bg-yellow-500 text-black px-3 py-1 rounded-full text-xs font-medium shadow-md">
-        Preview Mode
+      {/* Small indicator */}
+      <div className="fixed bottom-4 right-4 z-50 bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs font-medium shadow-sm border border-blue-200">
+        Desktop Preview
       </div>
     </div>
   );
