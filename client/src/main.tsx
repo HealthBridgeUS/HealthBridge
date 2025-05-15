@@ -1,9 +1,13 @@
 import { createRoot } from "react-dom/client";
 import App from "./App";
+import PreviewFallback from "./PreviewFallback";
 import "./index.css";
 
-// This is a simple version without any PWA functionality
-// PWA features are ONLY enabled in the production deployment
-// and completely disabled in the Replit preview
+// Check if we're in the Replit preview
+const isReplitPreview = window.location.host.includes('replit');
 
-createRoot(document.getElementById("root")!).render(<App />);
+// Use the PreviewFallback component in Replit preview
+// and the full App in production deployment
+createRoot(document.getElementById("root")!).render(
+  isReplitPreview ? <PreviewFallback /> : <App />
+);
