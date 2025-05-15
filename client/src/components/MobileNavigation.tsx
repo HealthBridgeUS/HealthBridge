@@ -7,47 +7,31 @@ import {
 import { useTranslation } from 'react-i18next';
 
 export function MobileNavigation() {
-  // Get current location
-  const [location, navigate] = useLocation();
-  
-  // Get translation function
-  let t;
-  try {
-    const translation = useTranslation();
-    t = translation.t;
-  } catch(e) {
-    console.error("Error using translation hook:", e);
-    t = (key: string) => key;
-  }
-  
-  // Local state
+  const [location] = useLocation();
+  const { t } = useTranslation();
   const [isPortrait, setIsPortrait] = useState(true);
   const [isPWA, setIsPWA] = useState(false);
 
   useEffect(() => {
-    try {
-      // Check if the app is running as a PWA
-      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || 
-                          (window.navigator as any).standalone === true;
-      setIsPWA(isStandalone);
-      
-      // Check if device is in portrait mode
-      const checkOrientation = () => {
-        setIsPortrait(window.innerHeight > window.innerWidth);
-      };
-      
-      // Initial check
-      checkOrientation();
-      
-      // Add event listener for orientation changes
-      window.addEventListener('resize', checkOrientation);
-      
-      return () => {
-        window.removeEventListener('resize', checkOrientation);
-      };
-    } catch(e) {
-      console.error("Error in MobileNavigation useEffect:", e);
-    }
+    // Check if the app is running as a PWA
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || 
+                        (window.navigator as any).standalone === true;
+    setIsPWA(isStandalone);
+    
+    // Check if device is in portrait mode
+    const checkOrientation = () => {
+      setIsPortrait(window.innerHeight > window.innerWidth);
+    };
+    
+    // Initial check
+    checkOrientation();
+    
+    // Add event listener for orientation changes
+    window.addEventListener('resize', checkOrientation);
+    
+    return () => {
+      window.removeEventListener('resize', checkOrientation);
+    };
   }, []);
 
   const isActive = (path: string) => {
@@ -97,13 +81,11 @@ export function MobileNavigation() {
           );
         })}
         
-        <Link href="/settings">
-          <span className={`flex flex-col items-center justify-center p-2 rounded-lg transition-colors cursor-pointer ${
+        <Link href="/settings" className={`flex flex-col items-center justify-center p-2 rounded-lg transition-colors cursor-pointer ${
             isActive('/settings') ? 'text-primary bg-primary/10' : 'text-muted-foreground hover:bg-muted/50'
           }`}>
             <Settings size={22} className={isActive('/settings') ? 'animate-pulse' : ''} />
             <span className="text-xs mt-1 font-medium">{t('Settings')}</span>
-          </span>
         </Link>
       </div>
       
