@@ -193,7 +193,7 @@ export function InstallPrompt({ onClose }: InstallPromptProps) {
         </ul>
         <p className="text-sm mt-2">
           <Link href="/settings#install">
-            <a className="text-primary underline">View detailed instructions</a>
+            <span className="text-primary underline cursor-pointer">View detailed instructions</span>
           </Link>
         </p>
       </div>
