@@ -20,13 +20,22 @@ import MobileNavigation from "@/components/MobileNavigation";
 // PWA-enabled App with safe initialization
 
 function Router() {
-  // Initialize PWA features after component mount
+  // Initialize PWA features after component mount, only in production
   useEffect(() => {
     try {
-      // Set up install prompt capture
-      setupInstallPrompt();
-      // Initialize offline mode detection
-      initOfflineMode();
+      // Check if we're running in production mode
+      const isProd = !window.location.host.includes('replit');
+      
+      // Only run PWA initialization in production or when explicitly enabled
+      if (isProd) {
+        console.log("Initializing PWA features");
+        // Set up install prompt capture
+        setupInstallPrompt();
+        // Initialize offline mode detection
+        initOfflineMode();
+      } else {
+        console.log("PWA features disabled in preview mode");
+      }
     } catch (error) {
       console.log("PWA feature initialization error:", error);
     }

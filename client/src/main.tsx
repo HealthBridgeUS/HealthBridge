@@ -3,12 +3,16 @@ import App from "./App";
 import "./index.css";
 import { registerServiceWorker } from "./lib/pwa";
 
-// Initialize only service worker for now
-// Full PWA initialization will happen after component mounting
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    registerServiceWorker();
-  });
+// Only initialize service worker in production
+if ('serviceWorker' in navigator && !window.location.host.includes('replit')) {
+  // Delay service worker registration to avoid React initialization issues
+  setTimeout(() => {
+    try {
+      registerServiceWorker();
+    } catch (e) {
+      console.error("Error registering service worker:", e);
+    }
+  }, 2000);
 }
 
 createRoot(document.getElementById("root")!).render(<App />);

@@ -11,17 +11,25 @@ export function MobileNavigation() {
   
   useEffect(() => {
     try {
-      // Use our improved PWA utility to check installation status
-      const appInstalled = isAppInstalled();
-      setShowAppButton(!appInstalled);
+      // Disable PWA features in Replit preview
+      const isReplit = window.location.host.includes('replit');
       
-      // Listen for app installation to hide the button if installed
-      const handleAppInstalled = () => setShowAppButton(false);
-      window.addEventListener('app-installed', handleAppInstalled);
-      
-      return () => {
-        window.removeEventListener('app-installed', handleAppInstalled);
-      };
+      if (!isReplit) {
+        // Use our improved PWA utility to check installation status
+        const appInstalled = isAppInstalled();
+        setShowAppButton(!appInstalled);
+        
+        // Listen for app installation to hide the button if installed
+        const handleAppInstalled = () => setShowAppButton(false);
+        window.addEventListener('app-installed', handleAppInstalled);
+        
+        return () => {
+          window.removeEventListener('app-installed', handleAppInstalled);
+        };
+      } else {
+        // In preview mode, don't show the button
+        setShowAppButton(false);
+      }
     } catch (error) {
       console.error("Error checking PWA installation status:", error);
       setShowAppButton(false);
