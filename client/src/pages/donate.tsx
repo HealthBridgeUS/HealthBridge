@@ -99,7 +99,7 @@ export default function DonatePage() {
                 </a>
               </Button>
               <Button asChild>
-                <a href="https://www.instagram.com/healthrbidge/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+                <a href="https://www.instagram.com/health_bridge_us/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
                   <Instagram size={18} />
                   Follow us on Instagram
                 </a>
@@ -151,13 +151,13 @@ export default function DonatePage() {
                   </p>
                   <Button variant="outline" size="sm" asChild>
                     <a 
-                      href="https://www.instagram.com/healthrbidge/" 
+                      href="https://www.instagram.com/health_bridge_us/" 
                       target="_blank" 
                       rel="noopener noreferrer"
                       className="flex items-center gap-2"
                     >
                       <Instagram size={16} />
-                      @healthrbidge
+                      @health_bridge_us
                       <ExternalLink size={14} />
                     </a>
                   </Button>
