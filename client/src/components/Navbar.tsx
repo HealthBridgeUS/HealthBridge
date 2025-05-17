@@ -40,6 +40,14 @@ export default function Navbar() {
                 </Link>
               </NavigationMenuItem>
               <NavigationMenuItem>
+                <Link href="/coverage-quiz">
+                  <NavigationMenuLink className="px-3 py-2 text-lg flex items-center">
+                    <span className="bg-blue-100 text-blue-600 px-2 py-0.5 rounded-full text-xs font-medium mr-2">New</span>
+                    Coverage Quiz
+                  </NavigationMenuLink>
+                </Link>
+              </NavigationMenuItem>
+              <NavigationMenuItem>
                 <Link href="/clinics">
                   <NavigationMenuLink className="px-3 py-2 text-lg">{t('Find Clinics')}</NavigationMenuLink>
                 </Link>

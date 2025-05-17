@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation, Link } from 'wouter';
 import { 
-  Home, Info, Map, Phone, Heart
+  Home, Info, Map, Phone, Heart, ClipboardCheck
 } from 'lucide-react';
 
 export function MobileNavigation() {
@@ -12,7 +12,7 @@ export function MobileNavigation() {
   // Mobile navigation items
   const navItems = [
     { path: '/', label: 'Home', icon: Home },
-    { path: '/about', label: 'About', icon: Info },
+    { path: '/coverage-quiz', label: 'Quiz', icon: ClipboardCheck },
     { path: '/clinics', label: 'Clinics', icon: Map },
     { path: '/contact', label: 'Contact', icon: Phone },
     { path: '/donate', label: 'Donate', icon: Heart }

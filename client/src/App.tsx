@@ -13,6 +13,7 @@ import Eligibility from "@/pages/eligibility";
 import Clinics from "@/pages/clinics";
 import Contact from "@/pages/contact";
 import DonatePage from "@/pages/donate";
+import CoverageQuizPage from "@/pages/coverage-quiz";
 import AdminPage from "@/pages/admin";
 import SettingsPage from "@/pages/settings";
 import NotFound from "@/pages/not-found";
@@ -62,6 +63,7 @@ function Router() {
           <Route path="/clinics" component={Clinics} />
           <Route path="/contact" component={Contact} />
           <Route path="/donate" component={DonatePage} />
+          <Route path="/coverage-quiz" component={CoverageQuizPage} />
           <Route path="/admin" component={AdminPage} />
           <Route path="/settings" component={SettingsPage} />
           <Route component={NotFound} />
