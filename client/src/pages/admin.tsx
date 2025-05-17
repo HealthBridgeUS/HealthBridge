@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -10,12 +10,12 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { ContactSubmission, ClinicChange, PageView, Clinic, SiteMetric } from "@shared/schema";
+import { ContactSubmission, ClinicChange, PageView, Clinic, SiteMetric, Donation } from "@shared/schema";
 import { getQueryFn, apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { format, formatDistance } from "date-fns";
+import { formatDistance, format } from "date-fns";
 import { useAdminAuth } from "@/hooks/useAdminAuth";
-import { Trash2, Mail, CheckCircle, AlertCircle, Archive, RefreshCw, Lock, Unlock, BarChart4, Activity, Globe, Settings, Clock, Users, List, MapPin, ThumbsUp, ThumbsDown, Eye, MonitorSmartphone, ChevronDown, ChevronUp } from "lucide-react";
+import { Trash2, Mail, CheckCircle, AlertCircle, Archive, RefreshCw, Lock, Unlock, BarChart4, Activity, Globe, Settings, Clock, Users, List, MapPin, ThumbsUp, ThumbsDown, Eye, MonitorSmartphone, ChevronDown, ChevronUp, DollarSign, CreditCard } from "lucide-react";
 import NotificationBadge from "@/components/NotificationBadge";
 import { BarChart, PieChart, Cell, Bar, Pie, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
 
@@ -1019,6 +1019,263 @@ function ModerationTab() {
   );
 }
 
+// Donations tracking tab
+function DonationsTab() {
+  const { toast } = useToast();
+  const { data: donations = [], isLoading, refetch } = useQuery({
+    queryKey: ['/api/admin/donations'],
+    queryFn: async () => {
+      const response = await apiRequest('GET', '/api/admin/donations?password=Healthbridge2025', {});
+      return response;
+    },
+    onError: (error) => {
+      console.error('Failed to fetch donations:', error);
+      toast({
+        title: 'Error',
+        description: 'Failed to load donation data',
+        variant: 'destructive'
+      });
+    }
+  });
+
+  // Update donation status
+  const updateStatusMutation = useMutation({
+    mutationFn: async ({ id, status }: { id: number, status: string }) => {
+      return apiRequest('PATCH', `/api/admin/donations/${id}/status`, {
+        status: status,
+        password: 'Healthbridge2025'
+      });
+    },
+    onSuccess: () => {
+      toast({
+        title: 'Status Updated',
+        description: 'Donation status has been updated successfully.'
+      });
+      refetch(); // Refresh data after successful update
+    },
+    onError: (error) => {
+      console.error('Failed to update donation status:', error);
+      toast({
+        title: 'Update Failed',
+        description: 'Could not update donation status.',
+        variant: 'destructive'
+      });
+    }
+  });
+  
+  const updateDonationStatus = (id: number, newStatus: string) => {
+    updateStatusMutation.mutate({ id, status: newStatus });
+  };
+
+  // Calculate statistics
+  const totalDonations = donations.length;
+  const completedDonations = donations.filter(d => d.status === 'completed').length;
+  const totalAmount = donations
+    .filter(d => d.status === 'completed')
+    .reduce((sum, d) => {
+      const amount = parseFloat(d.amount);
+      return isNaN(amount) ? sum : sum + amount;
+    }, 0)
+    .toFixed(2);
+
+  // Generate data for status chart
+  const statusData = useMemo(() => {
+    const statusCounts: Record<string, number> = {};
+    donations.forEach(donation => {
+      statusCounts[donation.status] = (statusCounts[donation.status] || 0) + 1;
+    });
+    
+    return Object.entries(statusCounts).map(([status, count]) => ({
+      name: status.charAt(0).toUpperCase() + status.slice(1),
+      value: count
+    }));
+  }, [donations]);
+
+  const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884d8'];
+
+  if (isLoading) {
+    return <div className="flex justify-center p-8"><span className="loading loading-spinner loading-lg"></span></div>;
+  }
+
+  return (
+    <div className="space-y-8">
+      {/* Donation Statistics */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium">Total Donations</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="flex items-center">
+              <DollarSign className="h-6 w-6 text-primary mr-2" />
+              <div className="text-2xl font-bold">{totalDonations}</div>
+            </div>
+          </CardContent>
+        </Card>
+        
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium">Completed Donations</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="flex items-center">
+              <CheckCircle className="h-6 w-6 text-green-500 mr-2" />
+              <div className="text-2xl font-bold">{completedDonations}</div>
+            </div>
+          </CardContent>
+        </Card>
+        
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium">Total Amount</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="flex items-center">
+              <CreditCard className="h-6 w-6 text-blue-500 mr-2" />
+              <div className="text-2xl font-bold">${totalAmount}</div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+      
+      {/* Charts and Recent Donations */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>Donation Status</CardTitle>
+          </CardHeader>
+          <CardContent className="h-72">
+            {statusData.length > 0 ? (
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={statusData}
+                    cx="50%"
+                    cy="50%"
+                    labelLine={false}
+                    label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(0)}%`}
+                    outerRadius={80}
+                    fill="#8884d8"
+                    dataKey="value"
+                  >
+                    {statusData.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                    ))}
+                  </Pie>
+                  <Tooltip />
+                  <Legend />
+                </PieChart>
+              </ResponsiveContainer>
+            ) : (
+              <div className="flex items-center justify-center h-full">
+                <p className="text-muted-foreground">No donation data available</p>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+        
+        <Card>
+          <CardHeader>
+            <CardTitle>Recent Donations</CardTitle>
+          </CardHeader>
+          <CardContent>
+            {donations.length === 0 ? (
+              <p className="text-center py-4 text-muted-foreground">No donations recorded yet.</p>
+            ) : (
+              <div className="space-y-4">
+                {donations.slice(0, 5).map((donation) => (
+                  <div key={donation.id} className="flex items-center justify-between border-b pb-2">
+                    <div>
+                      <p className="font-medium">{donation.fullName}</p>
+                      <p className="text-sm text-muted-foreground">{donation.email}</p>
+                      <p className="text-sm">
+                        {format(new Date(donation.createdAt), 'MMM d, yyyy')}
+                      </p>
+                    </div>
+                    <div className="text-right">
+                      <p className="font-bold">${donation.amount}</p>
+                      <Badge 
+                        variant={donation.status === 'completed' ? 'default' : donation.status === 'attempted' ? 'outline' : 'destructive'}>
+                        {donation.status}
+                      </Badge>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </div>
+      
+      {/* All Donations Table */}
+      <Card>
+        <CardHeader>
+          <CardTitle>All Donations</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {donations.length === 0 ? (
+            <p className="text-center py-8 text-muted-foreground">No donations recorded yet.</p>
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>ID</TableHead>
+                  <TableHead>Name</TableHead>
+                  <TableHead>Email</TableHead>
+                  <TableHead>Amount</TableHead>
+                  <TableHead>Date</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {donations.map((donation) => (
+                  <TableRow key={donation.id}>
+                    <TableCell>{donation.id}</TableCell>
+                    <TableCell>{donation.fullName}</TableCell>
+                    <TableCell>{donation.email}</TableCell>
+                    <TableCell>${donation.amount}</TableCell>
+                    <TableCell>{format(new Date(donation.createdAt), 'MMM d, yyyy')}</TableCell>
+                    <TableCell>
+                      <Badge 
+                        variant={donation.status === 'completed' ? 'default' : donation.status === 'attempted' ? 'outline' : 'destructive'}>
+                        {donation.status}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>
+                      <div className="flex space-x-2">
+                        {donation.status !== 'completed' && (
+                          <Button 
+                            size="sm" 
+                            variant="outline"
+                            onClick={() => updateDonationStatus(donation.id, 'completed')}
+                          >
+                            <CheckCircle className="h-3 w-3 mr-1" /> Mark Completed
+                          </Button>
+                        )}
+                        {donation.status !== 'cancelled' && (
+                          <Button 
+                            size="sm" 
+                            variant="outline" 
+                            className="text-destructive"
+                            onClick={() => updateDonationStatus(donation.id, 'cancelled')}
+                          >
+                            <AlertCircle className="h-3 w-3 mr-1" /> Cancel
+                          </Button>
+                        )}
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
 // Login Component
 function LoginForm({ onLogin }: { onLogin: (password: string) => void }) {
   const [password, setPassword] = useState("");
@@ -1104,7 +1361,7 @@ export default function AdminPage() {
       </div>
 
       <Tabs value={tab} onValueChange={setTab} className="w-full">
-        <TabsList className="grid w-full grid-cols-3 mb-4">
+        <TabsList className="grid w-full grid-cols-4 mb-4">
           <TabsTrigger value="contact" className="relative">
             Contact Submissions
             <NotificationBadge className="absolute -top-2 -right-2" />
@@ -1114,6 +1371,9 @@ export default function AdminPage() {
           </TabsTrigger>
           <TabsTrigger value="moderation">
             Clinic Moderation
+          </TabsTrigger>
+          <TabsTrigger value="donations">
+            Donations
           </TabsTrigger>
         </TabsList>
 
@@ -1127,6 +1387,10 @@ export default function AdminPage() {
 
         <TabsContent value="contact">
           <ContactSubmissionsTab />
+        </TabsContent>
+        
+        <TabsContent value="donations">
+          <DonationsTab />
         </TabsContent>
       </Tabs>
     </div>
