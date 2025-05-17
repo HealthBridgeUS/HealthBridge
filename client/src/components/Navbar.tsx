@@ -15,9 +15,9 @@ export default function Navbar() {
           <Link href="/">
             <div className="flex items-center cursor-pointer">
               <img 
-                src="/assets/HealthBridgeLogo.png" 
+                src="/assets/HealthBridge.jpg" 
                 alt="HealthBridge Logo" 
-                className="h-[180px] w-auto mt-2 object-contain mix-blend-multiply"
+                className="h-[180px] w-auto mt-2 object-contain"
               />
             </div>
           </Link>
