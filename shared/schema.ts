@@ -238,3 +238,22 @@ export type EmailSubscription = typeof emailSubscriptions.$inferSelect;
 export type InsertEmailSubscription = z.infer<typeof insertEmailSubscriptionSchema>;
 export type Appointment = typeof appointments.$inferSelect;
 export type InsertAppointment = z.infer<typeof insertAppointmentSchema>;
+
+// Donation tracking
+export const donations = pgTable("donations", {
+  id: serial("id").primaryKey(),
+  fullName: text("full_name").notNull(),
+  email: text("email").notNull(),
+  amount: text("amount").notNull(),
+  message: text("message"),
+  status: text("status").default("attempted").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull()
+});
+
+export const insertDonationSchema = createInsertSchema(donations).omit({ 
+  id: true,
+  createdAt: true
+});
+
+export type Donation = typeof donations.$inferSelect;
+export type InsertDonation = z.infer<typeof insertDonationSchema>;

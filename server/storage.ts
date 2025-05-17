@@ -1,10 +1,11 @@
 import { 
   clinics, clinicChanges, eligibilityPrograms, contactSubmissions, reviews, notifications, siteMetrics, pageViews, siteSettings,
-  users, emailSubscriptions, appointments,
+  users, emailSubscriptions, appointments, donations,
   type Clinic, type ClinicChange, type EligibilityProgram, type ContactSubmission, type Review, type Notification, 
   type InsertClinic, type InsertClinicChange, type InsertEligibilityProgram, type InsertContactSubmission, type InsertReview, type InsertNotification, 
   type SiteMetric, type PageView, type InsertPageView, type SiteSetting, type InsertSiteSetting,
-  type User, type InsertUser, type EmailSubscription, type InsertEmailSubscription, type Appointment, type InsertAppointment
+  type User, type InsertUser, type EmailSubscription, type InsertEmailSubscription, type Appointment, type InsertAppointment,
+  type Donation, type InsertDonation
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, count } from "drizzle-orm";
@@ -66,6 +67,11 @@ export interface IStorage {
   getSiteSetting(name: string): Promise<SiteSetting | undefined>;
   updateSiteSetting(name: string, value: string, updatedBy: string): Promise<SiteSetting>;
   
+  // Donation tracking
+  logDonation(donation: InsertDonation): Promise<Donation>;
+  getDonations(): Promise<Donation[]>;
+  updateDonationStatus(id: number, status: string): Promise<Donation | undefined>;
+  
   // Contact management
   submitContactForm(submission: InsertContactSubmission): Promise<ContactSubmission>;
   getContactSubmissions(): Promise<ContactSubmission[]>;
@@ -85,6 +91,25 @@ export interface IStorage {
 }
 
 export class DatabaseStorage implements IStorage {
+  // Donation tracking methods
+  async logDonation(donation: InsertDonation): Promise<Donation> {
+    const [result] = await db.insert(donations).values(donation).returning();
+    return result;
+  }
+
+  async getDonations(): Promise<Donation[]> {
+    return await db.select().from(donations).orderBy(desc(donations.createdAt));
+  }
+  
+  async updateDonationStatus(id: number, status: string): Promise<Donation | undefined> {
+    const [donation] = await db
+      .update(donations)
+      .set({ status, updatedAt: new Date() })
+      .where(eq(donations.id, id))
+      .returning();
+      
+    return donation;
+  }
   // User Management Methods
   async getUser(id: string): Promise<User | undefined> {
     try {

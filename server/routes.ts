@@ -304,6 +304,70 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ message: 'Failed to fetch contact submissions status' });
     }
   });
+  
+  // Donation tracking routes
+  app.post('/api/donations/track', async (req, res) => {
+    try {
+      const donation = await storage.logDonation({
+        fullName: req.body.fullName,
+        email: req.body.email,
+        amount: req.body.amount,
+        message: req.body.message || null,
+        status: req.body.status || 'attempted'
+      });
+      
+      res.json({ success: true, donation });
+    } catch (error) {
+      console.error('Error tracking donation:', error);
+      res.status(500).json({ error: 'Failed to log donation' });
+    }
+  });
+
+  // Get all donations (admin only)
+  app.get('/api/admin/donations', async (req, res) => {
+    try {
+      // Check if request has admin password
+      const password = req.query.password;
+      if (password !== 'Healthbridge2025') {
+        return res.status(401).json({ error: 'Unauthorized' });
+      }
+      
+      const donations = await storage.getDonations();
+      res.json(donations);
+    } catch (error) {
+      console.error('Error getting donations:', error);
+      res.status(500).json({ error: 'Failed to get donations' });
+    }
+  });
+
+  // Update donation status (admin only)
+  app.patch('/api/admin/donations/:id/status', async (req, res) => {
+    try {
+      // Check if request has admin password
+      const password = req.body.password;
+      if (password !== 'Healthbridge2025') {
+        return res.status(401).json({ error: 'Unauthorized' });
+      }
+      
+      const { id } = req.params;
+      const { status } = req.body;
+      
+      if (!status) {
+        return res.status(400).json({ error: 'Status is required' });
+      }
+      
+      const donation = await storage.updateDonationStatus(parseInt(id), status);
+      
+      if (!donation) {
+        return res.status(404).json({ error: 'Donation not found' });
+      }
+      
+      res.json(donation);
+    } catch (error) {
+      console.error('Error updating donation status:', error);
+      res.status(500).json({ error: 'Failed to update donation status' });
+    }
+  });
 
   app.get('/api/notifications', async (req, res) => {
     try {

@@ -3,113 +3,79 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useToast } from "@/hooks/use-toast";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Heart, Instagram, ExternalLink, DollarSign, Check } from "lucide-react";
+import { Heart, Instagram, ExternalLink, DollarSign } from "lucide-react";
+import { apiRequest } from "@/lib/queryClient";
 
-// Form schema for donation
+// Form schema for donation info before redirecting to PayPal
 const donationFormSchema = z.object({
-  amount: z.string().min(1, "Amount is required"),
-  customAmount: z.string().optional(),
   fullName: z.string().min(1, "Full name is required"),
   email: z.string().email("Invalid email address"),
-  paymentMethod: z.enum(["credit", "paypal"], {
-    required_error: "Please select a payment method",
-  }),
+  amount: z.string().min(1, "Amount is required"),
   message: z.string().optional(),
-  isAnonymous: z.boolean().default(false),
-  isRecurring: z.boolean().default(false),
-  subscribe: z.boolean().default(false),
 });
 
 type DonationFormValues = z.infer<typeof donationFormSchema>;
 
 export default function DonatePage() {
   const { toast } = useToast();
-  const [isSubmitted, setIsSubmitted] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   
   // Initialize form with default values
   const form = useForm<DonationFormValues>({
     resolver: zodResolver(donationFormSchema),
     defaultValues: {
-      amount: "25",
-      customAmount: "",
       fullName: "",
       email: "",
-      paymentMethod: "credit",
+      amount: "25",
       message: "",
-      isAnonymous: false,
-      isRecurring: false,
-      subscribe: false,
     },
   });
-
-  // Watch amount to conditionally show custom amount field
-  const selectedAmount = form.watch("amount");
   
-  // Process donation submission
-  const onSubmit = (data: DonationFormValues) => {
-    // In a real implementation, this would connect to a payment processor
+  // Process donation submission - record intent and redirect to PayPal
+  const onSubmit = async (data: DonationFormValues) => {
     setIsProcessing(true);
     
-    // Simulate processing delay
-    setTimeout(() => {
-      console.log("Donation data:", data);
-      setIsProcessing(false);
-      setIsSubmitted(true);
+    try {
+      // Log the donation attempt to our database
+      await apiRequest("POST", "/api/donations/track", {
+        fullName: data.fullName,
+        email: data.email,
+        amount: data.amount,
+        message: data.message || "",
+        status: "attempted"
+      });
       
       toast({
-        title: "Thank you for your donation!",
-        description: "Your contribution will help us provide better healthcare resources to those in need.",
+        title: "Thank you for your donation intent!",
+        description: "You'll be redirected to PayPal to complete your donation.",
       });
-    }, 1500);
+      
+      // Set a delay before redirecting to PayPal
+      setTimeout(() => {
+        // Redirect to PayPal with the donation amount
+        // Note: Replace this with your actual PayPal.me link when you have it
+        // For now this is a placeholder - you will need to update with your actual PayPal address
+        const paypalLink = `https://www.paypal.com/paypalme/HealthBridgeUS/${data.amount}`;
+        window.open(paypalLink, "_blank");
+        setIsProcessing(false);
+      }, 1500);
+    } catch (error) {
+      console.error("Error logging donation:", error);
+      toast({
+        title: "Error",
+        description: "There was a problem processing your donation intent. Please try again.",
+        variant: "destructive",
+      });
+      setIsProcessing(false);
+    }
   };
 
-  // Donation success screen
-  if (isSubmitted) {
-    return (
-      <div className="container mx-auto py-12 px-4">
-        <Card className="max-w-2xl mx-auto">
-          <CardHeader className="text-center">
-            <div className="w-16 h-16 bg-green-100 rounded-full mx-auto mb-4 flex items-center justify-center">
-              <Check className="h-8 w-8 text-green-600" />
-            </div>
-            <CardTitle className="text-2xl font-bold">Donation Successful!</CardTitle>
-            <CardDescription>
-              Thank you for supporting HealthBridge
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="text-center">
-            <p className="mb-6">
-              Your contribution will help provide essential healthcare resources and information to those who need it most.
-            </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-4 mt-8">
-              <Button variant="outline" asChild>
-                <a href="/">
-                  Return to Home
-                </a>
-              </Button>
-              <Button asChild>
-                <a href="https://www.instagram.com/health_bridge_us/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
-                  <Instagram size={18} />
-                  Follow us on Instagram
-                </a>
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
+
 
   return (
     <div className="container mx-auto py-12 px-4">
