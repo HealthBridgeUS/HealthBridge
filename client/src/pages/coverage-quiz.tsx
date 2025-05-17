@@ -372,42 +372,48 @@ export default function CoverageQuizPage() {
           </Card>
         ) : (
           <div className="space-y-6">
-            <Card className="border-primary/20 bg-primary/5">
+            <Card className="border-t-4 border-t-green-500 shadow-lg bg-gradient-to-br from-white to-green-50">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <CheckCircle className="h-6 w-6 text-primary" />
+                <CardTitle className="flex items-center gap-2 text-2xl text-green-700">
+                  <CheckCircle className="h-6 w-6 text-green-600" />
                   Your Health Coverage Recommendations
                 </CardTitle>
-                <CardDescription>
+                <CardDescription className="text-base">
                   Based on your answers, here are some potential options for you:
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
                   {recommendation.map((message, index) => (
-                    <Alert key={index}>
-                      <CheckCircle className="h-4 w-4" />
-                      <AlertTitle className="text-sm font-medium">Recommendation {index + 1}</AlertTitle>
-                      <AlertDescription>
+                    <Alert key={index} className="bg-white border-l-4 border-l-blue-500 shadow-sm">
+                      <CheckCircle className="h-4 w-4 text-blue-600" />
+                      <AlertTitle className="text-base font-medium text-blue-700">Option {index + 1}</AlertTitle>
+                      <AlertDescription className="text-gray-700">
                         {message}
                       </AlertDescription>
                     </Alert>
                   ))}
                 </div>
               </CardContent>
-              <CardFooter className="flex flex-col gap-4 sm:flex-row">
+              <CardFooter className="flex flex-col gap-4 sm:flex-row border-t py-4">
                 <Button 
                   variant="outline" 
                   onClick={resetQuiz} 
                   className="w-full sm:w-auto"
+                  size="lg"
                 >
+                  <RefreshCw className="mr-2 h-4 w-4" />
                   Retake Quiz
                 </Button>
-                <Button className="w-full sm:w-auto">
-                  <a href="/contact" className="flex items-center">
+                <Button 
+                  className="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-green-500 hover:from-blue-700 hover:to-green-600"
+                  size="lg"
+                  onClick={() => window.location.href = "/contact"}
+                >
+                  <span className="flex items-center">
                     Contact Us for Help
                     <ArrowRight className="ml-2 h-4 w-4" />
-                  </a>
+                  </span>
                 </Button>
               </CardFooter>
             </Card>

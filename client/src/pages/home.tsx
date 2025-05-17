@@ -16,12 +16,22 @@ export default function Home() {
           {t('Your Gateway to Healthcare Access')}
         </p>
         
-        <div className="flex gap-4 justify-center mb-10">
+        <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
+          <Link href="/coverage-quiz">
+            <Button size="lg" className="bg-gradient-to-r from-blue-600 to-green-500 hover:from-blue-700 hover:to-green-600 w-full sm:w-auto">
+              <span className="flex items-center">
+                <span className="bg-white/20 rounded-full p-1 mr-2">
+                  <ClipboardList className="h-4 w-4" />
+                </span>
+                {t('Take Coverage Quiz')}
+              </span>
+            </Button>
+          </Link>
           <Link href="/eligibility">
-            <Button size="lg">{t('Check Eligibility Now')}</Button>
+            <Button size="lg" className="w-full sm:w-auto">{t('Check Eligibility Now')}</Button>
           </Link>
           <Link href="/clinics">
-            <Button size="lg" variant="outline">{t('Locate Nearby Clinics')}</Button>
+            <Button size="lg" variant="outline" className="w-full sm:w-auto">{t('Locate Nearby Clinics')}</Button>
           </Link>
         </div>
         
@@ -30,6 +40,44 @@ export default function Home() {
             <span className="font-medium text-primary">{t('Trusted by')}</span>
             <VisitCounter />
             <span className="font-medium text-primary">{t('people')}</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Quiz Section */}
+      <section className="bg-gradient-to-r from-blue-50 to-green-50 rounded-xl p-6 border border-blue-100 shadow-lg mx-2 md:mx-4">
+        <div className="flex flex-col md:flex-row items-center gap-6">
+          <div className="flex-1 space-y-4">
+            <div className="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">
+              {t('New Feature')}
+            </div>
+            <h2 className="text-2xl md:text-3xl font-bold">{t('Find the Right Health Coverage for You')}</h2>
+            <p className="text-lg text-muted-foreground">
+              {t('Answer a few quick questions to discover which health insurance options match your situation.')}
+            </p>
+            <div className="pt-2">
+              <Link href="/coverage-quiz">
+                <Button size="lg" className="bg-blue-600 hover:bg-blue-700">
+                  <ClipboardList className="mr-2 h-5 w-5" />
+                  {t('Start Coverage Quiz')}
+                </Button>
+              </Link>
+            </div>
+          </div>
+          <div className="md:w-1/3 flex justify-center">
+            <div className="bg-white p-4 rounded-lg shadow-lg border border-blue-100 max-w-[250px]">
+              <div className="space-y-2">
+                <div className="h-6 w-24 bg-blue-100 rounded-full mb-3"></div>
+                <div className="h-4 w-full bg-gray-100 rounded-full"></div>
+                <div className="h-4 w-3/4 bg-gray-100 rounded-full"></div>
+                <div className="h-10 w-full bg-green-100 rounded-lg mt-3"></div>
+                <div className="flex space-x-2 mt-4">
+                  <div className="h-8 w-8 bg-green-500 rounded-full flex items-center justify-center text-white font-bold">1</div>
+                  <div className="h-8 w-8 bg-blue-100 rounded-full flex items-center justify-center text-blue-500 font-bold">2</div>
+                  <div className="h-8 w-8 bg-blue-100 rounded-full flex items-center justify-center text-blue-500 font-bold">3</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
