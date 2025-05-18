@@ -751,10 +751,12 @@ function ContactSubmissionsTab() {
   });
   
   // Get the current status of contact submissions
-  const { data: submissionsStatus, isLoading: statusLoading } = useQuery({
+  const { data: submissionsStatus, isLoading: statusLoading, isError: statusError } = useQuery({
     queryKey: ["/api/admin/contact/submissions-status"],
     queryFn: getQueryFn({ on401: "throw" }),
     enabled: true,
+    retry: 1,
+    refetchOnWindowFocus: false,
   });
   
   const deleteSubmission = useMutation({
@@ -865,9 +867,9 @@ function ContactSubmissionsTab() {
   
   // Function to handle toggling submissions
   const handleToggleSubmissions = () => {
-    if (submissionsStatus?.enabled !== undefined) {
-      toggleSubmissions.mutate(!submissionsStatus.enabled);
-    }
+    // If status is available, toggle it. Otherwise set it to true as default
+    const newStatus = submissionsStatus?.enabled !== undefined ? !submissionsStatus.enabled : true;
+    toggleSubmissions.mutate(newStatus);
   };
 
   return (
@@ -882,6 +884,29 @@ function ContactSubmissionsTab() {
         <div className="flex items-center gap-2">
           {statusLoading ? (
             <div className="text-sm text-muted-foreground">Loading...</div>
+          ) : statusError ? (
+            <>
+              <div className="text-sm text-amber-600">
+                Status unavailable
+              </div>
+              <Button
+                variant="outline"
+                onClick={() => {
+                  // Create default setting if it doesn't exist
+                  toggleSubmissions.mutate(true);
+                }}
+                disabled={toggleSubmissions.isPending}
+                size="sm"
+                className="flex items-center gap-1"
+              >
+                {toggleSubmissions.isPending ? (
+                  <RefreshCw className="h-3 w-3 animate-spin" />
+                ) : (
+                  <CheckCircle className="h-3 w-3" />
+                )}
+                Initialize Settings
+              </Button>
+            </>
           ) : (
             <>
               <div className={`text-sm ${submissionsStatus?.enabled ? 'text-green-600' : 'text-red-600'}`}>
