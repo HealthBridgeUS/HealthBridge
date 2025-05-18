@@ -12,7 +12,7 @@ import Resources from "@/pages/resources";
 import Eligibility from "@/pages/eligibility";
 import Clinics from "@/pages/clinics";
 import Contact from "@/pages/contact";
-import DonatePage from "@/pages/donate-simplified";
+import DonatePage from "@/pages/donate-new";
 import CoverageQuizPage from "@/pages/coverage-quiz";
 import AdminPage from "@/pages/admin";
 import SettingsPage from "@/pages/settings";

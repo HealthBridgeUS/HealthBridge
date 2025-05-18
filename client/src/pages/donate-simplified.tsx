@@ -8,8 +8,9 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { Heart, Instagram, ExternalLink, DollarSign } from "lucide-react";
+import { Heart, Instagram, ExternalLink, DollarSign, QrCode } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 // Form schema for donation info before redirecting to payment
 const donationFormSchema = z.object({
