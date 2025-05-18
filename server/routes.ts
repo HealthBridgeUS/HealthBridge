@@ -305,6 +305,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
   
+  // Initialize contact submissions settings if needed
+  app.post('/api/admin/contact/initialize-settings', async (req, res) => {
+    try {
+      const newSetting = await storage.updateSiteSetting(
+        'contact_submissions_enabled',
+        'true',
+        'admin'
+      );
+      
+      res.json({
+        success: true,
+        enabled: true,
+        setting: newSetting
+      });
+    } catch (error) {
+      console.error('Error initializing contact settings:', error);
+      res.status(500).json({ message: 'Failed to initialize contact settings' });
+    }
+  });
+  
   // Donation tracking routes
   app.post('/api/donations/track', async (req, res) => {
     try {
