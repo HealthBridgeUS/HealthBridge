@@ -51,22 +51,11 @@ export default function DonatePage() {
     },
   });
   
-  // Process donation submission - record intent and handle payment
+  // Process donation submission - handle payment directly without database logging
   const onSubmit = async (data: DonationFormValues) => {
     setIsProcessing(true);
     
     try {
-      // Log the donation attempt to our database
-      await apiRequest("POST", "/api/donations/track", {
-        fullName: data.fullName,
-        email: data.email,
-        amount: data.amount,
-        message: data.message || "",
-        charity: data.charity,
-        paymentMethod: data.paymentMethod,
-        status: "attempted"
-      });
-      
       // If Venmo is selected, show QR code instead of redirecting
       if (data.paymentMethod === "venmo") {
         setShowQrCode(true);
@@ -91,10 +80,10 @@ export default function DonatePage() {
         }, 1500);
       }
     } catch (error) {
-      console.error("Error logging donation:", error);
+      console.error("Error processing donation:", error);
       toast({
         title: "Error",
-        description: "There was a problem processing your donation intent. Please try again.",
+        description: "There was a problem processing your donation. Please try again.",
         variant: "destructive",
       });
       setIsProcessing(false);
@@ -327,10 +316,10 @@ export default function DonatePage() {
                       Scan the QR code with your phone camera or click the button below to open Venmo.
                     </p>
                     <Button 
-                      className="w-full" 
+                      className="w-full bg-[#008CFF] hover:bg-[#0073CC]" 
                       onClick={() => window.open("https://venmo.com/u/Health-Bridge-1690", "_blank")}
                     >
-                      <ExternalLink className="h-4 w-4 mr-2" /> Open Venmo
+                      <ExternalLink className="h-4 w-4 mr-2" /> Open Venmo App
                     </Button>
                     <Button 
                       variant="outline" 
