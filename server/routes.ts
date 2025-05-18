@@ -324,6 +324,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Get all donations (admin only)
+  // Track donation attempt from donation form
+  app.post('/api/donations/track', async (req, res) => {
+    try {
+      const donation = await storage.logDonation(req.body);
+      res.status(201).json(donation);
+    } catch (error) {
+      console.error('Error logging donation attempt:', error);
+      res.status(500).json({ error: 'Failed to log donation' });
+    }
+  });
+
+  // Get all donations (admin only)
   app.get('/api/admin/donations', async (req, res) => {
     try {
       // Check if request has admin password
