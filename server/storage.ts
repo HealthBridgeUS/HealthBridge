@@ -629,6 +629,10 @@ export class DatabaseStorage implements IStorage {
   }
   
   async getContactSubmissionById(id: number): Promise<ContactSubmission | undefined> {
+    if (isNaN(id)) {
+      return undefined;
+    }
+    
     const [submission] = await db
       .select()
       .from(contactSubmissions)
