@@ -56,13 +56,9 @@ export default function AppDownloadPromotion() {
                   </div>
                   <div className="flex justify-center items-center">
                     <img 
-                      src="/assets/chrome-install.png" 
+                      src="/assets/chrome-browser.svg" 
                       alt="Chrome Installation Instructions" 
                       className="max-w-full h-auto rounded-lg shadow-md border"
-                      onError={(e) => {
-                        const target = e.target as HTMLImageElement;
-                        target.src = "/assets/app-placeholder.png";
-                      }}
                     />
                   </div>
                 </div>
@@ -87,13 +83,9 @@ export default function AppDownloadPromotion() {
                   </div>
                   <div className="flex justify-center items-center">
                     <img 
-                      src="/assets/safari-install.png" 
+                      src="/assets/safari-browser.svg" 
                       alt="Safari Installation Instructions" 
                       className="max-w-full h-auto rounded-lg shadow-md border"
-                      onError={(e) => {
-                        const target = e.target as HTMLImageElement;
-                        target.src = "/assets/app-placeholder.png";
-                      }}
                     />
                   </div>
                 </div>
