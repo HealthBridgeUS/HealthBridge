@@ -246,6 +246,8 @@ export const donations = pgTable("donations", {
   email: text("email").notNull(),
   amount: text("amount").notNull(),
   message: text("message"),
+  charity: text("charity"),
+  paymentMethod: text("payment_method").default("paypal").notNull(),
   status: text("status").default("attempted").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull()
 });

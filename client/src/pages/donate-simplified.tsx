@@ -11,19 +11,31 @@ import { Separator } from "@/components/ui/separator";
 import { Heart, Instagram, ExternalLink, DollarSign } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 
-// Form schema for donation info before redirecting to PayPal
+// Form schema for donation info before redirecting to payment
 const donationFormSchema = z.object({
   fullName: z.string().min(1, "Full name is required"),
   email: z.string().email("Invalid email address"),
   amount: z.string().min(1, "Amount is required"),
   message: z.string().optional(),
+  charity: z.string().min(1, "Please select a charity"),
+  paymentMethod: z.enum(["paypal", "venmo"]).default("paypal"),
 });
 
 type DonationFormValues = z.infer<typeof donationFormSchema>;
 
+// Define list of charities
+const CHARITIES = [
+  { id: "health-bridge", name: "HealthBridge Foundation" },
+  { id: "childrens-health", name: "Children's Health Initiative" },
+  { id: "community-care", name: "Community Care Coalition" },
+  { id: "medical-access", name: "Medical Access for All" },
+  { id: "mental-health", name: "Mental Health Alliance" }
+];
+
 export default function DonatePage() {
   const { toast } = useToast();
   const [isProcessing, setIsProcessing] = useState(false);
+  const [showQrCode, setShowQrCode] = useState(false);
   
   // Initialize form with default values
   const form = useForm<DonationFormValues>({
@@ -33,10 +45,12 @@ export default function DonatePage() {
       email: "",
       amount: "25",
       message: "",
+      charity: "",
+      paymentMethod: "paypal",
     },
   });
   
-  // Process donation submission - record intent and redirect to PayPal
+  // Process donation submission - record intent and handle payment
   const onSubmit = async (data: DonationFormValues) => {
     setIsProcessing(true);
     
@@ -47,23 +61,34 @@ export default function DonatePage() {
         email: data.email,
         amount: data.amount,
         message: data.message || "",
+        charity: data.charity,
+        paymentMethod: data.paymentMethod,
         status: "attempted"
       });
       
-      toast({
-        title: "Thank you for your donation intent!",
-        description: "You'll be redirected to PayPal to complete your donation.",
-      });
-      
-      // Set a delay before redirecting to PayPal
-      setTimeout(() => {
-        // Redirect to PayPal with the donation amount
-        // Note: Replace this with your actual PayPal.me link when you have it
-        // For now this is a placeholder - you will need to update with your actual PayPal address
-        const paypalLink = `https://www.paypal.com/paypalme/HealthBridgeUS/${data.amount}`;
-        window.open(paypalLink, "_blank");
+      // If Venmo is selected, show QR code instead of redirecting
+      if (data.paymentMethod === "venmo") {
+        setShowQrCode(true);
         setIsProcessing(false);
-      }, 1500);
+        toast({
+          title: "Thank you for your donation intent!",
+          description: "Please scan the QR code or click the link to complete your donation via Venmo.",
+        });
+      } else {
+        // PayPal flow
+        toast({
+          title: "Thank you for your donation intent!",
+          description: "You'll be redirected to PayPal to complete your donation.",
+        });
+        
+        // Set a delay before redirecting to PayPal
+        setTimeout(() => {
+          // Redirect to PayPal with the donation amount
+          const paypalLink = `https://www.paypal.com/paypalme/HealthBridgeUS/${data.amount}`;
+          window.open(paypalLink, "_blank");
+          setIsProcessing(false);
+        }, 1500);
+      }
     } catch (error) {
       console.error("Error logging donation:", error);
       toast({
