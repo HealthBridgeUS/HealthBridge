@@ -182,6 +182,35 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
   
+  // Get the status of contact submissions
+  app.get('/api/admin/contact/submissions-status', async (req, res) => {
+    try {
+      const setting = await storage.getSiteSetting('contact_submissions_enabled');
+      
+      // If setting doesn't exist, create it with default value 'true'
+      if (!setting) {
+        const newSetting = await storage.updateSiteSetting(
+          'contact_submissions_enabled',
+          'true',
+          'system'
+        );
+        
+        return res.json({
+          enabled: true,
+          setting: newSetting
+        });
+      }
+      
+      res.json({
+        enabled: setting.settingValue === 'true',
+        setting
+      });
+    } catch (error) {
+      console.error('Error fetching contact submissions status:', error);
+      res.status(500).json({ message: 'Failed to fetch contact submissions status' });
+    }
+  });
+  
   // Get a specific contact submission
   app.get('/api/admin/contact/:id', async (req, res) => {
     try {
