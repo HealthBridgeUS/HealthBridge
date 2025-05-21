@@ -25,9 +25,9 @@ export function MobileNavigation() {
       <header className="md:hidden bg-white border-b py-3 px-4 shadow-sm fixed top-0 left-0 right-0 z-50">
         <div className="flex items-center">
           <img 
-            src="/assets/HealthBridgeLogo.png" 
+            src="/assets/healthbridge-logo.jpeg" 
             alt="HealthBridge Logo" 
-            className="h-12 w-auto object-contain mix-blend-multiply"
+            className="h-12 w-auto object-contain"
           />
           <div className="ml-auto flex items-center gap-2">
             {/* You can add other mobile header items here */}
