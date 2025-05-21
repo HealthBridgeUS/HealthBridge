@@ -1054,10 +1054,13 @@ const haTranslations = {
   "View More": "Duba Ƙari"
 };
 
-i18n
+// Initialize i18n before any component renders to prevent dispatcher.useContext errors
+const i18nInstance = i18n
   .use(LanguageDetector)
-  .use(initReactI18next)
-  .init({
+  .use(initReactI18next);
+
+// Initialize synchronously to avoid dispatcher errors during first render
+i18nInstance.init({
     resources: {
       en: { translation: enTranslations },
       es: { translation: esTranslations },
@@ -1080,9 +1083,12 @@ i18n
       ha: { translation: haTranslations }
     },
     fallbackLng: 'en',
-    debug: true,
+    debug: false, // Set to false in production
     interpolation: {
       escapeValue: false
+    },
+    react: {
+      useSuspense: false // This helps prevent context issues during initial render
     }
   });
 
