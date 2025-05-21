@@ -1054,13 +1054,14 @@ const haTranslations = {
   "View More": "Duba Ƙari"
 };
 
-// Initialize i18n before any component renders to prevent dispatcher.useContext errors
-const i18nInstance = i18n
+// Create a fully initialized instance to prevent dispatcher.useContext errors
+// Important: This must happen synchronously before any component tries to use the hooks
+i18n
   .use(LanguageDetector)
   .use(initReactI18next);
 
-// Initialize synchronously to avoid dispatcher errors during first render
-i18nInstance.init({
+// Use a synchronous initialization pattern to ensure hooks are available immediately
+i18n.init({
     resources: {
       en: { translation: enTranslations },
       es: { translation: esTranslations },

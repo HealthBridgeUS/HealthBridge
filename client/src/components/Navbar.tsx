@@ -2,11 +2,21 @@ import { Link } from "wouter";
 import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuLink } from "@/components/ui/navigation-menu";
 import LanguageSelector from "./LanguageSelector";
 import VisitCounter from "./VisitCounter";
-import { useTranslation } from "react-i18next";
 import { Settings, Download, Heart } from "lucide-react";
+import i18n from "../lib/i18n";
+
+// Safe translation function that doesn't rely on hooks
+const t = (key: string): string => {
+  try {
+    return i18n.t(key);
+  } catch (e) {
+    console.warn("Translation error:", e);
+    return key;
+  }
+};
 
 export default function Navbar() {
-  const { t } = useTranslation();
+  // No hooks here - we use the safe t function defined above
 
   return (
     <header className="border-b bg-white sticky top-0 z-50 shadow-sm">
