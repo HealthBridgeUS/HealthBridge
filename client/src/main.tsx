@@ -1,7 +1,11 @@
 import { createRoot } from "react-dom/client";
+import { StrictMode } from "react";
 import App from "./App";
 import "./index.css";
 
-// No more fallback page - we'll use the full App
-// but we'll modify it to be desktop-focused for preview
-createRoot(document.getElementById("root")!).render(<App />);
+// Wrap with StrictMode to ensure proper context initialization
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+);

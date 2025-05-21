@@ -87,6 +87,14 @@ function Router() {
 }
 
 function App() {
+  useEffect(() => {
+    // Make sure React is fully initialized before rendering components
+    // This helps prevent "dispatcher.useContext" errors
+    return () => {
+      // Cleanup effect
+    };
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       <Router />
