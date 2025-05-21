@@ -87,14 +87,11 @@ function Router() {
 }
 
 function App() {
-  // We don't need this useEffect anymore since we've wrapped the app with I18nextProvider in main.tsx
-  // The context errors should be resolved by properly providing context at the root level
-  
   return (
-    <QueryClientProvider client={queryClient}>
+    <>
       <Router />
       <Toaster />
-    </QueryClientProvider>
+    </>
   );
 }
 
