@@ -1,13 +1,23 @@
-import { useTranslation } from "react-i18next";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ChevronRight, Smartphone, Download, Chrome, Globe, Apple, AlertCircle } from "lucide-react";
 import { Link } from "wouter";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import i18n from "../lib/i18n";
+
+// Safe translation function that doesn't rely on hooks
+const t = (key: string): string => {
+  try {
+    return i18n.t(key);
+  } catch (e) {
+    console.warn("Translation error:", e);
+    return key;
+  }
+};
 
 export default function AppDownloadPromotion() {
-  const { t } = useTranslation();
+  // Using the safe translation function instead of hooks
   
   return (
     <section className="border-t bg-gray-50 py-16 mt-8 hidden md:block">

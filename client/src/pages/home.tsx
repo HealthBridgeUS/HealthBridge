@@ -2,11 +2,21 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "wouter";
 import { ClipboardList, Stethoscope, Users } from "lucide-react";
-import { useTranslation } from "react-i18next";
 import VisitCounter from "@/components/VisitCounter";
+import i18n from "../lib/i18n";
+
+// Safe translation function that doesn't rely on hooks
+const t = (key: string): string => {
+  try {
+    return i18n.t(key);
+  } catch (e) {
+    console.warn("Translation error:", e);
+    return key;
+  }
+};
 
 export default function Home() {
-  const { t } = useTranslation();
+  // Using the direct translation function instead of hooks
 
   return (
     <div className="space-y-12">
