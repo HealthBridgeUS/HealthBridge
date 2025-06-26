@@ -1088,13 +1088,18 @@ i18n.init({
       pl: { translation: plTranslations },
       ha: { translation: haTranslations }
     },
+    lng: 'en', // Force default to English
     fallbackLng: 'en',
-    debug: false, // Set to false in production
+    debug: false,
     interpolation: {
       escapeValue: false
     },
+    detection: {
+      order: ['localStorage', 'navigator'],
+      caches: ['localStorage'],
+    },
     react: {
-      useSuspense: false // This helps prevent context issues during initial render
+      useSuspense: false
     }
   });
 

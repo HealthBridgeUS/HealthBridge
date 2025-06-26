@@ -17,7 +17,10 @@ const partnershipTexts = [
   "Connecting You to Quality Care",
   "Bridging Healthcare Gaps Together",
   "Empowering Health Decisions",
-  "Building Healthier Communities"
+  "Building Healthier Communities",
+  "Trusted by Healthcare Professionals",
+  "Supporting Underserved Communities",
+  "Making Healthcare Accessible to All"
 ];
 
 export default function SlidingText() {
@@ -31,8 +34,8 @@ export default function SlidingText() {
       setTimeout(() => {
         setCurrentIndex((prevIndex) => (prevIndex + 1) % partnershipTexts.length);
         setIsVisible(true);
-      }, 300);
-    }, 2000);
+      }, 400);
+    }, 3000);
 
     return () => clearInterval(interval);
   }, []);

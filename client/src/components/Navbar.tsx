@@ -59,7 +59,7 @@ export default function Navbar() {
               variant="ghost"
               size="sm"
               onClick={toggleMenu}
-              className="glass-button text-gray-700 hover:text-gray-900 p-2"
+              className="glass-button text-gray-700 hover:text-gray-900 p-2 apple-bounce"
               aria-label="Toggle menu"
             >
               {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -76,7 +76,7 @@ export default function Navbar() {
                 return (
                   <Link key={index} href={item.href}>
                     <div 
-                      className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-white/50 rounded-xl transition-all duration-200 cursor-pointer liquid-scale"
+                      className="glass-menu-item flex items-center gap-3 px-4 py-3 text-gray-700 rounded-xl cursor-pointer apple-spring"
                       onClick={() => setIsMenuOpen(false)}
                     >
                       {Icon && <Icon size={18} />}
