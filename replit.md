@@ -4,6 +4,7 @@
 HealthBridge is a comprehensive healthcare resource platform providing multilingual digital solutions for health information and service navigation. The platform serves low-income individuals and families by connecting them with healthcare resources, insurance eligibility information, and clinic locations.
 
 ## Recent Changes
+- **January 2025**: Added social media section with Instagram and Reddit links using Apple glass design
 - **January 2025**: Implemented letter-by-letter sliding text animation with Apple glass effects and blinking cursor
 - **January 2025**: Fixed React translation hooks across all components for proper language switching functionality
 - **January 2025**: Removed white container background from sliding text for clean appearance
