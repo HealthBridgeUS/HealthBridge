@@ -349,7 +349,7 @@ export default function CoverageQuizPage() {
                     )}
                   />
                   
-                  <Button 
+                  <GlassButton 
                     type="submit" 
                     className="w-full mt-6" 
                     size="lg"
@@ -366,7 +366,7 @@ export default function CoverageQuizPage() {
                         <ArrowRight className="ml-2 h-4 w-4" />
                       </>
                     )}
-                  </Button>
+                  </GlassButton>
                 </form>
               </Form>
             </CardContent>
@@ -397,7 +397,7 @@ export default function CoverageQuizPage() {
                 </div>
               </CardContent>
               <CardFooter className="flex flex-col gap-4 sm:flex-row border-t py-4">
-                <Button 
+                <GlassButton 
                   variant="outline" 
                   onClick={resetQuiz} 
                   className="w-full sm:w-auto"
@@ -405,9 +405,9 @@ export default function CoverageQuizPage() {
                 >
                   <RefreshCw className="mr-2 h-4 w-4" />
                   Retake Quiz
-                </Button>
-                <Button 
-                  className="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-green-500 hover:from-blue-700 hover:to-green-600"
+                </GlassButton>
+                <GlassButton 
+                  className="w-full sm:w-auto"
                   size="lg"
                   onClick={() => window.location.href = "/contact"}
                 >
@@ -415,7 +415,7 @@ export default function CoverageQuizPage() {
                     Contact Us for Help
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </span>
-                </Button>
+                </GlassButton>
               </CardFooter>
             </Card>
             

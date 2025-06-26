@@ -49,22 +49,22 @@ export default function Navbar() {
             </div>
           </Link>
 
-          {/* Desktop visitor counter and language selector */}
-          <div className="hidden lg:flex items-center gap-4">
-            <VisitCounter />
-            <LanguageSelector />
+          {/* Right side: Visitor counter and hamburger menu */}
+          <div className="flex items-center gap-4">
+            <div className="hidden sm:block">
+              <VisitCounter />
+            </div>
+            {/* Hamburger Menu Button - Always visible */}
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={toggleMenu}
+              className="glass-button text-gray-700 hover:text-gray-900 p-2"
+              aria-label="Toggle menu"
+            >
+              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </Button>
           </div>
-
-          {/* Hamburger Menu Button */}
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={toggleMenu}
-            className="glass-button text-gray-700 hover:text-gray-900 p-2"
-            aria-label="Toggle menu"
-          >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </Button>
         </div>
 
         {/* Mobile/Tablet Menu Dropdown */}

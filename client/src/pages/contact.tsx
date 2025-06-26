@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import GlassButton from "@/components/GlassButton";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
@@ -122,13 +123,13 @@ export default function Contact() {
                 )}
               />
 
-              <Button 
+              <GlassButton 
                 type="submit" 
                 className="w-full"
                 disabled={mutation.isPending}
               >
                 {mutation.isPending ? t("Sending...") : t("Send Message")}
-              </Button>
+              </GlassButton>
             </form>
           </Form>
         </CardContent>
