@@ -43,13 +43,11 @@ export default function VisitCounter() {
   }
 
   return (
-    <div className="flex items-center gap-2">
-      <span className="text-sm font-bold text-gray-900 drop-shadow-sm">
-        {t('Visitors')}:
-      </span>
-      <Badge variant="secondary" className="px-3 py-1 text-sm font-bold bg-white text-gray-900 border-2 border-gray-300 drop-shadow-md">
+    <div className="flex items-center gap-1">
+      <span className="text-xs font-bold text-gray-900">
         {metricData.metricValue.toLocaleString()}
-      </Badge>
+      </span>
+      <span className="text-xs text-gray-700">visitors</span>
     </div>
   );
 }

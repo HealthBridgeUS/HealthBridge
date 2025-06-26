@@ -3,6 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "wouter";
 import { ClipboardList, Stethoscope, Users } from "lucide-react";
 import VisitCounter from "@/components/VisitCounter";
+import GlassButton from "@/components/GlassButton";
 import i18n from "../lib/i18n";
 
 // Safe translation function that doesn't rely on hooks
@@ -67,10 +68,10 @@ export default function Home() {
             </p>
             <div className="pt-2">
               <Link href="/coverage-quiz">
-                <Button size="lg" className="glass-button text-white liquid-focus rounded-2xl">
+                <GlassButton size="lg">
                   <ClipboardList className="mr-2 h-5 w-5" />
                   {t('Start Coverage Quiz')}
-                </Button>
+                </GlassButton>
               </Link>
             </div>
           </div>
@@ -103,7 +104,7 @@ export default function Home() {
               {t('Find out if you qualify for free or low-cost health coverage.')}
             </p>
             <Link href="/eligibility">
-              <Button variant="link" className="p-0 glass-button text-white px-4 py-2 rounded-xl liquid-focus">{t('Learn More')} →</Button>
+              <GlassButton variant="link" size="sm">{t('Learn More')} →</GlassButton>
             </Link>
           </CardContent>
         </Card>
@@ -118,7 +119,7 @@ export default function Home() {
               {t('Locate affordable healthcare providers in your area.')}
             </p>
             <Link href="/clinics">
-              <Button variant="link" className="p-0 glass-button text-white px-4 py-2 rounded-xl liquid-focus">{t('Find Clinics')} →</Button>
+              <GlassButton variant="link" size="sm">{t('Find Clinics')} →</GlassButton>
             </Link>
           </CardContent>
         </Card>
@@ -133,7 +134,7 @@ export default function Home() {
               {t('Explore local health programs and support services.')}
             </p>
             <Link href="/resources">
-              <Button variant="link" className="p-0 glass-button text-white px-4 py-2 rounded-xl liquid-focus">{t('View More')} →</Button>
+              <GlassButton variant="link" size="sm">{t('View More')} →</GlassButton>
             </Link>
           </CardContent>
         </Card>

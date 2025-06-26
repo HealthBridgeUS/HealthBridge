@@ -51,10 +51,10 @@ function Router() {
   
   return (
     <div className="min-h-screen liquid-bg w-full overflow-x-hidden">
-      {/* Show navbar only on desktop or when not in standalone mode */}
-      {!showMobileNav && <Navbar />}
+      {/* Always show navbar with hamburger menu */}
+      <Navbar />
       
-      <main className={`w-full max-w-7xl mx-auto px-4 ${showMobileNav ? 'py-4 pb-20 mt-16' : 'py-8'}`}>
+      <main className={`w-full max-w-7xl mx-auto px-4 ${showMobileNav ? 'py-4 pb-20 mt-4' : 'py-8 mt-4'}`}>
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/about" component={About} />
