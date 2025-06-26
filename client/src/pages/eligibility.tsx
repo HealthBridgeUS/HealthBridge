@@ -181,12 +181,12 @@ export default function Eligibility() {
                     </div>
 
                     <div className="pt-4">
-                      <Button className="w-full sm:w-auto" asChild>
+                      <GlassButton className="w-full sm:w-auto" asChild>
                         <a href={program.officialLinks?.[0]?.url ?? "https://www.healthcare.gov/apply-and-enroll/"}
                            target="_blank" rel="noopener noreferrer">
                           {t('Apply for')} {program.name} →
                         </a>
-                      </Button>
+                      </GlassButton>
                     </div>
                   </div>
                 </AccordionContent>

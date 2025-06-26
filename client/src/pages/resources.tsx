@@ -2,6 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, FileText, Heart, PiggyBank, Pill, Calendar, Shield, Phone, Info } from "lucide-react";
+import GlassButton from "@/components/GlassButton";
 import { Link } from "wouter";
 import { useTranslation } from "react-i18next";
 
@@ -286,7 +287,7 @@ export default function Resources() {
                   </div>
                 </div>
                 <Link href="/eligibility">
-                  <Button className="mt-4">{t('Check Eligibility')}</Button>
+                  <GlassButton className="mt-4">{t('Check Eligibility')}</GlassButton>
                 </Link>
               </CardContent>
             </Card>
@@ -357,11 +358,11 @@ export default function Resources() {
                     </ul>
                   </div>
                 </div>
-                <Button className="mt-4" variant="outline" asChild>
+                <GlassButton className="mt-4" variant="outline" asChild>
                   <a href="https://www.healthcare.gov" target="_blank" rel="noopener noreferrer">
                     {t('Visit Healthcare.gov')}
                   </a>
-                </Button>
+                </GlassButton>
               </CardContent>
             </Card>
             <Card>
