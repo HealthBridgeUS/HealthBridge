@@ -46,10 +46,10 @@ export default function Home() {
         </div>
         
         <div className="flex justify-center">
-          <div className="bg-muted px-4 py-2 rounded-full flex items-center gap-2">
-            <span className="font-medium text-primary">{t('Trusted by')}</span>
+          <div className="glass-card px-6 py-3 rounded-full flex items-center gap-3 border-2 border-white/30">
+            <span className="font-bold text-gray-900">{t('Trusted by')}</span>
             <VisitCounter />
-            <span className="font-medium text-primary">{t('people')}</span>
+            <span className="font-bold text-gray-900">{t('people')}</span>
           </div>
         </div>
       </section>

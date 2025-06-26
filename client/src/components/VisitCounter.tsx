@@ -29,7 +29,7 @@ export default function VisitCounter() {
   if (isLoading) {
     return (
       <div className="flex items-center gap-2">
-        <span className="text-sm font-medium text-gray-600">
+        <span className="text-sm font-medium text-gray-800">
           {t('Visitors')}:
         </span>
         <Skeleton className="h-6 w-16" />
@@ -44,10 +44,10 @@ export default function VisitCounter() {
 
   return (
     <div className="flex items-center gap-2">
-      <span className="text-sm font-medium text-gray-700">
+      <span className="text-sm font-bold text-gray-900 drop-shadow-sm">
         {t('Visitors')}:
       </span>
-      <Badge variant="secondary" className="px-2.5 py-0.5 text-sm bg-white/80 text-gray-800 border border-gray-200">
+      <Badge variant="secondary" className="px-3 py-1 text-sm font-bold bg-white text-gray-900 border-2 border-gray-300 drop-shadow-md">
         {metricData.metricValue.toLocaleString()}
       </Badge>
     </div>
