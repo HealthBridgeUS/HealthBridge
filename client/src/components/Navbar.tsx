@@ -40,12 +40,7 @@ export default function Navbar() {
         <div className="flex h-20 items-center justify-between">
           <Link href="/">
             <div className="flex items-center cursor-pointer">
-              <img 
-                src="/assets/healthbridge-logo.jpeg" 
-                alt="HealthBridge Logo" 
-                className="h-12 w-auto object-contain drop-shadow-sm"
-                style={{ filter: 'brightness(1.1) contrast(1.05)' }}
-              />
+              <span className="text-xl font-bold text-gray-900">HealthBridge</span>
             </div>
           </Link>
 

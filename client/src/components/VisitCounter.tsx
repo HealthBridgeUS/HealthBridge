@@ -44,10 +44,10 @@ export default function VisitCounter() {
 
   return (
     <div className="flex items-center gap-1">
-      <span className="text-xs font-bold text-gray-900">
+      <span className="font-bold text-gray-900">
         {metricData.metricValue.toLocaleString()}
       </span>
-      <span className="text-xs text-gray-700">visitors</span>
+      <span className="font-bold text-gray-900">visitors</span>
     </div>
   );
 }
