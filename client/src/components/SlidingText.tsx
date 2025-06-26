@@ -22,16 +22,19 @@ export default function SlidingText() {
   useEffect(() => {
     const currentText = partnershipTexts[currentIndex];
     let charIndex = 0;
+    let typeInterval: NodeJS.Timeout;
+    let clearTimer: NodeJS.Timeout;
+    let nextTimer: NodeJS.Timeout;
     
     // Clear previous text with sliding out effect
     setIsTyping(false);
     
-    const clearTimeout = setTimeout(() => {
+    clearTimer = setTimeout(() => {
       setDisplayText("");
       setIsTyping(true);
       
       // Type in new text letter by letter
-      const typeInterval = setInterval(() => {
+      typeInterval = setInterval(() => {
         if (charIndex < currentText.length) {
           setDisplayText(currentText.slice(0, charIndex + 1));
           charIndex++;
@@ -39,16 +42,18 @@ export default function SlidingText() {
           clearInterval(typeInterval);
           
           // Wait before starting next text
-          setTimeout(() => {
+          nextTimer = setTimeout(() => {
             setCurrentIndex((prevIndex) => (prevIndex + 1) % partnershipTexts.length);
           }, 2500);
         }
       }, 80); // Letter-by-letter speed
-      
-      return () => clearInterval(typeInterval);
     }, 300);
 
-    return () => clearTimeout(clearTimeout);
+    return () => {
+      if (clearTimer) clearTimeout(clearTimer);
+      if (typeInterval) clearInterval(typeInterval);
+      if (nextTimer) clearTimeout(nextTimer);
+    };
   }, [currentIndex]);
 
   return (
