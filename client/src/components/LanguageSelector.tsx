@@ -24,15 +24,22 @@ const languages = [
 
 export default function LanguageSelector() {
   const { i18n } = useTranslation();
+  
+  const getCurrentLanguageName = () => {
+    const currentLang = languages.find(lang => lang.code === i18n.language);
+    return currentLang ? currentLang.name : "English";
+  };
 
   return (
     <Select value={i18n.language} onValueChange={i18n.changeLanguage}>
-      <SelectTrigger className="w-[160px]">
-        <SelectValue placeholder="Language" />
+      <SelectTrigger className="w-[160px] glass-effect">
+        <SelectValue placeholder="English">
+          {getCurrentLanguageName()}
+        </SelectValue>
       </SelectTrigger>
-      <SelectContent>
+      <SelectContent className="glass-effect">
         {languages.map((lang) => (
-          <SelectItem key={lang.code} value={lang.code}>
+          <SelectItem key={lang.code} value={lang.code} className="hover:glass-button">
             {lang.name}
           </SelectItem>
         ))}

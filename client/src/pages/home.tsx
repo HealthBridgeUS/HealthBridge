@@ -4,6 +4,7 @@ import { Link } from "wouter";
 import { ClipboardList, Stethoscope, Users } from "lucide-react";
 import VisitCounter from "@/components/VisitCounter";
 import GlassButton from "@/components/GlassButton";
+import SlidingText from "@/components/SlidingText";
 import i18n from "../lib/i18n";
 
 // Safe translation function that doesn't rely on hooks
@@ -22,10 +23,10 @@ export default function Home() {
   return (
     <div className="w-full max-w-6xl mx-auto space-y-12 overflow-x-hidden">
       <section className="text-center w-full py-12 px-4">
-        <h1 className="text-4xl font-bold mb-6">{t('Welcome to HealthBridge')}</h1>
-        <p className="text-xl text-muted-foreground mb-8">
-          {t('Your Gateway to Healthcare Access')}
-        </p>
+        <h1 className="text-4xl font-bold mb-6 liquid-float">{t('Welcome to HealthBridge')}</h1>
+        <div className="mb-8">
+          <SlidingText />
+        </div>
         
         <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
           <Link href="/coverage-quiz">

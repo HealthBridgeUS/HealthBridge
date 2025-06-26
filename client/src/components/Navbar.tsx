@@ -39,8 +39,13 @@ export default function Navbar() {
       <div className="container mx-auto px-4">
         <div className="flex h-20 items-center justify-between">
           <Link href="/">
-            <div className="flex items-center cursor-pointer">
-              <span className="text-xl font-bold text-gray-900">HealthBridge</span>
+            <div className="flex items-center cursor-pointer liquid-scale">
+              <img 
+                src="/assets/healthbridge-logo-new.png" 
+                alt="HealthBridge Logo" 
+                className="h-16 w-auto object-contain drop-shadow-lg"
+                style={{ filter: 'brightness(1.05) contrast(1.1)' }}
+              />
             </div>
           </Link>
 
@@ -87,12 +92,16 @@ export default function Navbar() {
               })}
               
               {/* Mobile visitor counter and language selector */}
-              <div className="lg:hidden pt-4 border-t border-gray-200/50 space-y-3">
-                <div className="px-4 py-2">
+              <div className="pt-4 border-t border-gray-200/50 space-y-3">
+                <div className="px-4 py-2 flex items-center gap-2">
+                  <span className="font-medium text-gray-700">Visitors:</span>
                   <VisitCounter />
                 </div>
                 <div className="px-4 py-2">
-                  <LanguageSelector />
+                  <div className="flex items-center gap-2">
+                    <span className="font-medium text-gray-700">Language:</span>
+                    <LanguageSelector />
+                  </div>
                 </div>
               </div>
             </nav>
