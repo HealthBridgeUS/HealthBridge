@@ -7,11 +7,14 @@ interface GlassButtonProps extends ButtonProps {
 }
 
 const GlassButton = forwardRef<HTMLButtonElement, GlassButtonProps>(
-  ({ children, className = "", ...props }, ref) => {
+  ({ children, className = "", variant, ...props }, ref) => {
+    const glassClass = variant === 'secondary' ? 'glass-button-secondary' : 'glass-button';
+    
     return (
       <Button
         ref={ref}
-        className={`glass-button text-white liquid-focus rounded-2xl ${className}`}
+        className={`${glassClass} text-white liquid-focus liquid-scale rounded-2xl ${className}`}
+        variant={variant}
         {...props}
       >
         {children}

@@ -27,7 +27,7 @@ export default function Contact() {
   });
 
   const mutation = useMutation({
-    mutationFn: async (data: typeof form.getValues) => {
+    mutationFn: async (data: any) => {
       await apiRequest('POST', '/api/contact', data);
     },
     onSuccess: () => {
@@ -59,7 +59,7 @@ export default function Contact() {
         </p>
       </div>
 
-      <Card>
+      <Card className="glass-card">
         <CardContent className="pt-6">
           <Form {...form}>
             <form onSubmit={onSubmit} className="space-y-6">
@@ -70,7 +70,7 @@ export default function Contact() {
                   <FormItem>
                     <FormLabel>{t("Name")}</FormLabel>
                     <FormControl>
-                      <Input placeholder={t("Your name")} {...field} />
+                      <Input placeholder={t("Your name")} className="glass-input" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

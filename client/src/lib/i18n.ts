@@ -18,6 +18,11 @@ const enTranslations = {
   // Home Page and Common Actions
   "Welcome to HealthBridge": "Welcome to HealthBridge",
   "Your Gateway to Healthcare Access": "Your Gateway to Healthcare Access",
+  "Partnering with Local Communities": "Partnering with Local Communities",
+  "Connecting You to Quality Care": "Connecting You to Quality Care", 
+  "Bridging Healthcare Gaps Together": "Bridging Healthcare Gaps Together",
+  "Empowering Health Decisions": "Empowering Health Decisions",
+  "Building Healthier Communities": "Building Healthier Communities",
   "Find Healthcare Resources": "Find Healthcare Resources",
   "Check Eligibility Now": "Check Eligibility Now",
   "Locate Nearby Clinics": "Locate Nearby Clinics",
