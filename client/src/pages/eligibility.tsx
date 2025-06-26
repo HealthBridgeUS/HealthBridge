@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import GlassButton from "@/components/GlassButton";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -137,7 +138,7 @@ export default function Eligibility() {
                 )}
               />
 
-              <Button type="submit" className="w-full">{t('Check Eligibility')}</Button>
+              <GlassButton type="submit" className="w-full">{t('Check Eligibility')}</GlassButton>
             </form>
           </Form>
         </CardContent>

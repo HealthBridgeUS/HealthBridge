@@ -8,6 +8,7 @@ import { Slider } from "@/components/ui/slider";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { LayoutGrid, MapPin, Plus } from "lucide-react";
+import GlassButton from "@/components/GlassButton";
 import ClinicCard from "@/components/ClinicCard";
 import ClinicMap from "@/components/ClinicMap";
 import AddClinicForm from "@/components/AddClinicForm";
@@ -71,10 +72,10 @@ export default function Clinics() {
         </div>
         <Dialog open={addClinicOpen} onOpenChange={setAddClinicOpen}>
           <DialogTrigger asChild>
-            <Button>
+            <GlassButton>
               <Plus className="h-4 w-4 mr-2" />
               {t("Add Clinic")}
-            </Button>
+            </GlassButton>
           </DialogTrigger>
           <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
             <DialogHeader>

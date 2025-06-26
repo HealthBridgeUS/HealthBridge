@@ -329,7 +329,7 @@ export default function DonatePage() {
                       </label>
                     </div>
                     
-                    <Button 
+                    <GlassButton 
                       type="submit" 
                       className="w-full flex items-center justify-center gap-2"
                       disabled={isProcessing}
@@ -342,7 +342,7 @@ export default function DonatePage() {
                           Complete Donation
                         </>
                       )}
-                    </Button>
+                    </GlassButton>
                   </form>
                 </Form>
               </CardContent>

@@ -5,6 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
+import GlassButton from "@/components/GlassButton";
 import { Trash2, Download, RefreshCw, CheckCircle, InfoIcon } from "lucide-react";
 
 // Simple desktop preview version - no PWA hooks or features
@@ -139,7 +140,7 @@ export default function SettingsPage() {
               </p>
             </div>
             <div className="flex gap-2">
-              <Button 
+              <GlassButton 
                 variant="outline" 
                 size="sm"
                 onClick={updateApp}
@@ -147,8 +148,8 @@ export default function SettingsPage() {
               >
                 <RefreshCw size={16} />
                 <span>Update App</span>
-              </Button>
-              <Button 
+              </GlassButton>
+              <GlassButton 
                 variant="destructive" 
                 size="sm"
                 onClick={clearAllData}
@@ -156,7 +157,7 @@ export default function SettingsPage() {
               >
                 <Trash2 size={16} />
                 <span>Clear Data</span>
-              </Button>
+              </GlassButton>
             </div>
           </div>
         </CardContent>
