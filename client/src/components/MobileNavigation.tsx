@@ -22,12 +22,12 @@ export function MobileNavigation() {
   return (
     <>
       {/* Mobile header when navbar is hidden */}
-      <header className="md:hidden bg-white border-b py-3 px-4 shadow-sm fixed top-0 left-0 right-0 z-50">
+      <header className="md:hidden glass-navbar py-3 px-4 fixed top-0 left-0 right-0 z-50">
         <div className="flex items-center">
           <img 
             src="/assets/healthbridge-logo.jpeg" 
             alt="HealthBridge Logo" 
-            className="h-12 w-auto object-contain"
+            className="h-12 w-auto object-contain liquid-float"
           />
           <div className="ml-auto flex items-center gap-2">
             {/* You can add other mobile header items here */}
@@ -36,7 +36,7 @@ export function MobileNavigation() {
       </header>
       
       {/* Bottom navigation */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-background border-t border-border z-40 md:hidden">
+      <nav className="fixed bottom-0 left-0 right-0 glass-effect z-40 md:hidden rounded-t-3xl mx-2 mb-2">
         <div className="flex justify-between items-center">
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -44,11 +44,11 @@ export function MobileNavigation() {
             
             return (
               <Link key={item.path} href={item.path}>
-                <div className={`flex flex-col items-center p-3 w-full cursor-pointer ${
-                  active ? 'text-primary' : 'text-muted-foreground'
+                <div className={`flex flex-col items-center p-4 w-full cursor-pointer liquid-scale transition-all duration-300 ${
+                  active ? 'text-primary glass-button rounded-2xl' : 'text-muted-foreground hover:text-primary'
                 }`}>
-                  <Icon size={20} />
-                  <span className="text-xs mt-1">{item.label}</span>
+                  <Icon size={22} className="drop-shadow-sm" />
+                  <span className="text-xs mt-2 font-medium">{item.label}</span>
                 </div>
               </Link>
             );

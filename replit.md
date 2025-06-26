@@ -1,0 +1,71 @@
+# HealthBridge - Healthcare Resource Platform
+
+## Overview
+HealthBridge is a comprehensive healthcare resource platform providing multilingual digital solutions for health information and service navigation. The platform serves low-income individuals and families by connecting them with healthcare resources, insurance eligibility information, and clinic locations.
+
+## Recent Changes
+- **December 2024**: Fixed React context error ("dispatcher.useContext" null) by restructuring context providers in main.tsx
+- **December 2024**: Implemented iOS Liquid Glass design system inspired by Apple's modern UI principles
+- **December 2024**: Reset visitor counter from 6,220 to 29 visitors
+- **December 2024**: Updated theme to use vibrant variant with enhanced radius (1.5) for modern appearance
+
+## Project Architecture
+
+### Frontend Stack
+- **Framework**: React 18.3.1 with TypeScript
+- **Routing**: Wouter for client-side navigation
+- **Styling**: Tailwind CSS with custom Liquid Glass design system
+- **UI Components**: Shadcn/ui with Radix UI primitives
+- **Internationalization**: React-i18next supporting 18 languages
+- **State Management**: TanStack Query for server state
+- **Build Tool**: Vite with HMR
+
+### Backend Stack
+- **Runtime**: Node.js with Express server
+- **Database**: PostgreSQL with Drizzle ORM
+- **Email**: SendGrid integration for notifications
+- **Session Management**: Express-session with PostgreSQL store
+
+### Key Features
+- **Progressive Web App (PWA)**: Custom branding, offline functionality, mobile installation
+- **Multilingual Support**: 18 languages including English, Spanish, French, Arabic, Hindi, Bengali, Russian, Portuguese, Japanese, German, Korean, Italian, Vietnamese, Tagalog, Urdu, Polish, and Hausa
+- **Responsive Design**: Mobile-first approach with adaptive navigation
+- **Liquid Glass UI**: Modern iOS-inspired design with glassmorphism effects
+- **Analytics Tracking**: Site metrics and visitor analytics
+- **Admin Dashboard**: Password-protected admin interface
+- **Donation System**: PayPal and Venmo integration
+- **Contact Management**: Form submissions with email notifications
+
+### Design System - Liquid Glass
+- **Glass Effects**: Translucent materials with backdrop-filter blur
+- **Depth Layering**: Multi-level shadow system for visual hierarchy
+- **Liquid Animations**: Smooth, organic motion with cubic-bezier timing
+- **Enhanced Focus States**: Improved accessibility with liquid scaling
+- **Color Scheme**: Off-white background with vibrant blue primary color
+- **Typography**: Enhanced contrast and readability
+
+## User Preferences
+- Prefers clean, modern UI design following Apple's design principles
+- Values accessibility and multilingual support
+- Wants professional appearance suitable for healthcare context
+- Prefers off-white/light backgrounds over colorful gradients
+
+## Deployment
+- **Platform**: Replit Deployments
+- **Domain**: healthbridgeus.com
+- **Environment**: Production-ready with PostgreSQL database
+- **PWA**: Installable on mobile and desktop devices
+
+## Technical Decisions
+- Used direct i18n translation functions instead of hooks to resolve React context issues
+- Implemented comprehensive glass-morphism design system for modern appearance
+- Structured context providers at root level to prevent hook initialization errors
+- Used PostgreSQL for persistent data storage including visitor metrics
+- Integrated SendGrid for reliable email delivery (requires sender verification)
+
+## Current Status
+- Application fully functional with modern Liquid Glass UI
+- React context errors resolved
+- Visitor counter reset to 29
+- All core features operational including PWA functionality
+- Ready for continued development and feature enhancements

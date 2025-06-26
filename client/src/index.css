@@ -95,13 +95,13 @@
   /* Liquid Gradient Backgrounds */
   .liquid-bg {
     background: linear-gradient(135deg, 
-      rgba(59, 130, 246, 0.1) 0%,
-      rgba(147, 51, 234, 0.1) 25%,
-      rgba(236, 72, 153, 0.1) 50%,
-      rgba(59, 130, 246, 0.1) 75%,
-      rgba(16, 185, 129, 0.1) 100%);
+      rgba(249, 250, 251, 1) 0%,
+      rgba(243, 244, 246, 1) 25%,
+      rgba(249, 250, 251, 1) 50%,
+      rgba(243, 244, 246, 1) 75%,
+      rgba(249, 250, 251, 1) 100%);
     background-size: 400% 400%;
-    animation: liquidGradient 8s ease infinite;
+    animation: liquidGradient 12s ease infinite;
   }
 
   @keyframes liquidGradient {

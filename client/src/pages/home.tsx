@@ -55,7 +55,7 @@ export default function Home() {
       </section>
 
       {/* Featured Quiz Section */}
-      <section className="bg-gradient-to-r from-blue-50 to-green-50 rounded-xl p-6 border border-blue-100 shadow-lg mx-2 md:mx-4">
+      <section className="glass-effect rounded-3xl p-8 depth-3 liquid-scale mx-2 md:mx-4 liquid-float">
         <div className="flex flex-col md:flex-row items-center gap-6">
           <div className="flex-1 space-y-4">
             <div className="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">
@@ -67,7 +67,7 @@ export default function Home() {
             </p>
             <div className="pt-2">
               <Link href="/coverage-quiz">
-                <Button size="lg" className="bg-blue-600 hover:bg-blue-700">
+                <Button size="lg" className="glass-button text-white liquid-focus rounded-2xl">
                   <ClipboardList className="mr-2 h-5 w-5" />
                   {t('Start Coverage Quiz')}
                 </Button>
@@ -92,48 +92,48 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="grid md:grid-cols-3 gap-6">
-        <Card>
-          <CardContent className="pt-6">
-            <div className="mb-4">
-              <Stethoscope className="h-12 w-12 text-primary" />
+      <section className="grid md:grid-cols-3 gap-8">
+        <Card className="glass-card rounded-3xl liquid-scale hover:depth-3 transition-all duration-500">
+          <CardContent className="pt-8 p-8">
+            <div className="mb-6 liquid-float">
+              <Stethoscope className="h-16 w-16 text-primary drop-shadow-lg" />
             </div>
-            <h2 className="text-xl font-semibold mb-2">{t('Insurance Information')}</h2>
-            <p className="text-muted-foreground mb-4">
+            <h2 className="text-xl font-semibold mb-3">{t('Insurance Information')}</h2>
+            <p className="text-muted-foreground mb-6">
               {t('Find out if you qualify for free or low-cost health coverage.')}
             </p>
             <Link href="/eligibility">
-              <Button variant="link" className="p-0">{t('Learn More')} →</Button>
+              <Button variant="link" className="p-0 glass-button text-white px-4 py-2 rounded-xl liquid-focus">{t('Learn More')} →</Button>
             </Link>
           </CardContent>
         </Card>
 
-        <Card>
-          <CardContent className="pt-6">
-            <div className="mb-4">
-              <ClipboardList className="h-12 w-12 text-primary" />
+        <Card className="glass-card rounded-3xl liquid-scale hover:depth-3 transition-all duration-500">
+          <CardContent className="pt-8 p-8">
+            <div className="mb-6 liquid-float" style={{ animationDelay: '2s' }}>
+              <ClipboardList className="h-16 w-16 text-primary drop-shadow-lg" />
             </div>
-            <h2 className="text-xl font-semibold mb-2">{t('Find Nearby Clinics')}</h2>
-            <p className="text-muted-foreground mb-4">
+            <h2 className="text-xl font-semibold mb-3">{t('Find Nearby Clinics')}</h2>
+            <p className="text-muted-foreground mb-6">
               {t('Locate affordable healthcare providers in your area.')}
             </p>
             <Link href="/clinics">
-              <Button variant="link" className="p-0">{t('Find Clinics')} →</Button>
+              <Button variant="link" className="p-0 glass-button text-white px-4 py-2 rounded-xl liquid-focus">{t('Find Clinics')} →</Button>
             </Link>
           </CardContent>
         </Card>
 
-        <Card>
-          <CardContent className="pt-6">
-            <div className="mb-4">
-              <Users className="h-12 w-12 text-primary" />
+        <Card className="glass-card rounded-3xl liquid-scale hover:depth-3 transition-all duration-500">
+          <CardContent className="pt-8 p-8">
+            <div className="mb-6 liquid-float" style={{ animationDelay: '4s' }}>
+              <Users className="h-16 w-16 text-primary drop-shadow-lg" />
             </div>
-            <h2 className="text-xl font-semibold mb-2">{t('Community Programs')}</h2>
-            <p className="text-muted-foreground mb-4">
+            <h2 className="text-xl font-semibold mb-3">{t('Community Programs')}</h2>
+            <p className="text-muted-foreground mb-6">
               {t('Explore local health programs and support services.')}
             </p>
             <Link href="/resources">
-              <Button variant="link" className="p-0">{t('View More')} →</Button>
+              <Button variant="link" className="p-0 glass-button text-white px-4 py-2 rounded-xl liquid-focus">{t('View More')} →</Button>
             </Link>
           </CardContent>
         </Card>
