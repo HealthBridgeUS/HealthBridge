@@ -19,7 +19,7 @@ export default function Navbar() {
   // No hooks here - we use the safe t function defined above
 
   return (
-    <header className="border-b bg-white sticky top-0 z-50 shadow-sm">
+    <header className="glass-navbar sticky top-0 z-50 liquid-scale">
       <div className="container mx-auto px-4">
         <div className="flex h-32 items-center justify-between">
           <Link href="/">

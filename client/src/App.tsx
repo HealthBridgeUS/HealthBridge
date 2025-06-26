@@ -50,7 +50,7 @@ function Router() {
   const showMobileNav = isPWA || isMobile;
   
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen liquid-bg">
       {/* Show navbar only on desktop or when not in standalone mode */}
       {!showMobileNav && <Navbar />}
       
