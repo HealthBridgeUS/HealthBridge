@@ -5,20 +5,10 @@ import { ClipboardList, Stethoscope, Users } from "lucide-react";
 import VisitCounter from "@/components/VisitCounter";
 import GlassButton from "@/components/GlassButton";
 import SlidingText from "@/components/SlidingText";
-import i18n from "../lib/i18n";
-
-// Safe translation function that doesn't rely on hooks
-const t = (key: string): string => {
-  try {
-    return i18n.t(key);
-  } catch (e) {
-    console.warn("Translation error:", e);
-    return key;
-  }
-};
+import { useTranslation } from "react-i18next";
 
 export default function Home() {
-  // Using the direct translation function instead of hooks
+  const { t } = useTranslation();
 
   return (
     <div className="w-full max-w-6xl mx-auto space-y-12 overflow-x-hidden">

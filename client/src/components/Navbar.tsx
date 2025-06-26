@@ -5,19 +5,10 @@ import VisitCounter from "./VisitCounter";
 import { Settings, Download, Heart, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import i18n from "../lib/i18n";
-
-// Safe translation function that doesn't rely on hooks
-const t = (key: string): string => {
-  try {
-    return i18n.t(key);
-  } catch (e) {
-    console.warn("Translation error:", e);
-    return key;
-  }
-};
+import { useTranslation } from "react-i18next";
 
 export default function Navbar() {
+  const { t } = useTranslation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);

@@ -1,19 +1,9 @@
 import { useState, useEffect } from "react";
-import i18n from "../lib/i18n";
-
-// Safe translation function that doesn't rely on hooks
-const t = (key: string): string => {
-  try {
-    return i18n.t(key);
-  } catch (e) {
-    console.warn("Translation error:", e);
-    return key;
-  }
-};
+import { useTranslation } from "react-i18next";
 
 const partnershipTexts = [
   "Your Gateway to Healthcare Access",
-  "Partnering with Local Communities",
+  "Partnering with Local Communities", 
   "Connecting You to Quality Care",
   "Bridging Healthcare Gaps Together",
   "Empowering Health Decisions",
@@ -24,32 +14,67 @@ const partnershipTexts = [
 ];
 
 export default function SlidingText() {
+  const { t } = useTranslation();
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isVisible, setIsVisible] = useState(true);
+  const [displayText, setDisplayText] = useState("");
+  const [isTyping, setIsTyping] = useState(true);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setIsVisible(false);
+    const currentText = partnershipTexts[currentIndex];
+    let charIndex = 0;
+    
+    // Clear previous text with sliding out effect
+    setIsTyping(false);
+    
+    const clearTimeout = setTimeout(() => {
+      setDisplayText("");
+      setIsTyping(true);
       
-      setTimeout(() => {
-        setCurrentIndex((prevIndex) => (prevIndex + 1) % partnershipTexts.length);
-        setIsVisible(true);
-      }, 400);
-    }, 3000);
+      // Type in new text letter by letter
+      const typeInterval = setInterval(() => {
+        if (charIndex < currentText.length) {
+          setDisplayText(currentText.slice(0, charIndex + 1));
+          charIndex++;
+        } else {
+          clearInterval(typeInterval);
+          
+          // Wait before starting next text
+          setTimeout(() => {
+            setCurrentIndex((prevIndex) => (prevIndex + 1) % partnershipTexts.length);
+          }, 2500);
+        }
+      }, 80); // Letter-by-letter speed
+      
+      return () => clearInterval(typeInterval);
+    }, 300);
 
-    return () => clearInterval(interval);
-  }, []);
+    return () => clearTimeout(clearTimeout);
+  }, [currentIndex]);
 
   return (
-    <div className="relative h-8 overflow-hidden">
+    <div className="relative h-8 overflow-hidden glass-effect rounded-full px-6 py-2 backdrop-blur-lg">
       <p 
-        className={`text-xl text-muted-foreground transition-all duration-300 ease-in-out absolute w-full text-center ${
-          isVisible 
-            ? 'transform translate-y-0 opacity-100' 
-            : 'transform -translate-y-full opacity-0'
+        className={`text-xl text-muted-foreground font-medium text-center transition-all duration-300 ease-out ${
+          isTyping 
+            ? 'transform translate-x-0 opacity-100' 
+            : 'transform translate-x-4 opacity-0'
         }`}
+        style={{
+          background: 'linear-gradient(90deg, #374151 0%, #6B7280 50%, #374151 100%)',
+          backgroundClip: 'text',
+          WebkitBackgroundClip: 'text',
+          WebkitTextFillColor: 'transparent',
+          filter: 'drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1))'
+        }}
       >
-        {t(partnershipTexts[currentIndex])}
+        {displayText}
+        <span 
+          className="animate-pulse"
+          style={{
+            borderRight: '2px solid #6B7280',
+            marginLeft: '1px'
+          }}
+        />
       </p>
     </div>
   );

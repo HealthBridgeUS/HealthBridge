@@ -3,19 +3,10 @@ import { useEffect } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SiteMetric } from "@shared/schema";
-import i18n from "../lib/i18n";
-
-// Safe translation function that doesn't rely on hooks
-const t = (key: string): string => {
-  try {
-    return i18n.t(key);
-  } catch (e) {
-    console.warn("Translation error:", e);
-    return key;
-  }
-};
+import { useTranslation } from "react-i18next";
 
 export default function VisitCounter() {
+  const { t } = useTranslation();
   const { data: metricData, isLoading, error } = useQuery<SiteMetric>({
     queryKey: ['/api/metrics/total_visits'],
     retry: 1,
