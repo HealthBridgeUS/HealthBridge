@@ -31,15 +31,15 @@ export default function LanguageSelector() {
   };
 
   return (
-    <Select value={i18n.language} onValueChange={i18n.changeLanguage}>
+    <Select value={i18n.language || "en"} onValueChange={i18n.changeLanguage} defaultValue="en">
       <SelectTrigger className="w-[160px] glass-effect">
-        <SelectValue placeholder="English">
+        <SelectValue>
           {getCurrentLanguageName()}
         </SelectValue>
       </SelectTrigger>
-      <SelectContent className="glass-effect">
+      <SelectContent className="glass-effect z-50">
         {languages.map((lang) => (
-          <SelectItem key={lang.code} value={lang.code} className="hover:glass-button">
+          <SelectItem key={lang.code} value={lang.code} className="hover:bg-blue-50">
             {lang.name}
           </SelectItem>
         ))}

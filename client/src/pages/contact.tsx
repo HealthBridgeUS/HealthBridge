@@ -84,7 +84,7 @@ export default function Contact() {
                   <FormItem>
                     <FormLabel>{t("Email")}</FormLabel>
                     <FormControl>
-                      <Input type="email" placeholder={t("your@email.com")} {...field} />
+                      <Input type="email" placeholder={t("your@email.com")} className="glass-input" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -98,7 +98,7 @@ export default function Contact() {
                   <FormItem>
                     <FormLabel>{t("Subject")}</FormLabel>
                     <FormControl>
-                      <Input placeholder={t("How can we help?")} {...field} />
+                      <Input placeholder={t("How can we help?")} className="glass-input" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -114,7 +114,7 @@ export default function Contact() {
                     <FormControl>
                       <Textarea 
                         placeholder={t("Tell us more about your inquiry...")}
-                        className="min-h-[120px]"
+                        className="min-h-[120px] glass-input"
                         {...field} 
                       />
                     </FormControl>

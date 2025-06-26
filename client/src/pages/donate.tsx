@@ -96,7 +96,7 @@ export default function DonatePage() {
         
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
           <div className="md:col-span-5">
-            <Card>
+            <Card className="glass-card">
               <CardHeader>
                 <CardTitle>Why Donate?</CardTitle>
               </CardHeader>
@@ -140,7 +140,7 @@ export default function DonatePage() {
           </div>
           
           <div className="md:col-span-7">
-            <Card>
+            <Card className="glass-card">
               <CardHeader>
                 <CardTitle>Make a Donation</CardTitle>
                 <CardDescription>

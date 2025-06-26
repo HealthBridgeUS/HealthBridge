@@ -71,7 +71,7 @@ export default function Eligibility() {
         </p>
       </div>
 
-      <Card>
+      <Card className="glass-card">
         <CardContent className="pt-6">
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
@@ -82,7 +82,7 @@ export default function Eligibility() {
                   <FormItem>
                     <FormLabel>{t('Annual Household Income')}</FormLabel>
                     <FormControl>
-                      <Input type="number" placeholder={t('Enter amount')} {...field} />
+                      <Input type="number" placeholder={t('Enter amount')} className="glass-input" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -96,7 +96,7 @@ export default function Eligibility() {
                   <FormItem>
                     <FormLabel>{t('Household Size')}</FormLabel>
                     <FormControl>
-                      <Input type="number" placeholder={t('Number of people')} {...field} />
+                      <Input type="number" placeholder={t('Number of people')} className="glass-input" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -111,7 +111,7 @@ export default function Eligibility() {
                     <FormLabel>{t('State of Residence')}</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
-                        <SelectTrigger>
+                        <SelectTrigger className="glass-input">
                           <SelectValue placeholder={t('Select your state')} />
                         </SelectTrigger>
                       </FormControl>
