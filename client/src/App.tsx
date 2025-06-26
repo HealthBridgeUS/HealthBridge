@@ -34,9 +34,14 @@ function Router() {
     
     setIsPWA(isStandalone || isInAppBrowser);
     
-    // Check if device is mobile
+    // Check if device is mobile - using more comprehensive detection
     const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
+      const width = window.innerWidth;
+      const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+      const isMobileUserAgent = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+      
+      // Consider it mobile if screen is small OR it's a touch device with mobile user agent
+      setIsMobile(width < 1024 || (isTouchDevice && isMobileUserAgent));
     };
     
     checkMobile();
@@ -47,7 +52,8 @@ function Router() {
     };
   }, []);
   
-  const showMobileNav = isPWA || isMobile;
+  // Always use mobile-style navigation since we want hamburger menu on all screen sizes
+  const showMobileNav = true;
   
   return (
     <div className="min-h-screen liquid-bg w-full overflow-x-hidden">
