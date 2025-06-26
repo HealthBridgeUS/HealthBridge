@@ -57,7 +57,7 @@ export default function SlidingText() {
   }, [currentIndex]);
 
   return (
-    <div className="relative h-8 overflow-hidden glass-effect rounded-full px-6 py-2 backdrop-blur-lg">
+    <div className="relative h-8 overflow-hidden">
       <p 
         className={`text-xl text-muted-foreground font-medium text-center transition-all duration-300 ease-out ${
           isTyping 
