@@ -19,8 +19,8 @@ export default function Home() {
   // Using the direct translation function instead of hooks
 
   return (
-    <div className="space-y-12">
-      <section className="text-center max-w-4xl mx-auto py-12">
+    <div className="w-full max-w-6xl mx-auto space-y-12 overflow-x-hidden">
+      <section className="text-center w-full py-12 px-4">
         <h1 className="text-4xl font-bold mb-6">{t('Welcome to HealthBridge')}</h1>
         <p className="text-xl text-muted-foreground mb-8">
           {t('Your Gateway to Healthcare Access')}
@@ -55,7 +55,7 @@ export default function Home() {
       </section>
 
       {/* Featured Quiz Section */}
-      <section className="glass-effect rounded-3xl p-8 depth-3 liquid-scale mx-2 md:mx-4 liquid-float">
+      <section className="glass-effect rounded-3xl p-6 md:p-8 depth-3 liquid-scale w-full max-w-full liquid-float">
         <div className="flex flex-col md:flex-row items-center gap-6">
           <div className="flex-1 space-y-4">
             <div className="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">
@@ -92,7 +92,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="grid md:grid-cols-3 gap-8">
+      <section className="grid md:grid-cols-3 gap-6 md:gap-8 w-full">
         <Card className="glass-card rounded-3xl liquid-scale hover:depth-3 transition-all duration-500">
           <CardContent className="pt-8 p-8">
             <div className="mb-6 liquid-float">

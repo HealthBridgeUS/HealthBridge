@@ -27,7 +27,8 @@ export default function Navbar() {
               <img 
                 src="/assets/healthbridge-logo.jpeg" 
                 alt="HealthBridge Logo" 
-                className="h-20 w-auto object-contain"
+                className="h-20 w-auto object-contain drop-shadow-sm"
+                style={{ filter: 'brightness(1.1) contrast(1.05)' }}
               />
             </div>
           </Link>

@@ -2,6 +2,24 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Fix horizontal scrolling and overflow issues */
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Prevent container overflow */
+.container {
+  max-width: 100%;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
 /* iOS Liquid Glass Design System */
 @layer utilities {
   /* Liquid Glass Effects */
