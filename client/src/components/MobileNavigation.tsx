@@ -6,8 +6,29 @@ import {
 
 export function MobileNavigation() {
   const [location] = useLocation();
+  const [isHeaderVisible, setIsHeaderVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
 
   const isActive = (path: string) => location === path;
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      
+      if (currentScrollY < lastScrollY || currentScrollY < 50) {
+        // Scrolling up or at top
+        setIsHeaderVisible(true);
+      } else if (currentScrollY > lastScrollY && currentScrollY > 100) {
+        // Scrolling down
+        setIsHeaderVisible(false);
+      }
+      
+      setLastScrollY(currentScrollY);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [lastScrollY]);
 
   // Mobile navigation items
   const navItems = [
@@ -21,8 +42,10 @@ export function MobileNavigation() {
   // Only show on mobile devices
   return (
     <>
-      {/* Mobile header when navbar is hidden */}
-      <header className="md:hidden glass-navbar py-4 px-4 fixed top-0 left-0 right-0 z-50">
+      {/* Mobile header with scroll-based visibility */}
+      <header className={`md:hidden glass-navbar py-4 px-4 fixed top-0 left-0 right-0 z-50 transition-transform duration-300 ${
+        isHeaderVisible ? 'translate-y-0' : '-translate-y-full'
+      }`}>
         <div className="flex items-center">
           <img 
             src="/assets/healthbridge-logo-new.png" 
@@ -34,6 +57,9 @@ export function MobileNavigation() {
           </div>
         </div>
       </header>
+      
+      {/* Spacer to prevent content overlap */}
+      <div className="md:hidden h-24"></div>
       
       {/* Bottom navigation */}
       <nav className="fixed bottom-0 left-0 right-0 glass-effect z-40 md:hidden rounded-t-3xl mx-2 mb-2">
@@ -55,6 +81,9 @@ export function MobileNavigation() {
           })}
         </div>
       </nav>
+      
+      {/* Bottom spacer to prevent content overlap */}
+      <div className="md:hidden h-20"></div>
     </>
   );
 }
