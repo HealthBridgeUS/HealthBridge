@@ -72,6 +72,15 @@ export interface IStorage {
   getDonations(): Promise<Donation[]>;
   updateDonationStatus(id: number, status: string): Promise<Donation | undefined>;
   
+  // Newsletter management
+  createNewsletterPost(post: InsertNewsletterPost): Promise<NewsletterPost>;
+  getNewsletterPosts(publishedOnly?: boolean): Promise<NewsletterPost[]>;
+  getNewsletterPostById(id: number): Promise<NewsletterPost | undefined>;
+  updateNewsletterPost(id: number, post: Partial<InsertNewsletterPost>): Promise<NewsletterPost | undefined>;
+  deleteNewsletterPost(id: number): Promise<void>;
+  publishNewsletterPost(id: number): Promise<NewsletterPost | undefined>;
+  getUnreadNewsletterCount(): Promise<number>;
+  
   // Contact management
   submitContactForm(submission: InsertContactSubmission): Promise<ContactSubmission>;
   getContactSubmissions(): Promise<ContactSubmission[]>;
@@ -981,6 +990,108 @@ export class DatabaseStorage implements IStorage {
     } catch (error) {
       console.error(`Error updating site setting ${name}:`, error);
       throw error;
+    }
+  }
+
+  // Newsletter management methods
+  async createNewsletterPost(post: InsertNewsletterPost): Promise<NewsletterPost> {
+    try {
+      const [newPost] = await db
+        .insert(newsletterPosts)
+        .values(post)
+        .returning();
+      return newPost;
+    } catch (error) {
+      console.error("Error creating newsletter post:", error);
+      throw error;
+    }
+  }
+
+  async getNewsletterPosts(publishedOnly: boolean = false): Promise<NewsletterPost[]> {
+    try {
+      let query = db
+        .select()
+        .from(newsletterPosts)
+        .orderBy(desc(newsletterPosts.createdAt));
+      
+      if (publishedOnly) {
+        query = query.where(eq(newsletterPosts.isPublished, true));
+      }
+      
+      return await query;
+    } catch (error) {
+      console.error("Error fetching newsletter posts:", error);
+      return [];
+    }
+  }
+
+  async getNewsletterPostById(id: number): Promise<NewsletterPost | undefined> {
+    try {
+      const [post] = await db
+        .select()
+        .from(newsletterPosts)
+        .where(eq(newsletterPosts.id, id));
+      return post;
+    } catch (error) {
+      console.error(`Error fetching newsletter post ${id}:`, error);
+      return undefined;
+    }
+  }
+
+  async updateNewsletterPost(id: number, post: Partial<InsertNewsletterPost>): Promise<NewsletterPost | undefined> {
+    try {
+      const [updated] = await db
+        .update(newsletterPosts)
+        .set({ ...post, updatedAt: new Date() })
+        .where(eq(newsletterPosts.id, id))
+        .returning();
+      return updated;
+    } catch (error) {
+      console.error(`Error updating newsletter post ${id}:`, error);
+      return undefined;
+    }
+  }
+
+  async deleteNewsletterPost(id: number): Promise<void> {
+    try {
+      await db
+        .delete(newsletterPosts)
+        .where(eq(newsletterPosts.id, id));
+    } catch (error) {
+      console.error(`Error deleting newsletter post ${id}:`, error);
+      throw error;
+    }
+  }
+
+  async publishNewsletterPost(id: number): Promise<NewsletterPost | undefined> {
+    try {
+      const [published] = await db
+        .update(newsletterPosts)
+        .set({ 
+          isPublished: true, 
+          publishedAt: new Date(),
+          updatedAt: new Date()
+        })
+        .where(eq(newsletterPosts.id, id))
+        .returning();
+      return published;
+    } catch (error) {
+      console.error(`Error publishing newsletter post ${id}:`, error);
+      return undefined;
+    }
+  }
+
+  async getUnreadNewsletterCount(): Promise<number> {
+    try {
+      const posts = await db
+        .select()
+        .from(newsletterPosts)
+        .where(eq(newsletterPosts.isPublished, true));
+      
+      return posts.length;
+    } catch (error) {
+      console.error("Error getting unread newsletter count:", error);
+      return 0;
     }
   }
 }
