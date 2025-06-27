@@ -42,7 +42,7 @@ export default function Navbar() {
       </div>
 
       {/* Navigation bar - starts after logo space, hidden on mobile */}
-      <div className="glass-navbar ml-64 hidden md:block">
+      <div className="glass-navbar ml-64 mr-8 mt-4 hidden md:block">
         <div className="container mx-auto px-4">
           <div className="flex h-20 items-center justify-end">
             {/* Right side: Visitor counter and hamburger menu */}
