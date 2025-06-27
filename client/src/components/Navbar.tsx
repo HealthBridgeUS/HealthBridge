@@ -28,13 +28,24 @@ export default function Navbar() {
   return (
     <header className="glass-navbar sticky top-0 z-50">
       <div className="container mx-auto px-4">
-        <div className="flex h-32 items-center">
-          {/* Left side: Menu items and visitor counter - positioned to end before logo */}
-          <div className="flex items-center gap-6 flex-1 max-w-md">
+        <div className="flex h-20 items-center justify-between">
+          <Link href="/">
+            <div className="flex items-center cursor-pointer liquid-scale">
+              <img 
+                src="/assets/healthbridge-logo-new.png" 
+                alt="HealthBridge Logo" 
+                className="h-16 w-auto object-contain drop-shadow-lg"
+                style={{ filter: 'brightness(1.05) contrast(1.1)' }}
+              />
+            </div>
+          </Link>
+
+          {/* Right side: Visitor counter and hamburger menu */}
+          <div className="flex items-center gap-4">
             <div className="hidden sm:block">
               <VisitCounter />
             </div>
-            {/* Hamburger Menu Button */}
+            {/* Hamburger Menu Button - Always visible */}
             <Button
               variant="ghost"
               size="sm"
@@ -45,21 +56,6 @@ export default function Navbar() {
               {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </Button>
           </div>
-
-          {/* Center: Logo - 5x larger */}
-          <Link href="/" className="flex-shrink-0">
-            <div className="flex items-center cursor-pointer liquid-scale">
-              <img 
-                src="/assets/healthbridge-logo-new.png" 
-                alt="HealthBridge Logo" 
-                className="h-80 w-auto object-contain drop-shadow-lg"
-                style={{ filter: 'brightness(1.05) contrast(1.1)' }}
-              />
-            </div>
-          </Link>
-
-          {/* Right side: Empty space for balance */}
-          <div className="flex-1 max-w-md"></div>
         </div>
 
         {/* Mobile/Tablet Menu Dropdown */}
