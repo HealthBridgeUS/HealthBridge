@@ -16,6 +16,7 @@ import DonatePage from "@/pages/donate-v2";
 import CoverageQuizPage from "@/pages/coverage-quiz";
 import AdminPage from "@/pages/admin";
 import SettingsPage from "@/pages/settings";
+import Newsletter from "@/pages/newsletter";
 import NotFound from "@/pages/not-found";
 import "./lib/i18n"; // Import i18n configuration
 
@@ -70,6 +71,7 @@ function Router() {
           <Route path="/contact" component={Contact} />
           <Route path="/donate" component={DonatePage} />
           <Route path="/coverage-quiz" component={CoverageQuizPage} />
+          <Route path="/newsletter" component={Newsletter} />
           <Route path="/admin" component={AdminPage} />
           <Route path="/settings" component={SettingsPage} />
           <Route component={NotFound} />

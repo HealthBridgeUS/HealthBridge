@@ -28,8 +28,8 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50">
-      {/* Logo section - positioned lower and slightly smaller, hidden on mobile */}
-      <div className="absolute top-6 left-8 z-60 hidden md:block">
+      {/* Logo section - aligned with navbar, hidden on mobile */}
+      <div className="absolute top-8 left-8 z-60 hidden md:block">
         <Link href="/">
           <div className="flex items-center cursor-pointer liquid-scale">
             <img 

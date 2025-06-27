@@ -451,6 +451,89 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Newsletter routes
+  app.get("/api/newsletter", async (req, res) => {
+    try {
+      const posts = await storage.getNewsletterPosts(true); // Only published posts
+      res.json(posts);
+    } catch (error) {
+      console.error("Error fetching newsletter posts:", error);
+      res.status(500).json({ message: "Failed to fetch newsletter posts" });
+    }
+  });
+
+  app.get("/api/newsletter/count", async (req, res) => {
+    try {
+      const count = await storage.getUnreadNewsletterCount();
+      res.json({ count });
+    } catch (error) {
+      console.error("Error fetching newsletter count:", error);
+      res.status(500).json({ message: "Failed to fetch newsletter count" });
+    }
+  });
+
+  // Admin newsletter routes
+  app.get("/api/admin/newsletter", async (req, res) => {
+    try {
+      const password = req.query.password;
+      if (password !== 'Healthbridge2025') {
+        return res.status(401).json({ error: 'Unauthorized' });
+      }
+      const posts = await storage.getNewsletterPosts(false); // All posts
+      res.json(posts);
+    } catch (error) {
+      console.error("Error fetching admin newsletter posts:", error);
+      res.status(500).json({ message: "Failed to fetch newsletter posts" });
+    }
+  });
+
+  app.post("/api/admin/newsletter", async (req, res) => {
+    try {
+      const password = req.body.password;
+      if (password !== 'Healthbridge2025') {
+        return res.status(401).json({ error: 'Unauthorized' });
+      }
+      const post = await storage.createNewsletterPost(req.body);
+      res.json(post);
+    } catch (error) {
+      console.error("Error creating newsletter post:", error);
+      res.status(500).json({ message: "Failed to create newsletter post" });
+    }
+  });
+
+  app.put("/api/admin/newsletter/:id/publish", async (req, res) => {
+    try {
+      const password = req.body.password;
+      if (password !== 'Healthbridge2025') {
+        return res.status(401).json({ error: 'Unauthorized' });
+      }
+      const id = parseInt(req.params.id);
+      const post = await storage.publishNewsletterPost(id);
+      if (!post) {
+        return res.status(404).json({ message: "Newsletter post not found" });
+      }
+      res.json(post);
+    } catch (error) {
+      console.error("Error publishing newsletter post:", error);
+      res.status(500).json({ message: "Failed to publish newsletter post" });
+    }
+  });
+
+  app.delete("/api/admin/newsletter/:id", async (req, res) => {
+    try {
+      const password = req.body.password;
+      if (password !== 'Healthbridge2025') {
+        return res.status(401).json({ error: 'Unauthorized' });
+      }
+      const id = parseInt(req.params.id);
+      await storage.deleteNewsletterPost(id);
+      res.json({ message: "Newsletter post deleted successfully" });
+    } catch (error) {
+      console.error("Error deleting newsletter post:", error);
+      res.status(500).json({ message: "Failed to delete newsletter post" });
+    }
+  });
+
   // New routes for handling clinic changes
   app.post('/api/clinic-changes', async (req, res) => {
     try {
