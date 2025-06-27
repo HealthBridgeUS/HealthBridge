@@ -65,46 +65,47 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile/Tablet Menu Dropdown */}
-      {isMenuOpen && (
-        <div className="glass-effect rounded-2xl mt-2 p-4 border border-white/20 animate-in slide-in-from-top-2 duration-200">
-          <nav className="space-y-3">
-            {menuItems.map((item, index) => {
-              const Icon = item.icon;
-              return (
-                <Link key={index} href={item.href}>
-                  <div 
-                    className="glass-menu-item flex items-center gap-3 px-4 py-3 text-gray-700 rounded-xl cursor-pointer apple-spring"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    {Icon && <Icon size={18} />}
-                    <span className="font-medium">{item.label}</span>
-                    {item.isNew && (
-                      <span className="bg-blue-100 text-blue-600 px-2 py-0.5 rounded-full text-xs font-medium ml-auto">
-                        New
-                      </span>
-                    )}
+        {/* Mobile/Tablet Menu Dropdown */}
+        {isMenuOpen && (
+          <div className="glass-effect rounded-2xl mt-2 p-4 border border-white/20 animate-in slide-in-from-top-2 duration-200">
+            <nav className="space-y-3">
+              {menuItems.map((item, index) => {
+                const Icon = item.icon;
+                return (
+                  <Link key={index} href={item.href}>
+                    <div 
+                      className="glass-menu-item flex items-center gap-3 px-4 py-3 text-gray-700 rounded-xl cursor-pointer apple-spring"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      {Icon && <Icon size={18} />}
+                      <span className="font-medium">{item.label}</span>
+                      {item.isNew && (
+                        <span className="bg-blue-100 text-blue-600 px-2 py-0.5 rounded-full text-xs font-medium ml-auto">
+                          New
+                        </span>
+                      )}
+                    </div>
+                  </Link>
+                );
+              })}
+              
+              {/* Mobile visitor counter and language selector */}
+              <div className="pt-4 border-t border-gray-200/50 space-y-3">
+                <div className="px-4 py-2 flex items-center gap-2">
+                  <span className="font-medium text-gray-700">Visitors:</span>
+                  <VisitCounter />
+                </div>
+                <div className="px-4 py-2">
+                  <div className="flex items-center gap-2">
+                    <span className="font-medium text-gray-700">Language:</span>
+                    <LanguageSelector />
                   </div>
-                </Link>
-              );
-            })}
-            
-            {/* Mobile visitor counter and language selector */}
-            <div className="pt-4 border-t border-gray-200/50 space-y-3">
-              <div className="px-4 py-2 flex items-center gap-2">
-                <span className="font-medium text-gray-700">Visitors:</span>
-                <VisitCounter />
-              </div>
-              <div className="px-4 py-2">
-                <div className="flex items-center gap-2">
-                  <span className="font-medium text-gray-700">Language:</span>
-                  <LanguageSelector />
                 </div>
               </div>
-            </div>
-          </nav>
-        </div>
-      )}
+            </nav>
+          </div>
+        )}
+      </div>
     </header>
   );
 }
