@@ -27,8 +27,8 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50">
-      {/* Logo section - positioned lower and slightly smaller */}
-      <div className="absolute top-6 left-8 z-60">
+      {/* Logo section - positioned lower and slightly smaller, hidden on mobile */}
+      <div className="absolute top-6 left-8 z-60 hidden md:block">
         <Link href="/">
           <div className="flex items-center cursor-pointer liquid-scale">
             <img 
@@ -41,8 +41,8 @@ export default function Navbar() {
         </Link>
       </div>
 
-      {/* Navigation bar - starts after logo space */}
-      <div className="glass-navbar ml-64">
+      {/* Navigation bar - starts after logo space, hidden on mobile */}
+      <div className="glass-navbar ml-64 hidden md:block">
         <div className="container mx-auto px-4">
           <div className="flex h-20 items-center justify-end">
             {/* Right side: Visitor counter and hamburger menu */}
