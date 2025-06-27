@@ -22,12 +22,12 @@ export function MobileNavigation() {
   return (
     <>
       {/* Mobile header when navbar is hidden */}
-      <header className="md:hidden glass-navbar py-3 px-4 fixed top-0 left-0 right-0 z-50">
+      <header className="md:hidden glass-navbar py-4 px-4 fixed top-0 left-0 right-0 z-50">
         <div className="flex items-center">
           <img 
             src="/assets/healthbridge-logo.jpeg" 
             alt="HealthBridge Logo" 
-            className="h-12 w-auto object-contain liquid-float"
+            className="h-20 w-auto object-contain liquid-float"
           />
           <div className="ml-auto flex items-center gap-2">
             {/* You can add other mobile header items here */}

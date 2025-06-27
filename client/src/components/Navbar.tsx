@@ -26,37 +26,44 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="glass-navbar sticky top-0 z-50">
-      <div className="container mx-auto px-4">
-        <div className="flex h-20 items-center justify-between">
-          <Link href="/">
-            <div className="flex items-center cursor-pointer liquid-scale">
-              <img 
-                src="/assets/healthbridge-logo-new.png" 
-                alt="HealthBridge Logo" 
-                className="h-16 w-auto object-contain drop-shadow-lg"
-                style={{ filter: 'brightness(1.05) contrast(1.1)' }}
-              />
-            </div>
-          </Link>
+    <header className="sticky top-0 z-50">
+      {/* Logo section - no background constraint */}
+      <div className="absolute top-4 left-4 z-60">
+        <Link href="/">
+          <div className="flex items-center cursor-pointer liquid-scale">
+            <img 
+              src="/assets/healthbridge-logo-new.png" 
+              alt="HealthBridge Logo" 
+              className="h-24 w-auto object-contain drop-shadow-lg"
+              style={{ filter: 'brightness(1.05) contrast(1.1)' }}
+            />
+          </div>
+        </Link>
+      </div>
 
-          {/* Right side: Visitor counter and hamburger menu */}
-          <div className="flex items-center gap-4">
-            <div className="hidden sm:block">
-              <VisitCounter />
+      {/* Navigation bar - starts after logo space */}
+      <div className="glass-navbar ml-48">
+        <div className="container mx-auto px-4">
+          <div className="flex h-20 items-center justify-end">
+            {/* Right side: Visitor counter and hamburger menu */}
+            <div className="flex items-center gap-4">
+              <div className="hidden sm:block">
+                <VisitCounter />
+              </div>
+              {/* Hamburger Menu Button - Always visible */}
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={toggleMenu}
+                className="glass-button text-gray-700 hover:text-gray-900 p-2 apple-bounce"
+                aria-label="Toggle menu"
+              >
+                {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              </Button>
             </div>
-            {/* Hamburger Menu Button - Always visible */}
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={toggleMenu}
-              className="glass-button text-gray-700 hover:text-gray-900 p-2 apple-bounce"
-              aria-label="Toggle menu"
-            >
-              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </Button>
           </div>
         </div>
+      </div>
 
         {/* Mobile/Tablet Menu Dropdown */}
         {isMenuOpen && (
