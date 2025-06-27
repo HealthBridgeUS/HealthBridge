@@ -19,6 +19,7 @@ export default function Navbar() {
     { href: "/eligibility", label: t('Eligibility') },
     { href: "/coverage-quiz", label: "Coverage Quiz", isNew: true },
     { href: "/clinics", label: t('Find Clinics') },
+    { href: "/newsletter", label: "Newsletter", badgeCount: 3 },
     { href: "/contact", label: t('Contact') },
     { href: "/donate", label: t('Donate'), icon: Heart },
     { href: "/settings", label: "Settings", icon: Settings },
@@ -42,7 +43,7 @@ export default function Navbar() {
       </div>
 
       {/* Navigation bar - starts after logo space, hidden on mobile */}
-      <div className="glass-navbar ml-64 mr-8 mt-4 hidden md:block">
+      <div className="glass-navbar ml-64 mr-8 mt-8 hidden md:block">
         <div className="container mx-auto px-4">
           <div className="flex h-20 items-center justify-end">
             {/* Right side: Visitor counter and hamburger menu */}
@@ -81,6 +82,11 @@ export default function Navbar() {
                       {item.isNew && (
                         <span className="bg-blue-100 text-blue-600 px-2 py-0.5 rounded-full text-xs font-medium ml-auto">
                           New
+                        </span>
+                      )}
+                      {item.badgeCount && (
+                        <span className="bg-red-500 text-white px-2 py-0.5 rounded-full text-xs font-medium ml-auto min-w-[20px] h-5 flex items-center justify-center">
+                          {item.badgeCount}
                         </span>
                       )}
                     </div>

@@ -1,11 +1,11 @@
 import { 
   clinics, clinicChanges, eligibilityPrograms, contactSubmissions, reviews, notifications, siteMetrics, pageViews, siteSettings,
-  users, emailSubscriptions, appointments, donations,
+  users, emailSubscriptions, appointments, donations, newsletterPosts,
   type Clinic, type ClinicChange, type EligibilityProgram, type ContactSubmission, type Review, type Notification, 
   type InsertClinic, type InsertClinicChange, type InsertEligibilityProgram, type InsertContactSubmission, type InsertReview, type InsertNotification, 
   type SiteMetric, type PageView, type InsertPageView, type SiteSetting, type InsertSiteSetting,
   type User, type InsertUser, type EmailSubscription, type InsertEmailSubscription, type Appointment, type InsertAppointment,
-  type Donation, type InsertDonation
+  type Donation, type InsertDonation, type NewsletterPost, type InsertNewsletterPost
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, count } from "drizzle-orm";
