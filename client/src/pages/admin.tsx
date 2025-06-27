@@ -1306,6 +1306,450 @@ function DonationsTab() {
   );
 }
 
+// Newsletter form schema
+const newsletterFormSchema = z.object({
+  title: z.string().min(1, "Title is required"),
+  content: z.string().min(1, "Content is required"),
+  summary: z.string().min(1, "Summary is required"),
+  author: z.string().min(1, "Author is required"),
+  category: z.string().min(1, "Category is required"),
+  priority: z.enum(["low", "medium", "high"]),
+  tags: z.string().optional(),
+});
+
+type NewsletterFormData = z.infer<typeof newsletterFormSchema>;
+
+// Newsletter management tab
+function NewsletterTab() {
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+  const [isCreating, setIsCreating] = useState(false);
+  const [editingPost, setEditingPost] = useState<NewsletterPost | null>(null);
+
+  // Form for creating/editing newsletter posts
+  const form = useForm<NewsletterFormData>({
+    resolver: zodResolver(newsletterFormSchema),
+    defaultValues: {
+      title: "",
+      content: "",
+      summary: "",
+      author: "HealthBridge Team",
+      category: "coverage",
+      priority: "medium",
+      tags: "",
+    },
+  });
+
+  // Fetch all newsletter posts for admin
+  const { data: posts = [], isLoading } = useQuery({
+    queryKey: ["/api/admin/newsletter"],
+    queryFn: () => apiRequest('GET', '/api/admin/newsletter', {}, { password: 'Healthbridge2025' }),
+    enabled: true,
+  });
+
+  // Create newsletter post mutation
+  const createPost = useMutation({
+    mutationFn: async (data: NewsletterFormData) => {
+      const postData = {
+        ...data,
+        tags: data.tags ? data.tags.split(',').map(tag => tag.trim()) : [],
+        password: 'Healthbridge2025',
+      };
+      return apiRequest('POST', '/api/admin/newsletter', postData);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/newsletter"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/newsletter/count"] });
+      toast({
+        title: "Post Created",
+        description: "Newsletter post has been created successfully.",
+      });
+      form.reset();
+      setIsCreating(false);
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to create newsletter post. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  // Update newsletter post mutation
+  const updatePost = useMutation({
+    mutationFn: async ({ id, data }: { id: number; data: NewsletterFormData }) => {
+      const postData = {
+        ...data,
+        tags: data.tags ? data.tags.split(',').map(tag => tag.trim()) : [],
+        password: 'Healthbridge2025',
+      };
+      return apiRequest('PUT', `/api/admin/newsletter/${id}`, postData);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/newsletter"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/newsletter/count"] });
+      toast({
+        title: "Post Updated",
+        description: "Newsletter post has been updated successfully.",
+      });
+      form.reset();
+      setEditingPost(null);
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to update newsletter post. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  // Publish newsletter post mutation
+  const publishPost = useMutation({
+    mutationFn: async (id: number) => {
+      return apiRequest('PUT', `/api/admin/newsletter/${id}/publish`, { password: 'Healthbridge2025' });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/newsletter"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/newsletter/count"] });
+      toast({
+        title: "Post Published",
+        description: "Newsletter post has been published successfully.",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to publish newsletter post. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  // Delete newsletter post mutation
+  const deletePost = useMutation({
+    mutationFn: async (id: number) => {
+      return apiRequest('DELETE', `/api/admin/newsletter/${id}`, { password: 'Healthbridge2025' });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/newsletter"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/newsletter/count"] });
+      toast({
+        title: "Post Deleted",
+        description: "Newsletter post has been deleted successfully.",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to delete newsletter post. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleSubmit = (data: NewsletterFormData) => {
+    if (editingPost) {
+      updatePost.mutate({ id: editingPost.id, data });
+    } else {
+      createPost.mutate(data);
+    }
+  };
+
+  const handleEdit = (post: NewsletterPost) => {
+    setEditingPost(post);
+    form.reset({
+      title: post.title,
+      content: post.content,
+      summary: post.summary,
+      author: post.author,
+      category: post.category,
+      priority: post.priority as "low" | "medium" | "high",
+      tags: Array.isArray(post.tags) ? post.tags.join(', ') : '',
+    });
+    setIsCreating(true);
+  };
+
+  const handleCancelEdit = () => {
+    setEditingPost(null);
+    setIsCreating(false);
+    form.reset();
+  };
+
+  if (isLoading) {
+    return <div className="flex justify-center p-8"><span className="loading loading-spinner loading-lg"></span></div>;
+  }
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex justify-between items-center">
+        <div>
+          <h2 className="text-2xl font-bold">Newsletter Management</h2>
+          <p className="text-muted-foreground">Create and manage newsletter posts</p>
+        </div>
+        <Button 
+          onClick={() => setIsCreating(true)}
+          disabled={isCreating}
+        >
+          <Plus className="h-4 w-4 mr-2" />
+          Create Post
+        </Button>
+      </div>
+
+      {/* Create/Edit Form */}
+      {isCreating && (
+        <Card>
+          <CardHeader>
+            <CardTitle>{editingPost ? 'Edit Newsletter Post' : 'Create Newsletter Post'}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <FormField
+                    control={form.control}
+                    name="title"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Title</FormLabel>
+                        <FormControl>
+                          <Input placeholder="Enter post title" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="author"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Author</FormLabel>
+                        <FormControl>
+                          <Input placeholder="Enter author name" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <FormField
+                  control={form.control}
+                  name="summary"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Summary</FormLabel>
+                      <FormControl>
+                        <Textarea 
+                          placeholder="Enter a brief summary of the post"
+                          className="min-h-[80px]"
+                          {...field} 
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="content"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Content</FormLabel>
+                      <FormControl>
+                        <Textarea 
+                          placeholder="Enter the full content of the post"
+                          className="min-h-[200px]"
+                          {...field} 
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <FormField
+                    control={form.control}
+                    name="category"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Category</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                          <FormControl>
+                            <SelectTrigger>
+                              <SelectValue placeholder="Select category" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            <SelectItem value="coverage">Coverage</SelectItem>
+                            <SelectItem value="health">Health</SelectItem>
+                            <SelectItem value="news">News</SelectItem>
+                            <SelectItem value="updates">Updates</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="priority"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Priority</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                          <FormControl>
+                            <SelectTrigger>
+                              <SelectValue placeholder="Select priority" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            <SelectItem value="low">Low</SelectItem>
+                            <SelectItem value="medium">Medium</SelectItem>
+                            <SelectItem value="high">High</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="tags"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Tags (comma-separated)</FormLabel>
+                        <FormControl>
+                          <Input placeholder="e.g., insurance, coverage" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <div className="flex justify-end gap-2">
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    onClick={handleCancelEdit}
+                  >
+                    Cancel
+                  </Button>
+                  <Button 
+                    type="submit" 
+                    disabled={createPost.isPending || updatePost.isPending}
+                  >
+                    {editingPost ? 'Update Post' : 'Create Post'}
+                  </Button>
+                </div>
+              </form>
+            </Form>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Newsletter Posts List */}
+      <div className="space-y-4">
+        <h3 className="text-lg font-semibold">Newsletter Posts ({posts.length})</h3>
+        
+        {posts.length === 0 ? (
+          <Card>
+            <CardContent className="py-8 text-center">
+              <FileText className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+              <p className="text-muted-foreground">No newsletter posts found.</p>
+            </CardContent>
+          </Card>
+        ) : (
+          posts.map((post: NewsletterPost) => (
+            <Card key={post.id}>
+              <CardHeader>
+                <div className="flex justify-between items-start">
+                  <div className="space-y-1">
+                    <CardTitle className="text-lg">{post.title}</CardTitle>
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <span>By {post.author}</span>
+                      <span>•</span>
+                      <Badge variant={post.isPublished ? "default" : "secondary"}>
+                        {post.isPublished ? "Published" : "Draft"}
+                      </Badge>
+                      <Badge variant="outline">{post.category}</Badge>
+                      <Badge variant={post.priority === 'high' ? 'destructive' : post.priority === 'medium' ? 'default' : 'secondary'}>
+                        {post.priority}
+                      </Badge>
+                    </div>
+                  </div>
+                  <div className="flex gap-2">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => handleEdit(post)}
+                    >
+                      <Edit3 className="h-4 w-4 mr-1" />
+                      Edit
+                    </Button>
+                    {!post.isPublished && (
+                      <Button
+                        size="sm"
+                        onClick={() => publishPost.mutate(post.id)}
+                        disabled={publishPost.isPending}
+                      >
+                        <Send className="h-4 w-4 mr-1" />
+                        Publish
+                      </Button>
+                    )}
+                    <AlertDialog>
+                      <AlertDialogTrigger asChild>
+                        <Button size="sm" variant="destructive">
+                          <Trash2 className="h-4 w-4 mr-1" />
+                          Delete
+                        </Button>
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>Delete Newsletter Post</AlertDialogTitle>
+                          <AlertDialogDescription>
+                            Are you sure you want to delete "{post.title}"? This action cannot be undone.
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel>Cancel</AlertDialogCancel>
+                          <AlertDialogAction
+                            onClick={() => deletePost.mutate(post.id)}
+                            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                          >
+                            Delete
+                          </AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground mb-2">{post.summary}</p>
+                <div className="text-xs text-muted-foreground">
+                  Created: {format(new Date(post.createdAt), 'PPP')}
+                  {post.publishedAt && (
+                    <span> • Published: {format(new Date(post.publishedAt), 'PPP')}</span>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          ))
+        )}
+      </div>
+    </div>
+  );
+}
+
 // Login Component
 function LoginForm({ onLogin }: { onLogin: (password: string) => void }) {
   const [password, setPassword] = useState("");
