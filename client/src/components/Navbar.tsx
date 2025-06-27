@@ -36,7 +36,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50">
       {/* Logo section - aligned with navbar, hidden on mobile */}
-      <div className="absolute top-2 z-60 hidden md:block" style={{ left: '5.675rem' }}>
+      <div className="absolute top-2 z-60 hidden md:block" style={{ left: '5.725rem' }}>
         <Link href="/">
           <div className="flex items-center cursor-pointer liquid-scale">
             <img 
