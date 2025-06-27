@@ -27,14 +27,14 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50">
-      {/* Logo section - left centered and larger for desktop */}
-      <div className="absolute top-1/2 left-8 transform -translate-y-1/2 z-60">
+      {/* Logo section - positioned lower and slightly smaller */}
+      <div className="absolute top-6 left-8 z-60">
         <Link href="/">
           <div className="flex items-center cursor-pointer liquid-scale">
             <img 
               src="/assets/healthbridge-logo-new.png" 
               alt="HealthBridge Logo" 
-              className="h-32 w-auto object-contain drop-shadow-lg"
+              className="h-28 w-auto object-contain drop-shadow-lg"
               style={{ filter: 'brightness(1.05) contrast(1.1)' }}
             />
           </div>
