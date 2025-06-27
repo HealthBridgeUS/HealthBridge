@@ -6,6 +6,7 @@ import { Settings, Download, Heart, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
+import { useQuery } from "@tanstack/react-query";
 
 export default function Navbar() {
   const { t } = useTranslation();
@@ -13,13 +14,19 @@ export default function Navbar() {
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
+  // Fetch newsletter count
+  const { data: newsletterCount } = useQuery<{count: number}>({
+    queryKey: ['/api/newsletter/count'],
+    refetchInterval: 30000 // Refetch every 30 seconds
+  });
+
   const menuItems = [
     { href: "/about", label: t('About') },
     { href: "/resources", label: t('Resources') },
     { href: "/eligibility", label: t('Eligibility') },
     { href: "/coverage-quiz", label: "Coverage Quiz", isNew: true },
     { href: "/clinics", label: t('Find Clinics') },
-    { href: "/newsletter", label: "Newsletter", badgeCount: 3 },
+    { href: "/newsletter", label: "Newsletter", badgeCount: (newsletterCount as {count: number} | undefined)?.count || 0 },
     { href: "/contact", label: t('Contact') },
     { href: "/donate", label: t('Donate'), icon: Heart },
     { href: "/settings", label: "Settings", icon: Settings },
@@ -29,7 +36,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50">
       {/* Logo section - aligned with navbar, hidden on mobile */}
-      <div className="absolute top-8 left-8 z-60 hidden md:block">
+      <div className="absolute top-6 left-12 z-60 hidden md:block">
         <Link href="/">
           <div className="flex items-center cursor-pointer liquid-scale">
             <img 
