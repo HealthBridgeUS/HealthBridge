@@ -10,12 +10,17 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { ContactSubmission, ClinicChange, PageView, Clinic, SiteMetric, Donation } from "@shared/schema";
+import { ContactSubmission, ClinicChange, PageView, Clinic, SiteMetric, Donation, NewsletterPost, InsertNewsletterPost } from "@shared/schema";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { getQueryFn, apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { formatDistance, format } from "date-fns";
 import { useAdminAuth } from "@/hooks/useAdminAuth";
-import { Trash2, Mail, CheckCircle, AlertCircle, Archive, RefreshCw, Lock, Unlock, BarChart4, Activity, Globe, Settings, Clock, Users, List, MapPin, ThumbsUp, ThumbsDown, Eye, MonitorSmartphone, ChevronDown, ChevronUp, DollarSign, CreditCard } from "lucide-react";
+import { Trash2, Mail, CheckCircle, AlertCircle, Archive, RefreshCw, Lock, Unlock, BarChart4, Activity, Globe, Settings, Clock, Users, List, MapPin, ThumbsUp, ThumbsDown, Eye, MonitorSmartphone, ChevronDown, ChevronUp, DollarSign, CreditCard, Edit3, Plus, Send, FileText } from "lucide-react";
 import NotificationBadge from "@/components/NotificationBadge";
 import { BarChart, PieChart, Cell, Bar, Pie, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
 
@@ -1386,10 +1391,13 @@ export default function AdminPage() {
       </div>
 
       <Tabs value={tab} onValueChange={setTab} className="w-full">
-        <TabsList className="grid w-full grid-cols-4 mb-4">
+        <TabsList className="grid w-full grid-cols-5 mb-4">
           <TabsTrigger value="contact" className="relative">
             Contact Submissions
             <NotificationBadge className="absolute -top-2 -right-2" />
+          </TabsTrigger>
+          <TabsTrigger value="newsletter">
+            Newsletter
           </TabsTrigger>
           <TabsTrigger value="analytics">
             Analytics
@@ -1412,6 +1420,10 @@ export default function AdminPage() {
 
         <TabsContent value="contact">
           <ContactSubmissionsTab />
+        </TabsContent>
+
+        <TabsContent value="newsletter">
+          <NewsletterTab />
         </TabsContent>
         
         <TabsContent value="donations">
