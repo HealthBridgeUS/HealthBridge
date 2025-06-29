@@ -42,24 +42,8 @@ export function MobileNavigation() {
   // Only show on mobile devices
   return (
     <>
-      {/* Mobile header with scroll-based visibility */}
-      <header className={`md:hidden glass-navbar py-4 px-4 fixed top-0 left-0 right-0 z-50 transition-transform duration-300 ${
-        isHeaderVisible ? 'translate-y-0' : '-translate-y-full'
-      }`}>
-        <div className="flex items-center">
-          <img 
-            src="/assets/healthbridge-logo-new.png" 
-            alt="HealthBridge Logo" 
-            className="h-16 w-auto object-contain liquid-float"
-          />
-          <div className="ml-auto flex items-center gap-2">
-            {/* You can add other mobile header items here */}
-          </div>
-        </div>
-      </header>
-      
-      {/* Spacer to prevent content overlap */}
-      <div className="md:hidden h-24"></div>
+      {/* Spacer for mobile layout */}
+      <div className="md:hidden h-4"></div>
       
       {/* Bottom navigation */}
       <nav className="fixed bottom-0 left-0 right-0 glass-effect z-40 md:hidden rounded-t-3xl mx-2 mb-2">
