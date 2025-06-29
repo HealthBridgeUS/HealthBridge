@@ -21,66 +21,81 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import GlassButton from "@/components/GlassButton";
 import { 
   User, 
-  Globe, 
   DollarSign, 
-  Briefcase, 
   MapPin, 
   Users,
   ArrowRight,
   CheckCircle,
   AlertCircle,
-  RefreshCw
+  RefreshCw,
+  Download,
+  ExternalLink,
+  Shield,
+  Heart,
+  FileText,
+  Phone
 } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { calculateEligibility, parseIncome, validateInput, STATE_CONFIGS, type EligibilityInput, type EligibilityResult } from "@/lib/eligibilityCalculator";
 
 // Form validation schema
 const formSchema = z.object({
+  income: z.string()
+    .min(1, "Annual household income is required")
+    .refine((val) => {
+      const parsed = parseIncome(val);
+      return !isNaN(parsed) && parsed >= 0;
+    }, {
+      message: "Income must be a valid positive number (commas are allowed)",
+    }),
+  householdSize: z.string()
+    .min(1, "Household size is required")
+    .refine((val) => {
+      const num = parseInt(val);
+      return !isNaN(num) && num >= 1 && num <= 20;
+    }, {
+      message: "Household size must be between 1 and 20",
+    }),
+  state: z.string().min(1, "Please select your state"),
   age: z.string()
     .min(1, "Age is required")
-    .refine((val) => !isNaN(parseInt(val)), {
-      message: "Age must be a number",
+    .refine((val) => {
+      const num = parseInt(val);
+      return !isNaN(num) && num >= 0 && num <= 120;
+    }, {
+      message: "Age must be between 0 and 120",
     }),
-  immigrationStatus: z.enum(["citizen", "refugee", "undocumented"], {
-    required_error: "Please select your immigration status",
-  }),
-  monthlyIncome: z.string()
-    .min(1, "Income is required")
-    .refine((val) => !isNaN(parseInt(val)), {
-      message: "Income must be a number",
-    }),
-  hasInsurance: z.enum(["yes", "no"], {
-    required_error: "Please indicate if you have insurance",
-  }),
-  livesInNY: z.enum(["yes", "no"], {
-    required_error: "Please indicate if you live in New York",
-  }),
-  coverageNeeded: z.enum(["individual", "family"], {
-    required_error: "Please select who needs coverage",
-  }),
+  isPregnant: z.boolean().optional(),
+  hasDisability: z.boolean().optional(),
+  isUndocumented: z.boolean().optional(),
+  recentlyLostInsurance: z.boolean().optional(),
 });
 
 type FormValues = z.infer<typeof formSchema>;
 
 export default function CoverageQuizPage() {
   const [showResults, setShowResults] = useState(false);
-  const [recommendation, setRecommendation] = useState<string[]>([]);
+  const [eligibilityResult, setEligibilityResult] = useState<EligibilityResult | null>(null);
   const [submitting, setSubmitting] = useState(false);
   
   // Set up form with validation
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
+      income: "",
+      householdSize: "",
+      state: "",
       age: "",
-      immigrationStatus: undefined,
-      monthlyIncome: "",
-      hasInsurance: undefined,
-      livesInNY: undefined,
-      coverageNeeded: undefined,
+      isPregnant: false,
+      hasDisability: false,
+      isUndocumented: false,
+      recentlyLostInsurance: false,
     },
   });
   
@@ -88,57 +103,39 @@ export default function CoverageQuizPage() {
   const onSubmit = (data: FormValues) => {
     setSubmitting(true);
     
-    // Convert string values to numbers
-    const age = parseInt(data.age);
-    const income = parseInt(data.monthlyIncome);
-    
-    // Create an array to hold recommendation messages
-    const messages: string[] = [];
-    
-    // Age-based recommendations
-    if (age < 18) {
-      messages.push("You may qualify for Child Health Plus, a New York program for children under 19.");
-    } else if (age >= 65) {
-      messages.push("You may be eligible for Medicare or a dual Medicaid-Medicare plan.");
-    }
-    
-    // Immigration status recommendations
-    if (data.immigrationStatus === "undocumented") {
-      messages.push("You may qualify for Emergency Medicaid. Our team can help guide you through the process.");
-    }
-    
-    // Income-based recommendations (for adults under 65)
-    if (age >= 19 && age < 65) {
-      if (income < 1600) {
-        messages.push("You may qualify for Medicaid based on your income.");
-      } else if (income >= 1600 && income <= 3500) {
-        messages.push("You may qualify for a subsidized health insurance plan through the Marketplace.");
-      } else {
-        messages.push("You may still qualify for Marketplace insurance, but without full subsidies.");
+    try {
+      const eligibilityInput: EligibilityInput = {
+        income: parseIncome(data.income),
+        householdSize: parseInt(data.householdSize),
+        state: data.state,
+        age: parseInt(data.age),
+        isPregnant: data.isPregnant,
+        hasDisability: data.hasDisability,
+        isUndocumented: data.isUndocumented,
+        recentlyLostInsurance: data.recentlyLostInsurance,
+      };
+
+      // Validate input
+      const validationErrors = validateInput(eligibilityInput);
+      if (validationErrors.length > 0) {
+        console.error("Validation errors:", validationErrors);
+        setSubmitting(false);
+        return;
       }
-    }
-    
-    // Job-based insurance notes
-    if (data.hasInsurance === "yes") {
-      messages.push("You may not qualify for financial help if your job insurance meets minimum coverage.");
-    }
-    
-    // New York residency notes
-    if (data.livesInNY === "yes") {
-      messages.push("HealthBridge can help you enroll through New York State of Health.");
-    }
-    
-    // Family coverage notes
-    if (data.coverageNeeded === "family") {
-      messages.push("Family plans are available. We'll help you find affordable coverage for everyone.");
-    }
-    
-    // Simulate processing time
-    setTimeout(() => {
-      setRecommendation(messages);
-      setShowResults(true);
+
+      // Calculate eligibility
+      const result = calculateEligibility(eligibilityInput);
+      
+      // Simulate processing time for better UX
+      setTimeout(() => {
+        setEligibilityResult(result);
+        setShowResults(true);
+        setSubmitting(false);
+      }, 1500);
+    } catch (error) {
+      console.error("Error calculating eligibility:", error);
       setSubmitting(false);
-    }, 1000);
+    }
   };
   
   const resetQuiz = () => {
