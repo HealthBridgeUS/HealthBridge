@@ -35,24 +35,24 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50">
-      {/* Logo section - aligned with navbar, hidden on mobile */}
-      <div className="absolute top-2 z-60 hidden md:block" style={{ left: '5.7rem' }}>
-        <Link href="/">
-          <div className="flex items-center cursor-pointer liquid-scale">
-            <img 
-              src="/assets/healthbridge-logo-new.png" 
-              alt="HealthBridge Logo" 
-              className="h-28 w-auto object-contain drop-shadow-lg"
-              style={{ filter: 'brightness(1.05) contrast(1.1)' }}
-            />
-          </div>
-        </Link>
-      </div>
-
-      {/* Navigation bar - starts after logo space, hidden on mobile */}
-      <div className="glass-navbar ml-64 mr-8 mt-8 hidden md:block">
+      {/* Navigation bar - full width, hidden on mobile */}
+      <div className="glass-navbar mx-8 mt-8 hidden md:block">
         <div className="container mx-auto px-4">
-          <div className="flex h-20 items-center justify-end">
+          <div className="flex h-32 items-center justify-between">
+            {/* Left side: Logo */}
+            <div className="flex items-center">
+              <Link href="/">
+                <div className="flex items-center cursor-pointer liquid-scale">
+                  <img 
+                    src="/assets/healthbridge-logo-new.png" 
+                    alt="HealthBridge Logo" 
+                    className="h-28 w-auto object-contain drop-shadow-lg"
+                    style={{ filter: 'brightness(1.05) contrast(1.1)' }}
+                  />
+                </div>
+              </Link>
+            </div>
+            
             {/* Right side: Visitor counter and hamburger menu */}
             <div className="flex items-center gap-4">
               <div className="hidden sm:block">
