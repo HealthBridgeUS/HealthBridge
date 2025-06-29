@@ -23,6 +23,7 @@ import "./lib/i18n"; // Import i18n configuration
 function Router() {
   const [isPWA, setIsPWA] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   
   useEffect(() => {
     // Check if app is running as installed PWA
@@ -56,6 +57,8 @@ function Router() {
   // Always use mobile-style navigation since we want hamburger menu on all screen sizes
   const showMobileNav = true;
   
+  const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
+  
   return (
     <div className="min-h-screen liquid-bg w-full overflow-x-hidden">
       {/* Always show navbar with hamburger menu */}
@@ -79,7 +82,7 @@ function Router() {
       </main>
       
       {/* Show mobile navigation on mobile devices or when in PWA mode */}
-      {showMobileNav && <MobileNavigation />}
+      {showMobileNav && <MobileNavigation onMenuToggle={toggleMobileMenu} />}
       
       {/* App Download Promotion for Desktop only */}
       {!isPWA && !isMobile && <AppDownloadPromotion />}

@@ -1,10 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation, Link } from 'wouter';
 import { 
-  Home, Info, Map, Phone, Heart, ClipboardCheck
+  Home, Info, Map, Phone, Heart, ClipboardCheck, Menu
 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
-export function MobileNavigation() {
+interface MobileNavigationProps {
+  onMenuToggle?: () => void;
+}
+
+export function MobileNavigation({ onMenuToggle }: MobileNavigationProps) {
   const [location] = useLocation();
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
@@ -42,8 +47,31 @@ export function MobileNavigation() {
   // Only show on mobile devices
   return (
     <>
-      {/* Spacer for mobile layout */}
-      <div className="md:hidden h-4"></div>
+      {/* Mobile header - compact design that doesn't block content */}
+      <header className="md:hidden bg-background/80 backdrop-blur-md border-b border-border/20 py-2 px-4 fixed top-0 left-0 right-0 z-50">
+        <div className="flex items-center justify-between">
+          <Link href="/">
+            <img 
+              src="/assets/healthbridge-logo-new.png" 
+              alt="HealthBridge" 
+              className="h-10 w-auto object-contain"
+            />
+          </Link>
+          {onMenuToggle && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={onMenuToggle}
+              className="p-2"
+            >
+              <Menu className="h-5 w-5" />
+            </Button>
+          )}
+        </div>
+      </header>
+      
+      {/* Spacer to prevent content overlap */}
+      <div className="md:hidden h-16"></div>
       
       {/* Bottom navigation */}
       <nav className="fixed bottom-0 left-0 right-0 glass-effect z-40 md:hidden rounded-t-3xl mx-2 mb-2">
