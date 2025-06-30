@@ -4,7 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { useEffect, useState } from "react";
 import Navbar from "@/components/Navbar";
-import MobileNavigation from "@/components/MobileNavigation";
+import { MobileNavigation } from "@/components/MobileNavigation";
 import AppDownloadPromotion from "@/components/AppDownloadPromotion";
 import Home from "@/pages/home";
 import About from "@/pages/about";
@@ -13,12 +13,11 @@ import Eligibility from "@/pages/eligibility";
 import Clinics from "@/pages/clinics";
 import Contact from "@/pages/contact";
 import DonatePage from "@/pages/donate-v2";
-import CoverageQuizPage from "@/pages/coverage-quiz";
+import CoverageQuizPage from "@/pages/coverage-quiz-new";
 import AdminPage from "@/pages/admin";
 import SettingsPage from "@/pages/settings";
 import Newsletter from "@/pages/newsletter";
 import NotFound from "@/pages/not-found";
-import "./lib/i18n"; // Import i18n configuration
 
 function Router() {
   const [isPWA, setIsPWA] = useState(false);

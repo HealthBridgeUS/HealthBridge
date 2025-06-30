@@ -5,11 +5,9 @@ import VisitCounter from "./VisitCounter";
 import { Settings, Download, Heart, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 
 export default function Navbar() {
-  const { t } = useTranslation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
@@ -21,14 +19,14 @@ export default function Navbar() {
   });
 
   const menuItems = [
-    { href: "/about", label: t('About') },
-    { href: "/resources", label: t('Resources') },
-    { href: "/eligibility", label: t('Eligibility') },
+    { href: "/about", label: "About" },
+    { href: "/resources", label: "Resources" },
+    { href: "/eligibility", label: "Eligibility" },
     { href: "/coverage-quiz", label: "Coverage Quiz", isNew: true },
-    { href: "/clinics", label: t('Find Clinics') },
+    { href: "/clinics", label: "Find Clinics" },
     { href: "/newsletter", label: "Newsletter", badgeCount: (newsletterCount as {count: number} | undefined)?.count || 0 },
-    { href: "/contact", label: t('Contact') },
-    { href: "/donate", label: t('Donate'), icon: Heart },
+    { href: "/contact", label: "Contact" },
+    { href: "/donate", label: "Donate", icon: Heart },
     { href: "/settings", label: "Settings", icon: Settings },
     { href: "/settings", label: "Download App", icon: Download }
   ];
