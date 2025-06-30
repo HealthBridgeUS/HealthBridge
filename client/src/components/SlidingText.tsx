@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 
 const partnershipTexts = [
@@ -18,6 +18,10 @@ export default function SlidingText() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [displayText, setDisplayText] = useState("");
   const [isTyping, setIsTyping] = useState(true);
+
+  const nextText = useCallback(() => {
+    setCurrentIndex((prevIndex) => (prevIndex + 1) % partnershipTexts.length);
+  }, []);
 
   useEffect(() => {
     const currentText = partnershipTexts[currentIndex];
@@ -43,7 +47,7 @@ export default function SlidingText() {
           
           // Wait before starting next text
           nextTimer = setTimeout(() => {
-            setCurrentIndex((prevIndex) => (prevIndex + 1) % partnershipTexts.length);
+            nextText();
           }, 2500);
         }
       }, 80); // Letter-by-letter speed
