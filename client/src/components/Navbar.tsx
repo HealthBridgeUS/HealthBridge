@@ -1,22 +1,14 @@
-import { Link } from "wouter";
-import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuLink } from "@/components/ui/navigation-menu";
-import LanguageSelector from "./LanguageSelector";
-import VisitCounter from "./VisitCounter";
-import { Settings, Download, Heart, Menu, X } from "lucide-react";
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { useQuery } from "@tanstack/react-query";
+import { Link } from "wouter";
+import { Menu, X, Heart, Settings, Download } from "lucide-react";
+import { useState } from "react";
+import VisitCounter from "./VisitCounter";
+import LanguageSelector from "./LanguageSelector";
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
-
-  // Fetch newsletter count
-  const { data: newsletterCount } = useQuery<{count: number}>({
-    queryKey: ['/api/newsletter/count'],
-    refetchInterval: 30000 // Refetch every 30 seconds
-  });
 
   const menuItems = [
     { href: "/about", label: "About" },
@@ -70,11 +62,6 @@ export default function Navbar() {
                       {item.isNew && (
                         <span className="bg-blue-100 text-blue-600 px-2 py-0.5 rounded-full text-xs font-medium ml-auto">
                           New
-                        </span>
-                      )}
-                      {item.badgeCount && (
-                        <span className="bg-red-500 text-white px-2 py-0.5 rounded-full text-xs font-medium ml-auto min-w-[20px] h-5 flex items-center justify-center">
-                          {item.badgeCount}
                         </span>
                       )}
                     </div>
@@ -137,7 +124,7 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Mobile/Tablet Menu Dropdown */}
+        {/* Desktop Menu Dropdown */}
         {isMenuOpen && (
           <div className="glass-effect rounded-2xl mt-2 p-4 border border-white/20 animate-in slide-in-from-top-2 duration-200">
             <nav className="space-y-3">
@@ -156,17 +143,12 @@ export default function Navbar() {
                           New
                         </span>
                       )}
-                      {item.badgeCount && (
-                        <span className="bg-red-500 text-white px-2 py-0.5 rounded-full text-xs font-medium ml-auto min-w-[20px] h-5 flex items-center justify-center">
-                          {item.badgeCount}
-                        </span>
-                      )}
                     </div>
                   </Link>
                 );
               })}
               
-              {/* Mobile visitor counter and language selector */}
+              {/* Desktop visitor counter and language selector */}
               <div className="pt-4 border-t border-gray-200/50 space-y-3">
                 <div className="px-4 py-2 flex items-center gap-2">
                   <span className="font-medium text-gray-700">Visitors:</span>
