@@ -47,31 +47,8 @@ export function MobileNavigation({ onMenuToggle }: MobileNavigationProps) {
   // Only show on mobile devices
   return (
     <>
-      {/* Mobile header - compact design that doesn't block content */}
-      <header className="md:hidden bg-background/80 backdrop-blur-md border-b border-border/20 py-2 px-4 fixed top-0 left-0 right-0 z-50">
-        <div className="flex items-center justify-between">
-          <Link href="/">
-            <img 
-              src="/assets/healthbridge-logo-new.png" 
-              alt="HealthBridge" 
-              className="h-10 w-auto object-contain"
-            />
-          </Link>
-          {onMenuToggle && (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={onMenuToggle}
-              className="p-2"
-            >
-              <Menu className="h-5 w-5" />
-            </Button>
-          )}
-        </div>
-      </header>
-      
-      {/* Spacer to prevent content overlap */}
-      <div className="md:hidden h-16"></div>
+      {/* Spacer for mobile to account for fixed navigation */}
+      <div className="md:hidden h-0"></div>
       
       {/* Bottom navigation */}
       <nav className="fixed bottom-0 left-0 right-0 glass-effect z-40 md:hidden rounded-t-3xl mx-2 mb-2">

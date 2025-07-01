@@ -73,7 +73,7 @@ function Router() {
       </main>
       
       {/* Show mobile navigation on mobile devices or when in PWA mode */}
-      {showMobileNav && <MobileNavigation onMenuToggle={toggleMobileMenu} />}
+      {showMobileNav && <MobileNavigation />}
       
       {/* App Download Promotion for Desktop only */}
       {!isPWA && !isMobile && <AppDownloadPromotion />}
