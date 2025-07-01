@@ -24,7 +24,6 @@ export default function Navbar() {
     { href: "/eligibility", label: "Eligibility" },
     { href: "/coverage-quiz", label: "Coverage Quiz", isNew: true },
     { href: "/clinics", label: "Find Clinics" },
-    { href: "/newsletter", label: "Newsletter", badgeCount: (newsletterCount as {count: number} | undefined)?.count || 0 },
     { href: "/contact", label: "Contact" },
     { href: "/donate", label: "Donate", icon: Heart },
     { href: "/settings", label: "Settings", icon: Settings },

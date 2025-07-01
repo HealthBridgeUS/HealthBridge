@@ -41,6 +41,20 @@ const enTranslations = {
   "Connect With Us": "Connect With Us",
   "Follow us on social media for health tips, community updates, and latest resources": "Follow us on social media for health tips, community updates, and latest resources",
 
+  // Partnership Section
+  "New Partnership": "New Partnership",
+  "Partnering with Glow Community Center": "Partnering with Glow Community Center",
+  "We are excited to announce our new partnership with Glow Community Center to expand healthcare access and wellness programs in our community. Together, we are bringing more resources and support directly to families who need it most.": "We are excited to announce our new partnership with Glow Community Center to expand healthcare access and wellness programs in our community. Together, we are bringing more resources and support directly to families who need it most.",
+  "Learn More About Our Partnership": "Learn More About Our Partnership",
+  "Get Involved": "Get Involved",
+
+  // Newsletter Section
+  "Stay Updated": "Stay Updated",
+  "Healthcare News & Updates": "Healthcare News & Updates",
+  "Get the latest healthcare information, community updates, and important announcements delivered straight to you.": "Get the latest healthcare information, community updates, and important announcements delivered straight to you.",
+  "View Newsletter": "View Newsletter",
+  "Subscribe for Updates": "Subscribe for Updates",
+
   // Resources Page
   "Healthcare Resources": "Healthcare Resources",
   "Access comprehensive information about healthcare programs, insurance options, and financial assistance.": "Access comprehensive information about healthcare programs, insurance options, and financial assistance.",
