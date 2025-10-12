@@ -1,11 +1,12 @@
 import { 
   clinics, clinicChanges, eligibilityPrograms, contactSubmissions, reviews, notifications, siteMetrics, pageViews, siteSettings,
-  users, emailSubscriptions, appointments, donations, newsletterPosts,
+  users, emailSubscriptions, appointments, donations, newsletterPosts, newsletterSubscriptions,
   type Clinic, type ClinicChange, type EligibilityProgram, type ContactSubmission, type Review, type Notification, 
   type InsertClinic, type InsertClinicChange, type InsertEligibilityProgram, type InsertContactSubmission, type InsertReview, type InsertNotification, 
   type SiteMetric, type PageView, type InsertPageView, type SiteSetting, type InsertSiteSetting,
   type User, type InsertUser, type EmailSubscription, type InsertEmailSubscription, type Appointment, type InsertAppointment,
-  type Donation, type InsertDonation, type NewsletterPost, type InsertNewsletterPost
+  type Donation, type InsertDonation, type NewsletterPost, type InsertNewsletterPost,
+  type NewsletterSubscription, type InsertNewsletterSubscription
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, count } from "drizzle-orm";
@@ -89,6 +90,15 @@ export interface IStorage {
   respondToContactSubmission(id: number, responseMessage: string): Promise<ContactSubmission | undefined>;
   getNewContactSubmissionsCount(): Promise<number>;
   deleteContactSubmission(id: number): Promise<void>;
+  
+  // Newsletter subscriptions
+  subscribeToNewsletter(subscription: InsertNewsletterSubscription): Promise<NewsletterSubscription>;
+  getNewsletterSubscriptions(): Promise<NewsletterSubscription[]>;
+  getNewsletterSubscriptionById(id: number): Promise<NewsletterSubscription | undefined>;
+  updateNewsletterSubscriptionStatus(id: number, status: string): Promise<NewsletterSubscription | undefined>;
+  unsubscribeFromNewsletter(id: number): Promise<NewsletterSubscription | undefined>;
+  getActiveSubscriptionsCount(): Promise<number>;
+  deleteNewsletterSubscription(id: number): Promise<void>;
   
   // Other operations
   getEligibilityPrograms(): Promise<EligibilityProgram[]>;
@@ -1093,6 +1103,66 @@ export class DatabaseStorage implements IStorage {
       console.error("Error getting unread newsletter count:", error);
       return 0;
     }
+  }
+
+  // Newsletter subscription methods
+  async subscribeToNewsletter(subscription: InsertNewsletterSubscription): Promise<NewsletterSubscription> {
+    const [result] = await db
+      .insert(newsletterSubscriptions)
+      .values(subscription)
+      .returning();
+    return result;
+  }
+
+  async getNewsletterSubscriptions(): Promise<NewsletterSubscription[]> {
+    return await db
+      .select()
+      .from(newsletterSubscriptions)
+      .orderBy(desc(newsletterSubscriptions.subscribedAt));
+  }
+
+  async getNewsletterSubscriptionById(id: number): Promise<NewsletterSubscription | undefined> {
+    const [subscription] = await db
+      .select()
+      .from(newsletterSubscriptions)
+      .where(eq(newsletterSubscriptions.id, id));
+    return subscription;
+  }
+
+  async updateNewsletterSubscriptionStatus(id: number, status: string): Promise<NewsletterSubscription | undefined> {
+    const [subscription] = await db
+      .update(newsletterSubscriptions)
+      .set({ status })
+      .where(eq(newsletterSubscriptions.id, id))
+      .returning();
+    return subscription;
+  }
+
+  async unsubscribeFromNewsletter(id: number): Promise<NewsletterSubscription | undefined> {
+    const unsubscribedAt = new Date();
+    const [subscription] = await db
+      .update(newsletterSubscriptions)
+      .set({ 
+        status: 'unsubscribed',
+        unsubscribedAt
+      })
+      .where(eq(newsletterSubscriptions.id, id))
+      .returning();
+    return subscription;
+  }
+
+  async getActiveSubscriptionsCount(): Promise<number> {
+    const result = await db
+      .select({ count: count() })
+      .from(newsletterSubscriptions)
+      .where(eq(newsletterSubscriptions.status, 'active'));
+    return result[0].count;
+  }
+
+  async deleteNewsletterSubscription(id: number): Promise<void> {
+    await db
+      .delete(newsletterSubscriptions)
+      .where(eq(newsletterSubscriptions.id, id));
   }
 }
 
