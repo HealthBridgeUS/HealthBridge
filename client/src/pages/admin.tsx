@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { ContactSubmission, ClinicChange, PageView, Clinic, SiteMetric, Donation, NewsletterPost, InsertNewsletterPost } from "@shared/schema";
+import { ContactSubmission, ClinicChange, PageView, Clinic, SiteMetric, Donation, NewsletterPost, InsertNewsletterPost, NewsletterSubscription } from "@shared/schema";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -1306,6 +1306,208 @@ function DonationsTab() {
   );
 }
 
+// Newsletter Subscribers Tab
+function NewsletterSubscribersTab() {
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+
+  const { data: subscribers = [], isLoading } = useQuery({
+    queryKey: ["/api/admin/newsletter/subscribers"],
+    queryFn: getQueryFn<NewsletterSubscription[]>({ on401: "throw" }),
+  });
+
+  const updateStatus = useMutation({
+    mutationFn: async ({ id, status }: { id: number; status: string }) => {
+      return apiRequest('PATCH', `/api/admin/newsletter/subscribers/${id}/status`, { status });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/newsletter/subscribers"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/newsletter/subscribers/count"] });
+      toast({
+        title: "Status Updated",
+        description: "Subscriber status has been updated successfully.",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to update subscriber status.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const deleteSubscriber = useMutation({
+    mutationFn: async (id: number) => {
+      return apiRequest('DELETE', `/api/admin/newsletter/subscribers/${id}`, {});
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/newsletter/subscribers"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/newsletter/subscribers/count"] });
+      toast({
+        title: "Subscriber Deleted",
+        description: "Subscriber has been removed successfully.",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to delete subscriber.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  if (isLoading) {
+    return <div className="flex justify-center p-8"><span className="loading loading-spinner loading-lg"></span></div>;
+  }
+
+  const activeCount = subscribers.filter(s => s.status === 'active').length;
+  const unsubscribedCount = subscribers.filter(s => s.status === 'unsubscribed').length;
+
+  return (
+    <div className="space-y-6">
+      {/* Stats */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium">Total Subscribers</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">{subscribers.length}</div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium">Active</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-green-600">{activeCount}</div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium">Unsubscribed</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-gray-500">{unsubscribedCount}</div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Subscribers List */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Subscribers ({subscribers.length})</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {subscribers.length === 0 ? (
+            <div className="py-8 text-center text-muted-foreground">
+              <Mail className="h-12 w-12 mx-auto mb-4 opacity-50" />
+              <p>No subscribers yet.</p>
+            </div>
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Name</TableHead>
+                  <TableHead>Email</TableHead>
+                  <TableHead>Preferences</TableHead>
+                  <TableHead>Subscribed</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {subscribers.map((subscriber) => (
+                  <TableRow key={subscriber.id} data-testid={`row-subscriber-${subscriber.id}`}>
+                    <TableCell data-testid={`text-subscriber-name-${subscriber.id}`}>
+                      {subscriber.fullName}
+                    </TableCell>
+                    <TableCell data-testid={`text-subscriber-email-${subscriber.id}`}>
+                      {subscriber.email}
+                    </TableCell>
+                    <TableCell>
+                      <Badge variant="outline">{subscriber.preferences || 'All Updates'}</Badge>
+                    </TableCell>
+                    <TableCell>
+                      {format(new Date(subscriber.subscribedAt), 'PPP')}
+                    </TableCell>
+                    <TableCell>
+                      <Badge variant={
+                        subscriber.status === 'active' ? 'default' :
+                        subscriber.status === 'unsubscribed' ? 'secondary' :
+                        'destructive'
+                      }>
+                        {subscriber.status}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>
+                      <div className="flex gap-2">
+                        {subscriber.status === 'active' && (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => updateStatus.mutate({ id: subscriber.id, status: 'unsubscribed' })}
+                            disabled={updateStatus.isPending}
+                            data-testid={`button-unsubscribe-${subscriber.id}`}
+                          >
+                            Unsubscribe
+                          </Button>
+                        )}
+                        {subscriber.status === 'unsubscribed' && (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => updateStatus.mutate({ id: subscriber.id, status: 'active' })}
+                            disabled={updateStatus.isPending}
+                            data-testid={`button-resubscribe-${subscriber.id}`}
+                          >
+                            Reactivate
+                          </Button>
+                        )}
+                        <AlertDialog>
+                          <AlertDialogTrigger asChild>
+                            <Button 
+                              size="sm" 
+                              variant="destructive"
+                              data-testid={`button-delete-subscriber-${subscriber.id}`}
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          </AlertDialogTrigger>
+                          <AlertDialogContent>
+                            <AlertDialogHeader>
+                              <AlertDialogTitle>Delete Subscriber</AlertDialogTitle>
+                              <AlertDialogDescription>
+                                Are you sure you want to delete {subscriber.fullName} ({subscriber.email})? 
+                                This action cannot be undone.
+                              </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                              <AlertDialogCancel>Cancel</AlertDialogCancel>
+                              <AlertDialogAction
+                                onClick={() => deleteSubscriber.mutate(subscriber.id)}
+                                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                              >
+                                Delete
+                              </AlertDialogAction>
+                            </AlertDialogFooter>
+                          </AlertDialogContent>
+                        </AlertDialog>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
 // Newsletter form schema
 const newsletterFormSchema = z.object({
   title: z.string().min(1, "Title is required"),
@@ -1484,19 +1686,32 @@ function NewsletterTab() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex justify-between items-center">
-        <div>
-          <h2 className="text-2xl font-bold">Newsletter Management</h2>
-          <p className="text-muted-foreground">Create and manage newsletter posts</p>
-        </div>
-        <Button 
-          onClick={() => setIsCreating(true)}
-          disabled={isCreating}
-        >
-          <Plus className="h-4 w-4 mr-2" />
-          Create Post
-        </Button>
+      <div>
+        <h2 className="text-2xl font-bold">Newsletter Management</h2>
+        <p className="text-muted-foreground">Manage newsletter posts and subscribers</p>
       </div>
+
+      {/* Tabs for Posts and Subscribers */}
+      <Tabs defaultValue="posts" className="w-full">
+        <TabsList>
+          <TabsTrigger value="posts">Posts</TabsTrigger>
+          <TabsTrigger value="subscribers">
+            Subscribers
+            <NotificationBadge className="ml-2" queryKey="/api/admin/newsletter/subscribers/count" />
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="posts" className="space-y-6">
+          {/* Create Post Button */}
+          <div className="flex justify-end">
+            <Button 
+              onClick={() => setIsCreating(true)}
+              disabled={isCreating}
+            >
+              <Plus className="h-4 w-4 mr-2" />
+              Create Post
+            </Button>
+          </div>
 
       {/* Create/Edit Form */}
       {isCreating && (
@@ -1746,6 +1961,12 @@ function NewsletterTab() {
           ))
         )}
       </div>
+        </TabsContent>
+
+        <TabsContent value="subscribers">
+          <NewsletterSubscribersTab />
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }
