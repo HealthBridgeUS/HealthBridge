@@ -29,9 +29,6 @@ export default function Home() {
               </span>
             </Button>
           </Link>
-          <Link href="/eligibility">
-            <Button data-testid="button-check-eligibility" size="lg" className="w-full sm:w-auto">{t('Check Eligibility Now')}</Button>
-          </Link>
           <Link href="/clinics">
             <Button data-testid="button-locate-clinics" size="lg" variant="outline" className="w-full sm:w-auto">{t('Locate Nearby Clinics')}</Button>
           </Link>
@@ -94,7 +91,7 @@ export default function Home() {
             <p className="text-muted-foreground mb-6">
               {t('Find out if you qualify for free or low-cost health coverage.')}
             </p>
-            <Link href="/eligibility">
+            <Link href="/coverage-quiz">
               <GlassButton variant="link" size="sm">{t('Learn More')} →</GlassButton>
             </Link>
           </CardContent>

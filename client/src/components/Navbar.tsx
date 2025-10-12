@@ -15,7 +15,6 @@ export default function Navbar() {
   const menuItems = [
     { href: "/about", label: t("About") },
     { href: "/resources", label: t("Resources") },
-    { href: "/eligibility", label: t("Eligibility") },
     { href: "/coverage-quiz", label: t("Coverage Quiz"), isNew: true },
     { href: "/clinics", label: t("Find Clinics") },
     { href: "/contact", label: t("Contact") },

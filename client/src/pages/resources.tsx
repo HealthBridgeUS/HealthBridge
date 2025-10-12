@@ -11,9 +11,9 @@ export default function Resources() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-8">
-      <div>
-        <h1 className="text-4xl font-bold mb-4">{t('Healthcare Resources')}</h1>
-        <p className="text-lg text-muted-foreground">
+      <div className="glass-effect rounded-3xl p-8 mb-8 border border-white/20">
+        <h1 className="text-4xl font-bold mb-4 text-gray-900 dark:text-white">{t('Healthcare Resources')}</h1>
+        <p className="text-lg text-gray-700 dark:text-gray-300">
           {t('Access comprehensive information about healthcare programs, insurance options, and financial assistance.')}
         </p>
       </div>
@@ -286,7 +286,7 @@ export default function Resources() {
                     </ul>
                   </div>
                 </div>
-                <Link href="/eligibility">
+                <Link href="/coverage-quiz">
                   <GlassButton className="mt-4">{t('Check Eligibility')}</GlassButton>
                 </Link>
               </CardContent>
@@ -437,7 +437,7 @@ export default function Resources() {
                 </div>
 
                 <div className="mt-6 flex gap-4">
-                  <Link href="/eligibility">
+                  <Link href="/coverage-quiz">
                     <Button>{t('Check Eligibility')}</Button>
                   </Link>
                   <Button variant="outline" asChild>
