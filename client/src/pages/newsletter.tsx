@@ -1,7 +1,22 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { CalendarDays, User } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
+import { CalendarDays, User, Mail } from "lucide-react";
+
+const subscriptionSchema = z.object({
+  name: z.string().min(1, "Name is required"),
+  email: z.string().email("Invalid email address"),
+  preferences: z.string().default("all"),
+});
 
 interface NewsletterPost {
   id: number;
@@ -15,8 +30,44 @@ interface NewsletterPost {
 }
 
 export default function Newsletter() {
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+  
   const { data: posts = [], isLoading } = useQuery<NewsletterPost[]>({
     queryKey: ['/api/newsletter'],
+  });
+
+  const form = useForm({
+    resolver: zodResolver(subscriptionSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      preferences: "all",
+    },
+  });
+
+  const mutation = useMutation({
+    mutationFn: async (data: any) => {
+      await apiRequest('POST', '/api/newsletter/subscribe', data);
+    },
+    onSuccess: () => {
+      toast({
+        title: "Successfully Subscribed!",
+        description: "You'll receive our latest health news and updates.",
+      });
+      form.reset();
+    },
+    onError: () => {
+      toast({
+        title: "Subscription Failed",
+        description: "There was a problem with your subscription. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const onSubmit = form.handleSubmit((data) => {
+    mutation.mutate(data);
   });
 
   if (isLoading) {
@@ -32,7 +83,7 @@ export default function Newsletter() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="container mx-auto px-4 py-8 max-w-5xl">
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-gray-900 mb-2">Newsletter</h1>
         <p className="text-gray-600">
@@ -44,6 +95,80 @@ export default function Newsletter() {
           )}
         </p>
       </div>
+
+      {/* Newsletter Subscription Form */}
+      <Card className="glass-card mb-8 border-blue-200">
+        <CardHeader className="bg-gradient-to-r from-blue-50 to-white">
+          <CardTitle className="flex items-center gap-2">
+            <Mail className="h-5 w-5 text-blue-600" />
+            Subscribe to Our Newsletter
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="pt-6">
+          <Form {...form}>
+            <form onSubmit={onSubmit} className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="name"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Full Name</FormLabel>
+                      <FormControl>
+                        <Input data-testid="input-newsletter-name" placeholder="John Doe" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Email Address</FormLabel>
+                      <FormControl>
+                        <Input data-testid="input-newsletter-email" type="email" placeholder="john@example.com" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+              <FormField
+                control={form.control}
+                name="preferences"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Email Frequency</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                        <SelectTrigger data-testid="select-newsletter-preferences">
+                          <SelectValue placeholder="Select frequency" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="all">All Updates</SelectItem>
+                        <SelectItem value="important_only">Important Only</SelectItem>
+                        <SelectItem value="monthly">Monthly Digest</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <Button 
+                data-testid="button-newsletter-subscribe-submit"
+                type="submit" 
+                className="w-full md:w-auto"
+                disabled={mutation.isPending}
+              >
+                {mutation.isPending ? "Subscribing..." : "Subscribe"}
+              </Button>
+            </form>
+          </Form>
+        </CardContent>
+      </Card>
 
       <div className="space-y-6">
         {posts.length === 0 ? (
