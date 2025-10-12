@@ -4,22 +4,24 @@ import { Menu, X, Heart, Settings, Download } from "lucide-react";
 import { useState } from "react";
 import VisitCounter from "./VisitCounter";
 import LanguageSelector from "./LanguageSelector";
+import { useTranslation } from "react-i18next";
 
 export default function Navbar() {
+  const { t } = useTranslation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
   const menuItems = [
-    { href: "/about", label: "About" },
-    { href: "/resources", label: "Resources" },
-    { href: "/eligibility", label: "Eligibility" },
-    { href: "/coverage-quiz", label: "Coverage Quiz", isNew: true },
-    { href: "/clinics", label: "Find Clinics" },
-    { href: "/contact", label: "Contact" },
-    { href: "/donate", label: "Donate", icon: Heart },
-    { href: "/settings", label: "Settings", icon: Settings },
-    { href: "/settings", label: "Download App", icon: Download }
+    { href: "/about", label: t("About") },
+    { href: "/resources", label: t("Resources") },
+    { href: "/eligibility", label: t("Eligibility") },
+    { href: "/coverage-quiz", label: t("Coverage Quiz"), isNew: true },
+    { href: "/clinics", label: t("Find Clinics") },
+    { href: "/contact", label: t("Contact") },
+    { href: "/donate", label: t("Donate"), icon: Heart },
+    { href: "/settings", label: t("Settings"), icon: Settings },
+    { href: "/settings", label: t("Download App"), icon: Download }
   ];
 
   return (
@@ -61,7 +63,7 @@ export default function Navbar() {
                       <span className="font-medium">{item.label}</span>
                       {item.isNew && (
                         <span className="bg-blue-100 text-blue-600 px-2 py-0.5 rounded-full text-xs font-medium ml-auto">
-                          New
+                          {t("New")}
                         </span>
                       )}
                     </div>
@@ -72,12 +74,12 @@ export default function Navbar() {
               {/* Mobile visitor counter and language selector */}
               <div className="pt-4 border-t border-gray-200/50 space-y-3">
                 <div className="px-4 py-2 flex items-center gap-2">
-                  <span className="font-medium text-gray-700">Visitors:</span>
+                  <span className="font-medium text-gray-700">{t("Visitors")}:</span>
                   <VisitCounter />
                 </div>
                 <div className="px-4 py-2">
                   <div className="flex items-center gap-2">
-                    <span className="font-medium text-gray-700">Language:</span>
+                    <span className="font-medium text-gray-700">{t("Language")}:</span>
                     <LanguageSelector />
                   </div>
                 </div>
@@ -140,7 +142,7 @@ export default function Navbar() {
                       <span className="font-medium">{item.label}</span>
                       {item.isNew && (
                         <span className="bg-blue-100 text-blue-600 px-2 py-0.5 rounded-full text-xs font-medium ml-auto">
-                          New
+                          {t("New")}
                         </span>
                       )}
                     </div>
@@ -151,12 +153,12 @@ export default function Navbar() {
               {/* Desktop visitor counter and language selector */}
               <div className="pt-4 border-t border-gray-200/50 space-y-3">
                 <div className="px-4 py-2 flex items-center gap-2">
-                  <span className="font-medium text-gray-700">Visitors:</span>
+                  <span className="font-medium text-gray-700">{t("Visitors")}:</span>
                   <VisitCounter />
                 </div>
                 <div className="px-4 py-2">
                   <div className="flex items-center gap-2">
-                    <span className="font-medium text-gray-700">Language:</span>
+                    <span className="font-medium text-gray-700">{t("Language")}:</span>
                     <LanguageSelector />
                   </div>
                 </div>
