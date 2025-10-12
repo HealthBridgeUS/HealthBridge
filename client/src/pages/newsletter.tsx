@@ -1,4 +1,4 @@
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -7,16 +7,10 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { apiRequest } from "@/lib/queryClient";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { CalendarDays, User, Mail } from "lucide-react";
-
-const subscriptionSchema = z.object({
-  name: z.string().min(1, "Name is required"),
-  email: z.string().email("Invalid email address"),
-  preferences: z.string().default("all"),
-});
+import { insertNewsletterSubscriptionSchema } from "@shared/schema";
 
 interface NewsletterPost {
   id: number;
@@ -31,16 +25,15 @@ interface NewsletterPost {
 
 export default function Newsletter() {
   const { toast } = useToast();
-  const queryClient = useQueryClient();
   
   const { data: posts = [], isLoading } = useQuery<NewsletterPost[]>({
     queryKey: ['/api/newsletter'],
   });
 
   const form = useForm({
-    resolver: zodResolver(subscriptionSchema),
+    resolver: zodResolver(insertNewsletterSubscriptionSchema),
     defaultValues: {
-      name: "",
+      fullName: "",
       email: "",
       preferences: "all",
     },
@@ -51,6 +44,10 @@ export default function Newsletter() {
       await apiRequest('POST', '/api/newsletter/subscribe', data);
     },
     onSuccess: () => {
+      // Invalidate queries to update notification badges
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/newsletter/subscribers"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/newsletter/subscribers/count"] });
+      
       toast({
         title: "Successfully Subscribed!",
         description: "You'll receive our latest health news and updates.",
@@ -110,7 +107,7 @@ export default function Newsletter() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <FormField
                   control={form.control}
-                  name="name"
+                  name="fullName"
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Full Name</FormLabel>

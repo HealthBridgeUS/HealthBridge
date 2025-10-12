@@ -282,7 +282,7 @@ export const insertNewsletterPostSchema = createInsertSchema(newsletterPosts).om
 // Newsletter subscriptions
 export const newsletterSubscriptions = pgTable("newsletter_subscriptions", {
   id: serial("id").primaryKey(),
-  name: text("name").notNull(),
+  fullName: text("full_name").notNull(),
   email: text("email").notNull(),
   status: text("status").notNull().default('active'), // 'active', 'unsubscribed', 'bounced'
   subscribedAt: timestamp("subscribed_at").defaultNow().notNull(),
