@@ -23,6 +23,7 @@ import { useAdminAuth } from "@/hooks/useAdminAuth";
 import { Trash2, Mail, CheckCircle, AlertCircle, Archive, RefreshCw, Lock, Unlock, BarChart4, Activity, Globe, Settings, Clock, Users, List, MapPin, ThumbsUp, ThumbsDown, Eye, MonitorSmartphone, ChevronDown, ChevronUp, DollarSign, CreditCard, Edit3, Plus, Send, FileText } from "lucide-react";
 import NotificationBadge from "@/components/NotificationBadge";
 import { BarChart, PieChart, Cell, Bar, Pie, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
+import { useTranslation } from "react-i18next";
 
 // Metric display component
 function MetricCard({ metricName, icon, title }: { metricName: string, icon: React.ReactNode, title: string }) {
@@ -1308,6 +1309,7 @@ function DonationsTab() {
 
 // Newsletter Subscribers Tab
 function NewsletterSubscribersTab() {
+  const { t } = useTranslation();
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
@@ -1324,13 +1326,13 @@ function NewsletterSubscribersTab() {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/newsletter/subscribers"] });
       queryClient.invalidateQueries({ queryKey: ["/api/admin/newsletter/subscribers/count"] });
       toast({
-        title: "Status Updated",
+        title: t("Status") + " Updated",
         description: "Subscriber status has been updated successfully.",
       });
     },
     onError: () => {
       toast({
-        title: "Error",
+        title: t("Error"),
         description: "Failed to update subscriber status.",
         variant: "destructive",
       });
@@ -1351,7 +1353,7 @@ function NewsletterSubscribersTab() {
     },
     onError: () => {
       toast({
-        title: "Error",
+        title: t("Error"),
         description: "Failed to delete subscriber.",
         variant: "destructive",
       });
@@ -1371,7 +1373,7 @@ function NewsletterSubscribersTab() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">Total Subscribers</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("Total Subscribers")}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{subscribers.length}</div>
@@ -1379,7 +1381,7 @@ function NewsletterSubscribersTab() {
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">Active</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("Active")}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-green-600">{activeCount}</div>
@@ -1387,7 +1389,7 @@ function NewsletterSubscribersTab() {
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">Unsubscribed</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("Unsubscribed")}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-gray-500">{unsubscribedCount}</div>
@@ -1398,24 +1400,24 @@ function NewsletterSubscribersTab() {
       {/* Subscribers List */}
       <Card>
         <CardHeader>
-          <CardTitle>Subscribers ({subscribers.length})</CardTitle>
+          <CardTitle>{t("Subscribers")} ({subscribers.length})</CardTitle>
         </CardHeader>
         <CardContent>
           {subscribers.length === 0 ? (
             <div className="py-8 text-center text-muted-foreground">
               <Mail className="h-12 w-12 mx-auto mb-4 opacity-50" />
-              <p>No subscribers yet.</p>
+              <p>{t("No subscribers yet.")}</p>
             </div>
           ) : (
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Email</TableHead>
-                  <TableHead>Preferences</TableHead>
-                  <TableHead>Subscribed</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Actions</TableHead>
+                  <TableHead>{t("Name")}</TableHead>
+                  <TableHead>{t("Email")}</TableHead>
+                  <TableHead>{t("Preferences")}</TableHead>
+                  <TableHead>{t("Subscribed")}</TableHead>
+                  <TableHead>{t("Status")}</TableHead>
+                  <TableHead>{t("Actions")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -1428,7 +1430,7 @@ function NewsletterSubscribersTab() {
                       {subscriber.email}
                     </TableCell>
                     <TableCell>
-                      <Badge variant="outline">{subscriber.preferences || 'All Updates'}</Badge>
+                      <Badge variant="outline">{subscriber.preferences || t('All Updates')}</Badge>
                     </TableCell>
                     <TableCell>
                       {format(new Date(subscriber.subscribedAt), 'PPP')}
@@ -1452,7 +1454,7 @@ function NewsletterSubscribersTab() {
                             disabled={updateStatus.isPending}
                             data-testid={`button-unsubscribe-${subscriber.id}`}
                           >
-                            Unsubscribe
+                            {t("Unsubscribe")}
                           </Button>
                         )}
                         {subscriber.status === 'unsubscribed' && (
@@ -1463,7 +1465,7 @@ function NewsletterSubscribersTab() {
                             disabled={updateStatus.isPending}
                             data-testid={`button-resubscribe-${subscriber.id}`}
                           >
-                            Reactivate
+                            {t("Reactivate")}
                           </Button>
                         )}
                         <AlertDialog>
@@ -1478,19 +1480,19 @@ function NewsletterSubscribersTab() {
                           </AlertDialogTrigger>
                           <AlertDialogContent>
                             <AlertDialogHeader>
-                              <AlertDialogTitle>Delete Subscriber</AlertDialogTitle>
+                              <AlertDialogTitle>{t("Delete Subscriber")}</AlertDialogTitle>
                               <AlertDialogDescription>
-                                Are you sure you want to delete {subscriber.fullName} ({subscriber.email})? 
-                                This action cannot be undone.
+                                {t("Are you sure you want to delete")} {subscriber.fullName} ({subscriber.email})? 
+                                {t("This action cannot be undone.")}
                               </AlertDialogDescription>
                             </AlertDialogHeader>
                             <AlertDialogFooter>
-                              <AlertDialogCancel>Cancel</AlertDialogCancel>
+                              <AlertDialogCancel>{t("Cancel")}</AlertDialogCancel>
                               <AlertDialogAction
                                 onClick={() => deleteSubscriber.mutate(subscriber.id)}
                                 className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                               >
-                                Delete
+                                {t("Delete")}
                               </AlertDialogAction>
                             </AlertDialogFooter>
                           </AlertDialogContent>
@@ -1523,6 +1525,7 @@ type NewsletterFormData = z.infer<typeof newsletterFormSchema>;
 
 // Newsletter management tab
 function NewsletterTab() {
+  const { t } = useTranslation();
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [isCreating, setIsCreating] = useState(false);
@@ -1696,7 +1699,7 @@ function NewsletterTab() {
         <TabsList>
           <TabsTrigger value="posts">Posts</TabsTrigger>
           <TabsTrigger value="subscribers">
-            Subscribers
+            {t("Subscribers")}
             <NotificationBadge className="ml-2" queryKey="/api/admin/newsletter/subscribers/count" />
           </TabsTrigger>
         </TabsList>
