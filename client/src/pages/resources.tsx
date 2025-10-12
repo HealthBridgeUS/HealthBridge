@@ -19,26 +19,26 @@ export default function Resources() {
       </div>
 
       <Tabs defaultValue="insurance" className="space-y-16">
-        <TabsList className="grid w-full grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
-          <TabsTrigger value="insurance" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground ring-2 ring-primary/20 ring-offset-2 p-3">
+        <TabsList className="grid w-full grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-20 bg-primary/10 p-2 rounded-2xl">
+          <TabsTrigger value="insurance" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground p-4 rounded-xl">
             <div className="flex items-center gap-2 justify-center w-full">
               <Shield className="h-4 w-4" />
               <span className="font-semibold whitespace-nowrap">{t('Insurance')}</span>
             </div>
           </TabsTrigger>
-          <TabsTrigger value="providers" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground ring-2 ring-primary/20 ring-offset-2 p-3">
+          <TabsTrigger value="providers" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground p-4 rounded-xl">
             <div className="flex items-center gap-2 justify-center w-full">
               <Heart className="h-4 w-4" />
               <span className="font-semibold whitespace-nowrap">{t('Providers')}</span>
             </div>
           </TabsTrigger>
-          <TabsTrigger value="financial" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground ring-2 ring-primary/20 ring-offset-2 p-3">
+          <TabsTrigger value="financial" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground p-4 rounded-xl">
             <div className="flex items-center gap-2 justify-center w-full">
               <PiggyBank className="h-4 w-4" />
               <span className="font-semibold whitespace-nowrap">{t('Financial Help')}</span>
             </div>
           </TabsTrigger>
-          <TabsTrigger value="prescriptions" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground ring-2 ring-primary/20 ring-offset-2 p-3">
+          <TabsTrigger value="prescriptions" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground p-4 rounded-xl">
             <div className="flex items-center gap-2 justify-center w-full">
               <Pill className="h-4 w-4" />
               <span className="font-semibold whitespace-nowrap">{t('Prescriptions')}</span>
