@@ -3,7 +3,8 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { 
   insertClinicSchema, insertContactSubmissionSchema, insertReviewSchema, 
-  insertClinicChangeSchema, insertPageViewSchema, insertSiteSettingSchema
+  insertClinicChangeSchema, insertPageViewSchema, insertSiteSettingSchema,
+  insertNewsletterSubscriptionSchema
 } from "@shared/schema";
 import { z } from "zod";
 import { registerUserRoutes } from "./userRoutes";
@@ -531,6 +532,101 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error deleting newsletter post:", error);
       res.status(500).json({ message: "Failed to delete newsletter post" });
+    }
+  });
+
+  // Newsletter subscription routes (user-facing)
+  app.post('/api/newsletter/subscribe', async (req, res) => {
+    try {
+      const subscription = insertNewsletterSubscriptionSchema.parse(req.body);
+      const result = await storage.subscribeToNewsletter(subscription);
+      res.json(result);
+    } catch (error) {
+      console.error('Error subscribing to newsletter:', error);
+      res.status(400).json({ message: 'Invalid subscription data' });
+    }
+  });
+
+  // Get count of active newsletter subscribers (for admin badge)
+  app.get('/api/admin/newsletter/subscribers/count', async (req, res) => {
+    try {
+      const count = await storage.getActiveSubscriptionsCount();
+      res.json({ count });
+    } catch (error) {
+      console.error('Error fetching active subscribers count:', error);
+      res.status(500).json({ message: 'Failed to fetch count' });
+    }
+  });
+
+  // Get all newsletter subscribers (admin)
+  app.get('/api/admin/newsletter/subscribers', async (req, res) => {
+    try {
+      const subscribers = await storage.getNewsletterSubscriptions();
+      res.json(subscribers);
+    } catch (error) {
+      console.error('Error fetching newsletter subscribers:', error);
+      res.status(500).json({ message: 'Failed to fetch subscribers' });
+    }
+  });
+
+  // Get a specific newsletter subscriber (admin)
+  app.get('/api/admin/newsletter/subscribers/:id', async (req, res) => {
+    try {
+      const id = Number(req.params.id);
+      const subscriber = await storage.getNewsletterSubscriptionById(id);
+      if (!subscriber) {
+        return res.status(404).json({ message: 'Subscriber not found' });
+      }
+      res.json(subscriber);
+    } catch (error) {
+      console.error('Error fetching newsletter subscriber:', error);
+      res.status(500).json({ message: 'Failed to fetch subscriber' });
+    }
+  });
+
+  // Update newsletter subscriber status (admin)
+  app.patch('/api/admin/newsletter/subscribers/:id/status', async (req, res) => {
+    try {
+      const id = Number(req.params.id);
+      const { status } = req.body;
+      if (!status || !['active', 'unsubscribed', 'bounced'].includes(status)) {
+        return res.status(400).json({ message: 'Invalid status' });
+      }
+      const subscriber = await storage.updateNewsletterSubscriptionStatus(id, status);
+      if (!subscriber) {
+        return res.status(404).json({ message: 'Subscriber not found' });
+      }
+      res.json(subscriber);
+    } catch (error) {
+      console.error('Error updating subscriber status:', error);
+      res.status(500).json({ message: 'Failed to update status' });
+    }
+  });
+
+  // Unsubscribe from newsletter (user or admin)
+  app.post('/api/newsletter/unsubscribe/:id', async (req, res) => {
+    try {
+      const id = Number(req.params.id);
+      const subscriber = await storage.unsubscribeFromNewsletter(id);
+      if (!subscriber) {
+        return res.status(404).json({ message: 'Subscriber not found' });
+      }
+      res.json(subscriber);
+    } catch (error) {
+      console.error('Error unsubscribing from newsletter:', error);
+      res.status(500).json({ message: 'Failed to unsubscribe' });
+    }
+  });
+
+  // Delete newsletter subscriber (admin)
+  app.delete('/api/admin/newsletter/subscribers/:id', async (req, res) => {
+    try {
+      const id = Number(req.params.id);
+      await storage.deleteNewsletterSubscription(id);
+      res.json({ success: true });
+    } catch (error) {
+      console.error('Error deleting newsletter subscriber:', error);
+      res.status(500).json({ message: 'Failed to delete subscriber' });
     }
   });
 
