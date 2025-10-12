@@ -4,6 +4,9 @@
 HealthBridge is a comprehensive healthcare resource platform providing multilingual digital solutions for health information and service navigation. The platform serves low-income individuals and families by connecting them with healthcare resources, insurance eligibility information, and clinic locations.
 
 ## Recent Changes
+- **October 12, 2025**: Removed all eligibility page navigation links from application (home, resources pages) - replaced with coverage quiz links
+- **October 12, 2025**: Added newsletter post celebrating first Glow Community Center event with 100+ senior attendees
+- **October 12, 2025**: Fixed resources page header with Apple glass styling (glass-effect, backdrop-blur, rounded corners)
 - **October 12, 2025**: Completed comprehensive translation implementation for newsletter system across all 18 languages
 - **October 12, 2025**: Updated newsletter.tsx and admin.tsx to use translation hooks (useTranslation) for all UI text elements
 - **October 12, 2025**: Added complete newsletter translations (40+ strings) to all 18 languages including Tagalog, Urdu, Polish, and Hausa
