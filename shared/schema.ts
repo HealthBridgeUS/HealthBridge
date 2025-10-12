@@ -279,7 +279,26 @@ export const insertNewsletterPostSchema = createInsertSchema(newsletterPosts).om
   updatedAt: true
 });
 
+// Newsletter subscriptions
+export const newsletterSubscriptions = pgTable("newsletter_subscriptions", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email").notNull(),
+  status: text("status").notNull().default('active'), // 'active', 'unsubscribed', 'bounced'
+  subscribedAt: timestamp("subscribed_at").defaultNow().notNull(),
+  unsubscribedAt: timestamp("unsubscribed_at"),
+  preferences: text("preferences").default('all').notNull(), // 'all', 'important_only', 'monthly'
+});
+
+export const insertNewsletterSubscriptionSchema = createInsertSchema(newsletterSubscriptions).omit({
+  id: true,
+  subscribedAt: true,
+  unsubscribedAt: true
+});
+
 export type Donation = typeof donations.$inferSelect;
 export type InsertDonation = z.infer<typeof insertDonationSchema>;
 export type NewsletterPost = typeof newsletterPosts.$inferSelect;
 export type InsertNewsletterPost = z.infer<typeof insertNewsletterPostSchema>;
+export type NewsletterSubscription = typeof newsletterSubscriptions.$inferSelect;
+export type InsertNewsletterSubscription = z.infer<typeof insertNewsletterSubscriptionSchema>;

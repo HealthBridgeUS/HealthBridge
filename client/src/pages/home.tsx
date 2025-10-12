@@ -20,7 +20,7 @@ export default function Home() {
         
         <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
           <Link href="/coverage-quiz">
-            <Button size="lg" className="bg-gradient-to-r from-blue-600 to-green-500 hover:from-blue-700 hover:to-green-600 w-full sm:w-auto">
+            <Button data-testid="button-take-coverage-quiz" size="lg" className="bg-gradient-to-r from-blue-600 to-green-500 hover:from-blue-700 hover:to-green-600 w-full sm:w-auto">
               <span className="flex items-center">
                 <span className="bg-white/20 rounded-full p-1 mr-2">
                   <ClipboardList className="h-4 w-4" />
@@ -30,10 +30,10 @@ export default function Home() {
             </Button>
           </Link>
           <Link href="/eligibility">
-            <Button size="lg" className="w-full sm:w-auto">{t('Check Eligibility Now')}</Button>
+            <Button data-testid="button-check-eligibility" size="lg" className="w-full sm:w-auto">{t('Check Eligibility Now')}</Button>
           </Link>
           <Link href="/clinics">
-            <Button size="lg" variant="outline" className="w-full sm:w-auto">{t('Locate Nearby Clinics')}</Button>
+            <Button data-testid="button-locate-clinics" size="lg" variant="outline" className="w-full sm:w-auto">{t('Locate Nearby Clinics')}</Button>
           </Link>
         </div>
         
@@ -145,12 +145,12 @@ export default function Home() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-6">
             <Link href="/resources">
-              <Button className="bg-green-600 hover:bg-green-700 text-white px-6 py-2">
+              <Button data-testid="button-partnership-learn-more" className="bg-green-600 hover:bg-green-700 text-white px-6 py-2">
                 {t('Learn More About Our Partnership')}
               </Button>
             </Link>
             <Link href="/contact">
-              <Button variant="outline" className="border-green-600 text-green-600 hover:bg-green-50 px-6 py-2">
+              <Button data-testid="button-partnership-get-involved" variant="outline" className="border-green-600 text-green-600 hover:bg-green-50 px-6 py-2">
                 {t('Get Involved')}
               </Button>
             </Link>
@@ -172,12 +172,12 @@ export default function Home() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-6">
             <Link href="/newsletter">
-              <Button className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2">
+              <Button data-testid="button-newsletter-view" className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2">
                 {t('View Newsletter')}
               </Button>
             </Link>
             <Link href="/contact">
-              <Button variant="outline" className="border-blue-600 text-blue-600 hover:bg-blue-50 px-6 py-2">
+              <Button data-testid="button-newsletter-subscribe" variant="outline" className="border-blue-600 text-blue-600 hover:bg-blue-50 px-6 py-2">
                 {t('Subscribe for Updates')}
               </Button>
             </Link>
