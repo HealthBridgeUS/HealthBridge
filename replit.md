@@ -4,6 +4,9 @@
 HealthBridge is a comprehensive healthcare resource platform providing multilingual digital solutions for health information and service navigation. The platform serves low-income individuals and families by connecting them with healthcare resources, insurance eligibility information, and clinic locations.
 
 ## Recent Changes
+- **October 2024**: Implemented complete newsletter subscription system connecting user sign-ups to admin management interface
+- **October 2024**: Added newsletter subscriber management with status tracking, preferences, and admin controls
+- **October 2024**: Integrated notification badges for new newsletter subscribers in admin dashboard
 - **June 2025**: Fixed desktop navbar layout - navbar now spans full width with logo positioned below with proper margin
 - **June 2025**: Resolved mobile logo duplication by adding compact mobile header with hamburger menu
 - **June 2025**: Implemented comprehensive newsletter management system with admin interface and notification badges
@@ -42,6 +45,7 @@ HealthBridge is a comprehensive healthcare resource platform providing multiling
 - **Admin Dashboard**: Password-protected admin interface
 - **Donation System**: PayPal and Venmo integration
 - **Contact Management**: Form submissions with email notifications
+- **Newsletter System**: Complete subscription workflow with user sign-up form, admin subscriber management, status tracking, and notification badges
 
 ### Design System - Liquid Glass
 - **Glass Effects**: Translucent materials with backdrop-filter blur
@@ -69,6 +73,7 @@ HealthBridge is a comprehensive healthcare resource platform providing multiling
 - Structured context providers at root level to prevent hook initialization errors
 - Used PostgreSQL for persistent data storage including visitor metrics
 - Integrated SendGrid for reliable email delivery (requires sender verification)
+- Newsletter subscription system mirrors contact submission pattern with shared schema validation and TanStack Query cache invalidation for real-time admin updates
 
 ## Current Status
 - Application fully functional with modern Liquid Glass UI
