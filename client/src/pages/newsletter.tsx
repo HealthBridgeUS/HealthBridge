@@ -11,6 +11,7 @@ import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { CalendarDays, User, Mail } from "lucide-react";
 import { insertNewsletterSubscriptionSchema } from "@shared/schema";
+import { useTranslation } from "react-i18next";
 
 interface NewsletterPost {
   id: number;
@@ -24,6 +25,7 @@ interface NewsletterPost {
 }
 
 export default function Newsletter() {
+  const { t } = useTranslation();
   const { toast } = useToast();
   
   const { data: posts = [], isLoading } = useQuery<NewsletterPost[]>({
@@ -49,15 +51,15 @@ export default function Newsletter() {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/newsletter/subscribers/count"] });
       
       toast({
-        title: "Successfully Subscribed!",
-        description: "You'll receive our latest health news and updates.",
+        title: t("Successfully Subscribed!"),
+        description: t("You'll receive our latest health news and updates."),
       });
       form.reset();
     },
     onError: () => {
       toast({
-        title: "Subscription Failed",
-        description: "There was a problem with your subscription. Please try again.",
+        title: t("Subscription Failed"),
+        description: t("There was a problem with your subscription. Please try again."),
         variant: "destructive",
       });
     },
@@ -82,12 +84,12 @@ export default function Newsletter() {
   return (
     <div className="container mx-auto px-4 py-8 max-w-5xl">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">Newsletter</h1>
+        <h1 className="text-3xl font-bold text-gray-900 mb-2">{t("Newsletter")}</h1>
         <p className="text-gray-600">
-          Stay updated with the latest health news and updates
+          {t("Stay updated with the latest health news and updates")}
           {posts.length > 0 && (
             <span className="ml-2 text-sm text-blue-600 font-medium">
-              ({posts.length} {posts.length === 1 ? 'post' : 'posts'} available)
+              ({posts.length} {posts.length === 1 ? t('post') : t('posts')} {t('available')})
             </span>
           )}
         </p>
@@ -98,7 +100,7 @@ export default function Newsletter() {
         <CardHeader className="bg-gradient-to-r from-blue-50 to-white">
           <CardTitle className="flex items-center gap-2">
             <Mail className="h-5 w-5 text-blue-600" />
-            Subscribe to Our Newsletter
+            {t("Subscribe to Our Newsletter")}
           </CardTitle>
         </CardHeader>
         <CardContent className="pt-6">
@@ -110,9 +112,9 @@ export default function Newsletter() {
                   name="fullName"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Full Name</FormLabel>
+                      <FormLabel>{t("Full Name")}</FormLabel>
                       <FormControl>
-                        <Input data-testid="input-newsletter-name" placeholder="John Doe" {...field} />
+                        <Input data-testid="input-newsletter-name" placeholder={t("John Doe")} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -123,9 +125,9 @@ export default function Newsletter() {
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Email Address</FormLabel>
+                      <FormLabel>{t("Email Address")}</FormLabel>
                       <FormControl>
-                        <Input data-testid="input-newsletter-email" type="email" placeholder="john@example.com" {...field} />
+                        <Input data-testid="input-newsletter-email" type="email" placeholder={t("john@example.com")} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -137,17 +139,17 @@ export default function Newsletter() {
                 name="preferences"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email Frequency</FormLabel>
+                    <FormLabel>{t("Email Frequency")}</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger data-testid="select-newsletter-preferences">
-                          <SelectValue placeholder="Select frequency" />
+                          <SelectValue placeholder={t("Select frequency")} />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="all">All Updates</SelectItem>
-                        <SelectItem value="important_only">Important Only</SelectItem>
-                        <SelectItem value="monthly">Monthly Digest</SelectItem>
+                        <SelectItem value="all">{t("All Updates")}</SelectItem>
+                        <SelectItem value="important_only">{t("Important Only")}</SelectItem>
+                        <SelectItem value="monthly">{t("Monthly Digest")}</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
@@ -160,7 +162,7 @@ export default function Newsletter() {
                 className="w-full md:w-auto"
                 disabled={mutation.isPending}
               >
-                {mutation.isPending ? "Subscribing..." : "Subscribe"}
+                {mutation.isPending ? t("Subscribing...") : t("Subscribe")}
               </Button>
             </form>
           </Form>
@@ -171,7 +173,7 @@ export default function Newsletter() {
         {posts.length === 0 ? (
           <Card className="glass-card">
             <CardContent className="py-12 text-center">
-              <p className="text-gray-500">No newsletter posts available yet.</p>
+              <p className="text-gray-500">{t("No newsletter posts available yet.")}</p>
             </CardContent>
           </Card>
         ) : (
@@ -195,10 +197,10 @@ export default function Newsletter() {
                   <div className="flex gap-2">
                     <Badge variant="secondary">{post.category}</Badge>
                     {post.priority === 'high' && (
-                      <Badge variant="destructive">High Priority</Badge>
+                      <Badge variant="destructive">{t("High Priority")}</Badge>
                     )}
                     {post.priority === 'urgent' && (
-                      <Badge variant="destructive">Urgent</Badge>
+                      <Badge variant="destructive">{t("Urgent")}</Badge>
                     )}
                   </div>
                 </div>
