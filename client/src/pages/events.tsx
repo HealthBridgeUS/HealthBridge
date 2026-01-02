@@ -30,9 +30,19 @@ export default function Events() {
     {
       id: 4,
       title: "Event with United Cultural Association",
-      date: "2025-12-09",
+      date: "2025-12-08",
       location: "United Cultural Association",
-      description: "Thank you to the United Cultural Association for having us again for their Holiday celebrations! We were able to meet many great organization leaders to further our endeavour of becoming something everyone can rely on when wanting to locate low-cost clinics."
+      description: "Thank you to the United Cultural Association for having us again for their Holiday celebrations! We were able to meet many great organization leaders to further our endeavour of becoming something everyone can rely on when wanting to locate low-cost clinics.",
+      images: [
+        "/attached_assets/5d4f0dce0d2ba27f39df25a85550bade_1767390808586.jpg",
+        "/attached_assets/bf2f99e013e8eae7c014b864bb7a39e0_1767390808586.JPG",
+        "/attached_assets/7474b7e74513170beaa96539ff507b82_1767390808586.JPG",
+        "/attached_assets/3aba0bc35a344686b22f1146d1b15226_1767390808585.JPG",
+        "/attached_assets/6d8c1793171354f6a60e351b6561d365_1767390808586.JPG",
+        "/attached_assets/3c0139ea4913c4104d555ad715dce054_1767390808586.JPG",
+        "/attached_assets/IMG_2681_1767390808587.jpg",
+        "/attached_assets/IMG_2682_1767390808587.jpg"
+      ]
     },
     {
       id: 3,
