@@ -41,7 +41,7 @@ export default function About() {
         </Card>
       </section>
 
-      <section>
+      <section id="our-partners">
         <h2 className="text-2xl font-semibold mb-4">{t('Our Partners')}</h2>
         <div className="prose prose-blue max-w-none mb-8">
           <p>
