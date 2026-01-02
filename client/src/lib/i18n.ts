@@ -189,6 +189,7 @@ const enTranslations = {
   "Through our platform": "Through our platform, we connect individuals and families with healthcare resources, programs, and support services in their local communities.",
   "We serve individuals and families": "We serve individuals and families who may be struggling to access healthcare due to financial constraints, lack of insurance, or other barriers.",
   "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options.": "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options.",
+  "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options. Our partners include the Glow Community Center, the United Cultural Association, The Association of the Chinese American Physicians, and more.": "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options. Our partners include the Glow Community Center, the United Cultural Association, The Association of the Chinese American Physicians, and more.",
   // Eligibility Quiz
   "Annual Household Income": "Annual Household Income",
   "Enter amount": "Enter amount",
@@ -442,6 +443,7 @@ const esTranslations = {
   "Through our platform": "A través de nuestra plataforma, conectamos a individuos y familias con recursos de salud, programas y servicios de apoyo en sus comunidades locales.",
   "We serve individuals and families": "Servimos a individuos y familias que pueden estar luchando por acceder a la atención médica debido a limitaciones financieras, falta de seguro u otras barreras.",
   "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options.": "Trabajamos estrechamente con centros de salud comunitarios, organizaciones sin fines de lucro y agencias gubernamentales para brindar apoyo integral a quienes buscan opciones de atención médica asequible.",
+  "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options. Our partners include the Glow Community Center, the United Cultural Association, The Association of the Chinese American Physicians, and more.": "Trabajamos estrechamente con centros de salud comunitarios, organizaciones sin fines de lucro y agencias gubernamentales para brindar apoyo integral a quienes buscan opciones de atención médica asequible. Nuestros socios incluyen el Glow Community Center, la United Cultural Association, la Association of the Chinese American Physicians, y más.",
   "How to Apply for Insurance": "Cómo Solicitar Seguro Médico",
   "Step-by-step guide to applying for health insurance coverage": "Guía paso a paso para solicitar cobertura de seguro médico",
   "Before You Apply": "Antes de Solicitar",
@@ -753,6 +755,7 @@ const zhTranslations = {
   "Through our platform": "通过我们的平台，我们将个人和家庭与当地社区的医疗保健资源、计划和支持服务联系起来。",
   "We serve individuals and families": "我们为那些可能因经济困难、缺乏保险或其他障碍而难以获得医疗保健的个人和家庭提供服务。",
   "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options.": "我们与社区卫生中心、非营利组织和政府机构密切合作，为寻求价格合理的医疗保健选择的人提供全面支持。",
+  "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options. Our partners include the Glow Community Center, the United Cultural Association, The Association of the Chinese American Physicians, and more.": "我们与社区卫生中心、非营利组织和政府机构密切合作，为寻求价格合理的医疗保健选择的人提供全面支持。我们的合作伙伴包括Glow社区中心、华人联合文化协会、美国华人医师协会等。",
   "How to Apply for Insurance": "如何申请保险",
   "Step-by-step guide to applying for health insurance coverage": "申请医疗保险覆盖的步骤指南",
   "Before You Apply": "申请前准备",
