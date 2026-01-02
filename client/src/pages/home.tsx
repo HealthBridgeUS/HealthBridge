@@ -141,7 +141,7 @@ export default function Home() {
             {t('We are excited to announce our new partnership with Glow Community Center to expand healthcare access and wellness programs in our community. Together, we are bringing more resources and support directly to families who need it most.')}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-6">
-            <Link href="/about#our-partners">
+            <Link href="/about">
               <Button data-testid="button-partnership-learn-more" className="bg-green-600 hover:bg-green-700 text-white px-6 py-2">
                 {t('Learn More About Our Partnership')}
               </Button>
