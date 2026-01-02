@@ -15,7 +15,16 @@ interface Event {
 export default function Events() {
   const { t } = useTranslation();
 
-  const upcomingEvents: Event[] = [];
+  const upcomingEvents: Event[] = [
+    {
+      id: 100,
+      title: "Event with United Cultural Association",
+      date: "2026-01-19",
+      location: "United Cultural Association, 829 63 Street Brooklyn, NY | 10:30 AM - 11:30 AM",
+      description: "Join us for a Q&A session with free gifts and multilingual resources. Connect with healthcare resources and support for underserved communities.",
+      images: ["/attached_assets/HealthBridge_1767390346733.jpeg"]
+    }
+  ];
 
   const previousEvents: Event[] = [
     {
