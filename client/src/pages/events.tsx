@@ -46,7 +46,11 @@ export default function Events() {
       title: "Event with United Cultural Association",
       date: "2025-10-13",
       location: "United Cultural Association",
-      description: "HealthBridge hosted an event, which was a huge success! Thank you to the United Cultural Association for welcoming us into their space as we launched the HealthBridge website and shared resources designed to help community members understand insurance options, find affordable clinics, and navigate the healthcare system with confidence! Hope to see you at the next event!"
+      description: "HealthBridge hosted an event, which was a huge success! Thank you to the United Cultural Association for welcoming us into their space as we launched the HealthBridge website and shared resources designed to help community members understand insurance options, find affordable clinics, and navigate the healthcare system with confidence! Hope to see you at the next event!",
+      images: [
+        "/attached_assets/325aee86a08b4b794d0fbb3686fd245e_1767390458574.JPG",
+        "/attached_assets/752ac39d7cb55b4a562a18eb19204872_1767390458574.JPG"
+      ]
     },
     {
       id: 1,
