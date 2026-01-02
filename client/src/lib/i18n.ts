@@ -190,6 +190,17 @@ const enTranslations = {
   "We serve individuals and families": "We serve individuals and families who may be struggling to access healthcare due to financial constraints, lack of insurance, or other barriers.",
   "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options.": "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options.",
   "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options. Our partners include the Glow Community Center, the United Cultural Association, The Association of the Chinese American Physicians, and more.": "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options. Our partners include the Glow Community Center, the United Cultural Association, The Association of the Chinese American Physicians, and more.",
+  
+  // Events Page
+  "Events": "Events",
+  "Join us at our community events to learn about healthcare resources and connect with others.": "Join us at our community events to learn about healthcare resources and connect with others.",
+  "Upcoming Events": "Upcoming Events",
+  "Previous Events": "Previous Events",
+  "Upcoming": "Upcoming",
+  "Past": "Past",
+  "No upcoming events at this time. Check back soon!": "No upcoming events at this time. Check back soon!",
+  "No previous events to display.": "No previous events to display.",
+  
   // Eligibility Quiz
   "Annual Household Income": "Annual Household Income",
   "Enter amount": "Enter amount",
@@ -444,6 +455,17 @@ const esTranslations = {
   "We serve individuals and families": "Servimos a individuos y familias que pueden estar luchando por acceder a la atención médica debido a limitaciones financieras, falta de seguro u otras barreras.",
   "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options.": "Trabajamos estrechamente con centros de salud comunitarios, organizaciones sin fines de lucro y agencias gubernamentales para brindar apoyo integral a quienes buscan opciones de atención médica asequible.",
   "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options. Our partners include the Glow Community Center, the United Cultural Association, The Association of the Chinese American Physicians, and more.": "Trabajamos estrechamente con centros de salud comunitarios, organizaciones sin fines de lucro y agencias gubernamentales para brindar apoyo integral a quienes buscan opciones de atención médica asequible. Nuestros socios incluyen el Glow Community Center, la United Cultural Association, la Association of the Chinese American Physicians, y más.",
+  
+  // Events Page
+  "Events": "Eventos",
+  "Join us at our community events to learn about healthcare resources and connect with others.": "Únase a nosotros en nuestros eventos comunitarios para aprender sobre recursos de salud y conectarse con otros.",
+  "Upcoming Events": "Próximos Eventos",
+  "Previous Events": "Eventos Anteriores",
+  "Upcoming": "Próximo",
+  "Past": "Pasado",
+  "No upcoming events at this time. Check back soon!": "No hay próximos eventos en este momento. ¡Vuelva pronto!",
+  "No previous events to display.": "No hay eventos anteriores para mostrar.",
+  
   "How to Apply for Insurance": "Cómo Solicitar Seguro Médico",
   "Step-by-step guide to applying for health insurance coverage": "Guía paso a paso para solicitar cobertura de seguro médico",
   "Before You Apply": "Antes de Solicitar",
@@ -756,6 +778,17 @@ const zhTranslations = {
   "We serve individuals and families": "我们为那些可能因经济困难、缺乏保险或其他障碍而难以获得医疗保健的个人和家庭提供服务。",
   "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options.": "我们与社区卫生中心、非营利组织和政府机构密切合作，为寻求价格合理的医疗保健选择的人提供全面支持。",
   "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options. Our partners include the Glow Community Center, the United Cultural Association, The Association of the Chinese American Physicians, and more.": "我们与社区卫生中心、非营利组织和政府机构密切合作，为寻求价格合理的医疗保健选择的人提供全面支持。我们的合作伙伴包括Glow社区中心、华人联合文化协会、美国华人医师协会等。",
+  
+  // Events Page
+  "Events": "活动",
+  "Join us at our community events to learn about healthcare resources and connect with others.": "加入我们的社区活动，了解医疗保健资源并与他人建立联系。",
+  "Upcoming Events": "即将举行的活动",
+  "Previous Events": "往期活动",
+  "Upcoming": "即将",
+  "Past": "往期",
+  "No upcoming events at this time. Check back soon!": "目前没有即将举行的活动。请稍后再来查看！",
+  "No previous events to display.": "没有往期活动可显示。",
+  
   "How to Apply for Insurance": "如何申请保险",
   "Step-by-step guide to applying for health insurance coverage": "申请医疗保险覆盖的步骤指南",
   "Before You Apply": "申请前准备",
