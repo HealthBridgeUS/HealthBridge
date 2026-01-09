@@ -45,16 +45,7 @@ export default function About() {
         <h2 className="text-2xl font-semibold mb-4">{t('Our Partners')}</h2>
         <div className="prose prose-blue max-w-none mb-8">
           <p>
-            {t('We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options. Our partners include the Glow Community Center and the United Cultural Association.')}
-          </p>
-        </div>
-      </section>
-
-      <section id="hosting-organizations">
-        <h2 className="text-2xl font-semibold mb-4">{t('Organizations That Have Allowed Us To Host Events')}</h2>
-        <div className="prose prose-blue max-w-none mb-8">
-          <p>
-            {t('We have been allowed to host events at The Association of the Chinese American Physicians.')}
+            {t('We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options. Our partners include the Glow Community Center and the United Cultural Association. We have also been allowed to host events at The Association of the Chinese American Physicians.')}
           </p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 items-center justify-items-center">
