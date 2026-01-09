@@ -49,7 +49,7 @@ export default function Events() {
       title: "Event with Association of Chinese American Physicians",
       date: "2025-11-15",
       location: "Association of Chinese American Physicians",
-      description: "It was a great pleasure getting to partner with the Association of Chinese American Physicians as we navigate our way into the professional sphere!"
+      description: "It was a great pleasure being allowed to host an event at the Association of Chinese American Physicians as we navigate our way into the professional sphere!"
     },
     {
       id: 2,
