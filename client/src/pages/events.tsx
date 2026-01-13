@@ -48,7 +48,7 @@ export default function Events() {
       id: 3,
       title: "Event with Association of Chinese American Physicians",
       date: "2025-11-15",
-      location: "Association of Chinese American Physicians",
+      location: "Association of Chinese American Physicians; Sheraton LaGuardia East Hotel",
       description: "It was a great pleasure being allowed to host an event at the Association of Chinese American Physicians as we navigate our way into the professional sphere!",
       images: [
         "/attached_assets/IMG_1520_1768348155262.png",
@@ -117,7 +117,7 @@ export default function Events() {
                   <img 
                     src={img} 
                     alt={`${event.title} - Photo ${index + 1}`}
-                    className={`w-full h-full object-cover ${useCenterCrop ? 'object-center' : 'object-top'}`}
+                    className={`w-full h-full object-cover ${useCenterCrop ? 'object-[center_40%]' : 'object-top'}`}
                   />
                 </div>
               );
