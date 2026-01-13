@@ -48,7 +48,7 @@ export default function About() {
             {t('partnership_and_hosting_description')}
           </p>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 items-center justify-items-center mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 items-center justify-items-center">
           <div className="bg-white rounded-2xl p-6 shadow-md flex items-center justify-center h-32 w-full" data-testid="partner-logo-glow">
             <img 
               src="/attached_assets/favicon_1767381730505.png" 
@@ -69,40 +69,6 @@ export default function About() {
               alt="Association of Chinese American Physicians" 
               className="max-h-24 max-w-full object-contain"
             />
-          </div>
-        </div>
-
-        <div className="space-y-6">
-          <h3 className="text-xl font-semibold text-center">{t('Events at the Association of Chinese American Physicians')}</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="glass-card overflow-hidden rounded-2xl aspect-[4/3]">
-              <img 
-                src="/attached_assets/IMG_1520_1768346225761.png" 
-                alt="HealthBridge event at ACAP" 
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="glass-card overflow-hidden rounded-2xl aspect-[4/3]">
-              <img 
-                src="/attached_assets/IMG_1524_1768346225762.png" 
-                alt="HealthBridge presentation at ACAP" 
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="glass-card overflow-hidden rounded-2xl aspect-[4/3]">
-              <img 
-                src="/attached_assets/dd150cc642b9a2ac7a7f0e5dbb05922e.JPG_1768346225762.png" 
-                alt="HealthBridge community engagement at ACAP" 
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="glass-card overflow-hidden rounded-2xl aspect-[4/3]">
-              <img 
-                src="/attached_assets/427853ef2299b63411764935cb06dcbe.JPG_1768346225762.png" 
-                alt="HealthBridge audience at ACAP event" 
-                className="w-full h-full object-cover"
-              />
-            </div>
           </div>
         </div>
       </section>
