@@ -67,7 +67,7 @@ export default function Events() {
       title: "Event with Glow Community Center",
       date: "2025-06-26",
       location: "Glow Community Center",
-      description: "Our first event with our partners at the Glow Community Center! Thank you to the over 1,000 seniors who attended this event, and allowed us to introduce ourselves as a way for them to navigate healthcare and to find low-cost clinics that suit them. With more upcoming events, we hope our community continues to grow with the mission to make healthcare accessible to everyone, regardless of their financial situation.",
+      description: "Our first event with our partners at the Glow Community Center! Thank you to the over 150 seniors who attended this event, and allowed us to introduce ourselves as a way for them to navigate healthcare and to find low-cost clinics that suit them. With more upcoming events, we hope our community continues to grow with the mission to make healthcare accessible to everyone, regardless of their financial situation.",
       images: [
         "/attached_assets/e4dcafb6a3b647b7a196ed14b3c00a85_1767388884206.JPG",
         "/attached_assets/3eb9275bc97ddda022a1038e581c44cc_1767388884205.JPG",
