@@ -49,13 +49,7 @@ export default function Events() {
       title: "Event with Association of Chinese American Physicians",
       date: "2025-11-15",
       location: "Association of Chinese American Physicians",
-      description: "It was a great pleasure being allowed to host an event at the Association of Chinese American Physicians as we navigate our way into the professional sphere!",
-      images: [
-        "/attached_assets/IMG_1520_1768346225761.png",
-        "/attached_assets/IMG_1524_1768346225762.png",
-        "/attached_assets/dd150cc642b9a2ac7a7f0e5dbb05922e.JPG_1768346225762.png",
-        "/attached_assets/427853ef2299b63411764935cb06dcbe.JPG_1768346225762.png"
-      ]
+      description: "It was a great pleasure being allowed to host an event at the Association of Chinese American Physicians as we navigate our way into the professional sphere!"
     },
     {
       id: 2,
@@ -73,7 +67,7 @@ export default function Events() {
       title: "Event with Glow Community Center",
       date: "2025-06-26",
       location: "Glow Community Center",
-      description: "Our first event with our partners at the Glow Community Center! Thank you to the over 150 seniors who attended this event, and allowed us to introduce ourselves as a way for them to navigate healthcare and to find low-cost clinics that suit them. With more upcoming events, we hope our community continues to grow with the mission to make healthcare accessible to everyone, regardless of their financial situation.",
+      description: "Our first event with our partners at the Glow Community Center! Thank you to the over 1,000 seniors who attended this event, and allowed us to introduce ourselves as a way for them to navigate healthcare and to find low-cost clinics that suit them. With more upcoming events, we hope our community continues to grow with the mission to make healthcare accessible to everyone, regardless of their financial situation.",
       images: [
         "/attached_assets/e4dcafb6a3b647b7a196ed14b3c00a85_1767388884206.JPG",
         "/attached_assets/3eb9275bc97ddda022a1038e581c44cc_1767388884205.JPG",
@@ -110,11 +104,11 @@ export default function Events() {
         {event.images && event.images.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
             {event.images.map((img, index) => (
-              <div key={index} className="rounded-xl overflow-hidden h-64 bg-black/5 flex items-center justify-center">
+              <div key={index} className="rounded-xl overflow-hidden h-48">
                 <img 
                   src={img} 
                   alt={`${event.title} - Photo ${index + 1}`}
-                  className="max-w-full max-h-full object-contain"
+                  className="w-full h-full object-cover"
                 />
               </div>
             ))}
