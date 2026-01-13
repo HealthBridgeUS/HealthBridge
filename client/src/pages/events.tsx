@@ -109,15 +109,19 @@ export default function Events() {
         <p className="text-gray-700 mb-4">{event.description}</p>
         {event.images && event.images.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
-            {event.images.map((img, index) => (
-              <div key={index} className="rounded-xl overflow-hidden h-48">
-                <img 
-                  src={img} 
-                  alt={`${event.title} - Photo ${index + 1}`}
-                  className="w-full h-full object-cover object-top"
-                />
-              </div>
-            ))}
+            {event.images.map((img, index) => {
+              const useCenterCrop = img.includes('dd150cc642b9a2ac7a7f0e5dbb05922e') || 
+                                    img.includes('427853ef2299b63411764935cb06dcbe');
+              return (
+                <div key={index} className="rounded-xl overflow-hidden h-48">
+                  <img 
+                    src={img} 
+                    alt={`${event.title} - Photo ${index + 1}`}
+                    className={`w-full h-full object-cover ${useCenterCrop ? 'object-center' : 'object-top'}`}
+                  />
+                </div>
+              );
+            })}
           </div>
         )}
       </CardContent>
