@@ -43,33 +43,10 @@ export default function About() {
 
       <section id="our-partners">
         <h2 className="text-2xl font-semibold mb-4">{t('Our Partners')}</h2>
-        <div className="prose prose-blue max-w-none mb-8">
+        <div className="prose prose-blue max-w-none">
           <p>
             {t('partnership_and_hosting_description')}
           </p>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 items-center justify-items-center">
-          <div className="bg-white rounded-2xl p-6 shadow-md flex items-center justify-center h-32 w-full" data-testid="partner-logo-glow">
-            <img 
-              src="/attached_assets/favicon_1767381730505.png" 
-              alt="Glow Community Center" 
-              className="max-h-24 max-w-full object-contain"
-            />
-          </div>
-          <div className="bg-white rounded-2xl p-6 shadow-md flex items-center justify-center h-32 w-full" data-testid="partner-logo-uca">
-            <img 
-              src="/attached_assets/IMG_1504_(1)_1767381734972.jpeg" 
-              alt="United Cultural Association" 
-              className="max-h-24 max-w-full object-contain"
-            />
-          </div>
-          <div className="bg-white rounded-2xl p-6 shadow-md flex items-center justify-center h-32 w-full" data-testid="partner-logo-cap">
-            <img 
-              src="/attached_assets/95f9eabf78633985a7b35c3383b2ec5f_1767381736846.png" 
-              alt="Association of Chinese American Physicians" 
-              className="max-h-24 max-w-full object-contain"
-            />
-          </div>
         </div>
       </section>
     </div>

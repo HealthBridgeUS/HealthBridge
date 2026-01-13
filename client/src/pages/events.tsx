@@ -47,9 +47,15 @@ export default function Events() {
     {
       id: 3,
       title: "Event with Association of Chinese American Physicians",
-      date: "2025-11-15",
+      date: "2025-11-14",
       location: "Association of Chinese American Physicians",
-      description: "It was a great pleasure being allowed to host an event at the Association of Chinese American Physicians as we navigate our way into the professional sphere!"
+      description: "It was a great pleasure being allowed to host an event at the Association of Chinese American Physicians as we navigate our way into the professional sphere!",
+      images: [
+        "/attached_assets/IMG_1520_1768347220507.png",
+        "/attached_assets/IMG_1524_1768347220507.png",
+        "/attached_assets/dd150cc642b9a2ac7a7f0e5dbb05922e.JPG_1768347220507.png",
+        "/attached_assets/427853ef2299b63411764935cb06dcbe.JPG_1768347220507.png"
+      ]
     },
     {
       id: 2,
@@ -103,15 +109,18 @@ export default function Events() {
         <p className="text-gray-700 mb-4">{event.description}</p>
         {event.images && event.images.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
-            {event.images.map((img, index) => (
-              <div key={index} className="rounded-xl overflow-hidden h-48">
-                <img 
-                  src={img} 
-                  alt={`${event.title} - Photo ${index + 1}`}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            ))}
+            {event.images.map((img, index) => {
+              const isAcapImage = img.includes('1768347220507');
+              return (
+                <div key={index} className="rounded-xl overflow-hidden h-48">
+                  <img 
+                    src={img} 
+                    alt={`${event.title} - Photo ${index + 1}`}
+                    className={`w-full h-full object-cover ${isAcapImage ? 'object-top' : ''}`}
+                  />
+                </div>
+              );
+            })}
           </div>
         )}
       </CardContent>
