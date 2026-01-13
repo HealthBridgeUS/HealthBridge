@@ -49,7 +49,13 @@ export default function Events() {
       title: "Event with Association of Chinese American Physicians",
       date: "2025-11-15",
       location: "Association of Chinese American Physicians",
-      description: "It was a great pleasure being allowed to host an event at the Association of Chinese American Physicians as we navigate our way into the professional sphere!"
+      description: "It was a great pleasure being allowed to host an event at the Association of Chinese American Physicians as we navigate our way into the professional sphere!",
+      images: [
+        "/attached_assets/IMG_1520_1768348155262.png",
+        "/attached_assets/IMG_1524_1768348155262.png",
+        "/attached_assets/dd150cc642b9a2ac7a7f0e5dbb05922e.JPG_1768348155262.png",
+        "/attached_assets/427853ef2299b63411764935cb06dcbe.JPG_1768348155263.png"
+      ]
     },
     {
       id: 2,
@@ -108,7 +114,7 @@ export default function Events() {
                 <img 
                   src={img} 
                   alt={`${event.title} - Photo ${index + 1}`}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-top"
                 />
               </div>
             ))}
