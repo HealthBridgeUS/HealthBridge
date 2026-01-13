@@ -117,7 +117,7 @@ export default function Events() {
                   <img 
                     src={img} 
                     alt={`${event.title} - Photo ${index + 1}`}
-                    className={`w-full h-full object-cover ${useCenterCrop ? 'object-[center_40%]' : 'object-top'}`}
+                    className={`w-full h-full object-cover ${useCenterCrop ? 'object-[center_35%]' : 'object-top'}`}
                   />
                 </div>
               );
