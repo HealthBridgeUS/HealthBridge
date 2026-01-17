@@ -439,8 +439,7 @@ const esTranslations = {
   "We serve individuals and families": "Servimos a individuos y familias que pueden estar luchando por acceder a la atención médica debido a limitaciones financieras, falta de seguro u otras barreras.",
   "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options.": "Trabajamos estrechamente con centros de salud comunitarios, organizaciones sin fines de lucro y agencias gubernamentales para brindar apoyo integral a quienes buscan opciones de atención médica asequible.",
   "partnership_and_hosting_description": "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options. Our partners include the Glow Community Center and the United Cultural Association.",
-  
-  // Events Page
+  "Join Our Mission": "Unirse a nuestra misión",
   "Events": "Eventos",
   "Join us at our community events to learn about healthcare resources and connect with others.": "Únase a nosotros en nuestros eventos comunitarios para aprender sobre recursos de salud y conectarse con otros.",
   "Upcoming Events": "Próximos Eventos",
@@ -762,8 +761,7 @@ const zhTranslations = {
   "We serve individuals and families": "我们为那些可能因经济困难、缺乏保险或其他障碍而难以获得医疗保健的个人和家庭提供服务。",
   "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options.": "我们与社区卫生中心、非营利组织和政府机构密切合作，为寻求价格合理的医疗保健选择的人提供全面支持。",
   "partnership_and_hosting_description": "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options. Our partners include the Glow Community Center and the United Cultural Association.",
-  
-  // Events Page
+  "Join Our Mission": "加入我们的使命",
   "Events": "活动",
   "Join us at our community events to learn about healthcare resources and connect with others.": "加入我们的社区活动，了解医疗保健资源并与他人建立联系。",
   "Upcoming Events": "即将举行的活动",
