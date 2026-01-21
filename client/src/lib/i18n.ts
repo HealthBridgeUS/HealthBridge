@@ -48,6 +48,8 @@ const enTranslations = {
 
   // Insurance Providers Page
   "Insurance Providers": "Insurance Providers",
+  "Browse 50+ health insurance providers and compare plans.": "Browse 50+ health insurance providers and compare plans.",
+  "View Providers": "View Providers",
   "Insurance Providers Directory": "Insurance Providers Directory",
   "Explore health insurance options from 50+ providers across the United States. Find plans that fit your needs and budget.": "Explore health insurance options from 50+ providers across the United States. Find plans that fit your needs and budget.",
   "Search by provider name, state, or keyword...": "Search by provider name, state, or keyword...",

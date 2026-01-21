@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "wouter";
-import { ClipboardList, Stethoscope, Users } from "lucide-react";
+import { ClipboardList, Stethoscope, Users, Building2 } from "lucide-react";
 import VisitCounter from "@/components/VisitCounter";
 import GlassButton from "@/components/GlassButton";
 import SlidingText from "@/components/SlidingText";
@@ -110,7 +110,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="grid md:grid-cols-3 gap-6 md:gap-8 w-full">
+      <section className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 w-full">
         <Card className="glass-card rounded-3xl liquid-scale hover:depth-3 transition-all duration-500">
           <CardContent className="pt-8 p-8">
             <div className="mb-6 liquid-float">
@@ -152,6 +152,21 @@ export default function Home() {
             </p>
             <Link href="/resources">
               <GlassButton variant="link" size="sm">{t('View More')} →</GlassButton>
+            </Link>
+          </CardContent>
+        </Card>
+
+        <Card className="glass-card rounded-3xl liquid-scale hover:depth-3 transition-all duration-500">
+          <CardContent className="pt-8 p-8">
+            <div className="mb-6 liquid-float" style={{ animationDelay: '6s' }}>
+              <Building2 className="h-16 w-16 text-primary drop-shadow-lg" />
+            </div>
+            <h2 className="text-xl font-semibold mb-3">{t('Insurance Providers')}</h2>
+            <p className="text-muted-foreground mb-6">
+              {t('Browse 50+ health insurance providers and compare plans.')}
+            </p>
+            <Link href="/insurance-providers">
+              <GlassButton variant="link" size="sm">{t('View Providers')} →</GlassButton>
             </Link>
           </CardContent>
         </Card>
