@@ -43,35 +43,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Congressional App Challenge Winner Announcement */}
-      <section className="bg-gradient-to-r from-blue-900 via-blue-800 to-red-700 rounded-3xl p-6 md:p-8 shadow-xl w-full max-w-full">
-        <div className="flex flex-col md:flex-row items-center gap-6">
-          <div className="md:w-1/3 flex justify-center">
-            <div className="bg-white rounded-2xl p-4 shadow-lg">
-              <img 
-                src="/attached_assets/image_1769035362668.png" 
-                alt="Congressional App Challenge" 
-                className="max-h-40 max-w-full object-contain"
-              />
-            </div>
-          </div>
-          <div className="flex-1 text-center md:text-left space-y-4">
-            <div className="inline-block bg-yellow-400 text-yellow-900 px-4 py-2 rounded-full text-sm font-bold">
-              🏆 {t('1st Place Winner')}
-            </div>
-            <h2 className="text-2xl md:text-3xl font-bold text-white">
-              {t('Congressional App Challenge Winner')}
-            </h2>
-            <p className="text-lg text-blue-100">
-              {t('HealthBridge is proud to announce that we have won 1st place in the Congressional App Challenge for New York\'s 3rd Congressional District, represented by Congressman Tom Suozzi.')}
-            </p>
-            <p className="text-blue-200 text-sm">
-              {t('Thank you to everyone who supported us on this journey to make healthcare more accessible!')}
-            </p>
-          </div>
-        </div>
-      </section>
-
       {/* Featured Quiz Section */}
       <section className="glass-effect rounded-3xl p-6 md:p-8 depth-3 liquid-scale w-full max-w-full liquid-float">
         <div className="flex flex-col md:flex-row items-center gap-6">
@@ -106,6 +77,35 @@ export default function Home() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Congressional App Challenge Winner Announcement */}
+      <section className="bg-gradient-to-r from-blue-900 via-blue-800 to-red-700 rounded-3xl p-6 md:p-8 shadow-xl w-full max-w-full">
+        <div className="flex flex-col md:flex-row items-center gap-6">
+          <div className="md:w-1/3 flex justify-center">
+            <div className="bg-white rounded-2xl p-4 shadow-lg">
+              <img 
+                src="/attached_assets/image_1769035362668.png" 
+                alt="Congressional App Challenge" 
+                className="max-h-40 max-w-full object-contain"
+              />
+            </div>
+          </div>
+          <div className="flex-1 text-center md:text-left space-y-4">
+            <div className="inline-block bg-yellow-400 text-yellow-900 px-4 py-2 rounded-full text-sm font-bold">
+              🏆 {t('1st Place Winner')}
+            </div>
+            <h2 className="text-2xl md:text-3xl font-bold text-white">
+              {t('Congressional App Challenge Winner')}
+            </h2>
+            <p className="text-lg text-blue-100">
+              {t('HealthBridge is proud to announce that we have won 1st place in the Congressional App Challenge for New York\'s 3rd Congressional District, represented by Congressman Tom Suozzi.')}
+            </p>
+            <p className="text-blue-200 text-sm">
+              {t('Thank you to everyone who supported us on this journey to make healthcare more accessible!')}
+            </p>
           </div>
         </div>
       </section>
