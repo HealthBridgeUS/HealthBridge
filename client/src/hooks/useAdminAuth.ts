@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 
-// Simple admin authentication hook
+// Secure admin authentication hook - password verified server-side
 export function useAdminAuth() {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -14,16 +14,26 @@ export function useAdminAuth() {
     setIsLoading(false);
   }, []);
 
-  const login = (password: string): boolean => {
-    // Simple password check - for a real app, use proper server-side authentication
-    const correctPassword = 'Healthbridge2025'; // This is a simple password, in production use environment variables
-    
-    if (password === correctPassword) {
-      localStorage.setItem('admin_auth', 'true');
-      setIsAuthenticated(true);
-      return true;
+  const login = async (password: string): Promise<boolean> => {
+    try {
+      const response = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password }),
+      });
+      
+      const data = await response.json();
+      
+      if (data.success) {
+        localStorage.setItem('admin_auth', 'true');
+        setIsAuthenticated(true);
+        return true;
+      }
+      return false;
+    } catch (error) {
+      console.error('Login error:', error);
+      return false;
     }
-    return false;
   };
 
   const logout = () => {

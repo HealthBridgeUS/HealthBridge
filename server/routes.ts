@@ -892,6 +892,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Admin authentication endpoint - password stored in environment variable
+  app.post('/api/admin/login', (req, res) => {
+    try {
+      const { password } = req.body;
+      const adminPassword = process.env.ADMIN_PASSWORD;
+      
+      if (!adminPassword) {
+        console.error('ADMIN_PASSWORD environment variable not set');
+        res.status(500).json({ success: false, message: 'Server configuration error' });
+        return;
+      }
+      
+      if (password === adminPassword) {
+        res.json({ success: true });
+      } else {
+        res.status(401).json({ success: false, message: 'Invalid password' });
+      }
+    } catch (error) {
+      console.error('Error during admin login:', error);
+      res.status(500).json({ success: false, message: 'Login failed' });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

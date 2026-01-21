@@ -2015,8 +2015,9 @@ export default function AdminPage() {
   const [tab, setTab] = useState<string>("contact");
   const { isAuthenticated, isLoading: authLoading, login, logout } = useAdminAuth();
 
-  const handleLogin = (password: string) => {
-    if (login(password)) {
+  const handleLogin = async (password: string) => {
+    const success = await login(password);
+    if (success) {
       toast({
         title: "Welcome",
         description: "You are now logged in to the admin area.",
