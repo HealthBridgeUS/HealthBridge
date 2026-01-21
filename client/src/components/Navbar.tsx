@@ -27,8 +27,8 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50">
       {/* Mobile navigation bar */}
-      <div className="md:hidden bg-background/80 backdrop-blur-md border-b border-border/20 py-2 px-4">
-        <div className="flex items-center justify-between">
+      <div className="md:hidden py-3 px-3">
+        <div className="glass-effect rounded-full py-2 px-4 flex items-center justify-between border border-white/30 shadow-lg">
           <Link href="/">
             <img 
               src="/assets/healthbridge-logo-new.png" 
