@@ -135,7 +135,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const { sendContactFormNotification } = await import('./email');
       
       // Send email notification to admin
-      const adminEmail = 'support@healthbridgeus.com'; // Email that will receive contact form notifications
+      const adminEmail = 'info@healthbridgeus.com'; // Email that will receive contact form notifications
       
       sendContactFormNotification(adminEmail, {
         name: submission.name,

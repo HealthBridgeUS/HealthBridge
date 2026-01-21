@@ -1,29 +1,54 @@
-import { MailService } from '@sendgrid/mail';
+import { Resend } from 'resend';
 
-if (!process.env.SENDGRID_API_KEY) {
-  console.warn("SENDGRID_API_KEY environment variable not set! Email functionality will not work.");
+let connectionSettings: any;
+
+async function getCredentials() {
+  const hostname = process.env.REPLIT_CONNECTORS_HOSTNAME;
+  const xReplitToken = process.env.REPL_IDENTITY 
+    ? 'repl ' + process.env.REPL_IDENTITY 
+    : process.env.WEB_REPL_RENEWAL 
+    ? 'depl ' + process.env.WEB_REPL_RENEWAL 
+    : null;
+
+  if (!xReplitToken) {
+    throw new Error('X_REPLIT_TOKEN not found for repl/depl');
+  }
+
+  connectionSettings = await fetch(
+    'https://' + hostname + '/api/v2/connection?include_secrets=true&connector_names=resend',
+    {
+      headers: {
+        'Accept': 'application/json',
+        'X_REPLIT_TOKEN': xReplitToken
+      }
+    }
+  ).then(res => res.json()).then(data => data.items?.[0]);
+
+  if (!connectionSettings || (!connectionSettings.settings.api_key)) {
+    throw new Error('Resend not connected');
+  }
+  return {
+    apiKey: connectionSettings.settings.api_key, 
+    fromEmail: connectionSettings.settings.from_email
+  };
 }
 
-const mailService = new MailService();
-mailService.setApiKey(process.env.SENDGRID_API_KEY || '');
+async function getUncachableResendClient() {
+  const { apiKey, fromEmail } = await getCredentials();
+  return {
+    client: new Resend(apiKey),
+    fromEmail: fromEmail
+  };
+}
 
 export type EmailTemplate = 'clinic_update' | 'appointment_reminder' | 'welcome' | 'password_reset';
 
 interface EmailParams {
   to: string;
   subject: string;
-  templateId?: string;
-  dynamicTemplateData?: Record<string, any>;
   text?: string;
   html?: string;
 }
-
-export const TEMPLATES: Record<EmailTemplate, string> = {
-  clinic_update: 'd-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', // Replace with actual template IDs
-  appointment_reminder: 'd-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx',
-  welcome: 'd-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx',
-  password_reset: 'd-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
-};
 
 export interface EmailSubscription {
   userId: string;
@@ -33,36 +58,21 @@ export interface EmailSubscription {
   enabled: boolean;
 }
 
-/**
- * Send an email using SendGrid
- */
 export async function sendEmail(params: EmailParams): Promise<boolean> {
   try {
-    if (!process.env.SENDGRID_API_KEY) {
-      console.error('Cannot send email: SendGrid API key not set');
-      return false;
-    }
+    const { client, fromEmail } = await getUncachableResendClient();
+    
+    const senderEmail = fromEmail || 'noreply@healthbridgeus.com';
 
-    const fromEmail = 'support@healthbridgeus.com'; // Using a verified sender from healthbridgeus.com domain
-
-    const emailData: any = {
+    const result = await client.emails.send({
+      from: senderEmail,
       to: params.to,
-      from: fromEmail,
-      subject: params.subject
-    };
+      subject: params.subject,
+      text: params.text || '',
+      html: params.html || ''
+    });
     
-    if (params.templateId) {
-      emailData.templateId = params.templateId;
-      if (params.dynamicTemplateData) {
-        emailData.dynamicTemplateData = params.dynamicTemplateData;
-      }
-    } else {
-      emailData.text = params.text || '';
-      emailData.html = params.html || '';
-    }
-    
-    await mailService.send(emailData);
-    
+    console.log('Email sent successfully:', result);
     return true;
   } catch (error) {
     console.error('Error sending email:', error);
@@ -70,9 +80,6 @@ export async function sendEmail(params: EmailParams): Promise<boolean> {
   }
 }
 
-/**
- * Send a notification about clinic updates
- */
 export async function sendClinicUpdateNotification(
   email: string, 
   clinicName: string, 
@@ -105,9 +112,6 @@ export async function sendClinicUpdateNotification(
   });
 }
 
-/**
- * Send an appointment reminder
- */
 export async function sendAppointmentReminder(
   email: string,
   clinicName: string,
@@ -144,9 +148,6 @@ export async function sendAppointmentReminder(
   });
 }
 
-/**
- * Send welcome email to new users
- */
 export async function sendWelcomeEmail(email: string, firstName: string = ''): Promise<boolean> {
   return await sendEmail({
     to: email,
@@ -179,9 +180,6 @@ export async function sendWelcomeEmail(email: string, firstName: string = ''): P
   });
 }
 
-/**
- * Send a notification when a new contact form is submitted
- */
 export async function sendContactFormNotification(
   recipientEmail: string,
   submission: {
