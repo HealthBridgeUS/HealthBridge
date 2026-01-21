@@ -71,6 +71,7 @@ function Router() {
           <Route path="/events" component={Events} />
           <Route path="/insurance-providers" component={InsuranceProviders} />
           <Route path="/admin" component={AdminPage} />
+          <Route path="/Admin" component={AdminPage} />
           <Route path="/settings" component={SettingsPage} />
           <Route component={NotFound} />
         </Switch>
