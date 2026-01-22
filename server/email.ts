@@ -208,7 +208,7 @@ export async function sendContactFormNotification(
             <p style="white-space: pre-line;">${submission.message}</p>
           </div>
           <p>Please log in to the admin dashboard to respond to this message.</p>
-          <a href="https://healthbridgeus.com/admin/contact" style="background-color: #4a90e2; color: white; padding: 10px 15px; text-decoration: none; border-radius: 4px; display: inline-block; margin-top: 10px;">View in Admin Dashboard</a>
+          <a href="https://healthbridgeus.com/admin" style="background-color: #4a90e2; color: white; padding: 10px 15px; text-decoration: none; border-radius: 4px; display: inline-block; margin-top: 10px;">View in Admin Dashboard</a>
         </div>
       </div>
     `
