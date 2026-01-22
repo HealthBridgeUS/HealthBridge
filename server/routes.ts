@@ -254,11 +254,36 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!responseMessage) {
         return res.status(400).json({ message: 'Response message is required' });
       }
+      
+      // Get the original submission to get the user's email
+      const submissions = await storage.getContactSubmissions();
+      const originalSubmission = submissions.find(s => s.id === id);
+      
+      if (!originalSubmission) {
+        return res.status(404).json({ message: 'Submission not found' });
+      }
+      
+      // Send the response email
+      const { sendContactFormResponse } = await import('./email');
+      const emailSent = await sendContactFormResponse(
+        originalSubmission.email,
+        originalSubmission.subject,
+        originalSubmission.message,
+        responseMessage
+      );
+      
+      if (emailSent) {
+        console.log(`Response email sent to ${originalSubmission.email}`);
+      } else {
+        console.error(`Failed to send response email to ${originalSubmission.email}`);
+      }
+      
+      // Update the submission status
       const submission = await storage.respondToContactSubmission(id, responseMessage);
       if (!submission) {
         return res.status(404).json({ message: 'Submission not found' });
       }
-      res.json(submission);
+      res.json({ ...submission, emailSent });
     } catch (error) {
       console.error('Error responding to submission:', error);
       res.status(500).json({ message: 'Failed to respond to submission' });

@@ -214,3 +214,41 @@ export async function sendContactFormNotification(
     `
   });
 }
+
+export async function sendContactFormResponse(
+  recipientEmail: string,
+  originalSubject: string,
+  originalMessage: string,
+  responseMessage: string
+): Promise<boolean> {
+  return await sendEmail({
+    to: recipientEmail,
+    subject: `Re: ${originalSubject}`,
+    html: `
+      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+        <div style="background-color: #4a90e2; padding: 20px; text-align: center;">
+          <h1 style="color: white; margin: 0;">Health Bridge</h1>
+        </div>
+        <div style="padding: 20px; border: 1px solid #e0e0e0; border-top: none;">
+          <p>Hello,</p>
+          <p>Thank you for contacting Health Bridge. Here is our response to your inquiry:</p>
+          <div style="background-color: #e8f4fd; padding: 15px; margin: 15px 0; border-left: 4px solid #4a90e2; border-radius: 4px;">
+            <p style="white-space: pre-line; margin: 0;">${responseMessage}</p>
+          </div>
+          <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 20px 0;">
+          <p style="color: #666; font-size: 14px;"><strong>Your original message:</strong></p>
+          <div style="background-color: #f8f8f8; padding: 15px; margin: 10px 0; border-left: 4px solid #ccc; border-radius: 4px;">
+            <p style="color: #666; font-size: 14px; margin: 0 0 5px 0;"><strong>Subject:</strong> ${originalSubject}</p>
+            <p style="white-space: pre-line; color: #666; font-size: 14px; margin: 0;">${originalMessage}</p>
+          </div>
+          <p style="margin-top: 20px;">If you have any further questions, please don't hesitate to reach out.</p>
+          <p>Best regards,<br>The Health Bridge Team</p>
+          <p style="font-size: 12px; color: #777; margin-top: 30px;">
+            <a href="https://healthbridgeus.com" style="color: #4a90e2;">Visit Health Bridge</a> | 
+            <a href="https://healthbridgeus.com/contact" style="color: #4a90e2;">Contact Us</a>
+          </p>
+        </div>
+      </div>
+    `
+  });
+}
