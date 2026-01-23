@@ -24,7 +24,7 @@ export default function AppDownloadPromotion() {
       <div className="container mx-auto px-4">
         <div className="text-center mb-8">
           <h2 className="text-3xl font-bold text-primary mb-3">{t("Get the HealthBridge App")}</h2>
-          <p className="text-gray-600 max-w-3xl mx-auto">
+          <p className="max-w-3xl mx-auto" style={{ color: 'var(--text-secondary)' }}>
             {t("Install HealthBridge as an app on your device for faster access, offline capability, and a better mobile experience.")}
           </p>
         </div>
