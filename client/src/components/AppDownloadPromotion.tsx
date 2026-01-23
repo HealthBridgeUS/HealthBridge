@@ -29,7 +29,7 @@ export default function AppDownloadPromotion() {
           </p>
         </div>
 
-        <Card className="max-w-5xl mx-auto">
+        <Card className="max-w-5xl mx-auto" style={{ backgroundColor: 'var(--card-bg)', border: 'var(--card-border)' }}>
           <CardContent className="p-6">
             <Tabs defaultValue="chrome">
               <TabsList className="grid grid-cols-3 mb-6">
