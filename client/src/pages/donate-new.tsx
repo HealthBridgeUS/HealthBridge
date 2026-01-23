@@ -305,7 +305,7 @@ export default function DonatePage() {
                 ) : (
                   <div className="flex flex-col items-center space-y-4">
                     <h3 className="text-xl font-semibold">Complete Your Donation with Venmo</h3>
-                    <div className="bg-white p-4 rounded-lg shadow-md">
+                    <div className="p-4 rounded-lg shadow-md" style={{ backgroundColor: 'var(--card-bg)' }}>
                       <img 
                         src="/assets/donation/venmo-qr.svg" 
                         alt="Venmo QR Code" 

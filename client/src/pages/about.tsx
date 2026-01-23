@@ -49,14 +49,14 @@ export default function About() {
           </p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 items-center justify-items-center">
-          <div className="bg-white rounded-2xl p-6 shadow-md flex items-center justify-center h-32 w-full" data-testid="partner-logo-glow">
+          <div className="rounded-2xl p-6 shadow-md flex items-center justify-center h-32 w-full" style={{ backgroundColor: 'var(--card-bg)' }} data-testid="partner-logo-glow">
             <img 
               src="/attached_assets/favicon_1767381730505.png" 
               alt="Glow Community Center" 
               className="max-h-24 max-w-full object-contain"
             />
           </div>
-          <div className="bg-white rounded-2xl p-6 shadow-md flex items-center justify-center h-32 w-full" data-testid="partner-logo-uca">
+          <div className="rounded-2xl p-6 shadow-md flex items-center justify-center h-32 w-full" style={{ backgroundColor: 'var(--card-bg)' }} data-testid="partner-logo-uca">
             <img 
               src="/attached_assets/IMG_1504_(1)_1767381734972.jpeg" 
               alt="United Cultural Association" 

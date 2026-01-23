@@ -383,7 +383,7 @@ export default function CoverageQuizPage() {
               <CardContent>
                 <div className="space-y-4">
                   {recommendation.map((message, index) => (
-                    <Alert key={index} className="bg-white border-l-4 border-l-blue-500 shadow-sm">
+                    <Alert key={index} className="border-l-4 border-l-blue-500 shadow-sm" style={{ backgroundColor: 'var(--card-bg)' }}>
                       <CheckCircle className="h-4 w-4 text-blue-600" />
                       <AlertTitle className="text-base font-medium text-blue-700">Option {index + 1}</AlertTitle>
                       <AlertDescription className="text-gray-700">

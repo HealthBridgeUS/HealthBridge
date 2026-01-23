@@ -64,7 +64,7 @@ export default function Home() {
             </div>
           </div>
           <div className="md:w-1/3 flex justify-center">
-            <div className="bg-white p-4 rounded-lg shadow-lg border border-blue-100 max-w-[250px]">
+            <div className="p-4 rounded-lg shadow-lg max-w-[250px]" style={{ backgroundColor: 'var(--card-bg)', border: 'var(--card-border)' }}>
               <div className="space-y-2">
                 <div className="h-6 w-24 bg-blue-100 rounded-full mb-3"></div>
                 <div className="h-4 w-full bg-gray-100 rounded-full"></div>
@@ -85,7 +85,7 @@ export default function Home() {
       <section className="bg-gradient-to-r from-blue-900 via-blue-800 to-red-700 rounded-3xl p-6 md:p-8 shadow-xl w-full max-w-full">
         <div className="flex flex-col md:flex-row items-center gap-6">
           <div className="md:w-1/3 flex justify-center">
-            <div className="bg-white rounded-2xl p-4 shadow-lg">
+            <div className="rounded-2xl p-4 shadow-lg" style={{ backgroundColor: 'var(--card-bg)' }}>
               <img 
                 src="/attached_assets/image_1769035362668.png" 
                 alt="Congressional App Challenge" 
