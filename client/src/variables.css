@@ -1,24 +1,22 @@
 /* variables.css */
 :root {
-  /* Dynamic Logic Keys */
-  --glass-bg-opacity: 0.55;
-  --glass-blur-amount: 12px;
-  --glass-saturation: 130%;
-  --glass-text-color: #ffffff;
-
-  /* Shortcuts used by your other CSS files */
-  --glass-bg: rgba(17, 24, 39, var(--glass-bg-opacity));
-  --glass-blur: blur(var(--glass-blur-amount)) saturate(var(--glass-saturation));
-  --text-white: var(--glass-text-color);
+  /* Alcove-inspired warm cream color scheme */
+  --site-bg: rgba(67, 20, 7, 0.1);
+  --site-bg-solid: #f5ebe0;
   
-  /* Static Styles */
-  --glass-border: 1px solid rgba(255, 255, 255, 0.12);
-  --glass-bg-hover: rgba(17, 24, 39, calc(var(--glass-bg-opacity) + 0.1));
-
-  /* Additional glass effect variables for flexibility */
-  --glass-border-radius: 24px;
-  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-  --glass-shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.15);
-  --glass-inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  --glass-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Card/component styling */
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-bg-hover: rgba(255, 255, 255, 0.95);
+  --card-border: 1px solid rgba(67, 20, 7, 0.1);
+  --card-shadow: 0 4px 20px rgba(67, 20, 7, 0.08);
+  --card-shadow-hover: 0 8px 30px rgba(67, 20, 7, 0.12);
+  
+  /* Text colors */
+  --text-primary: #2d1810;
+  --text-secondary: #5c4033;
+  --text-muted: #8b7355;
+  
+  /* Border radius and transitions */
+  --border-radius: 16px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }

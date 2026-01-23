@@ -25,75 +25,64 @@ html, body {
 /* Ensure consistent styling across all viewport sizes */
 @media screen and (min-width: 1px) {
   .liquid-bg {
-    background: linear-gradient(135deg, 
-      rgba(249, 250, 251, 1) 0%,
-      rgba(243, 244, 246, 1) 25%,
-      rgba(249, 250, 251, 1) 50%,
-      rgba(243, 244, 246, 1) 75%,
-      rgba(249, 250, 251, 1) 100%) !important;
-    background-size: 400% 400% !important;
-    animation: liquidGradient 12s ease infinite !important;
+    background: var(--site-bg-solid) !important;
     min-height: 100vh !important;
   }
 }
 
-/* iOS Liquid Glass Design System - Using CSS Variables */
+/* Alcove-inspired Warm Design System */
 @layer utilities {
-  /* Liquid Glass Effects */
+  /* Card Effects - Clean and warm */
   .glass-effect {
-    background: var(--glass-bg) !important;
-    backdrop-filter: var(--glass-blur) !important;
-    -webkit-backdrop-filter: var(--glass-blur) !important;
-    border: var(--glass-border) !important;
-    box-shadow: var(--glass-shadow), var(--glass-inset-highlight) !important;
-    color: var(--text-white) !important;
-    transition: var(--glass-transition) !important;
+    background: var(--card-bg) !important;
+    border: var(--card-border) !important;
+    box-shadow: var(--card-shadow) !important;
+    color: var(--text-primary) !important;
+    transition: var(--transition) !important;
+    border-radius: var(--border-radius) !important;
   }
 
   .glass-effect:hover {
-    background: var(--glass-bg-hover) !important;
-    box-shadow: var(--glass-shadow-hover), var(--glass-inset-highlight) !important;
+    background: var(--card-bg-hover) !important;
+    box-shadow: var(--card-shadow-hover) !important;
   }
 
   .glass-card {
-    background: var(--glass-bg) !important;
-    backdrop-filter: var(--glass-blur) !important;
-    -webkit-backdrop-filter: var(--glass-blur) !important;
-    border: var(--glass-border) !important;
-    box-shadow: var(--glass-shadow), var(--glass-inset-highlight) !important;
-    color: var(--text-white) !important;
-    transition: var(--glass-transition) !important;
+    background: var(--card-bg) !important;
+    border: var(--card-border) !important;
+    box-shadow: var(--card-shadow) !important;
+    color: var(--text-primary) !important;
+    transition: var(--transition) !important;
+    border-radius: var(--border-radius) !important;
   }
 
   .glass-card:hover {
-    background: var(--glass-bg-hover) !important;
+    background: var(--card-bg-hover) !important;
+    box-shadow: var(--card-shadow-hover) !important;
   }
 
   .glass-navbar {
-    background: var(--glass-bg) !important;
-    backdrop-filter: var(--glass-blur) !important;
-    -webkit-backdrop-filter: var(--glass-blur) !important;
-    border: var(--glass-border) !important;
-    border-radius: var(--glass-border-radius) !important;
-    box-shadow: var(--glass-shadow), var(--glass-inset-highlight) !important;
-    color: var(--text-white) !important;
-    transition: var(--glass-transition) !important;
+    background: var(--card-bg) !important;
+    border: var(--card-border) !important;
+    border-radius: var(--border-radius) !important;
+    box-shadow: var(--card-shadow) !important;
+    color: var(--text-primary) !important;
+    transition: var(--transition) !important;
   }
 
   .glass-button {
-    background: var(--glass-bg) !important;
-    backdrop-filter: var(--glass-blur) !important;
-    -webkit-backdrop-filter: var(--glass-blur) !important;
-    border: var(--glass-border) !important;
-    box-shadow: var(--glass-shadow), var(--glass-inset-highlight) !important;
-    transition: var(--glass-transition) !important;
-    color: var(--text-white) !important;
+    background: var(--text-secondary) !important;
+    border: none !important;
+    box-shadow: var(--card-shadow) !important;
+    transition: var(--transition) !important;
+    color: white !important;
+    border-radius: var(--border-radius) !important;
   }
 
   .glass-button:hover {
-    background: var(--glass-bg-hover) !important;
+    background: var(--text-primary) !important;
     transform: translateY(-1px) !important;
-    box-shadow: var(--glass-shadow-hover), var(--glass-inset-highlight) !important;
+    box-shadow: var(--card-shadow-hover) !important;
   }
 
   /* Liquid Animations */
@@ -134,63 +123,46 @@ html, body {
       0 4px 16px rgba(0, 0, 0, 0.12);
   }
 
-  /* Liquid Gradient Backgrounds */
+  /* Warm Background */
   .liquid-bg {
-    background: linear-gradient(135deg, 
-      rgba(249, 250, 251, 1) 0%,
-      rgba(243, 244, 246, 1) 25%,
-      rgba(249, 250, 251, 1) 50%,
-      rgba(243, 244, 246, 1) 75%,
-      rgba(249, 250, 251, 1) 100%) !important;
-    background-size: 400% 400% !important;
-    animation: liquidGradient 12s ease infinite !important;
+    background: var(--site-bg-solid) !important;
     min-height: 100vh !important;
-  }
-
-  @keyframes liquidGradient {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
   }
 
   /* Translucent Overlays */
   .translucent-overlay {
-    background: var(--glass-bg);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
+    background: var(--card-bg);
   }
 
-  /* Enhanced Glass Button Variants */
+  /* Enhanced Button Variants */
   .glass-button-secondary {
-    background: var(--glass-bg) !important;
-    backdrop-filter: var(--glass-blur) !important;
-    -webkit-backdrop-filter: var(--glass-blur) !important;
-    border: var(--glass-border) !important;
-    box-shadow: var(--glass-shadow), var(--glass-inset-highlight) !important;
-    transition: var(--glass-transition) !important;
-    color: var(--text-white) !important;
+    background: var(--text-muted) !important;
+    border: none !important;
+    box-shadow: var(--card-shadow) !important;
+    transition: var(--transition) !important;
+    color: white !important;
+    border-radius: var(--border-radius) !important;
   }
 
   .glass-button-secondary:hover {
-    background: var(--glass-bg-hover) !important;
+    background: var(--text-secondary) !important;
     transform: translateY(-1px) !important;
-    box-shadow: var(--glass-shadow-hover), var(--glass-inset-highlight) !important;
+    box-shadow: var(--card-shadow-hover) !important;
   }
 
-  /* Glass Input Fields */
+  /* Input Fields */
   .glass-input {
-    background: var(--glass-bg) !important;
-    backdrop-filter: var(--glass-blur) !important;
-    -webkit-backdrop-filter: var(--glass-blur) !important;
-    border: var(--glass-border) !important;
-    box-shadow: var(--glass-shadow), var(--glass-inset-highlight) !important;
-    color: var(--text-white) !important;
+    background: white !important;
+    border: var(--card-border) !important;
+    box-shadow: var(--card-shadow) !important;
+    color: var(--text-primary) !important;
+    border-radius: var(--border-radius) !important;
   }
 
   .glass-input:focus {
-    background: var(--glass-bg-hover) !important;
-    border: var(--glass-border) !important;
-    box-shadow: var(--glass-shadow-hover), var(--glass-inset-highlight) !important;
+    background: white !important;
+    border: 1px solid var(--text-secondary) !important;
+    box-shadow: var(--card-shadow-hover) !important;
   }
 
   /* Enhanced Focus States */
@@ -225,26 +197,24 @@ html, body {
 
   /* Menu item hover effects */
   .menu-item-hover:hover {
-    background: var(--glass-bg);
-    backdrop-filter: var(--glass-blur);
+    background: var(--card-bg-hover);
     transform: scale(1.02);
-    transition: var(--glass-transition);
+    transition: var(--transition);
   }
 
-  /* Enhanced Glass Menu Items */
+  /* Enhanced Menu Items */
   .glass-menu-item {
-    background: var(--glass-bg) !important;
-    backdrop-filter: var(--glass-blur) !important;
-    -webkit-backdrop-filter: var(--glass-blur) !important;
-    border: var(--glass-border) !important;
-    transition: var(--glass-transition) !important;
-    color: var(--text-white) !important;
+    background: var(--card-bg) !important;
+    border: var(--card-border) !important;
+    transition: var(--transition) !important;
+    color: var(--text-primary) !important;
+    border-radius: var(--border-radius) !important;
   }
 
   .glass-menu-item:hover {
-    background: var(--glass-bg-hover) !important;
+    background: var(--card-bg-hover) !important;
     transform: translateY(-1px) !important;
-    box-shadow: var(--glass-shadow), var(--glass-inset-highlight) !important;
+    box-shadow: var(--card-shadow) !important;
   }
 
   /* Apple-style Animations */
@@ -269,7 +239,8 @@ html, body {
   }
 
   body {
-    @apply font-sans antialiased text-foreground;
-    background-color: #f7f7f2;
+    @apply font-sans antialiased;
+    background-color: var(--site-bg-solid);
+    color: var(--text-primary);
   }
 }
