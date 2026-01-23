@@ -4,12 +4,18 @@
   --site-bg: rgba(67, 20, 7, 0.1);
   --site-bg-solid: #f5ebe0;
   
-  /* Card/component styling */
-  --card-bg: rgba(255, 255, 255, 0.85);
-  --card-bg-hover: rgba(255, 255, 255, 0.95);
-  --card-border: 1px solid rgba(67, 20, 7, 0.1);
-  --card-shadow: 0 4px 20px rgba(67, 20, 7, 0.08);
-  --card-shadow-hover: 0 8px 30px rgba(67, 20, 7, 0.12);
+  /* Card/component styling - off-white tones that blend */
+  --card-bg: #faf6f1;
+  --card-bg-hover: #fff9f4;
+  --card-border: 1px solid rgba(67, 20, 7, 0.08);
+  --card-shadow: 0 2px 12px rgba(67, 20, 7, 0.05);
+  --card-shadow-hover: 0 4px 20px rgba(67, 20, 7, 0.08);
+  
+  /* Input and form backgrounds - slightly different off-white */
+  --input-bg: #fdfbf8;
+  
+  /* Navbar - subtle differentiation */
+  --navbar-bg: #f8f3ed;
   
   /* Text colors */
   --text-primary: #2d1810;
