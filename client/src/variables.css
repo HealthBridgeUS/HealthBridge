@@ -1,0 +1,24 @@
+/* variables.css */
+:root {
+  /* Dynamic Logic Keys */
+  --glass-bg-opacity: 0.34;
+  --glass-blur-amount: 5px;
+  --glass-saturation: 120%;
+  --glass-text-color: #ffffff;
+
+  /* Shortcuts used by your other CSS files */
+  --glass-bg: rgba(17, 24, 39, var(--glass-bg-opacity));
+  --glass-blur: blur(var(--glass-blur-amount)) saturate(var(--glass-saturation));
+  --text-white: var(--glass-text-color);
+  
+  /* Static Styles */
+  --glass-border: 1px solid rgba(255, 255, 255, 0.12);
+  --glass-bg-hover: rgba(17, 24, 39, calc(var(--glass-bg-opacity) + 0.1));
+
+  /* Additional glass effect variables for flexibility */
+  --glass-border-radius: 24px;
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  --glass-shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.15);
+  --glass-inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  --glass-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}

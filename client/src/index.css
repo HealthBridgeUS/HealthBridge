@@ -1,3 +1,5 @@
+@import './variables.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -35,58 +37,63 @@ html, body {
   }
 }
 
-/* iOS Liquid Glass Design System */
+/* iOS Liquid Glass Design System - Using CSS Variables */
 @layer utilities {
   /* Liquid Glass Effects */
   .glass-effect {
-    background: rgba(255, 255, 255, 0.85) !important;
-    backdrop-filter: blur(20px) saturate(1.8) !important;
-    -webkit-backdrop-filter: blur(20px) saturate(1.8) !important;
-    border: 1px solid rgba(255, 255, 255, 0.3) !important;
-    box-shadow: 
-      0 8px 32px rgba(0, 0, 0, 0.1),
-      inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+    background: var(--glass-bg) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    -webkit-backdrop-filter: var(--glass-blur) !important;
+    border: var(--glass-border) !important;
+    box-shadow: var(--glass-shadow), var(--glass-inset-highlight) !important;
+    color: var(--text-white) !important;
+    transition: var(--glass-transition) !important;
+  }
+
+  .glass-effect:hover {
+    background: var(--glass-bg-hover) !important;
+    box-shadow: var(--glass-shadow-hover), var(--glass-inset-highlight) !important;
   }
 
   .glass-card {
-    background: rgba(255, 255, 255, 0.7) !important;
-    backdrop-filter: blur(16px) saturate(1.5) !important;
-    -webkit-backdrop-filter: blur(16px) saturate(1.5) !important;
-    border: 1px solid rgba(255, 255, 255, 0.2) !important;
-    box-shadow: 
-      0 4px 24px rgba(0, 0, 0, 0.08),
-      inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+    background: var(--glass-bg) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    -webkit-backdrop-filter: var(--glass-blur) !important;
+    border: var(--glass-border) !important;
+    box-shadow: var(--glass-shadow), var(--glass-inset-highlight) !important;
+    color: var(--text-white) !important;
+    transition: var(--glass-transition) !important;
+  }
+
+  .glass-card:hover {
+    background: var(--glass-bg-hover) !important;
   }
 
   .glass-navbar {
-    background: rgba(255, 255, 255, 0.95) !important;
-    backdrop-filter: blur(24px) saturate(2) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(2) !important;
-    border: 1px solid rgba(255, 255, 255, 0.2) !important;
-    border-radius: 24px !important;
-    box-shadow: 
-      0 1px 32px rgba(0, 0, 0, 0.06),
-      inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+    background: var(--glass-bg) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    -webkit-backdrop-filter: var(--glass-blur) !important;
+    border: var(--glass-border) !important;
+    border-radius: var(--glass-border-radius) !important;
+    box-shadow: var(--glass-shadow), var(--glass-inset-highlight) !important;
+    color: var(--text-white) !important;
+    transition: var(--glass-transition) !important;
   }
 
   .glass-button {
-    background: rgba(59, 130, 246, 0.9) !important;
-    backdrop-filter: blur(12px) saturate(1.4) !important;
-    -webkit-backdrop-filter: blur(12px) saturate(1.4) !important;
-    border: 1px solid rgba(255, 255, 255, 0.3) !important;
-    box-shadow: 
-      0 4px 16px rgba(59, 130, 246, 0.3),
-      inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-    color: white !important;
+    background: var(--glass-bg) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    -webkit-backdrop-filter: var(--glass-blur) !important;
+    border: var(--glass-border) !important;
+    box-shadow: var(--glass-shadow), var(--glass-inset-highlight) !important;
+    transition: var(--glass-transition) !important;
+    color: var(--text-white) !important;
   }
 
   .glass-button:hover {
-    background: rgba(59, 130, 246, 1) !important;
+    background: var(--glass-bg-hover) !important;
     transform: translateY(-1px) !important;
-    box-shadow: 
-      0 8px 24px rgba(59, 130, 246, 0.4),
-      inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+    box-shadow: var(--glass-shadow-hover), var(--glass-inset-highlight) !important;
   }
 
   /* Liquid Animations */
@@ -148,49 +155,42 @@ html, body {
 
   /* Translucent Overlays */
   .translucent-overlay {
-    background: rgba(255, 255, 255, 0.6);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
   }
 
   /* Enhanced Glass Button Variants */
   .glass-button-secondary {
-    background: rgba(107, 114, 128, 0.8) !important;
-    backdrop-filter: blur(12px) saturate(1.4) !important;
-    -webkit-backdrop-filter: blur(12px) saturate(1.4) !important;
-    border: 1px solid rgba(255, 255, 255, 0.3) !important;
-    box-shadow: 
-      0 4px 16px rgba(107, 114, 128, 0.3),
-      inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-    color: white !important;
+    background: var(--glass-bg) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    -webkit-backdrop-filter: var(--glass-blur) !important;
+    border: var(--glass-border) !important;
+    box-shadow: var(--glass-shadow), var(--glass-inset-highlight) !important;
+    transition: var(--glass-transition) !important;
+    color: var(--text-white) !important;
   }
 
   .glass-button-secondary:hover {
-    background: rgba(107, 114, 128, 1) !important;
+    background: var(--glass-bg-hover) !important;
     transform: translateY(-1px) !important;
-    box-shadow: 
-      0 8px 24px rgba(107, 114, 128, 0.4),
-      inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+    box-shadow: var(--glass-shadow-hover), var(--glass-inset-highlight) !important;
   }
 
   /* Glass Input Fields */
   .glass-input {
-    background: rgba(255, 255, 255, 0.6) !important;
-    backdrop-filter: blur(8px) saturate(1.2) !important;
-    -webkit-backdrop-filter: blur(8px) saturate(1.2) !important;
-    border: 1px solid rgba(255, 255, 255, 0.4) !important;
-    box-shadow: 
-      0 2px 8px rgba(0, 0, 0, 0.05),
-      inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+    background: var(--glass-bg) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    -webkit-backdrop-filter: var(--glass-blur) !important;
+    border: var(--glass-border) !important;
+    box-shadow: var(--glass-shadow), var(--glass-inset-highlight) !important;
+    color: var(--text-white) !important;
   }
 
   .glass-input:focus {
-    background: rgba(255, 255, 255, 0.8) !important;
-    border: 1px solid rgba(59, 130, 246, 0.5) !important;
-    box-shadow: 
-      0 4px 16px rgba(59, 130, 246, 0.2),
-      inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+    background: var(--glass-bg-hover) !important;
+    border: var(--glass-border) !important;
+    box-shadow: var(--glass-shadow-hover), var(--glass-inset-highlight) !important;
   }
 
   /* Enhanced Focus States */
@@ -225,27 +225,26 @@ html, body {
 
   /* Menu item hover effects */
   .menu-item-hover:hover {
-    background: rgba(255, 255, 255, 0.5);
-    backdrop-filter: blur(8px);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
     transform: scale(1.02);
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: var(--glass-transition);
   }
 
   /* Enhanced Glass Menu Items */
   .glass-menu-item {
-    background: rgba(255, 255, 255, 0.5) !important;
-    backdrop-filter: blur(8px) saturate(1.2) !important;
-    -webkit-backdrop-filter: blur(8px) saturate(1.2) !important;
-    border: 1px solid rgba(255, 255, 255, 0.2) !important;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    background: var(--glass-bg) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    -webkit-backdrop-filter: var(--glass-blur) !important;
+    border: var(--glass-border) !important;
+    transition: var(--glass-transition) !important;
+    color: var(--text-white) !important;
   }
 
   .glass-menu-item:hover {
-    background: rgba(255, 255, 255, 0.8) !important;
+    background: var(--glass-bg-hover) !important;
     transform: translateY(-1px) !important;
-    box-shadow: 
-      0 4px 16px rgba(0, 0, 0, 0.1),
-      inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+    box-shadow: var(--glass-shadow), var(--glass-inset-highlight) !important;
   }
 
   /* Apple-style Animations */
