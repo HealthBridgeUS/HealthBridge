@@ -20,7 +20,7 @@ export default function AppDownloadPromotion() {
   // Using the safe translation function instead of hooks
   
   return (
-    <section className="border-t py-16 mt-8 hidden md:block" style={{ backgroundColor: 'var(--site-bg-solid)' }}>
+    <section className="border-t py-16 mt-8 hidden md:block !bg-[#f5ebe0]" style={{ backgroundColor: '#f5ebe0' }}>
       <div className="container mx-auto px-4">
         <div className="text-center mb-8">
           <h2 className="text-3xl font-bold text-primary mb-3">{t("Get the HealthBridge App")}</h2>
