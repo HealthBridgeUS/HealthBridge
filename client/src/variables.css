@@ -1,9 +1,9 @@
 /* variables.css */
 :root {
   /* Dynamic Logic Keys */
-  --glass-bg-opacity: 0.34;
-  --glass-blur-amount: 5px;
-  --glass-saturation: 120%;
+  --glass-bg-opacity: 0.55;
+  --glass-blur-amount: 12px;
+  --glass-saturation: 130%;
   --glass-text-color: #ffffff;
 
   /* Shortcuts used by your other CSS files */
