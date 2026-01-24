@@ -18,8 +18,9 @@ function getHashedIP(req: any): string {
              req.connection?.remoteAddress || 
              req.socket?.remoteAddress ||
              'unknown';
-  // Hash the IP for privacy
-  return createHash('sha256').update(ip + 'healthbridge-salt').digest('hex');
+  // Hash the IP for privacy - salt from env or use a secure default
+  const salt = process.env.VISITOR_HASH_SALT || process.env.SESSION_SECRET || 'hb-visitor-tracking';
+  return createHash('sha256').update(ip + salt).digest('hex');
 }
 
 export async function registerRoutes(app: Express): Promise<Server> {

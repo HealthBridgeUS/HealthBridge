@@ -4,6 +4,7 @@
 HealthBridge is a comprehensive healthcare resource platform providing multilingual digital solutions for health information and service navigation. The platform serves low-income individuals and families by connecting them with healthcare resources, insurance eligibility information, and clinic locations.
 
 ## Recent Changes
+- **January 24, 2026**: Implemented unique visitor tracking by IP address (hashed for privacy) - counter now tracks unique visitors instead of page refreshes
 - **October 12, 2025**: Removed all eligibility page navigation links from application (home, resources pages) - replaced with coverage quiz links
 - **October 12, 2025**: Added newsletter post celebrating first Glow Community Center event with 100+ senior attendees
 - **October 12, 2025**: Fixed resources page header with Apple glass styling (glass-effect, backdrop-blur, rounded corners)
