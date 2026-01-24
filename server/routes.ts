@@ -1,5 +1,6 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
+import { createHash } from "crypto";
 import { storage } from "./storage";
 import { 
   insertClinicSchema, insertContactSubmissionSchema, insertReviewSchema, 
@@ -10,17 +11,36 @@ import { z } from "zod";
 import { registerUserRoutes } from "./userRoutes";
 // Removed appointments routes to prevent crashing
 
+// Helper function to get client IP and hash it for privacy
+function getHashedIP(req: any): string {
+  const ip = req.headers['x-forwarded-for']?.split(',')[0]?.trim() || 
+             req.headers['x-real-ip'] || 
+             req.connection?.remoteAddress || 
+             req.socket?.remoteAddress ||
+             'unknown';
+  // Hash the IP for privacy
+  return createHash('sha256').update(ip + 'healthbridge-salt').digest('hex');
+}
+
 export async function registerRoutes(app: Express): Promise<Server> {
   // Register routes from separate modules
   registerUserRoutes(app);
   // Removed appointment routes
   
-  // Add a middleware to count page visits
+  // Add a middleware to count unique visitors by IP
   app.use((req, res, next) => {
     // Only count GET requests for page loads (not API calls or static assets)
     if (req.method === 'GET' && !req.path.startsWith('/api/') && !req.path.includes('.')) {
-      storage.incrementMetric('total_visits').catch(error => {
-        console.error('Error incrementing visit count:', error);
+      const ipHash = getHashedIP(req);
+      storage.checkAndRecordVisitor(ipHash).then(isNewVisitor => {
+        if (isNewVisitor) {
+          // Increment total_visits only for new unique visitors
+          storage.incrementMetric('total_visits').catch(error => {
+            console.error('Error incrementing visit count:', error);
+          });
+        }
+      }).catch(error => {
+        console.error('Error tracking visitor:', error);
       });
     }
     next();
