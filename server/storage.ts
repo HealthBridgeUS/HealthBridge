@@ -1,12 +1,12 @@
 import { 
   clinics, clinicChanges, eligibilityPrograms, contactSubmissions, reviews, notifications, siteMetrics, pageViews, siteSettings,
-  users, emailSubscriptions, appointments, donations, newsletterPosts, newsletterSubscriptions,
+  users, emailSubscriptions, appointments, donations, newsletterPosts, newsletterSubscriptions, uniqueVisitors,
   type Clinic, type ClinicChange, type EligibilityProgram, type ContactSubmission, type Review, type Notification, 
   type InsertClinic, type InsertClinicChange, type InsertEligibilityProgram, type InsertContactSubmission, type InsertReview, type InsertNotification, 
   type SiteMetric, type PageView, type InsertPageView, type SiteSetting, type InsertSiteSetting,
   type User, type InsertUser, type EmailSubscription, type InsertEmailSubscription, type Appointment, type InsertAppointment,
   type Donation, type InsertDonation, type NewsletterPost, type InsertNewsletterPost,
-  type NewsletterSubscription, type InsertNewsletterSubscription
+  type NewsletterSubscription, type InsertNewsletterSubscription, type UniqueVisitor
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, count } from "drizzle-orm";
@@ -99,6 +99,10 @@ export interface IStorage {
   unsubscribeFromNewsletter(id: number): Promise<NewsletterSubscription | undefined>;
   getActiveSubscriptionsCount(): Promise<number>;
   deleteNewsletterSubscription(id: number): Promise<void>;
+  
+  // Unique visitors tracking
+  checkAndRecordVisitor(ipHash: string): Promise<boolean>;
+  getUniqueVisitorCount(): Promise<number>;
   
   // Other operations
   getEligibilityPrograms(): Promise<EligibilityProgram[]>;
@@ -1163,6 +1167,43 @@ export class DatabaseStorage implements IStorage {
     await db
       .delete(newsletterSubscriptions)
       .where(eq(newsletterSubscriptions.id, id));
+  }
+
+  // Unique visitors tracking
+  async checkAndRecordVisitor(ipHash: string): Promise<boolean> {
+    try {
+      // Check if this IP hash already exists
+      const [existing] = await db
+        .select()
+        .from(uniqueVisitors)
+        .where(eq(uniqueVisitors.ipHash, ipHash));
+
+      if (existing) {
+        // Update last visit and increment visit count
+        await db
+          .update(uniqueVisitors)
+          .set({ 
+            lastVisit: new Date(),
+            visitCount: existing.visitCount + 1
+          })
+          .where(eq(uniqueVisitors.ipHash, ipHash));
+        return false; // Not a new visitor
+      } else {
+        // Insert new visitor
+        await db.insert(uniqueVisitors).values({ ipHash });
+        return true; // Is a new visitor
+      }
+    } catch (error) {
+      console.error("Error checking/recording visitor:", error);
+      return false;
+    }
+  }
+
+  async getUniqueVisitorCount(): Promise<number> {
+    const result = await db
+      .select({ count: count() })
+      .from(uniqueVisitors);
+    return result[0].count;
   }
 }
 

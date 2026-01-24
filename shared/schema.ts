@@ -302,3 +302,14 @@ export type NewsletterPost = typeof newsletterPosts.$inferSelect;
 export type InsertNewsletterPost = z.infer<typeof insertNewsletterPostSchema>;
 export type NewsletterSubscription = typeof newsletterSubscriptions.$inferSelect;
 export type InsertNewsletterSubscription = z.infer<typeof insertNewsletterSubscriptionSchema>;
+
+// Unique visitors tracking (by IP hash for privacy)
+export const uniqueVisitors = pgTable("unique_visitors", {
+  id: serial("id").primaryKey(),
+  ipHash: text("ip_hash").notNull().unique(),
+  firstVisit: timestamp("first_visit").defaultNow().notNull(),
+  lastVisit: timestamp("last_visit").defaultNow().notNull(),
+  visitCount: integer("visit_count").notNull().default(1),
+});
+
+export type UniqueVisitor = typeof uniqueVisitors.$inferSelect;
