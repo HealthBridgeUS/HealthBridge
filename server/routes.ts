@@ -17,12 +17,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   
   // Add a middleware to count page visits
   app.use((req, res, next) => {
-    // Only count GET requests for page loads (not API calls or static assets)
-    if (req.method === 'GET' && !req.path.startsWith('/api/') && !req.path.includes('.')) {
-      storage.incrementMetric('total_visits').catch(error => {
-        console.error('Error incrementing visit count:', error);
-      });
-    }
+    // Visitor count is now constant as per user request
     next();
   });
 
