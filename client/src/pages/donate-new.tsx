@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -8,17 +8,74 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { Heart, Instagram, ExternalLink, DollarSign, QrCode } from "lucide-react";
+import { Heart, Instagram, ExternalLink, DollarSign, QrCode, Search } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
-// Define list of charities
+// Comprehensive list of real healthcare charities organized by category
 const CHARITIES = [
-  { id: "health-bridge", name: "HealthBridge Foundation" },
-  { id: "childrens-health", name: "Children's Health Initiative" },
-  { id: "community-care", name: "Community Care Coalition" },
-  { id: "medical-access", name: "Medical Access for All" },
-  { id: "mental-health", name: "Mental Health Alliance" }
+  // HealthBridge (primary - always first)
+  { id: "health-bridge", name: "HealthBridge Foundation", category: "Featured" },
+  
+  // Major Healthcare Organizations
+  { id: "american-red-cross", name: "American Red Cross", category: "Healthcare" },
+  { id: "doctors-without-borders", name: "Doctors Without Borders (MSF)", category: "Healthcare" },
+  { id: "direct-relief", name: "Direct Relief", category: "Healthcare" },
+  { id: "partners-in-health", name: "Partners in Health", category: "Healthcare" },
+  { id: "americares", name: "Americares", category: "Healthcare" },
+  { id: "remote-area-medical", name: "Remote Area Medical", category: "Healthcare" },
+  { id: "map-international", name: "MAP International", category: "Healthcare" },
+  
+  // Children's Health
+  { id: "st-jude", name: "St. Jude Children's Research Hospital", category: "Children" },
+  { id: "childrens-miracle", name: "Children's Miracle Network Hospitals", category: "Children" },
+  { id: "march-of-dimes", name: "March of Dimes", category: "Children" },
+  { id: "make-a-wish", name: "Make-A-Wish Foundation", category: "Children" },
+  { id: "ronald-mcdonald", name: "Ronald McDonald House Charities", category: "Children" },
+  { id: "shriners", name: "Shriners Hospitals for Children", category: "Children" },
+  
+  // Mental Health
+  { id: "nami", name: "National Alliance on Mental Illness (NAMI)", category: "Mental Health" },
+  { id: "mental-health-america", name: "Mental Health America", category: "Mental Health" },
+  { id: "brain-behavior", name: "Brain & Behavior Research Foundation", category: "Mental Health" },
+  { id: "afsp", name: "American Foundation for Suicide Prevention", category: "Mental Health" },
+  { id: "trevor-project", name: "The Trevor Project", category: "Mental Health" },
+  
+  // Cancer Research
+  { id: "american-cancer", name: "American Cancer Society", category: "Cancer" },
+  { id: "susan-komen", name: "Susan G. Komen for the Cure", category: "Cancer" },
+  { id: "leukemia-lymphoma", name: "Leukemia & Lymphoma Society", category: "Cancer" },
+  { id: "cancer-research", name: "Cancer Research Institute", category: "Cancer" },
+  { id: "pcf", name: "Prostate Cancer Foundation", category: "Cancer" },
+  
+  // Heart & Cardiovascular
+  { id: "american-heart", name: "American Heart Association", category: "Heart" },
+  { id: "heart-foundation", name: "Heart Foundation", category: "Heart" },
+  
+  // Diabetes
+  { id: "american-diabetes", name: "American Diabetes Association", category: "Diabetes" },
+  { id: "jdrf", name: "JDRF (Type 1 Diabetes)", category: "Diabetes" },
+  
+  // Disease Research
+  { id: "alzheimers", name: "Alzheimer's Association", category: "Research" },
+  { id: "als", name: "ALS Association", category: "Research" },
+  { id: "parkinsons", name: "Parkinson's Foundation", category: "Research" },
+  { id: "ms-society", name: "National Multiple Sclerosis Society", category: "Research" },
+  { id: "cystic-fibrosis", name: "Cystic Fibrosis Foundation", category: "Research" },
+  
+  // Community Health
+  { id: "feeding-america", name: "Feeding America", category: "Community" },
+  { id: "planned-parenthood", name: "Planned Parenthood", category: "Community" },
+  { id: "free-clinics", name: "National Association of Free & Charitable Clinics", category: "Community" },
+  { id: "good360", name: "Good360", category: "Community" },
+  
+  // Vision & Hearing
+  { id: "prevent-blindness", name: "Prevent Blindness", category: "Vision" },
+  { id: "lions-club", name: "Lions Clubs International Foundation", category: "Vision" },
+  { id: "hearing-health", name: "Hearing Health Foundation", category: "Hearing" },
+  
+  // Other option (always last)
+  { id: "other", name: "Other (Specify below)", category: "Other" }
 ];
 
 // Form schema for donation info
@@ -28,15 +85,30 @@ const donationFormSchema = z.object({
   amount: z.string().min(1, "Amount is required"),
   message: z.string().optional(),
   charity: z.string().min(1, "Please select a charity"),
+  otherCharityName: z.string().optional(),
   paymentMethod: z.enum(["paypal", "venmo"]).default("paypal"),
 });
 
 type DonationFormValues = z.infer<typeof donationFormSchema>;
 
+// Get unique categories for filtering
+const CATEGORIES = ["All", ...Array.from(new Set(CHARITIES.map(c => c.category)))];
+
 export default function DonatePage() {
   const { toast } = useToast();
   const [isProcessing, setIsProcessing] = useState(false);
   const [showQrCode, setShowQrCode] = useState(false);
+  const [charitySearch, setCharitySearch] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All");
+  
+  // Filter charities based on search and category
+  const filteredCharities = useMemo(() => {
+    return CHARITIES.filter(charity => {
+      const matchesSearch = charity.name.toLowerCase().includes(charitySearch.toLowerCase());
+      const matchesCategory = selectedCategory === "All" || charity.category === selectedCategory;
+      return matchesSearch && matchesCategory;
+    });
+  }, [charitySearch, selectedCategory]);
   
   // Initialize form with default values
   const form = useForm<DonationFormValues>({
@@ -47,9 +119,13 @@ export default function DonatePage() {
       amount: "25",
       message: "",
       charity: "",
+      otherCharityName: "",
       paymentMethod: "paypal",
     },
   });
+  
+  // Watch the charity field to show/hide "other" input
+  const selectedCharity = form.watch("charity");
   
   // Process donation submission - handle payment directly without database logging
   const onSubmit = async (data: DonationFormValues) => {
@@ -212,27 +288,81 @@ export default function DonatePage() {
                           render={({ field }) => (
                             <FormItem>
                               <FormLabel>Select Charity</FormLabel>
-                              <Select 
-                                onValueChange={field.onChange} 
-                                defaultValue={field.value}
-                              >
-                                <FormControl>
-                                  <SelectTrigger>
-                                    <SelectValue placeholder="Select a charity to support" />
-                                  </SelectTrigger>
-                                </FormControl>
-                                <SelectContent>
-                                  {CHARITIES.map(charity => (
-                                    <SelectItem key={charity.id} value={charity.id}>
-                                      {charity.name}
-                                    </SelectItem>
+                              <div className="space-y-2">
+                                {/* Search input */}
+                                <div className="relative">
+                                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                                  <Input
+                                    placeholder="Search charities..."
+                                    value={charitySearch}
+                                    onChange={(e) => setCharitySearch(e.target.value)}
+                                    className="pl-9"
+                                  />
+                                </div>
+                                
+                                {/* Category filter buttons */}
+                                <div className="flex flex-wrap gap-1">
+                                  {CATEGORIES.slice(0, 6).map(category => (
+                                    <Button
+                                      key={category}
+                                      type="button"
+                                      variant={selectedCategory === category ? "default" : "outline"}
+                                      size="sm"
+                                      onClick={() => setSelectedCategory(category)}
+                                      className="text-xs"
+                                    >
+                                      {category}
+                                    </Button>
                                   ))}
-                                </SelectContent>
-                              </Select>
+                                </div>
+                                
+                                <Select 
+                                  onValueChange={field.onChange} 
+                                  value={field.value}
+                                >
+                                  <FormControl>
+                                    <SelectTrigger>
+                                      <SelectValue placeholder="Select a charity to support" />
+                                    </SelectTrigger>
+                                  </FormControl>
+                                  <SelectContent className="max-h-[200px]">
+                                    {filteredCharities.map(charity => (
+                                      <SelectItem key={charity.id} value={charity.id}>
+                                        <span className="flex items-center gap-2">
+                                          {charity.name}
+                                          <span className="text-xs text-muted-foreground">({charity.category})</span>
+                                        </span>
+                                      </SelectItem>
+                                    ))}
+                                    {filteredCharities.length === 0 && (
+                                      <div className="p-2 text-sm text-muted-foreground text-center">
+                                        No charities found
+                                      </div>
+                                    )}
+                                  </SelectContent>
+                                </Select>
+                              </div>
                               <FormMessage />
                             </FormItem>
                           )}
                         />
+                        
+                        {/* Show "Other" charity name input when "other" is selected */}
+                        {selectedCharity === "other" && (
+                          <FormField
+                            control={form.control}
+                            name="otherCharityName"
+                            render={({ field }) => (
+                              <FormItem>
+                                <FormLabel>Charity Name</FormLabel>
+                                <FormControl>
+                                  <Input placeholder="Enter the charity name" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            )}
+                          />
+                        )}
                         
                         <FormField
                           control={form.control}
