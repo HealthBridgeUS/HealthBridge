@@ -5,11 +5,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import ClinicReviews from "./ClinicReviews";
 import EditClinicForm from "./EditClinicForm";
-import type { Clinic, ClinicChange } from "@shared/schema";
+import type { Clinic } from "@shared/schema";
 
 interface ClinicCardProps {
   clinic: Clinic;
@@ -19,18 +18,8 @@ export default function ClinicCard({ clinic }: ClinicCardProps) {
   const { t } = useTranslation();
   const [editDialogOpen, setEditDialogOpen] = useState(false);
 
-  // Fetch pending changes for this clinic
-  const { data: pendingChanges } = useQuery<ClinicChange[]>({
-    queryKey: ['/api/clinic-changes', clinic.id],
-    queryFn: async () => {
-      const response = await fetch(`/api/clinic-changes?status=pending&clinicId=${clinic.id}`);
-      if (!response.ok) throw new Error('Failed to fetch pending changes');
-      return response.json();
-    },
-    enabled: !!clinic.id,
-  });
-
-  const hasPendingChanges = pendingChanges && pendingChanges.length > 0;
+  // Pending changes feature disabled for performance - too many requests when showing many clinics
+  const hasPendingChanges = false;
 
   const getVerificationBadge = () => {
     if (hasPendingChanges) {
