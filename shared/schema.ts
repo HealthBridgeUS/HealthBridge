@@ -1,4 +1,4 @@
-import { pgTable, text, serial, integer, jsonb, boolean, timestamp, bigint } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, jsonb, boolean, timestamp, bigint, real } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -18,6 +18,16 @@ export const clinics = pgTable("clinics", {
   lockedReason: text("locked_reason"),
   lockedBy: text("locked_by"),
   lockedAt: timestamp("locked_at"),
+  state: text("state").notNull().default(''),
+  city: text("city").notNull().default(''),
+  phone: text("phone").notNull().default(''),
+  website: text("website").notNull().default(''),
+  rating: real("rating").default(0),
+  reviewCount: integer("review_count").default(0),
+  hours: text("hours").notNull().default(''),
+  languages: text("languages").array().notNull().default([]),
+  additionalInfo: text("additional_info").notNull().default(''),
+  priceRange: text("price_range").notNull().default('varies'),
 });
 
 export const clinicChanges = pgTable("clinic_changes", {

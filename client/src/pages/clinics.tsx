@@ -15,9 +15,31 @@ import AddClinicForm from "@/components/AddClinicForm";
 import type { Clinic } from "@shared/schema";
 import { useTranslation } from "react-i18next";
 
+// US States list for filter
+const US_STATES = [
+  { code: "AL", name: "Alabama" }, { code: "AK", name: "Alaska" }, { code: "AZ", name: "Arizona" },
+  { code: "AR", name: "Arkansas" }, { code: "CA", name: "California" }, { code: "CO", name: "Colorado" },
+  { code: "CT", name: "Connecticut" }, { code: "DE", name: "Delaware" }, { code: "FL", name: "Florida" },
+  { code: "GA", name: "Georgia" }, { code: "HI", name: "Hawaii" }, { code: "ID", name: "Idaho" },
+  { code: "IL", name: "Illinois" }, { code: "IN", name: "Indiana" }, { code: "IA", name: "Iowa" },
+  { code: "KS", name: "Kansas" }, { code: "KY", name: "Kentucky" }, { code: "LA", name: "Louisiana" },
+  { code: "ME", name: "Maine" }, { code: "MD", name: "Maryland" }, { code: "MA", name: "Massachusetts" },
+  { code: "MI", name: "Michigan" }, { code: "MN", name: "Minnesota" }, { code: "MS", name: "Mississippi" },
+  { code: "MO", name: "Missouri" }, { code: "MT", name: "Montana" }, { code: "NE", name: "Nebraska" },
+  { code: "NV", name: "Nevada" }, { code: "NH", name: "New Hampshire" }, { code: "NJ", name: "New Jersey" },
+  { code: "NM", name: "New Mexico" }, { code: "NY", name: "New York" }, { code: "NC", name: "North Carolina" },
+  { code: "ND", name: "North Dakota" }, { code: "OH", name: "Ohio" }, { code: "OK", name: "Oklahoma" },
+  { code: "OR", name: "Oregon" }, { code: "PA", name: "Pennsylvania" }, { code: "RI", name: "Rhode Island" },
+  { code: "SC", name: "South Carolina" }, { code: "SD", name: "South Dakota" }, { code: "TN", name: "Tennessee" },
+  { code: "TX", name: "Texas" }, { code: "UT", name: "Utah" }, { code: "VT", name: "Vermont" },
+  { code: "VA", name: "Virginia" }, { code: "WA", name: "Washington" }, { code: "WV", name: "West Virginia" },
+  { code: "WI", name: "Wisconsin" }, { code: "WY", name: "Wyoming" }
+];
+
 export default function Clinics() {
   const { t } = useTranslation();
   const [searchTerm, setSearchTerm] = useState("");
+  const [selectedState, setSelectedState] = useState<string>("all");
   const [selectedSpecialty, setSelectedSpecialty] = useState<string>("all");
   const [selectedType, setSelectedType] = useState<string>("all");
   const [selectedInsurance, setSelectedInsurance] = useState<string>("all");
@@ -32,13 +54,20 @@ export default function Clinics() {
 
   const filteredClinics = clinics?.filter((clinic) => {
     const matchesSearch = clinic.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      clinic.location.address.toLowerCase().includes(searchTerm.toLowerCase());
+      clinic.location.address.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (clinic.city && clinic.city.toLowerCase().includes(searchTerm.toLowerCase()));
+    const matchesState = selectedState === "all" || clinic.state === selectedState;
     const matchesSpecialty = selectedSpecialty === "all" || clinic.specialties.includes(selectedSpecialty);
     const matchesType = selectedType === "all" || clinic.type === selectedType;
     const matchesInsurance = selectedInsurance === "all" || clinic.acceptedInsurance.includes(selectedInsurance);
-    const matchesPrice = clinic.services.some(service => service.fee <= maxPrice);
-    return matchesSearch && matchesSpecialty && matchesType && matchesInsurance && matchesPrice;
+    const matchesPrice = !clinic.services || clinic.services.length === 0 || clinic.services.some(service => service.fee <= maxPrice);
+    return matchesSearch && matchesState && matchesSpecialty && matchesType && matchesInsurance && matchesPrice;
   });
+
+  // Get unique states from clinics data
+  const availableStates = Array.from(
+    new Set(clinics?.map((clinic) => clinic.state).filter(Boolean) || [])
+  ).sort();
 
   const specialties = Array.from(
     new Set(clinics?.flatMap((clinic) => clinic.specialties.filter(Boolean)) || [])
@@ -88,14 +117,30 @@ export default function Clinics() {
 
       <Card>
         <CardContent className="pt-6 space-y-4">
-          <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div className="grid md:grid-cols-2 lg:grid-cols-6 gap-4">
             <div>
               <label className="text-sm font-medium mb-2 block">{t("Search")}</label>
               <Input
-                placeholder={t("Search by name or location")}
+                placeholder={t("Search by name, city, or address")}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
+            </div>
+            <div>
+              <label className="text-sm font-medium mb-2 block">{t("State")}</label>
+              <Select value={selectedState} onValueChange={setSelectedState}>
+                <SelectTrigger>
+                  <SelectValue placeholder={t("All States")} />
+                </SelectTrigger>
+                <SelectContent className="max-h-[300px]">
+                  <SelectItem value="all">{t("All States")}</SelectItem>
+                  {US_STATES.filter(s => availableStates.includes(s.code)).map((state) => (
+                    <SelectItem key={state.code} value={state.code}>
+                      {state.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
             <div>
               <label className="text-sm font-medium mb-2 block">{t("Specialty")}</label>
@@ -103,7 +148,7 @@ export default function Clinics() {
                 <SelectTrigger>
                   <SelectValue placeholder={t("All Specialties")} />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="max-h-[300px]">
                   <SelectItem value="all">{t("All Specialties")}</SelectItem>
                   {specialties.map((specialty) => (
                     specialty && <SelectItem key={specialty} value={specialty}>
@@ -119,7 +164,7 @@ export default function Clinics() {
                 <SelectTrigger>
                   <SelectValue placeholder={t("All Types")} />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="max-h-[300px]">
                   <SelectItem value="all">{t("All Types")}</SelectItem>
                   {types.map((type) => (
                     type && <SelectItem key={type} value={type}>
@@ -135,7 +180,7 @@ export default function Clinics() {
                 <SelectTrigger>
                   <SelectValue placeholder={t("All Insurance")} />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="max-h-[300px]">
                   <SelectItem value="all">{t("All Insurance")}</SelectItem>
                   {insuranceProviders.map((insurance) => (
                     insurance && <SelectItem key={insurance} value={insurance}>
@@ -196,6 +241,23 @@ export default function Clinics() {
           {filteredClinics && <ClinicMap clinics={filteredClinics} />}
         </TabsContent>
       </Tabs>
+
+      {/* Disclaimer */}
+      <Card className="mt-8 border-dashed border-2 border-muted-foreground/30">
+        <CardContent className="pt-6">
+          <div className="text-center space-y-2">
+            <p className="text-sm text-muted-foreground">
+              <strong>{t("Note")}:</strong> {t("This clinic database is a gradual rollout feature. While we strive to include comprehensive healthcare facilities across all 50 states, our database may not include every clinic or healthcare provider in your area.")}
+            </p>
+            <p className="text-xs text-muted-foreground">
+              {t("We currently feature hospitals, community health centers (FQHCs), specialty clinics, free clinics, tribal health centers, urgent care facilities, and more. New clinics are added regularly as we continue to expand our coverage.")}
+            </p>
+            <p className="text-xs text-muted-foreground italic">
+              {t("If you know of a clinic that should be listed, please use the 'Add Clinic' button above to submit it for review.")}
+            </p>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }

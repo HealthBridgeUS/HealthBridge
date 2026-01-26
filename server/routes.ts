@@ -9,6 +9,7 @@ import {
 } from "@shared/schema";
 import { z } from "zod";
 import { registerUserRoutes } from "./userRoutes";
+import { CLINICS_DATA } from "./clinicsData";
 // Removed appointments routes to prevent crashing
 
 // Helper function to get client IP and hash it for privacy
@@ -47,13 +48,113 @@ export async function registerRoutes(app: Express): Promise<Server> {
     next();
   });
 
-  app.get('/api/clinics', async (_req, res) => {
+  app.get('/api/clinics', async (req, res) => {
     try {
       const clinics = await storage.getClinics();
-      res.json(clinics);
+      
+      // Apply filters if provided
+      let filtered = clinics;
+      const { state, type, specialty, insurance, search } = req.query;
+      
+      if (state && typeof state === 'string') {
+        filtered = filtered.filter(c => c.state === state);
+      }
+      if (type && typeof type === 'string') {
+        filtered = filtered.filter(c => c.type.toLowerCase().includes(type.toLowerCase()));
+      }
+      if (specialty && typeof specialty === 'string') {
+        filtered = filtered.filter(c => 
+          c.specialties.some(s => s.toLowerCase().includes(specialty.toLowerCase()))
+        );
+      }
+      if (insurance && typeof insurance === 'string') {
+        filtered = filtered.filter(c => 
+          c.acceptedInsurance.some(i => i.toLowerCase().includes(insurance.toLowerCase()))
+        );
+      }
+      if (search && typeof search === 'string') {
+        const searchLower = search.toLowerCase();
+        filtered = filtered.filter(c => 
+          c.name.toLowerCase().includes(searchLower) ||
+          c.city.toLowerCase().includes(searchLower) ||
+          (c.location as any)?.address?.toLowerCase().includes(searchLower)
+        );
+      }
+      
+      res.json(filtered);
     } catch (error) {
       console.error('Error fetching clinics:', error);
       res.status(500).json({ message: 'Failed to fetch clinics' });
+    }
+  });
+  
+  // Endpoint to seed clinics from the comprehensive data file
+  app.post('/api/clinics/seed', async (req, res) => {
+    try {
+      // Check for admin password
+      const { password } = req.body;
+      if (password !== process.env.ADMIN_PASSWORD) {
+        return res.status(401).json({ message: 'Unauthorized' });
+      }
+      
+      // Clear existing clinics and seed with new data
+      let seededCount = 0;
+      for (const clinicData of CLINICS_DATA) {
+        try {
+          // Parse the address to extract lat/lng (we'll use placeholder coordinates)
+          const addressParts = clinicData.address.split(', ');
+          const stateZip = addressParts[addressParts.length - 1];
+          
+          await storage.createClinic({
+            name: clinicData.name,
+            type: clinicData.type,
+            services: clinicData.services,
+            location: {
+              lat: 0, // Placeholder - would need geocoding API for real coordinates
+              lng: 0,
+              address: clinicData.address
+            },
+            contact: clinicData.phone,
+            specialties: clinicData.specialties,
+            acceptedInsurance: clinicData.acceptedInsurance,
+            state: clinicData.state,
+            city: clinicData.city,
+            phone: clinicData.phone,
+            website: clinicData.website,
+            rating: clinicData.rating,
+            reviewCount: clinicData.reviewCount,
+            hours: clinicData.hours,
+            languages: clinicData.languages,
+            additionalInfo: clinicData.additionalInfo,
+            priceRange: clinicData.priceRange,
+          });
+          seededCount++;
+        } catch (clinicError) {
+          console.error(`Error seeding clinic ${clinicData.name}:`, clinicError);
+        }
+      }
+      
+      res.json({ message: `Seeded ${seededCount} clinics successfully` });
+    } catch (error) {
+      console.error('Error seeding clinics:', error);
+      res.status(500).json({ message: 'Failed to seed clinics' });
+    }
+  });
+  
+  // Get filter options (unique states, types, specialties, insurance)
+  app.get('/api/clinics/filters', async (_req, res) => {
+    try {
+      const clinics = await storage.getClinics();
+      
+      const states = [...new Set(clinics.map(c => c.state).filter(Boolean))].sort();
+      const types = [...new Set(clinics.map(c => c.type).filter(Boolean))].sort();
+      const specialties = [...new Set(clinics.flatMap(c => c.specialties))].sort();
+      const insurance = [...new Set(clinics.flatMap(c => c.acceptedInsurance))].sort();
+      
+      res.json({ states, types, specialties, insurance });
+    } catch (error) {
+      console.error('Error fetching filter options:', error);
+      res.status(500).json({ message: 'Failed to fetch filter options' });
     }
   });
 
