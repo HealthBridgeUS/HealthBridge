@@ -78,7 +78,7 @@ const CHARITIES = [
   { id: "other", name: "Other (Specify below)", category: "Other" }
 ];
 
-// Form schema for donation info
+// Form schema for donation info with conditional validation
 const donationFormSchema = z.object({
   fullName: z.string().min(1, "Full name is required"),
   email: z.string().email("Invalid email address"),
@@ -87,6 +87,15 @@ const donationFormSchema = z.object({
   charity: z.string().min(1, "Please select a charity"),
   otherCharityName: z.string().optional(),
   paymentMethod: z.enum(["paypal", "venmo"]).default("paypal"),
+}).refine((data) => {
+  // If "other" is selected, require the charity name
+  if (data.charity === "other") {
+    return data.otherCharityName && data.otherCharityName.trim().length > 0;
+  }
+  return true;
+}, {
+  message: "Please enter the charity name",
+  path: ["otherCharityName"],
 });
 
 type DonationFormValues = z.infer<typeof donationFormSchema>;
@@ -300,15 +309,18 @@ export default function DonatePage() {
                                   />
                                 </div>
                                 
-                                {/* Category filter buttons */}
-                                <div className="flex flex-wrap gap-1">
-                                  {CATEGORIES.slice(0, 6).map(category => (
+                                {/* Category filter buttons - scrollable */}
+                                <div className="flex flex-wrap gap-1 max-h-20 overflow-y-auto pb-1">
+                                  {CATEGORIES.map(category => (
                                     <Button
                                       key={category}
                                       type="button"
                                       variant={selectedCategory === category ? "default" : "outline"}
                                       size="sm"
-                                      onClick={() => setSelectedCategory(category)}
+                                      onClick={() => {
+                                        setSelectedCategory(category);
+                                        setCharitySearch(""); // Reset search when changing category
+                                      }}
                                       className="text-xs"
                                     >
                                       {category}
