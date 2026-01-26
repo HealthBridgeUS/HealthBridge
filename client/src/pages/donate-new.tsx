@@ -106,7 +106,6 @@ const CATEGORIES = ["All", ...Array.from(new Set(CHARITIES.map(c => c.category))
 export default function DonatePage() {
   const { toast } = useToast();
   const [isProcessing, setIsProcessing] = useState(false);
-  const [showQrCode, setShowQrCode] = useState(false);
   const [charitySearch, setCharitySearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   
@@ -141,14 +140,24 @@ export default function DonatePage() {
     setIsProcessing(true);
     
     try {
-      // If Venmo is selected, show QR code instead of redirecting
+      // Get the charity name for the note
+      const charityName = data.charity === "other" 
+        ? data.otherCharityName 
+        : CHARITIES.find(c => c.id === data.charity)?.name || "HealthBridge";
+      
       if (data.paymentMethod === "venmo") {
-        setShowQrCode(true);
-        setIsProcessing(false);
+        // Venmo flow - open with amount pre-set
         toast({
           title: "Thank you for your donation intent!",
-          description: "Please scan the QR code or click the link to complete your donation via Venmo.",
+          description: "You'll be redirected to Venmo to complete your donation.",
         });
+        
+        setTimeout(() => {
+          const venmoNote = encodeURIComponent(`Donation to ${charityName} via HealthBridge`);
+          const venmoLink = `https://venmo.com/?txn=pay&recipients=Health-Bridge-1690&amount=${data.amount}&note=${venmoNote}`;
+          window.open(venmoLink, "_blank");
+          setIsProcessing(false);
+        }, 1500);
       } else {
         // PayPal flow
         toast({
@@ -239,8 +248,7 @@ export default function DonatePage() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                {!showQrCode ? (
-                  <Form {...form}>
+                <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                       <div className="space-y-4">
                         <FormField
@@ -443,38 +451,7 @@ export default function DonatePage() {
                         All payments are secure. 100% of your donation goes directly to your selected charity.
                       </p>
                     </form>
-                  </Form>
-                ) : (
-                  <div className="flex flex-col items-center space-y-4">
-                    <h3 className="text-xl font-semibold">Complete Your Donation with Venmo</h3>
-                    <div className="p-4 rounded-lg shadow-md" style={{ backgroundColor: 'var(--card-bg)' }}>
-                      <img 
-                        src="/assets/donation/venmo-qr.svg" 
-                        alt="Venmo QR Code" 
-                        className="w-64 h-64" 
-                      />
-                    </div>
-                    <p className="text-center text-sm">
-                      Scan the QR code with your phone camera or click the button below to open Venmo.
-                    </p>
-                    <Button 
-                      className="w-full bg-[#008CFF] hover:bg-[#0073CC]" 
-                      onClick={() => window.open("https://venmo.com/u/Health-Bridge-1690", "_blank")}
-                    >
-                      <ExternalLink className="h-4 w-4 mr-2" /> Open Venmo App
-                    </Button>
-                    <Button 
-                      variant="outline" 
-                      className="w-full" 
-                      onClick={() => setShowQrCode(false)}
-                    >
-                      Back to Form
-                    </Button>
-                    <p className="text-xs text-center text-muted-foreground pt-4">
-                      Your donation information has been recorded. Thank you for your support!
-                    </p>
-                  </div>
-                )}
+                </Form>
               </CardContent>
             </Card>
           </div>
