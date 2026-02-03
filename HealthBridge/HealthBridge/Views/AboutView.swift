@@ -4,8 +4,10 @@ struct AboutView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: AppTheme.spacingXL) {
-                // Header
-                VStack(alignment: .leading, spacing: AppTheme.spacingMD) {
+                // Header with Logo
+                VStack(spacing: AppTheme.spacingMD) {
+                    HealthBridgeLogo(size: 72, showText: false)
+                    
                     Text("About HealthBridge")
                         .font(.appTitle())
                         .foregroundColor(.textPrimary)
@@ -14,6 +16,7 @@ struct AboutView: View {
                         .font(.appBody())
                         .foregroundColor(.textMuted)
                 }
+                .frame(maxWidth: .infinity)
                 
                 // What We Do & Our Impact
                 VStack(spacing: AppTheme.spacingMD) {
