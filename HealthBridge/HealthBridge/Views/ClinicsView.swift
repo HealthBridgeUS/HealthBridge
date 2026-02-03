@@ -297,22 +297,24 @@ struct ClinicCardView: View {
 // MARK: - Clinic Map View
 struct ClinicMapView: View {
     let clinics: [Clinic]
-    @State private var region = MKCoordinateRegion(
+    @State private var position: MapCameraPosition = .region(MKCoordinateRegion(
         center: CLLocationCoordinate2D(latitude: 39.8283, longitude: -98.5795),
         span: MKCoordinateSpan(latitudeDelta: 30, longitudeDelta: 30)
-    )
+    ))
     
     var body: some View {
-        Map(coordinateRegion: $region, annotationItems: clinics.filter { $0.location.lat != 0 }) { clinic in
-            MapAnnotation(coordinate: CLLocationCoordinate2D(latitude: clinic.location.lat, longitude: clinic.location.lng)) {
-                VStack {
-                    Image(systemName: "mappin.circle.fill")
-                        .font(.title)
-                        .foregroundColor(.primaryBlue)
-                    Text(clinic.name)
-                        .font(.caption2)
-                        .foregroundColor(.textPrimary)
-                        .lineLimit(1)
+        Map(position: $position) {
+            ForEach(clinics.filter { $0.location.lat != 0 }) { clinic in
+                Annotation(clinic.name, coordinate: CLLocationCoordinate2D(latitude: clinic.location.lat, longitude: clinic.location.lng)) {
+                    VStack {
+                        Image(systemName: "mappin.circle.fill")
+                            .font(.title)
+                            .foregroundColor(.primaryBlue)
+                        Text(clinic.name)
+                            .font(.caption2)
+                            .foregroundColor(.textPrimary)
+                            .lineLimit(1)
+                    }
                 }
             }
         }

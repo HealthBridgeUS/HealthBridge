@@ -174,8 +174,8 @@ class ContactViewModel: ObservableObject {
                     message = ""
                     
                     // Hide success after 3 seconds
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
-                        self.showSuccess = false
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 3) { [weak self] in
+                        self?.showSuccess = false
                     }
                 } else {
                     errorMessage = "There was a problem sending your message. Please try again."
