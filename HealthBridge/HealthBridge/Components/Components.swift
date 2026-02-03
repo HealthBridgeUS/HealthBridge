@@ -7,25 +7,10 @@ struct HealthBridgeLogo: View {
     
     var body: some View {
         HStack(spacing: AppTheme.spacingSM) {
-            AsyncImage(url: URL(string: "https://healthbridgeus.com/attached_assets/favicon_1767381730505.png")) { phase in
-                switch phase {
-                case .empty:
-                    Image(systemName: "heart.text.square.fill")
-                        .font(.system(size: size))
-                        .foregroundColor(.primaryBlue)
-                case .success(let image):
-                    image
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
-                        .frame(width: size, height: size)
-                case .failure:
-                    Image(systemName: "heart.text.square.fill")
-                        .font(.system(size: size))
-                        .foregroundColor(.primaryBlue)
-                @unknown default:
-                    EmptyView()
-                }
-            }
+            Image("HealthBridgeLogo")
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .frame(width: size, height: size)
             
             if showText {
                 Text("HealthBridge")
