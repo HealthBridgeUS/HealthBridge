@@ -7,7 +7,7 @@ struct HealthBridgeLogo: View {
     
     var body: some View {
         HStack(spacing: AppTheme.spacingSM) {
-            AsyncImage(url: URL(string: "https://healthbridgeus.com/attached_assets/Healthbridge_Logo_1770159124915.png")) { phase in
+            AsyncImage(url: URL(string: "https://healthbridgeus.com/healthbridge-logo.png")) { phase in
                 switch phase {
                 case .empty:
                     ProgressView()
