@@ -21,24 +21,45 @@ struct ResourcesView: View {
                 .glassCard()
                 
                 // Tab Selector
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 0) {
-                        TabButton(title: "Insurance", icon: "shield", isSelected: selectedTab == 0) {
-                            selectedTab = 0
+                ScrollViewReader { proxy in
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 0) {
+                            TabButton(title: "Insurance", icon: "shield", isSelected: selectedTab == 0) {
+                                withAnimation { selectedTab = 0 }
+                            }
+                            .id(0)
+                            TabButton(title: "Providers", icon: "heart", isSelected: selectedTab == 1) {
+                                withAnimation { selectedTab = 1 }
+                            }
+                            .id(1)
+                            TabButton(title: "Financial Help", icon: "dollarsign.circle", isSelected: selectedTab == 2) {
+                                withAnimation { selectedTab = 2 }
+                            }
+                            .id(2)
+                            TabButton(title: "Prescriptions", icon: "pills", isSelected: selectedTab == 3) {
+                                withAnimation { selectedTab = 3 }
+                            }
+                            .id(3)
                         }
-                        TabButton(title: "Providers", icon: "heart", isSelected: selectedTab == 1) {
-                            selectedTab = 1
+                        .padding(4)
+                        .background(Color.primaryBlue)
+                        .cornerRadius(30)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .mask(
+                        HStack(spacing: 0) {
+                            LinearGradient(colors: [.clear, .black], startPoint: .leading, endPoint: .trailing)
+                                .frame(width: 20)
+                            Rectangle().fill(.black)
+                            LinearGradient(colors: [.black, .clear], startPoint: .leading, endPoint: .trailing)
+                                .frame(width: 20)
                         }
-                        TabButton(title: "Financial Help", icon: "dollarsign.circle", isSelected: selectedTab == 2) {
-                            selectedTab = 2
-                        }
-                        TabButton(title: "Prescriptions", icon: "pills", isSelected: selectedTab == 3) {
-                            selectedTab = 3
+                    )
+                    .onChange(of: selectedTab) { _, newValue in
+                        withAnimation {
+                            proxy.scrollTo(newValue, anchor: .center)
                         }
                     }
-                    .padding(4)
-                    .background(Color.primaryBlue)
-                    .cornerRadius(30)
                 }
                 
                 // Tab Content
@@ -148,8 +169,8 @@ struct ResourcesView: View {
                     BulletPoint(text: "Ask about sliding fee scales for the uninsured")
                     BulletPoint(text: "Look for community health centers (FQHCs)")
                     
-                    NavigationLink(destination: ClinicsView()) {
-                        Text("Find Clinics Near You")
+                    NavigationLink(destination: InsuranceProvidersView()) {
+                        Text("View Insurance Providers")
                             .glassButtonStyle()
                     }
                     .padding(.top, AppTheme.spacingSM)
