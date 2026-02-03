@@ -16,7 +16,7 @@ struct AboutView: View {
                 }
                 
                 // What We Do & Our Impact
-                HStack(alignment: .top, spacing: AppTheme.spacingMD) {
+                VStack(spacing: AppTheme.spacingMD) {
                     // What We Do Card
                     VStack(alignment: .leading, spacing: AppTheme.spacingMD) {
                         Text("What We Do")
@@ -64,26 +64,58 @@ struct AboutView: View {
                     
                     HStack(spacing: AppTheme.spacingLG) {
                         // Glow Community Center
-                        VStack {
-                            Image(systemName: "sun.max.fill")
-                                .font(.system(size: 48))
-                                .foregroundColor(.warningYellow)
+                        VStack(spacing: AppTheme.spacingSM) {
+                            AsyncImage(url: URL(string: "https://healthbridgeus.com/attached_assets/favicon_1767381730505.png")) { phase in
+                                switch phase {
+                                case .empty:
+                                    ProgressView()
+                                        .frame(width: 80, height: 80)
+                                case .success(let image):
+                                    image
+                                        .resizable()
+                                        .aspectRatio(contentMode: .fit)
+                                        .frame(width: 80, height: 80)
+                                case .failure:
+                                    Image(systemName: "sun.max.fill")
+                                        .font(.system(size: 48))
+                                        .foregroundColor(.warningYellow)
+                                @unknown default:
+                                    EmptyView()
+                                }
+                            }
                             Text("Glow Community Center")
                                 .font(.appCaption())
                                 .foregroundColor(.textPrimary)
+                                .multilineTextAlignment(.center)
                         }
                         .frame(maxWidth: .infinity)
                         .padding(AppTheme.spacingLG)
                         .glassCard()
                         
                         // United Cultural Association
-                        VStack {
-                            Image(systemName: "globe.americas.fill")
-                                .font(.system(size: 48))
-                                .foregroundColor(.primaryBlue)
+                        VStack(spacing: AppTheme.spacingSM) {
+                            AsyncImage(url: URL(string: "https://healthbridgeus.com/attached_assets/IMG_1504_(1)_1767381734972.jpeg")) { phase in
+                                switch phase {
+                                case .empty:
+                                    ProgressView()
+                                        .frame(width: 80, height: 80)
+                                case .success(let image):
+                                    image
+                                        .resizable()
+                                        .aspectRatio(contentMode: .fit)
+                                        .frame(width: 80, height: 80)
+                                case .failure:
+                                    Image(systemName: "globe.americas.fill")
+                                        .font(.system(size: 48))
+                                        .foregroundColor(.primaryBlue)
+                                @unknown default:
+                                    EmptyView()
+                                }
+                            }
                             Text("United Cultural Association")
                                 .font(.appCaption())
                                 .foregroundColor(.textPrimary)
+                                .multilineTextAlignment(.center)
                         }
                         .frame(maxWidth: .infinity)
                         .padding(AppTheme.spacingLG)

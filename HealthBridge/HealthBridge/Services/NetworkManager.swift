@@ -264,6 +264,20 @@ class NetworkManager: ObservableObject {
         }
     }
     
+    func subscribeToNewsletter(email: String) async -> Bool {
+        do {
+            try await post("/newsletter/subscribe", body: NewsletterSubscription(
+                fullName: "",
+                email: email,
+                preferences: "all"
+            ))
+            return true
+        } catch {
+            print("Error subscribing to newsletter: \(error)")
+            return false
+        }
+    }
+    
     // MARK: - Eligibility Programs API
     func fetchEligibilityPrograms() async -> [EligibilityProgram] {
         do {
