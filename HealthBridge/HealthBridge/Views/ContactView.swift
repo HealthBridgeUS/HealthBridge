@@ -133,7 +133,6 @@ struct ContactView: View {
 }
 
 // MARK: - View Model
-@MainActor
 class ContactViewModel: ObservableObject {
     @Published var name = ""
     @Published var email = ""

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#f5f5f5" rx="12" ry="12" />
+  
+  <!-- Phone outline -->
+  <rect x="275" y="50" width="250" height="400" rx="25" ry="25" fill="#333" />
+  <rect x="285" y="70" width="230" height="350" rx="15" ry="15" fill="white" />
+  
+  <!-- Speaker -->
+  <rect x="365" y="60" width="70" height="5" rx="2.5" ry="2.5" fill="#222" />
+  
+  <!-- Home button -->
+  <circle cx="400" cy="435" r="15" fill="#e0e0e0" stroke="#ccc" stroke-width="1" />
+  
+  <!-- Safari browser UI -->
+  <rect x="285" y="70" width="230" height="350" fill="#f0f0f0" />
+  
+  <!-- Status bar -->
+  <rect x="285" y="70" width="230" height="25" fill="#f8f8f8" />
+  <text x="300" y="87" font-family="Arial" font-size="12" fill="#333">9:41</text>
+  <text x="495" y="87" font-family="Arial" font-size="12" fill="#333" text-anchor="end">100%</text>
+  
+  <!-- Browser address bar -->
+  <rect x="295" y="105" width="210" height="30" rx="15" ry="15" fill="#e0e0e0" />
+  <text x="400" y="125" font-family="Arial" font-size="12" fill="#666" text-anchor="middle">healthbridge.com</text>
+  
+  <!-- Browser controls -->
+  <rect x="300" y="145" width="200" height="25" fill="#f8f8f8" />
+  <circle cx="315" cy="158" r="8" fill="#ddd" stroke="#ccc" stroke-width="1" />
+  <circle cx="340" cy="158" r="8" fill="#ddd" stroke="#ccc" stroke-width="1" />
+  <text x="315" y="162" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">◀</text>
+  <text x="340" y="162" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">▶</text>
+  
+  <!-- Content area -->
+  <rect x="295" y="180" width="210" height="200" fill="white" />
+  
+  <!-- HealthBridge content -->
+  <circle cx="400" cy="230" r="40" fill="#3b82f6" />
+  <text x="400" y="235" font-family="Arial" font-size="18" fill="white" text-anchor="middle">HB</text>
+  <text x="400" y="290" font-family="Arial" font-size="14" font-weight="bold" fill="#333" text-anchor="middle">HealthBridge</text>
+  <text x="400" y="310" font-family="Arial" font-size="12" fill="#666" text-anchor="middle">Healthcare Resources</text>
+  
+  <!-- Safari share sheet -->
+  <rect x="285" y="310" width="230" height="110" fill="rgba(240,240,240,0.95)" />
+  <text x="400" y="330" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">Share</text>
+  
+  <!-- Share options -->
+  <rect x="315" y="345" width="45" height="45" rx="10" ry="10" fill="#f0f0f0" stroke="#ddd" stroke-width="1" />
+  <rect x="377.5" y="345" width="45" height="45" rx="10" ry="10" fill="#f0f0f0" stroke="#ddd" stroke-width="1" />
+  <rect x="440" y="345" width="45" height="45" rx="10" ry="10" fill="#3b82f6" stroke="#2563eb" stroke-width="1" />
+  
+  <!-- Home screen icon -->
+  <path d="M455,367.5 l7.5,-7.5 l7.5,7.5 l-3.75,0 l0,7.5 l-7.5,0 l0,-7.5 z" fill="white" />
+  <rect x="452.5" y="375" width="20" height="5" fill="white" rx="1" ry="1" />
+  
+  <!-- Option labels -->
+  <text x="337.5" y="405" font-family="Arial" font-size="9" fill="#333" text-anchor="middle">Message</text>
+  <text x="400" y="405" font-family="Arial" font-size="9" fill="#333" text-anchor="middle">Mail</text>
+  <text x="462.5" y="405" font-family="Arial" font-size="9" fill="#333" text-anchor="middle">Add to Home</text>
+</svg>

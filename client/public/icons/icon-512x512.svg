@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Background circle -->
+  <circle cx="256" cy="256" r="256" fill="#4a90e2"/>
+  
+  <!-- Health cross symbol -->
+  <rect x="160" y="110" width="192" height="292" rx="20" fill="white"/>
+  <rect x="110" y="160" width="292" height="192" rx="20" fill="white"/>
+  
+  <!-- Heart shape overlay -->
+  <path d="M256 350
+    c-35-70-120-100-150-160
+    c-30-60 0-120 60-120
+    c40 0 70 30 90 70
+    c20-40 50-70 90-70
+    c60 0 90 60 60 120
+    c-30 60-115 90-150 160z" 
+    fill="#e24a5a" fill-opacity="0.8"/>
+</svg>

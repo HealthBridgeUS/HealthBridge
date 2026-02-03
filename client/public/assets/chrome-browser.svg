@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#f5f5f5" rx="12" ry="12" />
+  
+  <!-- Browser chrome -->
+  <rect x="50" y="50" width="700" height="400" fill="white" rx="8" ry="8" stroke="#ccc" stroke-width="2" />
+  
+  <!-- Address bar -->
+  <rect x="100" y="80" width="600" height="40" fill="#f0f0f0" rx="20" ry="20" />
+  <circle cx="120" cy="100" r="6" fill="#ccc" />
+  <circle cx="140" cy="100" r="6" fill="#ccc" />
+  <circle cx="160" cy="100" r="6" fill="#ccc" />
+  <rect x="180" y="94" width="430" height="12" fill="#e0e0e0" rx="6" ry="6" />
+  <circle cx="650" cy="100" r="10" fill="#4285F4" />
+  <circle cx="680" cy="100" r="10" fill="#ea4335" />
+  
+  <!-- Menu icon with highlight -->
+  <circle cx="710" cy="100" r="15" fill="#e7f0fd" />
+  <circle cx="710" cy="100" r="3" fill="#4285F4" />
+  <circle cx="710" cy="90" r="3" fill="#4285F4" />
+  <circle cx="710" cy="110" r="3" fill="#4285F4" />
+  
+  <!-- Context menu -->
+  <rect x="570" y="130" width="220" height="200" fill="white" rx="8" ry="8" stroke="#e0e0e0" stroke-width="1" />
+  <rect x="580" y="150" width="200" height="30" fill="#e7f0fd" rx="4" ry="4" />
+  <text x="630" y="170" font-family="Arial" font-size="14" fill="#4285F4" text-anchor="start">Install HealthBridge...</text>
+  <path d="M600,165 L605,160 L610,165 L605,170 Z" fill="#4285F4" />
+  
+  <!-- Dividers -->
+  <line x1="580" y1="190" x2="780" y2="190" stroke="#e0e0e0" stroke-width="1" />
+  <line x1="580" y1="230" x2="780" y2="230" stroke="#e0e0e0" stroke-width="1" />
+  <line x1="580" y1="270" x2="780" y2="270" stroke="#e0e0e0" stroke-width="1" />
+  
+  <!-- Menu items -->
+  <text x="630" y="215" font-family="Arial" font-size="14" fill="#333">New tab</text>
+  <text x="630" y="255" font-family="Arial" font-size="14" fill="#333">New window</text>
+  <text x="630" y="295" font-family="Arial" font-size="14" fill="#333">Bookmarks</text>
+  
+  <!-- Main content area -->
+  <rect x="100" y="170" width="430" height="230" fill="#f9f9f9" rx="4" ry="4" />
+  
+  <!-- Health Bridge logo and content suggestion -->
+  <circle cx="250" cy="240" r="40" fill="#3b82f6" />
+  <text x="250" y="245" font-family="Arial" font-size="18" fill="white" text-anchor="middle">HB</text>
+  <text x="250" y="310" font-family="Arial" font-size="16" font-weight="bold" fill="#333" text-anchor="middle">HealthBridge</text>
+  <text x="250" y="330" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Healthcare Resources</text>
+</svg>

@@ -1,0 +1,79 @@
+About HealthBridge
+Mission statement:
+Our mission is to empower low-income individuals and families by providing clear, accessible, and reliable information about health benefits and insurance options. We strive to bridge the gap between those in need and the resources available to them, ensuring that everyone has the opportunity to access affordable healthcare and lead healthier lives. Through education, tools, and support, we aim to eliminate barriers and promote equity in healthcare for all.
+What Is Health Insurance?
+Health insurance is a type of financial protection that helps cover the cost of medical care. It allows individuals and families to manage healthcare expenses, ensuring they can access necessary treatments without excessive financial burden. Health insurance plans work by pooling risk and spreading costs across a large group of people.
+By paying a monthly premium, policyholders gain access to a network of healthcare providers and facilities. When medical services are needed, the insurance company shares the cost, which reduces the financial strain on individuals. In addition to covering unexpected emergencies, health insurance can also promote preventive care, ensuring minor health issues are addressed before they become major problems.
+Why Is Health Insurance Important?
+Financial Protection: Medical emergencies, such as accidents or serious illnesses, can lead to high costs. Health insurance prevents these expenses from becoming unmanageable by covering a significant portion of the bills.
+Access to Care: Insurance plans often grant access to a network of healthcare providers and specialists, many of whom may not accept uninsured patients.
+Preventive Services: Most plans cover services like vaccinations, screenings, and routine check-ups, enabling individuals to maintain better overall health and avoid costly treatments later.
+Peace of Mind: Knowing that medical costs are covered provides security, allowing families to focus on health recovery instead of worrying about financial strain.
+Legal Compliance: In some countries or states, having health insurance is mandatory, and failing to have coverage may result in penalties or fines.
+
+Types of Insurance Plans
+Choosing the right health insurance plan depends on your healthcare needs, budget, and lifestyle. Below is a deeper dive into the primary types of insurance plans:
+Health Maintenance Organization (HMO)
+Features: Requires you to choose a primary care physician (PCP) who coordinates all your care. Referrals are needed to see specialists.
+Pros: Lower premiums and out-of-pocket costs. Focused on preventive care with a network of coordinated providers.
+Cons: Limited to a specific network of doctors and facilities. Out-of-network care is typically not covered, except in emergencies.
+Ideal For: Individuals and families seeking affordable plans and centralized, coordinated care.
+Preferred Provider Organization (PPO)
+Features: Offers greater flexibility to see any doctor or specialist without a referral. Includes both in-network and out-of-network coverage.
+Pros: Wider choice of healthcare providers; no need to choose a PCP or obtain referrals.
+Cons: Higher premiums and out-of-pocket costs compared to HMOs.
+Ideal For: People who value flexibility and access to a larger network of providers.
+Exclusive Provider Organization (EPO)
+Features: Coverage is limited to a specific network of providers, except in emergencies. No referrals needed for specialists.
+Pros: Lower premiums than PPOs; more flexibility than HMOs.
+Cons: No coverage for out-of-network care.
+Ideal For: Those seeking a balance between affordability and provider choice.
+Point of Service (POS)
+Features: A hybrid of HMO and PPO plans. Requires a PCP and referrals for specialists but allows out-of-network care at higher costs.
+Pros: More flexibility than HMO plans while retaining some cost savings.
+Cons: Higher out-of-pocket costs for out-of-network care; requires referrals.
+Ideal For: People looking for flexibility with a focus on in-network savings.
+
+Understanding Your Benefits
+Health insurance plans typically include a range of essential benefits that cover preventive, emergency, and ongoing care. Here are the primary categories:
+Preventive Services
+Regular check-ups, physical exams, and screenings (e.g., blood pressure, cholesterol, and cancer screenings).
+Immunizations, such as flu shots and childhood vaccines.
+Counseling services, including smoking cessation and dietary advice.
+Covered at no additional cost when using in-network providers.
+Emergency Care
+Ambulance transportation.
+Emergency room visits for life-threatening conditions.
+Covered regardless of whether the provider is in-network or out-of-network.
+Hospitalization
+Inpatient care, including room and board, surgical procedures, and medications administered during a hospital stay.
+Coverage varies by plan but typically requires meeting a deductible first.
+Prescription Drugs
+Medications prescribed by healthcare providers are often covered, but the formulary (list of approved drugs) varies by plan.
+Includes generic, brand-name, and specialty drugs.
+Mental Health Services
+Therapy sessions and counseling for conditions like anxiety, depression, or PTSD.
+Substance abuse treatment programs.
+Some plans may include telehealth options for mental health care.
+Maternity and Newborn Care
+Prenatal visits, screenings, and ultrasounds.
+Hospital stays during labor and delivery.
+Postnatal care for both mother and baby.
+Rehabilitation Services
+Physical therapy to recover from injuries or surgeries.
+Occupational therapy to regain functional skills.
+Speech therapy for communication difficulties.
+
+Glossary of Health Insurance Terms
+Premium: The fixed amount you pay monthly for your health insurance coverage, regardless of whether you use medical services.
+Deductible: The amount you must pay out-of-pocket each year for medical services before your insurance begins covering certain costs.
+Copayment (Copay): A set fee you pay for specific services, such as doctor’s visits, prescriptions, or emergency room care. For example, a $30 copay for a specialist visit.
+Coinsurance: The percentage of costs you share with your insurer after meeting your deductible. For example, if coinsurance is 20%, you’ll pay 20% of the bill, and the insurer will pay 80%.
+Out-of-Pocket Maximum: The most you’ll pay in a year for covered services. Once this limit is reached, the insurer pays 100% of covered costs for the rest of the year.
+Network: The group of doctors, hospitals, and healthcare providers contracted with your insurer to provide services at negotiated rates.
+Formulary: A list of prescription drugs covered by your insurance plan. It typically categorizes medications into tiers that determine cost-sharing.
+Referral: Authorization from your PCP to see a specialist, required by certain plans (e.g., HMO).
+Explanation of Benefits (EOB): A statement from your insurance company that outlines the services provided, costs covered, and your remaining responsibility after a claim is processed.
+Preauthorization: Approval from your insurer for specific procedures or treatments before they’re performed, ensuring they’ll be covered.
+
+

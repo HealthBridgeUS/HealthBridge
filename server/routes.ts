@@ -1,0 +1,1067 @@
+import type { Express } from "express";
+import { createServer, type Server } from "http";
+import { createHash } from "crypto";
+import { storage } from "./storage";
+import { 
+  insertClinicSchema, insertContactSubmissionSchema, insertReviewSchema, 
+  insertClinicChangeSchema, insertPageViewSchema, insertSiteSettingSchema,
+  insertNewsletterSubscriptionSchema
+} from "@shared/schema";
+import { z } from "zod";
+import { registerUserRoutes } from "./userRoutes";
+import { CLINICS_DATA } from "./clinicsData";
+// Removed appointments routes to prevent crashing
+
+// Helper function to get client IP and hash it for privacy
+function getHashedIP(req: any): string {
+  const ip = req.headers['x-forwarded-for']?.split(',')[0]?.trim() || 
+             req.headers['x-real-ip'] || 
+             req.connection?.remoteAddress || 
+             req.socket?.remoteAddress ||
+             'unknown';
+  // Hash the IP for privacy - salt from env or use a secure default
+  const salt = process.env.VISITOR_HASH_SALT || process.env.SESSION_SECRET || 'hb-visitor-tracking';
+  return createHash('sha256').update(ip + salt).digest('hex');
+}
+
+export async function registerRoutes(app: Express): Promise<Server> {
+  // Register routes from separate modules
+  registerUserRoutes(app);
+  // Removed appointment routes
+  
+  // Add a middleware to count unique visitors by IP
+  app.use((req, res, next) => {
+    // Only count GET requests for page loads (not API calls or static assets)
+    if (req.method === 'GET' && !req.path.startsWith('/api/') && !req.path.includes('.')) {
+      const ipHash = getHashedIP(req);
+      storage.checkAndRecordVisitor(ipHash).then(isNewVisitor => {
+        if (isNewVisitor) {
+          // Increment total_visits only for new unique visitors
+          storage.incrementMetric('total_visits').catch(error => {
+            console.error('Error incrementing visit count:', error);
+          });
+        }
+      }).catch(error => {
+        console.error('Error tracking visitor:', error);
+      });
+    }
+    next();
+  });
+
+  app.get('/api/clinics', async (req, res) => {
+    try {
+      const clinics = await storage.getClinics();
+      
+      // Apply filters if provided
+      let filtered = clinics;
+      const { state, type, specialty, insurance, search } = req.query;
+      
+      if (state && typeof state === 'string') {
+        filtered = filtered.filter(c => c.state === state);
+      }
+      if (type && typeof type === 'string') {
+        filtered = filtered.filter(c => c.type.toLowerCase().includes(type.toLowerCase()));
+      }
+      if (specialty && typeof specialty === 'string') {
+        filtered = filtered.filter(c => 
+          c.specialties.some(s => s.toLowerCase().includes(specialty.toLowerCase()))
+        );
+      }
+      if (insurance && typeof insurance === 'string') {
+        filtered = filtered.filter(c => 
+          c.acceptedInsurance.some(i => i.toLowerCase().includes(insurance.toLowerCase()))
+        );
+      }
+      if (search && typeof search === 'string') {
+        const searchLower = search.toLowerCase();
+        filtered = filtered.filter(c => 
+          c.name.toLowerCase().includes(searchLower) ||
+          c.city.toLowerCase().includes(searchLower) ||
+          (c.location as any)?.address?.toLowerCase().includes(searchLower)
+        );
+      }
+      
+      res.json(filtered);
+    } catch (error) {
+      console.error('Error fetching clinics:', error);
+      res.status(500).json({ message: 'Failed to fetch clinics' });
+    }
+  });
+  
+  // Endpoint to seed clinics from the comprehensive data file
+  app.post('/api/clinics/seed', async (req, res) => {
+    try {
+      // Check for admin password
+      const { password } = req.body;
+      if (password !== process.env.ADMIN_PASSWORD) {
+        return res.status(401).json({ message: 'Unauthorized' });
+      }
+      
+      // Clear existing clinics and seed with new data
+      let seededCount = 0;
+      for (const clinicData of CLINICS_DATA) {
+        try {
+          // Parse the address to extract lat/lng (we'll use placeholder coordinates)
+          const addressParts = clinicData.address.split(', ');
+          const stateZip = addressParts[addressParts.length - 1];
+          
+          await storage.createClinic({
+            name: clinicData.name,
+            type: clinicData.type,
+            services: clinicData.services,
+            location: {
+              lat: 0, // Placeholder - would need geocoding API for real coordinates
+              lng: 0,
+              address: clinicData.address
+            },
+            contact: clinicData.phone,
+            specialties: clinicData.specialties,
+            acceptedInsurance: clinicData.acceptedInsurance,
+            state: clinicData.state,
+            city: clinicData.city,
+            phone: clinicData.phone,
+            website: clinicData.website,
+            rating: clinicData.rating,
+            reviewCount: clinicData.reviewCount,
+            hours: clinicData.hours,
+            languages: clinicData.languages,
+            additionalInfo: clinicData.additionalInfo,
+            priceRange: clinicData.priceRange,
+          });
+          seededCount++;
+        } catch (clinicError) {
+          console.error(`Error seeding clinic ${clinicData.name}:`, clinicError);
+        }
+      }
+      
+      res.json({ message: `Seeded ${seededCount} clinics successfully` });
+    } catch (error) {
+      console.error('Error seeding clinics:', error);
+      res.status(500).json({ message: 'Failed to seed clinics' });
+    }
+  });
+  
+  // Get filter options (unique states, types, specialties, insurance)
+  app.get('/api/clinics/filters', async (_req, res) => {
+    try {
+      const clinics = await storage.getClinics();
+      
+      const states = [...new Set(clinics.map(c => c.state).filter(Boolean))].sort();
+      const types = [...new Set(clinics.map(c => c.type).filter(Boolean))].sort();
+      const specialties = [...new Set(clinics.flatMap(c => c.specialties))].sort();
+      const insurance = [...new Set(clinics.flatMap(c => c.acceptedInsurance))].sort();
+      
+      res.json({ states, types, specialties, insurance });
+    } catch (error) {
+      console.error('Error fetching filter options:', error);
+      res.status(500).json({ message: 'Failed to fetch filter options' });
+    }
+  });
+
+  app.post('/api/clinics', async (req, res) => {
+    try {
+      const clinic = insertClinicSchema.parse(req.body);
+      const result = await storage.createClinic(clinic);
+      res.status(201).json(result);
+    } catch (error) {
+      console.error('Error creating clinic:', error);
+      res.status(400).json({ message: 'Invalid clinic data' });
+    }
+  });
+
+  app.patch('/api/clinics/:id', async (req, res) => {
+    try {
+      const clinicId = Number(req.params.id);
+      const updateData = insertClinicSchema.parse(req.body);
+      const updatedClinic = await storage.updateClinic(clinicId, updateData);
+      if (!updatedClinic) {
+        return res.status(404).json({ message: 'Clinic not found' });
+      }
+      res.json(updatedClinic);
+    } catch (error) {
+      console.error('Error updating clinic:', error);
+      res.status(400).json({ message: 'Invalid clinic data' });
+    }
+  });
+
+  app.get('/api/clinics/:id', async (req, res) => {
+    try {
+      const clinic = await storage.getClinicById(Number(req.params.id));
+      if (!clinic) {
+        return res.status(404).json({ message: 'Clinic not found' });
+      }
+      res.json(clinic);
+    } catch (error) {
+      console.error('Error fetching clinic:', error);
+      res.status(500).json({ message: 'Failed to fetch clinic' });
+    }
+  });
+
+  app.get('/api/clinics/specialty/:specialty', async (req, res) => {
+    try {
+      const clinics = await storage.getClinicsBySpecialty(req.params.specialty);
+      res.json(clinics);
+    } catch (error) {
+      console.error('Error fetching clinics by specialty:', error);
+      res.status(500).json({ message: 'Failed to fetch clinics' });
+    }
+  });
+
+  app.get('/api/reviews/:clinicId', async (req, res) => {
+    try {
+      const reviews = await storage.getReviewsByClinicId(Number(req.params.clinicId));
+      res.json(reviews);
+    } catch (error) {
+      console.error('Error fetching reviews:', error);
+      res.status(500).json({ message: 'Failed to fetch reviews' });
+    }
+  });
+
+  app.post('/api/reviews', async (req, res) => {
+    try {
+      const review = insertReviewSchema.parse(req.body);
+      const result = await storage.submitReview(review);
+      res.json(result);
+    } catch (error) {
+      console.error('Error submitting review:', error);
+      res.status(400).json({ message: 'Invalid review data' });
+    }
+  });
+
+  app.get('/api/eligibility-programs', async (_req, res) => {
+    try {
+      const programs = await storage.getEligibilityPrograms();
+      res.json(programs);
+    } catch (error) {
+      console.error('Error fetching eligibility programs:', error);
+      res.status(500).json({ message: 'Failed to fetch eligibility programs' });
+    }
+  });
+
+  app.post('/api/contact', async (req, res) => {
+    try {
+      // Check if contact submissions are enabled
+      const setting = await storage.getSiteSetting('contact_submissions_enabled');
+      
+      // If the setting exists and is set to 'false', reject the submission
+      if (setting && setting.settingValue === 'false') {
+        return res.status(503).json({ 
+          message: 'Customer service submissions are temporarily disabled. Please try again later.'
+        });
+      }
+      
+      const submission = insertContactSubmissionSchema.parse(req.body);
+      const result = await storage.submitContactForm(submission);
+      
+      // Import the sendContactFormNotification function
+      const { sendContactFormNotification } = await import('./email');
+      
+      // Send email notification to admin
+      const adminEmail = 'info@healthbridgeus.com'; // Email that will receive contact form notifications
+      
+      sendContactFormNotification(adminEmail, {
+        name: submission.name,
+        email: submission.email,
+        subject: submission.subject,
+        message: submission.message
+      })
+      .then(success => {
+        if (success) {
+          console.log(`Contact form notification sent to ${adminEmail}`);
+        } else {
+          console.warn(`Failed to send contact form notification to ${adminEmail}`);
+        }
+      })
+      .catch(err => {
+        console.error('Error sending contact form notification:', err);
+      });
+      
+      res.json(result);
+    } catch (error) {
+      console.error('Error submitting contact form:', error);
+      res.status(400).json({ message: 'Invalid submission data' });
+    }
+  });
+  
+  // Get the count of new contact submissions
+  app.get('/api/admin/contact/count', async (req, res) => {
+    try {
+      const count = await storage.getNewContactSubmissionsCount();
+      res.json({ count });
+    } catch (error) {
+      console.error('Error fetching new contact submissions count:', error);
+      res.status(500).json({ message: 'Failed to fetch count' });
+    }
+  });
+  
+  // Admin endpoint to get all contact submissions
+  app.get('/api/admin/contact', async (req, res) => {
+    try {
+      const submissions = await storage.getContactSubmissions();
+      res.json(submissions);
+    } catch (error) {
+      console.error('Error fetching contact submissions:', error);
+      res.status(500).json({ message: 'Failed to fetch contact submissions' });
+    }
+  });
+  
+  // Get the status of contact submissions
+  app.get('/api/admin/contact/submissions-status', async (req, res) => {
+    try {
+      const setting = await storage.getSiteSetting('contact_submissions_enabled');
+      
+      // If setting doesn't exist, create it with default value 'true'
+      if (!setting) {
+        const newSetting = await storage.updateSiteSetting(
+          'contact_submissions_enabled',
+          'true',
+          'system'
+        );
+        
+        return res.json({
+          enabled: true,
+          setting: newSetting
+        });
+      }
+      
+      res.json({
+        enabled: setting.settingValue === 'true',
+        setting
+      });
+    } catch (error) {
+      console.error('Error fetching contact submissions status:', error);
+      res.status(500).json({ message: 'Failed to fetch contact submissions status' });
+    }
+  });
+  
+  // Get a specific contact submission
+  app.get('/api/admin/contact/:id', async (req, res) => {
+    try {
+      const id = Number(req.params.id);
+      const submission = await storage.getContactSubmissionById(id);
+      if (!submission) {
+        return res.status(404).json({ message: 'Submission not found' });
+      }
+      res.json(submission);
+    } catch (error) {
+      console.error('Error fetching contact submission:', error);
+      res.status(500).json({ message: 'Failed to fetch submission' });
+    }
+  });
+  
+  // Update the status of a contact submission
+  app.patch('/api/admin/contact/:id/status', async (req, res) => {
+    try {
+      const id = Number(req.params.id);
+      const { status } = req.body;
+      if (!status || !['new', 'read', 'replied', 'archived'].includes(status)) {
+        return res.status(400).json({ message: 'Invalid status' });
+      }
+      const submission = await storage.updateContactSubmissionStatus(id, status);
+      if (!submission) {
+        return res.status(404).json({ message: 'Submission not found' });
+      }
+      res.json(submission);
+    } catch (error) {
+      console.error('Error updating submission status:', error);
+      res.status(500).json({ message: 'Failed to update status' });
+    }
+  });
+  
+  // Respond to a contact submission
+  app.post('/api/admin/contact/:id/respond', async (req, res) => {
+    try {
+      const id = Number(req.params.id);
+      const { responseMessage } = req.body;
+      if (!responseMessage) {
+        return res.status(400).json({ message: 'Response message is required' });
+      }
+      
+      // Get the original submission to get the user's email
+      const submissions = await storage.getContactSubmissions();
+      const originalSubmission = submissions.find(s => s.id === id);
+      
+      if (!originalSubmission) {
+        return res.status(404).json({ message: 'Submission not found' });
+      }
+      
+      // Send the response email
+      const { sendContactFormResponse } = await import('./email');
+      const emailSent = await sendContactFormResponse(
+        originalSubmission.email,
+        originalSubmission.subject,
+        originalSubmission.message,
+        responseMessage
+      );
+      
+      if (emailSent) {
+        console.log(`Response email sent to ${originalSubmission.email}`);
+      } else {
+        console.error(`Failed to send response email to ${originalSubmission.email}`);
+      }
+      
+      // Update the submission status
+      const submission = await storage.respondToContactSubmission(id, responseMessage);
+      if (!submission) {
+        return res.status(404).json({ message: 'Submission not found' });
+      }
+      res.json({ ...submission, emailSent });
+    } catch (error) {
+      console.error('Error responding to submission:', error);
+      res.status(500).json({ message: 'Failed to respond to submission' });
+    }
+  });
+  
+  // Admin endpoint to delete a contact submission
+  app.delete('/api/admin/contact/:id', async (req, res) => {
+    try {
+      const id = Number(req.params.id);
+      await storage.deleteContactSubmission(id);
+      res.json({ success: true });
+    } catch (error) {
+      console.error('Error deleting contact submission:', error);
+      res.status(500).json({ message: 'Failed to delete contact submission' });
+    }
+  });
+  
+  // Toggle contact submissions on/off
+  app.post('/api/admin/contact/toggle-submissions', async (req, res) => {
+    try {
+      const { enabled, updatedBy } = req.body;
+      
+      if (typeof enabled !== 'boolean' || !updatedBy) {
+        return res.status(400).json({ 
+          message: 'Invalid request. Required parameters: enabled (boolean), updatedBy (string)' 
+        });
+      }
+      
+      // Update the site setting
+      const setting = await storage.updateSiteSetting(
+        'contact_submissions_enabled', 
+        enabled.toString(),
+        updatedBy
+      );
+      
+      res.json({ 
+        success: true,
+        message: `Contact submissions ${enabled ? 'enabled' : 'disabled'} successfully`,
+        setting
+      });
+    } catch (error) {
+      console.error('Error toggling contact submissions:', error);
+      res.status(500).json({ message: 'Failed to toggle contact submissions' });
+    }
+  });
+  
+  // Get contact submissions status
+  app.get('/api/admin/contact/submissions-status', async (req, res) => {
+    try {
+      const setting = await storage.getSiteSetting('contact_submissions_enabled');
+      
+      // If setting doesn't exist, create it with default value 'true'
+      if (!setting) {
+        const newSetting = await storage.updateSiteSetting(
+          'contact_submissions_enabled',
+          'true',
+          'system'
+        );
+        
+        return res.json({
+          enabled: true,
+          setting: newSetting
+        });
+      }
+      
+      res.json({
+        enabled: setting.settingValue === 'true',
+        setting
+      });
+    } catch (error) {
+      console.error('Error fetching contact submissions status:', error);
+      res.status(500).json({ message: 'Failed to fetch contact submissions status' });
+    }
+  });
+  
+  // Initialize contact submissions settings if needed
+  app.post('/api/admin/contact/initialize-settings', async (req, res) => {
+    try {
+      const newSetting = await storage.updateSiteSetting(
+        'contact_submissions_enabled',
+        'true',
+        'admin'
+      );
+      
+      res.json({
+        success: true,
+        enabled: true,
+        setting: newSetting
+      });
+    } catch (error) {
+      console.error('Error initializing contact settings:', error);
+      res.status(500).json({ message: 'Failed to initialize contact settings' });
+    }
+  });
+  
+  // Donation tracking routes
+  app.post('/api/donations/track', async (req, res) => {
+    try {
+      const donation = await storage.logDonation({
+        fullName: req.body.fullName,
+        email: req.body.email,
+        amount: req.body.amount,
+        message: req.body.message || null,
+        status: req.body.status || 'attempted'
+      });
+      
+      res.json({ success: true, donation });
+    } catch (error) {
+      console.error('Error tracking donation:', error);
+      res.status(500).json({ error: 'Failed to log donation' });
+    }
+  });
+
+  // Get all donations (admin only)
+  // Track donation attempt from donation form
+  app.post('/api/donations/track', async (req, res) => {
+    try {
+      const donation = await storage.logDonation(req.body);
+      res.status(201).json(donation);
+    } catch (error) {
+      console.error('Error logging donation attempt:', error);
+      res.status(500).json({ error: 'Failed to log donation' });
+    }
+  });
+
+  // Get all donations (admin only)
+  app.get('/api/admin/donations', async (req, res) => {
+    try {
+      // Check if request has admin password
+      const password = req.query.password;
+      if (password !== 'Healthbridge2025') {
+        return res.status(401).json({ error: 'Unauthorized' });
+      }
+      
+      const donations = await storage.getDonations();
+      res.json(donations);
+    } catch (error) {
+      console.error('Error getting donations:', error);
+      res.status(500).json({ error: 'Failed to get donations' });
+    }
+  });
+
+  // Update donation status (admin only)
+  app.patch('/api/admin/donations/:id/status', async (req, res) => {
+    try {
+      // Check if request has admin password
+      const password = req.body.password;
+      if (password !== 'Healthbridge2025') {
+        return res.status(401).json({ error: 'Unauthorized' });
+      }
+      
+      const { id } = req.params;
+      const { status } = req.body;
+      
+      if (!status) {
+        return res.status(400).json({ error: 'Status is required' });
+      }
+      
+      const donation = await storage.updateDonationStatus(parseInt(id), status);
+      
+      if (!donation) {
+        return res.status(404).json({ error: 'Donation not found' });
+      }
+      
+      res.json(donation);
+    } catch (error) {
+      console.error('Error updating donation status:', error);
+      res.status(500).json({ error: 'Failed to update donation status' });
+    }
+  });
+
+  app.get('/api/notifications', async (req, res) => {
+    try {
+      const clinicId = req.query.clinicId ? Number(req.query.clinicId) : undefined;
+      const notifications = await storage.getNotifications(clinicId);
+      res.json(notifications);
+    } catch (error) {
+      console.error('Error fetching notifications:', error);
+      res.status(500).json({ message: 'Failed to fetch notifications' });
+    }
+  });
+
+  app.post('/api/notifications/:id/read', async (req, res) => {
+    try {
+      await storage.markNotificationAsRead(Number(req.params.id));
+      res.status(200).json({ message: 'Notification marked as read' });
+    } catch (error) {
+      console.error('Error marking notification as read:', error);
+      res.status(500).json({ message: 'Failed to mark notification as read' });
+    }
+  });
+
+  // Newsletter routes
+  app.get("/api/newsletter", async (req, res) => {
+    try {
+      const posts = await storage.getNewsletterPosts(true); // Only published posts
+      res.json(posts);
+    } catch (error) {
+      console.error("Error fetching newsletter posts:", error);
+      res.status(500).json({ message: "Failed to fetch newsletter posts" });
+    }
+  });
+
+  app.get("/api/newsletter/count", async (req, res) => {
+    try {
+      const count = await storage.getUnreadNewsletterCount();
+      res.json({ count });
+    } catch (error) {
+      console.error("Error fetching newsletter count:", error);
+      res.status(500).json({ message: "Failed to fetch newsletter count" });
+    }
+  });
+
+  // Admin newsletter routes
+  app.get("/api/admin/newsletter", async (req, res) => {
+    try {
+      const password = req.query.password;
+      if (password !== 'Healthbridge2025') {
+        return res.status(401).json({ error: 'Unauthorized' });
+      }
+      const posts = await storage.getNewsletterPosts(false); // All posts
+      res.json(posts);
+    } catch (error) {
+      console.error("Error fetching admin newsletter posts:", error);
+      res.status(500).json({ message: "Failed to fetch newsletter posts" });
+    }
+  });
+
+  app.post("/api/admin/newsletter", async (req, res) => {
+    try {
+      const password = req.body.password;
+      if (password !== 'Healthbridge2025') {
+        return res.status(401).json({ error: 'Unauthorized' });
+      }
+      const post = await storage.createNewsletterPost(req.body);
+      res.json(post);
+    } catch (error) {
+      console.error("Error creating newsletter post:", error);
+      res.status(500).json({ message: "Failed to create newsletter post" });
+    }
+  });
+
+  app.put("/api/admin/newsletter/:id/publish", async (req, res) => {
+    try {
+      const password = req.body.password;
+      if (password !== 'Healthbridge2025') {
+        return res.status(401).json({ error: 'Unauthorized' });
+      }
+      const id = parseInt(req.params.id);
+      const post = await storage.publishNewsletterPost(id);
+      if (!post) {
+        return res.status(404).json({ message: "Newsletter post not found" });
+      }
+      res.json(post);
+    } catch (error) {
+      console.error("Error publishing newsletter post:", error);
+      res.status(500).json({ message: "Failed to publish newsletter post" });
+    }
+  });
+
+  app.delete("/api/admin/newsletter/:id", async (req, res) => {
+    try {
+      const password = req.body.password;
+      if (password !== 'Healthbridge2025') {
+        return res.status(401).json({ error: 'Unauthorized' });
+      }
+      const id = parseInt(req.params.id);
+      await storage.deleteNewsletterPost(id);
+      res.json({ message: "Newsletter post deleted successfully" });
+    } catch (error) {
+      console.error("Error deleting newsletter post:", error);
+      res.status(500).json({ message: "Failed to delete newsletter post" });
+    }
+  });
+
+  // Newsletter subscription routes (user-facing)
+  app.post('/api/newsletter/subscribe', async (req, res) => {
+    try {
+      const subscription = insertNewsletterSubscriptionSchema.parse(req.body);
+      const result = await storage.subscribeToNewsletter(subscription);
+      res.json(result);
+    } catch (error) {
+      console.error('Error subscribing to newsletter:', error);
+      res.status(400).json({ message: 'Invalid subscription data' });
+    }
+  });
+
+  // Get count of active newsletter subscribers (for admin badge)
+  app.get('/api/admin/newsletter/subscribers/count', async (req, res) => {
+    try {
+      const count = await storage.getActiveSubscriptionsCount();
+      res.json({ count });
+    } catch (error) {
+      console.error('Error fetching active subscribers count:', error);
+      res.status(500).json({ message: 'Failed to fetch count' });
+    }
+  });
+
+  // Get all newsletter subscribers (admin)
+  app.get('/api/admin/newsletter/subscribers', async (req, res) => {
+    try {
+      const subscribers = await storage.getNewsletterSubscriptions();
+      res.json(subscribers);
+    } catch (error) {
+      console.error('Error fetching newsletter subscribers:', error);
+      res.status(500).json({ message: 'Failed to fetch subscribers' });
+    }
+  });
+
+  // Get a specific newsletter subscriber (admin)
+  app.get('/api/admin/newsletter/subscribers/:id', async (req, res) => {
+    try {
+      const id = Number(req.params.id);
+      const subscriber = await storage.getNewsletterSubscriptionById(id);
+      if (!subscriber) {
+        return res.status(404).json({ message: 'Subscriber not found' });
+      }
+      res.json(subscriber);
+    } catch (error) {
+      console.error('Error fetching newsletter subscriber:', error);
+      res.status(500).json({ message: 'Failed to fetch subscriber' });
+    }
+  });
+
+  // Update newsletter subscriber status (admin)
+  app.patch('/api/admin/newsletter/subscribers/:id/status', async (req, res) => {
+    try {
+      const id = Number(req.params.id);
+      const { status } = req.body;
+      if (!status || !['active', 'unsubscribed', 'bounced'].includes(status)) {
+        return res.status(400).json({ message: 'Invalid status' });
+      }
+      const subscriber = await storage.updateNewsletterSubscriptionStatus(id, status);
+      if (!subscriber) {
+        return res.status(404).json({ message: 'Subscriber not found' });
+      }
+      res.json(subscriber);
+    } catch (error) {
+      console.error('Error updating subscriber status:', error);
+      res.status(500).json({ message: 'Failed to update status' });
+    }
+  });
+
+  // Unsubscribe from newsletter (user or admin)
+  app.post('/api/newsletter/unsubscribe/:id', async (req, res) => {
+    try {
+      const id = Number(req.params.id);
+      const subscriber = await storage.unsubscribeFromNewsletter(id);
+      if (!subscriber) {
+        return res.status(404).json({ message: 'Subscriber not found' });
+      }
+      res.json(subscriber);
+    } catch (error) {
+      console.error('Error unsubscribing from newsletter:', error);
+      res.status(500).json({ message: 'Failed to unsubscribe' });
+    }
+  });
+
+  // Delete newsletter subscriber (admin)
+  app.delete('/api/admin/newsletter/subscribers/:id', async (req, res) => {
+    try {
+      const id = Number(req.params.id);
+      await storage.deleteNewsletterSubscription(id);
+      res.json({ success: true });
+    } catch (error) {
+      console.error('Error deleting newsletter subscriber:', error);
+      res.status(500).json({ message: 'Failed to delete subscriber' });
+    }
+  });
+
+  // New routes for handling clinic changes
+  app.post('/api/clinic-changes', async (req, res) => {
+    try {
+      const change = insertClinicChangeSchema.parse(req.body);
+      const result = await storage.submitClinicChange(change);
+      res.status(201).json(result);
+    } catch (error) {
+      console.error('Error submitting clinic change:', error);
+      res.status(400).json({ message: 'Invalid change data' });
+    }
+  });
+
+  app.get('/api/clinic-changes', async (req, res) => {
+    try {
+      const status = req.query.status as string | undefined;
+      const clinicId = req.query.clinicId ? Number(req.query.clinicId) : undefined;
+
+      // First get all changes with the given status
+      let changes = await storage.getClinicChanges(status);
+
+      // Then filter by clinicId if provided
+      if (clinicId) {
+        changes = changes.filter(change => change.clinicId === clinicId);
+      }
+
+      res.json(changes);
+    } catch (error) {
+      console.error('Error fetching clinic changes:', error);
+      res.status(500).json({ message: 'Failed to fetch clinic changes' });
+    }
+  });
+
+  app.get('/api/clinic-changes/:id', async (req, res) => {
+    try {
+      const change = await storage.getClinicChangeById(Number(req.params.id));
+      if (!change) {
+        return res.status(404).json({ message: 'Clinic change not found' });
+      }
+      res.json(change);
+    } catch (error) {
+      console.error('Error fetching clinic change:', error);
+      res.status(500).json({ message: 'Failed to fetch clinic change' });
+    }
+  });
+
+  const reviewSchema = z.object({
+    reviewedBy: z.string().min(1, "Reviewer name is required"),
+    notes: z.string().optional()
+  });
+
+  app.post('/api/clinic-changes/:id/approve', async (req, res) => {
+    try {
+      const { reviewedBy, notes } = reviewSchema.parse(req.body);
+      await storage.reviewClinicChange(Number(req.params.id), true, reviewedBy, notes);
+      res.json({ message: 'Change approved and applied successfully' });
+    } catch (error) {
+      console.error('Error approving clinic change:', error);
+      res.status(500).json({ message: 'Failed to approve clinic change' });
+    }
+  });
+
+  app.post('/api/clinic-changes/:id/reject', async (req, res) => {
+    try {
+      const { reviewedBy, notes } = reviewSchema.parse(req.body);
+      await storage.reviewClinicChange(Number(req.params.id), false, reviewedBy, notes);
+      res.json({ message: 'Change rejected successfully' });
+    } catch (error) {
+      console.error('Error rejecting clinic change:', error);
+      res.status(500).json({ message: 'Failed to reject clinic change' });
+    }
+  });
+
+  // Site metrics routes
+  app.get('/api/metrics/:metricName', async (req, res) => {
+    try {
+      const metric = await storage.getMetric(req.params.metricName);
+      if (!metric) {
+        return res.status(404).json({ message: 'Metric not found' });
+      }
+      res.json(metric);
+    } catch (error) {
+      console.error('Error fetching metric:', error);
+      res.status(500).json({ message: 'Failed to fetch metric' });
+    }
+  });
+
+  app.post('/api/metrics/:metricName/increment', async (req, res) => {
+    try {
+      const incrementBy = req.body.incrementBy ? Number(req.body.incrementBy) : 1;
+      const updatedMetric = await storage.incrementMetric(req.params.metricName, incrementBy);
+      res.json(updatedMetric);
+    } catch (error) {
+      console.error('Error incrementing metric:', error);
+      res.status(500).json({ message: 'Failed to increment metric' });
+    }
+  });
+
+  // Analytics routes
+  app.post('/api/analytics/page-view', async (req, res) => {
+    try {
+      const pageView = insertPageViewSchema.parse(req.body);
+      const result = await storage.logPageView(pageView);
+      res.status(201).json(result);
+    } catch (error) {
+      console.error('Error logging page view:', error);
+      res.status(400).json({ message: 'Invalid page view data' });
+    }
+  });
+
+  app.get('/api/analytics/page-views', async (req, res) => {
+    try {
+      const limit = req.query.limit ? Number(req.query.limit) : undefined;
+      const pageViews = await storage.getPageViews(limit);
+      res.json(pageViews);
+    } catch (error) {
+      console.error('Error fetching page views:', error);
+      res.status(500).json({ message: 'Failed to fetch page views' });
+    }
+  });
+
+  app.get('/api/analytics/top-paths', async (req, res) => {
+    try {
+      const limit = req.query.limit ? Number(req.query.limit) : undefined;
+      const topPaths = await storage.getTopPaths(limit);
+      res.json(topPaths);
+    } catch (error) {
+      console.error('Error fetching top paths:', error);
+      res.status(500).json({ message: 'Failed to fetch top paths' });
+    }
+  });
+
+  app.get('/api/analytics/referrers', async (req, res) => {
+    try {
+      const limit = req.query.limit ? Number(req.query.limit) : undefined;
+      const referrers = await storage.getReferrers(limit);
+      res.json(referrers);
+    } catch (error) {
+      console.error('Error fetching referrers:', error);
+      res.status(500).json({ message: 'Failed to fetch referrers' });
+    }
+  });
+
+  app.get('/api/analytics/browser-stats', async (req, res) => {
+    try {
+      const browserStats = await storage.getBrowserStats();
+      res.json(browserStats);
+    } catch (error) {
+      console.error('Error fetching browser stats:', error);
+      res.status(500).json({ message: 'Failed to fetch browser stats' });
+    }
+  });
+
+  app.get('/api/analytics/device-stats', async (req, res) => {
+    try {
+      const deviceStats = await storage.getDeviceStats();
+      res.json(deviceStats);
+    } catch (error) {
+      console.error('Error fetching device stats:', error);
+      res.status(500).json({ message: 'Failed to fetch device stats' });
+    }
+  });
+
+  // Site settings routes
+  app.get('/api/settings', async (req, res) => {
+    try {
+      const settings = await storage.getSiteSettings();
+      res.json(settings);
+    } catch (error) {
+      console.error('Error fetching site settings:', error);
+      res.status(500).json({ message: 'Failed to fetch site settings' });
+    }
+  });
+
+  app.get('/api/settings/:name', async (req, res) => {
+    try {
+      const setting = await storage.getSiteSetting(req.params.name);
+      if (!setting) {
+        return res.status(404).json({ message: 'Setting not found' });
+      }
+      res.json(setting);
+    } catch (error) {
+      console.error('Error fetching site setting:', error);
+      res.status(500).json({ message: 'Failed to fetch site setting' });
+    }
+  });
+
+  app.put('/api/settings/:name', async (req, res) => {
+    try {
+      const { value, updatedBy } = req.body;
+      if (!value || !updatedBy) {
+        return res.status(400).json({ message: 'Value and updatedBy are required' });
+      }
+      const setting = await storage.updateSiteSetting(req.params.name, value, updatedBy);
+      res.json(setting);
+    } catch (error) {
+      console.error('Error updating site setting:', error);
+      res.status(500).json({ message: 'Failed to update site setting' });
+    }
+  });
+
+  // Clinic locking routes
+  app.post('/api/clinics/:id/lock', async (req, res) => {
+    try {
+      const { lockedBy, reason } = req.body;
+      if (!lockedBy) {
+        return res.status(400).json({ message: 'lockedBy is required' });
+      }
+      const clinic = await storage.lockClinic(Number(req.params.id), lockedBy, reason);
+      if (!clinic) {
+        return res.status(404).json({ message: 'Clinic not found' });
+      }
+      res.json(clinic);
+    } catch (error) {
+      console.error('Error locking clinic:', error);
+      res.status(500).json({ message: 'Failed to lock clinic' });
+    }
+  });
+
+  app.post('/api/clinics/:id/unlock', async (req, res) => {
+    try {
+      const clinic = await storage.unlockClinic(Number(req.params.id));
+      if (!clinic) {
+        return res.status(404).json({ message: 'Clinic not found' });
+      }
+      res.json(clinic);
+    } catch (error) {
+      console.error('Error unlocking clinic:', error);
+      res.status(500).json({ message: 'Failed to unlock clinic' });
+    }
+  });
+
+  app.get('/api/clinics/locked', async (req, res) => {
+    try {
+      const lockedClinics = await storage.getLockedClinics();
+      res.json(lockedClinics);
+    } catch (error) {
+      console.error('Error fetching locked clinics:', error);
+      res.status(500).json({ message: 'Failed to fetch locked clinics' });
+    }
+  });
+  
+  // Lock all clinics at once
+  app.post('/api/clinics/lock-all', async (req, res) => {
+    try {
+      const { lockedBy, reason } = req.body;
+      
+      if (!lockedBy) {
+        return res.status(400).json({ message: 'lockedBy is required' });
+      }
+      
+      const results = await storage.lockAllClinics(lockedBy, reason);
+      res.json({ 
+        message: 'All clinics locked successfully', 
+        count: results.length,
+        clinics: results
+      });
+    } catch (error) {
+      console.error('Error locking all clinics:', error);
+      res.status(500).json({ message: 'Failed to lock all clinics' });
+    }
+  });
+
+  // Admin authentication endpoint - password stored in environment variable
+  app.post('/api/admin/login', (req, res) => {
+    try {
+      const { password } = req.body;
+      const adminPassword = process.env.ADMIN_PASSWORD;
+      
+      if (!adminPassword) {
+        console.error('ADMIN_PASSWORD environment variable not set');
+        res.status(500).json({ success: false, message: 'Server configuration error' });
+        return;
+      }
+      
+      if (password === adminPassword) {
+        res.json({ success: true });
+      } else {
+        res.status(401).json({ success: false, message: 'Invalid password' });
+      }
+    } catch (error) {
+      console.error('Error during admin login:', error);
+      res.status(500).json({ success: false, message: 'Login failed' });
+    }
+  });
+
+  const httpServer = createServer(app);
+  return httpServer;
+}

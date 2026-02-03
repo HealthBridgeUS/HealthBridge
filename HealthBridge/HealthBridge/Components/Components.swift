@@ -53,32 +53,20 @@ struct GlassButton: View {
             }
         }
         .disabled(isLoading)
-        .foregroundColor(foregroundColor)
-        .padding(.horizontal, AppTheme.spacingLG)
-        .padding(.vertical, AppTheme.spacingMD)
-        .background(backgroundColor)
-        .cornerRadius(AppTheme.buttonCornerRadius)
+        .modifier(buttonStyle)
     }
     
-    private var foregroundColor: Color {
-        switch variant {
-        case .primary, .destructive:
-            return .white
-        case .secondary, .link:
-            return .primaryBlue
-        }
-    }
-    
-    private var backgroundColor: Color {
+    @ViewBuilder
+    private var buttonStyle: some ViewModifier {
         switch variant {
         case .primary:
-            return .primaryBlue
+            GlassButtonModifier()
         case .secondary:
-            return .primaryBlueLight
+            SecondaryButtonModifier()
         case .link:
-            return .clear
+            LinkButtonModifier()
         case .destructive:
-            return .errorRed
+            DestructiveButtonModifier()
         }
     }
 }

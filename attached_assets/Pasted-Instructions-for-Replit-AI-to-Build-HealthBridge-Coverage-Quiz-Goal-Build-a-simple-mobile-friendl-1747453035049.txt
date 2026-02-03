@@ -1,0 +1,65 @@
+Instructions for Replit AI to Build HealthBridge Coverage Quiz
+
+Goal: Build a simple, mobile-friendly quiz web page that recommends the best health insurance path based on user answers.
+
+⸻
+
+Page Layout
+	•	Title at the top: “Find the Right Health Coverage for You”
+	•	Brief subtitle: “Answer a few quick questions to learn which insurance options you might qualify for.”
+	•	Place a quiz form underneath with 6 questions.
+	•	After the form is submitted, show a recommendation message (like a results box).
+
+⸻
+
+Quiz Questions
+
+Q1. What is your age?
+	•	Input: Number
+
+Q2. What is your immigration status?
+	•	Options:
+	•	U.S. Citizen or Green Card
+	•	Refugee / Asylum / TPS / DACA
+	•	Undocumented
+
+Q3. What is your monthly income (approximate)?
+	•	Input: Number
+
+Q4. Do you have health insurance through work or a family member?
+	•	Options:
+	•	Yes
+	•	No
+
+Q5. Do you live in New York State?
+	•	Options:
+	•	Yes
+	•	No
+
+Q6. Who needs coverage?
+	•	Options:
+	•	Just Me
+	•	Me and My Family
+
+⸻
+
+Quiz Logic (How It Should Respond Based on Answers)
+	1.	If age is under 18 → Show: “You may qualify for Child Health Plus, a New York program for children under 19.”
+	2.	If age is 65 or older → Show: “You may be eligible for Medicare or a dual Medicaid-Medicare plan.”
+	3.	If immigration is ‘Undocumented’ → Show: “You may qualify for Emergency Medicaid. Our team can help guide you through the process.”
+	4.	If income is less than $1,600/month and the user is between 19–64 → Show: “You may qualify for Medicaid based on your income.”
+	5.	If income is between $1,600 and $3,500/month → Show: “You may qualify for a subsidized health insurance plan through the Marketplace.”
+	6.	If income is above $3,500/month → Show: “You may still qualify for Marketplace insurance, but without full subsidies.”
+	7.	If user selects ‘Yes’ for job-based insurance → Add a note: “You may not qualify for financial help if your job insurance meets minimum coverage.”
+	8.	If user selects ‘No’ for job-based insurance → No message change.
+	9.	If user lives in New York → Add: “HealthBridge can help you enroll through New York State of Health.”
+	10.	If user selects ‘Me and My Family’ → Add: “Family plans are available. We’ll help you find affordable coverage for everyone.”
+
+⸻
+
+Design Notes
+	•	Use large buttons and inputs for mobile friendliness.
+	•	Keep color scheme soft and clean (blue, green, white).
+	•	Use icons if possible for each question (e.g., a person icon for age).
+	•	The result should appear in a highlighted box below the form after submission.
+	•	Do not allow submission until all questions are answered.

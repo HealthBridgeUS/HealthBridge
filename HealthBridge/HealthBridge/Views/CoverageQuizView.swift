@@ -428,7 +428,7 @@ class CoverageQuizViewModel: ObservableObject {
             var benefits: [String] = []
             var nextSteps: [String] = []
             var specialNotes: [String] = []
-            let enrollmentUrl = "https://www.healthcare.gov"
+            var enrollmentUrl = "https://www.healthcare.gov"
             
             // Determine eligibility based on income and circumstances
             if fplPercentage <= 138 {
