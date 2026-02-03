@@ -58,14 +58,6 @@ struct HomeView: View {
                 }
             }
             
-            // Visitor Counter (matching web version)
-            HStack(spacing: 4) {
-                VisitCounter()
-                Text("visitors")
-                    .font(.headline)
-                    .fontWeight(.bold)
-                    .foregroundColor(.textPrimary)
-            }
         }
         .padding(.vertical, AppTheme.spacingXL)
     }
