@@ -58,19 +58,14 @@ struct HomeView: View {
                 }
             }
             
-            // Trusted By Counter
-            HStack(spacing: AppTheme.spacingSM) {
-                Text("Trusted by")
-                    .fontWeight(.bold)
-                    .foregroundColor(.textPrimary)
+            // Visitor Counter (matching web version)
+            HStack(spacing: 4) {
                 VisitCounter()
-                Text("people")
+                Text("visitors")
+                    .font(.headline)
                     .fontWeight(.bold)
                     .foregroundColor(.textPrimary)
             }
-            .padding(.horizontal, AppTheme.spacingLG)
-            .padding(.vertical, AppTheme.spacingMD)
-            .glassCard()
         }
         .padding(.vertical, AppTheme.spacingXL)
     }

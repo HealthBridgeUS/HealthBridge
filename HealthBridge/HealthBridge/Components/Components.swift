@@ -200,15 +200,31 @@ struct SlidingText: View {
 struct VisitCounter: View {
     @StateObject private var networkManager = NetworkManager.shared
     @State private var visitCount: Int = 0
+    @State private var isLoading: Bool = true
     
     var body: some View {
-        Text("\(visitCount)")
-            .font(.headline)
-            .fontWeight(.bold)
-            .foregroundColor(.primaryBlue)
-            .onAppear {
-                loadVisitCount()
+        Group {
+            if isLoading {
+                Text("...")
+                    .font(.headline)
+                    .fontWeight(.bold)
+                    .foregroundColor(.textPrimary)
+            } else {
+                Text(formatNumber(visitCount))
+                    .font(.headline)
+                    .fontWeight(.bold)
+                    .foregroundColor(.textPrimary)
             }
+        }
+        .onAppear {
+            loadVisitCount()
+        }
+    }
+    
+    private func formatNumber(_ number: Int) -> String {
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .decimal
+        return formatter.string(from: NSNumber(value: number)) ?? "\(number)"
     }
     
     private func loadVisitCount() {
@@ -216,6 +232,11 @@ struct VisitCounter: View {
             if let count = await networkManager.fetchVisitCount() {
                 await MainActor.run {
                     visitCount = count
+                    isLoading = false
+                }
+            } else {
+                await MainActor.run {
+                    isLoading = false
                 }
             }
         }
