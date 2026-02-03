@@ -301,22 +301,42 @@ struct ClinicMapView: View {
         center: CLLocationCoordinate2D(latitude: 39.8283, longitude: -98.5795),
         span: MKCoordinateSpan(latitudeDelta: 30, longitudeDelta: 30)
     ))
+    @State private var currentSpan: Double = 30
+    
+    private var isZoomedIn: Bool {
+        currentSpan < 5
+    }
     
     var body: some View {
         Map(position: $position) {
             ForEach(clinics.filter { $0.location.lat != 0 }) { clinic in
-                Annotation(clinic.name, coordinate: CLLocationCoordinate2D(latitude: clinic.location.lat, longitude: clinic.location.lng)) {
-                    VStack {
+                if isZoomedIn {
+                    Annotation(clinic.name, coordinate: CLLocationCoordinate2D(latitude: clinic.location.lat, longitude: clinic.location.lng)) {
+                        VStack(spacing: 2) {
+                            Image(systemName: "mappin.circle.fill")
+                                .font(.title2)
+                                .foregroundColor(.primaryBlue)
+                            Text(clinic.name)
+                                .font(.caption2)
+                                .foregroundColor(.textPrimary)
+                                .lineLimit(1)
+                                .padding(.horizontal, 4)
+                                .padding(.vertical, 2)
+                                .background(Color.white.opacity(0.9))
+                                .cornerRadius(4)
+                        }
+                    }
+                } else {
+                    Annotation("", coordinate: CLLocationCoordinate2D(latitude: clinic.location.lat, longitude: clinic.location.lng)) {
                         Image(systemName: "mappin.circle.fill")
-                            .font(.title)
+                            .font(.caption)
                             .foregroundColor(.primaryBlue)
-                        Text(clinic.name)
-                            .font(.caption2)
-                            .foregroundColor(.textPrimary)
-                            .lineLimit(1)
                     }
                 }
             }
+        }
+        .onMapCameraChange { context in
+            currentSpan = context.region.span.latitudeDelta
         }
     }
 }
