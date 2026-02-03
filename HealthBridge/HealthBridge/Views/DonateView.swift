@@ -185,6 +185,7 @@ struct DonateReasonItem: View {
 }
 
 // MARK: - View Model
+@MainActor
 class DonateViewModel: ObservableObject {
     @Published var fullName = ""
     @Published var email = ""
