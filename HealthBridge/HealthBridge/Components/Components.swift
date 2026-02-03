@@ -1,5 +1,41 @@
 import SwiftUI
 
+// MARK: - HealthBridge Logo Component
+struct HealthBridgeLogo: View {
+    var size: CGFloat = 48
+    var showText: Bool = true
+    
+    var body: some View {
+        HStack(spacing: AppTheme.spacingSM) {
+            AsyncImage(url: URL(string: "https://healthbridgeus.com/attached_assets/favicon_1767381730505.png")) { phase in
+                switch phase {
+                case .empty:
+                    Image(systemName: "heart.text.square.fill")
+                        .font(.system(size: size))
+                        .foregroundColor(.primaryBlue)
+                case .success(let image):
+                    image
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: size, height: size)
+                case .failure:
+                    Image(systemName: "heart.text.square.fill")
+                        .font(.system(size: size))
+                        .foregroundColor(.primaryBlue)
+                @unknown default:
+                    EmptyView()
+                }
+            }
+            
+            if showText {
+                Text("HealthBridge")
+                    .font(.system(size: size * 0.5, weight: .bold))
+                    .foregroundColor(.textPrimary)
+            }
+        }
+    }
+}
+
 // MARK: - GlassCard Component
 struct GlassCard<Content: View>: View {
     let content: Content
@@ -40,33 +76,34 @@ struct GlassButton: View {
     
     var body: some View {
         Button(action: action) {
-            HStack(spacing: AppTheme.spacingSM) {
-                if isLoading {
-                    ProgressView()
-                        .progressViewStyle(CircularProgressViewStyle(tint: variant == .secondary ? .primaryBlue : .white))
-                        .scaleEffect(0.8)
-                } else if let icon = icon {
-                    Image(systemName: icon)
-                }
-                Text(title)
-                    .fontWeight(.semibold)
-            }
+            buttonContent
         }
         .disabled(isLoading)
-        .modifier(buttonStyle)
     }
     
     @ViewBuilder
-    private var buttonStyle: some ViewModifier {
+    private var buttonContent: some View {
+        let content = HStack(spacing: AppTheme.spacingSM) {
+            if isLoading {
+                ProgressView()
+                    .progressViewStyle(CircularProgressViewStyle(tint: variant == .secondary ? .primaryBlue : .white))
+                    .scaleEffect(0.8)
+            } else if let icon = icon {
+                Image(systemName: icon)
+            }
+            Text(title)
+                .fontWeight(.semibold)
+        }
+        
         switch variant {
         case .primary:
-            GlassButtonModifier()
+            content.modifier(GlassButtonModifier())
         case .secondary:
-            SecondaryButtonModifier()
+            content.modifier(SecondaryButtonModifier())
         case .link:
-            LinkButtonModifier()
+            content.modifier(LinkButtonModifier())
         case .destructive:
-            DestructiveButtonModifier()
+            content.modifier(DestructiveButtonModifier())
         }
     }
 }

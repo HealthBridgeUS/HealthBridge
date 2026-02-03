@@ -75,25 +75,7 @@ struct MenuView: View {
             VStack(spacing: 0) {
                 // Header
                 VStack(spacing: AppTheme.spacingSM) {
-                    AsyncImage(url: URL(string: "https://healthbridgeus.com/attached_assets/favicon_1767381730505.png")) { phase in
-                        switch phase {
-                        case .empty:
-                            Image(systemName: "heart.text.square.fill")
-                                .font(.system(size: 64))
-                                .foregroundColor(.primaryBlue)
-                        case .success(let image):
-                            image
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
-                                .frame(width: 80, height: 80)
-                        case .failure:
-                            Image(systemName: "heart.text.square.fill")
-                                .font(.system(size: 64))
-                                .foregroundColor(.primaryBlue)
-                        @unknown default:
-                            EmptyView()
-                        }
-                    }
+                    HealthBridgeLogo(size: 80, showText: false)
                     
                     Text("HealthBridge")
                         .font(.appHeadline())

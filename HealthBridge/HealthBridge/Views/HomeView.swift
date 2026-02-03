@@ -31,6 +31,9 @@ struct HomeView: View {
     // MARK: - Hero Section
     private var heroSection: some View {
         VStack(spacing: AppTheme.spacingLG) {
+            // HealthBridge Logo
+            HealthBridgeLogo(size: 72, showText: false)
+            
             Text("Welcome to HealthBridge")
                 .font(.appTitle())
                 .foregroundColor(.textPrimary)
