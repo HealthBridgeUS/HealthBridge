@@ -105,9 +105,10 @@ struct HomeView: View {
     private var congressionalSection: some View {
         HStack(spacing: AppTheme.spacingLG) {
             VStack(spacing: AppTheme.spacingMD) {
-                Image(systemName: "trophy.fill")
-                    .font(.system(size: 48))
-                    .foregroundColor(.white)
+                Image("CongressionalAward")
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(maxHeight: 120)
             }
             .padding()
             .background(Color.cardBg)
