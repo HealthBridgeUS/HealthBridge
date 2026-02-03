@@ -75,7 +75,7 @@ struct MenuView: View {
             VStack(spacing: 0) {
                 // Header
                 VStack(spacing: AppTheme.spacingSM) {
-                    HealthBridgeLogo(size: 80, showText: false)
+                    HealthBridgeLogo(size: 100, showText: false)
                     
                     Text("HealthBridge")
                         .font(.appHeadline())

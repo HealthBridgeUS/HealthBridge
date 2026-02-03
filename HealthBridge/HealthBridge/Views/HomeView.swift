@@ -32,7 +32,7 @@ struct HomeView: View {
     private var heroSection: some View {
         VStack(spacing: AppTheme.spacingLG) {
             // HealthBridge Logo
-            HealthBridgeLogo(size: 72, showText: false)
+            HealthBridgeLogo(size: 100, showText: false)
             
             Text("Welcome to HealthBridge")
                 .font(.appTitle())
@@ -90,17 +90,8 @@ struct HomeView: View {
     
     // MARK: - Congressional Section
     private var congressionalSection: some View {
-        HStack(spacing: AppTheme.spacingLG) {
-            VStack(spacing: AppTheme.spacingMD) {
-                Image("CongressionalAward")
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
-                    .frame(maxHeight: 120)
-            }
-            .padding()
-            .background(Color.cardBg)
-            .cornerRadius(AppTheme.cornerRadius)
-            
+        VStack(spacing: AppTheme.spacingLG) {
+            // Text content on top
             VStack(alignment: .leading, spacing: AppTheme.spacingMD) {
                 Text("🏆 1st Place Winner")
                     .font(.caption)
@@ -110,19 +101,29 @@ struct HomeView: View {
                     .padding(.vertical, AppTheme.spacingXS)
                     .background(Color.warningYellow)
                     .cornerRadius(20)
-                
+
                 Text("Congressional App Challenge Winner")
                     .font(.appSubheadline())
                     .foregroundColor(.white)
-                
+
                 Text("HealthBridge is proud to announce that we have won 1st place in the Congressional App Challenge for New York's 3rd Congressional District, represented by Congressman Tom Suozzi.")
                     .font(.appBody())
                     .foregroundColor(Color(hex: "bfdbfe"))
-                
+
                 Text("Thank you to everyone who supported us on this journey to make healthcare more accessible!")
                     .font(.appCaption())
                     .foregroundColor(Color(hex: "93c5fd"))
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            // Image on bottom
+            Image("CongressionalAward")
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .frame(maxHeight: 150)
+                .padding()
+                .background(Color.cardBg)
+                .cornerRadius(AppTheme.cornerRadius)
         }
         .padding(AppTheme.spacingLG)
         .background(
