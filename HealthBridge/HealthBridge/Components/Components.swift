@@ -7,10 +7,24 @@ struct HealthBridgeLogo: View {
     
     var body: some View {
         HStack(spacing: AppTheme.spacingSM) {
-            Image("HealthBridgeLogo")
-                .resizable()
-                .aspectRatio(contentMode: .fit)
-                .frame(width: size, height: size)
+            AsyncImage(url: URL(string: "https://healthbridgeus.com/attached_assets/Healthbridge_Logo_1770159124915.png")) { phase in
+                switch phase {
+                case .empty:
+                    ProgressView()
+                        .frame(width: size, height: size)
+                case .success(let image):
+                    image
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: size, height: size)
+                case .failure:
+                    Image(systemName: "heart.fill")
+                        .font(.system(size: size * 0.6))
+                        .foregroundColor(.primaryBlue)
+                @unknown default:
+                    EmptyView()
+                }
+            }
             
             if showText {
                 Text("HealthBridge")
@@ -196,52 +210,6 @@ struct SlidingText: View {
     }
 }
 
-// MARK: - VisitCounter Component
-struct VisitCounter: View {
-    @StateObject private var networkManager = NetworkManager.shared
-    @State private var visitCount: Int = 0
-    @State private var isLoading: Bool = true
-    
-    var body: some View {
-        Group {
-            if isLoading {
-                Text("...")
-                    .font(.headline)
-                    .fontWeight(.bold)
-                    .foregroundColor(.textPrimary)
-            } else {
-                Text(formatNumber(visitCount))
-                    .font(.headline)
-                    .fontWeight(.bold)
-                    .foregroundColor(.textPrimary)
-            }
-        }
-        .onAppear {
-            loadVisitCount()
-        }
-    }
-    
-    private func formatNumber(_ number: Int) -> String {
-        let formatter = NumberFormatter()
-        formatter.numberStyle = .decimal
-        return formatter.string(from: NSNumber(value: number)) ?? "\(number)"
-    }
-    
-    private func loadVisitCount() {
-        Task {
-            if let count = await networkManager.fetchVisitCount() {
-                await MainActor.run {
-                    visitCount = count
-                    isLoading = false
-                }
-            } else {
-                await MainActor.run {
-                    isLoading = false
-                }
-            }
-        }
-    }
-}
 
 // MARK: - Badge Component
 struct Badge: View {
