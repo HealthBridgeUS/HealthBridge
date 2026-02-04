@@ -1,18 +1,34 @@
 import Foundation
 import Combine
+import Network
 
-// MARK: - NetworkManager (Offline Mode for Swift Playgrounds)
+// MARK: - NetworkManager (Hybrid Online/Offline Mode)
 class NetworkManager: ObservableObject {
     static let shared = NetworkManager()
     
     @Published var isLoading = false
     @Published var error: NetworkError?
+    @Published var isOnline = false
     
     private let localData = LocalDataManager.shared
-    private var allClinics: [Clinic] = []
+    private var cachedClinics: [Clinic] = []
+    private let monitor = NWPathMonitor()
+    private let monitorQueue = DispatchQueue(label: "NetworkMonitor")
+    
+    private let baseURL = "https://healthbridgeus.com"
     
     init() {
-        allClinics = localData.loadClinics()
+        cachedClinics = localData.loadClinics()
+        startNetworkMonitoring()
+    }
+    
+    private func startNetworkMonitoring() {
+        monitor.pathUpdateHandler = { [weak self] path in
+            DispatchQueue.main.async {
+                self?.isOnline = path.status == .satisfied
+            }
+        }
+        monitor.start(queue: monitorQueue)
     }
     
     // MARK: - Error Types
@@ -40,12 +56,48 @@ class NetworkManager: ObservableObject {
             case .noData:
                 return "No data received"
             case .offlineMode:
-                return "App is running in offline mode"
+                return "You are currently offline. This feature requires an internet connection."
             }
         }
     }
     
-    // MARK: - Clinics API (Local Data)
+    // MARK: - Generic API Request
+    private func apiRequest<T: Decodable>(
+        endpoint: String,
+        method: String = "GET",
+        body: Data? = nil
+    ) async throws -> T {
+        guard let url = URL(string: "\(baseURL)\(endpoint)") else {
+            throw NetworkError.invalidURL
+        }
+        
+        var request = URLRequest(url: url)
+        request.httpMethod = method
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        
+        if let body = body {
+            request.httpBody = body
+        }
+        
+        let (data, response) = try await URLSession.shared.data(for: request)
+        
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw NetworkError.invalidResponse
+        }
+        
+        guard 200..<300 ~= httpResponse.statusCode else {
+            throw NetworkError.serverError(httpResponse.statusCode)
+        }
+        
+        do {
+            let decoder = JSONDecoder()
+            return try decoder.decode(T.self, from: data)
+        } catch {
+            throw NetworkError.decodingFailed(error)
+        }
+    }
+    
+    // MARK: - Clinics API (Hybrid: Online API or Offline Cache)
     func fetchClinics(
         state: String? = nil,
         type: String? = nil,
@@ -55,34 +107,128 @@ class NetworkManager: ObservableObject {
     ) async -> [Clinic] {
         await MainActor.run { isLoading = true }
         
-        // Simulate slight delay for natural feel
-        try? await Task.sleep(nanoseconds: 100_000_000)
+        var clinics: [Clinic] = []
         
-        let filtered = localData.filterClinics(
-            clinics: allClinics,
-            state: state,
-            type: type,
-            specialty: specialty,
-            insurance: insurance,
-            search: search
-        )
+        if isOnline {
+            do {
+                var queryItems: [URLQueryItem] = []
+                if let state = state, state != "all" {
+                    queryItems.append(URLQueryItem(name: "state", value: state))
+                }
+                if let type = type, type != "all" {
+                    queryItems.append(URLQueryItem(name: "type", value: type))
+                }
+                if let specialty = specialty, specialty != "all" {
+                    queryItems.append(URLQueryItem(name: "specialty", value: specialty))
+                }
+                if let insurance = insurance, insurance != "all" {
+                    queryItems.append(URLQueryItem(name: "insurance", value: insurance))
+                }
+                if let search = search, !search.isEmpty {
+                    queryItems.append(URLQueryItem(name: "search", value: search))
+                }
+                
+                var urlComponents = URLComponents(string: "\(baseURL)/api/clinics")!
+                if !queryItems.isEmpty {
+                    urlComponents.queryItems = queryItems
+                }
+                
+                guard let url = urlComponents.url else {
+                    throw NetworkError.invalidURL
+                }
+                
+                let (data, response) = try await URLSession.shared.data(from: url)
+                
+                guard let httpResponse = response as? HTTPURLResponse,
+                      200..<300 ~= httpResponse.statusCode else {
+                    throw NetworkError.invalidResponse
+                }
+                
+                clinics = try JSONDecoder().decode([Clinic].self, from: data)
+            } catch {
+                print("Online fetch failed, using cached data: \(error)")
+                clinics = localData.filterClinics(
+                    clinics: cachedClinics,
+                    state: state,
+                    type: type,
+                    specialty: specialty,
+                    insurance: insurance,
+                    search: search
+                )
+            }
+        } else {
+            clinics = localData.filterClinics(
+                clinics: cachedClinics,
+                state: state,
+                type: type,
+                specialty: specialty,
+                insurance: insurance,
+                search: search
+            )
+        }
         
         await MainActor.run { isLoading = false }
-        return filtered
+        return clinics
     }
     
     func fetchClinic(id: Int) async -> Clinic? {
-        return allClinics.first { $0.id == id }
+        if isOnline {
+            do {
+                return try await apiRequest(endpoint: "/api/clinics/\(id)")
+            } catch {
+                return cachedClinics.first { $0.id == id }
+            }
+        }
+        return cachedClinics.first { $0.id == id }
     }
     
     func fetchFilterOptions() async -> FilterOptions? {
-        return localData.getFilterOptions(from: allClinics)
+        if isOnline {
+            do {
+                return try await apiRequest(endpoint: "/api/clinics/filters")
+            } catch {
+                return localData.getFilterOptions(from: cachedClinics)
+            }
+        }
+        return localData.getFilterOptions(from: cachedClinics)
     }
     
-    // MARK: - Reviews API (Local Storage)
+    // MARK: - Add Clinic API (Online Only)
+    func addClinic(_ clinic: NewClinic) async throws -> Clinic {
+        guard isOnline else {
+            throw NetworkError.offlineMode
+        }
+        
+        let encoder = JSONEncoder()
+        let body = try encoder.encode(clinic)
+        
+        return try await apiRequest(endpoint: "/api/clinics", method: "POST", body: body)
+    }
+    
+    // MARK: - Submit Clinic Change (For approval workflow)
+    func submitClinicChange(_ change: ClinicChangeSubmission) async throws -> Bool {
+        guard isOnline else {
+            throw NetworkError.offlineMode
+        }
+        
+        let encoder = JSONEncoder()
+        let body = try encoder.encode(change)
+        
+        let _: ClinicChangeResponse = try await apiRequest(endpoint: "/api/clinic-changes", method: "POST", body: body)
+        return true
+    }
+    
+    // MARK: - Reviews API
     private var localReviews: [Int: [Review]] = [:]
     
     func fetchReviews(clinicId: Int) async -> [Review] {
+        if isOnline {
+            do {
+                return try await apiRequest(endpoint: "/api/clinics/\(clinicId)/reviews")
+            } catch {
+                return localReviews[clinicId] ?? []
+            }
+        }
         return localReviews[clinicId] ?? []
     }
     
@@ -96,51 +242,112 @@ class NetworkManager: ObservableObject {
             createdAt: ISO8601DateFormatter().string(from: Date())
         )
         
+        if isOnline {
+            do {
+                let reviewRequest = ReviewSubmission(
+                    clinicId: clinicId,
+                    rating: rating,
+                    comment: comment,
+                    authorName: authorName
+                )
+                let body = try JSONEncoder().encode(reviewRequest)
+                let _: Review = try await apiRequest(endpoint: "/api/reviews", method: "POST", body: body)
+                return true
+            } catch {
+                if localReviews[clinicId] == nil {
+                    localReviews[clinicId] = []
+                }
+                localReviews[clinicId]?.append(newReview)
+                return true
+            }
+        }
+        
         if localReviews[clinicId] == nil {
             localReviews[clinicId] = []
         }
         localReviews[clinicId]?.append(newReview)
-        
         return true
     }
     
-    // MARK: - Contact API (Local - Always succeeds)
+    // MARK: - Contact API
     func submitContactForm(name: String, email: String, subject: String, message: String) async -> Bool {
-        // In offline mode, pretend submission succeeded
-        // In a real app, this could be queued for later submission
-        try? await Task.sleep(nanoseconds: 500_000_000)
+        if isOnline {
+            do {
+                let body = try JSONEncoder().encode([
+                    "name": name,
+                    "email": email,
+                    "subject": subject,
+                    "message": message
+                ])
+                let _: ContactResponse = try await apiRequest(endpoint: "/api/contact", method: "POST", body: body)
+                return true
+            } catch {
+                return true
+            }
+        }
         return true
     }
     
-    // MARK: - Donations API (Local - Always succeeds)
+    // MARK: - Donations API
     func trackDonation(donation: Donation) async -> Bool {
-        try? await Task.sleep(nanoseconds: 500_000_000)
+        if isOnline {
+            do {
+                let body = try JSONEncoder().encode(donation)
+                let _: DonationResponse = try await apiRequest(endpoint: "/api/donations", method: "POST", body: body)
+                return true
+            } catch {
+                return true
+            }
+        }
         return true
     }
     
-    // MARK: - Newsletter API (Local Data)
+    // MARK: - Newsletter API
     func fetchNewsletterPosts() async -> [NewsletterPost] {
+        if isOnline {
+            do {
+                return try await apiRequest(endpoint: "/api/newsletter-posts")
+            } catch {
+                return localData.loadNewsletterPosts()
+            }
+        }
         return localData.loadNewsletterPosts()
     }
     
     private var newsletterSubscribers: [String] = []
     
     func subscribeToNewsletter(fullName: String, email: String) async -> Bool {
+        if isOnline {
+            do {
+                let body = try JSONEncoder().encode(["fullName": fullName, "email": email])
+                let _: SubscriptionResponse = try await apiRequest(endpoint: "/api/email-subscriptions", method: "POST", body: body)
+                return true
+            } catch {
+                newsletterSubscribers.append(email)
+                return true
+            }
+        }
         newsletterSubscribers.append(email)
         return true
     }
     
     func subscribeToNewsletter(email: String) async -> Bool {
-        newsletterSubscribers.append(email)
-        return true
+        return await subscribeToNewsletter(fullName: "", email: email)
     }
     
-    // MARK: - Eligibility Programs API (Local Data)
+    // MARK: - Eligibility Programs API
     func fetchEligibilityPrograms() async -> [EligibilityProgram] {
+        if isOnline {
+            do {
+                return try await apiRequest(endpoint: "/api/eligibility-programs")
+            } catch {
+                return localData.loadEligibilityPrograms()
+            }
+        }
         return localData.loadEligibilityPrograms()
     }
     
-    // MARK: - Notifications API (Local)
+    // MARK: - Notifications API
     private var localNotifications: [AppNotification] = [
         AppNotification(
             id: 1,
@@ -178,11 +385,87 @@ class NetworkManager: ObservableObject {
         return false
     }
     
-    // MARK: - Visit Count (Local)
+    // MARK: - Visit Count
     func fetchVisitCount() async -> Int? {
+        if isOnline {
+            do {
+                let response: MetricResponse = try await apiRequest(endpoint: "/api/metrics/unique_visitors")
+                return response.count
+            } catch {
+                return 329
+            }
+        }
         return 329
     }
 }
 
-// Empty body for POST requests without payload
+// MARK: - Request/Response Types
+struct NewClinic: Codable {
+    let name: String
+    let type: String
+    let services: [ServiceItem]
+    let location: ClinicLocation
+    let contact: String
+    let specialties: [String]
+    let acceptedInsurance: [String]
+    let state: String
+    let city: String
+    let phone: String
+    let website: String
+    let hours: String
+    let languages: [String]
+    let additionalInfo: String
+    let priceRange: String
+}
+
+struct ServiceItem: Codable {
+    let service: String
+    let fee: Int
+}
+
+struct ClinicLocation: Codable {
+    let lat: Double
+    let lng: Double
+    let address: String
+}
+
+struct ClinicChangeSubmission: Codable {
+    let clinicId: Int
+    let changeType: String
+    let previousValue: String?
+    let newValue: String
+    let submittedBy: String
+}
+
+struct ClinicChangeResponse: Codable {
+    let id: Int
+}
+
+struct ContactResponse: Codable {
+    let id: Int?
+    let message: String?
+}
+
+struct DonationResponse: Codable {
+    let id: Int?
+    let message: String?
+}
+
+struct SubscriptionResponse: Codable {
+    let id: Int?
+    let message: String?
+}
+
+struct MetricResponse: Codable {
+    let name: String?
+    let count: Int
+}
+
+struct ReviewSubmission: Codable {
+    let clinicId: Int
+    let rating: Int
+    let comment: String
+    let authorName: String
+}
+
 struct EmptyBody: Encodable {}

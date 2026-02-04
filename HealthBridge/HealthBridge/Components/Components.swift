@@ -424,3 +424,26 @@ struct ToastView: View {
         .shadow(color: Color.black.opacity(0.1), radius: 8, x: 0, y: 4)
     }
 }
+
+// MARK: - Glass TextField Component
+struct GlassTextField: View {
+    let label: String
+    var placeholder: String = ""
+    @Binding var text: String
+    var keyboardType: UIKeyboardType = .default
+    
+    var body: some View {
+        VStack(alignment: .leading, spacing: AppTheme.spacingSM) {
+            Text(label)
+                .font(.appCaption())
+                .foregroundColor(.textMuted)
+            
+            TextField(placeholder, text: $text)
+                .font(.appBody())
+                .keyboardType(keyboardType)
+                .padding(AppTheme.spacingSM)
+                .background(Color.inputBg)
+                .cornerRadius(AppTheme.cornerRadius)
+        }
+    }
+}

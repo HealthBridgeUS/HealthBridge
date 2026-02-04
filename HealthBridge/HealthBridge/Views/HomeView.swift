@@ -299,7 +299,8 @@ struct HomeView: View {
                 }
             }
         }
-        .padding(.vertical, AppTheme.spacingLG)
+        .padding(AppTheme.spacingLG)
+        .frame(maxWidth: .infinity)
         .glassCard()
     }
 }
