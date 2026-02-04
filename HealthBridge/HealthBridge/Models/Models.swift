@@ -98,13 +98,24 @@ struct EligibilityProgram: Codable, Identifiable {
 
 struct EligibilityRequirements: Codable {
     let minIncome: Double
-    let maxIncome: Double
-    let requiredDocuments: [String]
-    let eligibleStates: [String]
+    let maxIncome: Double?
+    let minAge: Int?
+    let maxAge: Int?
+    let citizenship: String?
+    let residency: String?
+    
+    init(minIncome: Double, maxIncome: Double?, minAge: Int? = nil, maxAge: Int? = nil, citizenship: String? = nil, residency: String? = nil) {
+        self.minIncome = minIncome
+        self.maxIncome = maxIncome
+        self.minAge = minAge
+        self.maxAge = maxAge
+        self.citizenship = citizenship
+        self.residency = residency
+    }
 }
 
 struct OfficialLink: Codable {
-    let title: String
+    let name: String
     let url: String
 }
 
@@ -113,15 +124,10 @@ struct NewsletterPost: Codable, Identifiable {
     let id: Int
     let title: String
     let content: String
-    let summary: String
     let author: String
-    let isPublished: Bool
-    let publishedAt: String?
     let createdAt: String
-    let updatedAt: String
+    let imageUrl: String?
     let category: String
-    let tags: [String]
-    let priority: String
 }
 
 struct NewsletterSubscription: Codable {
@@ -141,11 +147,12 @@ struct SiteMetric: Codable {
 // MARK: - Notification
 struct AppNotification: Codable, Identifiable {
     let id: Int
-    let clinicId: Int
-    let type: String
+    let title: String
     let message: String
-    let createdAt: String
+    let type: String
     let isRead: Bool
+    let createdAt: String
+    let clinicId: Int?
 }
 
 // MARK: - Filter Options
@@ -153,7 +160,7 @@ struct FilterOptions: Codable {
     let states: [String]
     let types: [String]
     let specialties: [String]
-    let insurance: [String]
+    let insurances: [String]
 }
 
 // MARK: - Eligibility Input & Result

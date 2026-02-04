@@ -4,6 +4,15 @@
 HealthBridge is a comprehensive healthcare resource platform providing multilingual digital solutions for health information and service navigation. The platform serves low-income individuals and families by connecting them with healthcare resources, insurance eligibility information, and clinic locations.
 
 ## Recent Changes
+- **February 4, 2026**: Made iOS Swift app work completely offline for Apple Swift Student Challenge submission
+  - Created LocalDataManager to load data from bundled JSON files instead of API calls
+  - Exported 362 geocoded clinics to local JSON (covers NY, CA, FL, AK, AZ, AL, GA, CO, DE, HI, AR)
+  - All features remain identical, just load from local data instead of network
+- **February 4, 2026**: Geocoded clinic coordinates using OpenStreetMap Nominatim API
+  - 362 clinics now have valid lat/lng coordinates and show on map
+  - States still needing geocoding: CT, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, ND, NE, NH, NJ, NM, NV, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV, WY
+  - Geocoding script: scripts/geocode-clinics.ts (uses 1 req/sec rate limit)
+- **February 4, 2026**: Added comprehensive insurance providers (55 total) to iOS app
 - **January 24, 2026**: Implemented unique visitor tracking by IP address (hashed for privacy) - counter now tracks unique visitors instead of page refreshes
 - **October 12, 2025**: Removed all eligibility page navigation links from application (home, resources pages) - replaced with coverage quiz links
 - **October 12, 2025**: Added newsletter post celebrating first Glow Community Center event with 100+ senior attendees
@@ -90,3 +99,20 @@ HealthBridge is a comprehensive healthcare resource platform providing multiling
 - Visitor counter reset to 29
 - All core features operational including PWA functionality
 - Ready for continued development and feature enhancements
+
+## iOS Swift App (Apple Swift Student Challenge)
+- **Location**: HealthBridge/HealthBridge/
+- **Mode**: Offline-only (no network dependencies for Swift Playgrounds submission)
+- **Data**: All clinic data bundled in Resources/clinics.json
+- **Clinics**: 362 with valid coordinates across 11 states
+- **Insurance Providers**: 55 comprehensive providers (Medicaid MCOs, National, BCBS, Medicare, Regional, Marketplace)
+- **Features**: All web features ported - Clinics map, Coverage Quiz, Resources, Newsletter, Contact, Donate, Settings
+
+### Geocoding Status
+**Completed (362 clinics):**
+- NY: 52, CA: 46, FL: 45, AK: 43, AZ: 42, AL: 36, CO: 36, GA: 34, DE: 16, HI: 10, AR: 2
+
+**Still need geocoding (~2,590 clinics):**
+- CT, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, ND, NE, NH, NJ, NM, NV, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV, WY
+
+**To continue geocoding:** Run `npx tsx scripts/geocode-clinics.ts` (rate-limited to 1 request/second)
