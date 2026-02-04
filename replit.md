@@ -6,11 +6,11 @@ HealthBridge is a comprehensive healthcare resource platform providing multiling
 ## Recent Changes
 - **February 4, 2026**: Made iOS Swift app work completely offline for Apple Swift Student Challenge submission
   - Created LocalDataManager to load data from bundled JSON files instead of API calls
-  - Exported 362 geocoded clinics to local JSON (covers NY, CA, FL, AK, AZ, AL, GA, CO, DE, HI, AR)
+  - Exported 417 geocoded clinics to local JSON (covers NY, CA, FL, AK, AZ, AL, GA, CO, DE, HI, AR, CT)
   - All features remain identical, just load from local data instead of network
 - **February 4, 2026**: Geocoded clinic coordinates using OpenStreetMap Nominatim API
-  - 362 clinics now have valid lat/lng coordinates and show on map
-  - States still needing geocoding: CT, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, ND, NE, NH, NJ, NM, NV, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV, WY
+  - 417 clinics now have valid lat/lng coordinates and show on map
+  - Many tribal/rural health centers cannot be geocoded (not in OpenStreetMap)
   - Geocoding script: scripts/geocode-clinics.ts (uses 1 req/sec rate limit)
 - **February 4, 2026**: Added comprehensive insurance providers (55 total) to iOS app
 - **January 24, 2026**: Implemented unique visitor tracking by IP address (hashed for privacy) - counter now tracks unique visitors instead of page refreshes
@@ -104,15 +104,16 @@ HealthBridge is a comprehensive healthcare resource platform providing multiling
 - **Location**: HealthBridge/HealthBridge/
 - **Mode**: Offline-only (no network dependencies for Swift Playgrounds submission)
 - **Data**: All clinic data bundled in Resources/clinics.json
-- **Clinics**: 362 with valid coordinates across 11 states
+- **Clinics**: 417 with valid coordinates across 12 states
 - **Insurance Providers**: 55 comprehensive providers (Medicaid MCOs, National, BCBS, Medicare, Regional, Marketplace)
 - **Features**: All web features ported - Clinics map, Coverage Quiz, Resources, Newsletter, Contact, Donate, Settings
 
 ### Geocoding Status
-**Completed (362 clinics):**
-- NY: 52, CA: 46, FL: 45, AK: 43, AZ: 42, AL: 36, CO: 36, GA: 34, DE: 16, HI: 10, AR: 2
+**Completed (417 clinics):**
+- NY: 52, CA: 46, FL: 45, CO: 44, AK: 43, AZ: 42, CT: 42, AL: 36, GA: 34, DE: 20, HI: 10, AR: 2, ID: 1
 
-**Still need geocoding (~2,590 clinics):**
-- CT, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, ND, NE, NH, NJ, NM, NV, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV, WY
+**Still need geocoding (~2,535 clinics):**
+- IA, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, ND, NE, NH, NJ, NM, NV, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV, WY
+- Many tribal health centers and rural facilities cannot be geocoded (not in OpenStreetMap)
 
 **To continue geocoding:** Run `npx tsx scripts/geocode-clinics.ts` (rate-limited to 1 request/second)

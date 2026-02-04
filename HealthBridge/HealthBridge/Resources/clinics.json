@@ -16237,6 +16237,2526 @@
     "priceRange": "medium"
   },
   {
+    "id": 285,
+    "name": "Aspen Valley Hospital",
+    "type": "General Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Emergency Care"
+      }
+    ],
+    "location": {
+      "lat": 39.1905962,
+      "lng": -106.8393631,
+      "address": "401 Castle Creek Rd, Aspen, CO 81611"
+    },
+    "contact": "(970) 925-1120",
+    "specialties": [
+      "Emergency",
+      "Orthopedics",
+      "Primary Care"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CO",
+    "city": "Aspen",
+    "phone": "(970) 925-1120",
+    "website": "aspenvalleyhospital.org",
+    "rating": 4.3,
+    "reviewCount": 78,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Orthopedic specialty.",
+    "priceRange": "high"
+  },
+  {
+    "id": 286,
+    "name": "Yampa Valley Medical Center",
+    "type": "General Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Emergency Care"
+      }
+    ],
+    "location": {
+      "lat": 40.4631235,
+      "lng": -106.8148781,
+      "address": "1024 Central Park Dr, Steamboat Springs, CO 80487"
+    },
+    "contact": "(970) 879-1322",
+    "specialties": [
+      "Emergency",
+      "Orthopedics",
+      "Primary Care"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CO",
+    "city": "Steamboat Springs",
+    "phone": "(970) 879-1322",
+    "website": "yvmc.org",
+    "rating": 4.2,
+    "reviewCount": 89,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Orthopedic excellence.",
+    "priceRange": "high"
+  },
+  {
+    "id": 288,
+    "name": "Uncompahgre Medical Center",
+    "type": "Community Health Center (FQHC)",
+    "services": [
+      {
+        "fee": 25,
+        "service": "Primary Care"
+      }
+    ],
+    "location": {
+      "lat": 38.12626,
+      "lng": -108.2922333,
+      "address": "425 N Pine St, Norwood, CO 81423"
+    },
+    "contact": "(970) 327-4233",
+    "specialties": [
+      "Primary Care",
+      "Behavioral Health",
+      "Women's Health"
+    ],
+    "acceptedInsurance": [
+      "Medicaid",
+      "Medicare",
+      "CICP"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CO",
+    "city": "Norwood",
+    "phone": "(970) 327-4233",
+    "website": "uncompaghremedicalcenter.org",
+    "rating": 4.1,
+    "reviewCount": 34,
+    "hours": "Mon-Fri 8am-5pm",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Serving remote western Colorado.",
+    "priceRange": "low"
+  },
+  {
+    "id": 289,
+    "name": "Stout Street Health Center",
+    "type": "Healthcare for Homeless",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Primary Care"
+      }
+    ],
+    "location": {
+      "lat": 39.7507789,
+      "lng": -104.9865337,
+      "address": "2130 Stout St, Denver, CO 80205"
+    },
+    "contact": "(303) 293-2220",
+    "specialties": [
+      "Primary Care",
+      "Dental",
+      "Respite Care"
+    ],
+    "acceptedInsurance": [
+      "Medicaid",
+      "Free Care"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CO",
+    "city": "Denver",
+    "phone": "(303) 293-2220",
+    "website": "coloradocoalition.org",
+    "rating": 4.1,
+    "reviewCount": 67,
+    "hours": "Mon-Fri 8am-4pm",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Serving homeless population.",
+    "priceRange": "free"
+  },
+  {
+    "id": 291,
+    "name": "Community Hospital Grand Junction",
+    "type": "General Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Emergency Care"
+      }
+    ],
+    "location": {
+      "lat": 39.1051062,
+      "lng": -108.614683,
+      "address": "2351 G Rd, Grand Junction, CO 81505"
+    },
+    "contact": "(970) 242-0920",
+    "specialties": [
+      "Emergency",
+      "Orthopedics",
+      "Surgery"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Medicaid",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CO",
+    "city": "Grand Junction",
+    "phone": "(970) 242-0920",
+    "website": "yourcommunityhospital.com",
+    "rating": 4.1,
+    "reviewCount": 89,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Community hospital with lower costs.",
+    "priceRange": "medium"
+  },
+  {
+    "id": 292,
+    "name": "Conejos County Hospital",
+    "type": "Critical Access Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Emergency Care"
+      }
+    ],
+    "location": {
+      "lat": 37.2629385,
+      "lng": -105.9656039,
+      "address": "19021 US-285, La Jara, CO 81140"
+    },
+    "contact": "(719) 274-5121",
+    "specialties": [
+      "Emergency",
+      "Primary Care"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Medicaid",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CO",
+    "city": "La Jara",
+    "phone": "(719) 274-5121",
+    "website": "conejoshospital.org",
+    "rating": 3.7,
+    "reviewCount": 23,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Rural critical access hospital.",
+    "priceRange": "medium"
+  },
+  {
+    "id": 294,
+    "name": "Hartford Hospital",
+    "type": "Academic Medical Center",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Comprehensive Care"
+      }
+    ],
+    "location": {
+      "lat": 41.7540689,
+      "lng": -72.6793902,
+      "address": "80 Seymour St, Hartford, CT 06102"
+    },
+    "contact": "(860) 545-5000",
+    "specialties": [
+      "Cardiology",
+      "Cancer",
+      "Orthopedics",
+      "Trauma"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Medicaid",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Hartford",
+    "phone": "(860) 545-5000",
+    "website": "hartfordhospital.org",
+    "rating": 4.3,
+    "reviewCount": 456,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Major teaching hospital.",
+    "priceRange": "high"
+  },
+  {
+    "id": 293,
+    "name": "Yale New Haven Hospital",
+    "type": "Academic Medical Center",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Comprehensive Care"
+      }
+    ],
+    "location": {
+      "lat": 41.3044105,
+      "lng": -72.9346539,
+      "address": "20 York St, New Haven, CT 06510"
+    },
+    "contact": "(203) 688-4242",
+    "specialties": [
+      "Cancer",
+      "Cardiology",
+      "Neurology",
+      "Trauma"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Medicaid",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "New Haven",
+    "phone": "(203) 688-4242",
+    "website": "ynhh.org",
+    "rating": 4.5,
+    "reviewCount": 567,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish",
+      "Portuguese"
+    ],
+    "additionalInfo": "Top-ranked academic medical center.",
+    "priceRange": "high"
+  },
+  {
+    "id": 290,
+    "name": "Centura Health Porter Adventist Hospital",
+    "type": "General Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Emergency Care"
+      }
+    ],
+    "location": {
+      "lat": 39.6709111,
+      "lng": -104.9735621,
+      "address": "2525 S Downing St, Denver, CO 80210"
+    },
+    "contact": "(303) 778-1955",
+    "specialties": [
+      "Cardiology",
+      "Orthopedics",
+      "Oncology"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Medicaid",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CO",
+    "city": "Denver",
+    "phone": "(303) 778-1955",
+    "website": "centura.org",
+    "rating": 4,
+    "reviewCount": 178,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Faith-based community hospital.",
+    "priceRange": "high"
+  },
+  {
+    "id": 295,
+    "name": "Connecticut Children's Medical Center",
+    "type": "Pediatric Specialty Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Pediatric Care"
+      }
+    ],
+    "location": {
+      "lat": 41.7537095,
+      "lng": -72.6816252,
+      "address": "282 Washington St, Hartford, CT 06106"
+    },
+    "contact": "(860) 545-9000",
+    "specialties": [
+      "Pediatric Cancer",
+      "Pediatric Cardiology",
+      "NICU"
+    ],
+    "acceptedInsurance": [
+      "Medicaid",
+      "HUSKY",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Hartford",
+    "phone": "(860) 545-9000",
+    "website": "connecticutchildrens.org",
+    "rating": 4.4,
+    "reviewCount": 312,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Only freestanding children's hospital in Connecticut.",
+    "priceRange": "high"
+  },
+  {
+    "id": 296,
+    "name": "Community Health Center Inc.",
+    "type": "Community Health Center (FQHC)",
+    "services": [
+      {
+        "fee": 25,
+        "service": "Primary Care"
+      }
+    ],
+    "location": {
+      "lat": 41.5651176,
+      "lng": -72.6529284,
+      "address": "675 Main St, Middletown, CT 06457"
+    },
+    "contact": "(860) 347-6971",
+    "specialties": [
+      "Primary Care",
+      "Dental",
+      "Behavioral Health"
+    ],
+    "acceptedInsurance": [
+      "Medicaid",
+      "Medicare",
+      "HUSKY"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Middletown",
+    "phone": "(860) 347-6971",
+    "website": "chc1.com",
+    "rating": 4.1,
+    "reviewCount": 156,
+    "hours": "Mon-Fri 8am-5pm",
+    "languages": [
+      "English",
+      "Spanish",
+      "Portuguese"
+    ],
+    "additionalInfo": "Largest FQHC in Connecticut.",
+    "priceRange": "low"
+  },
+  {
+    "id": 297,
+    "name": "Fair Haven Community Health Care",
+    "type": "Community Health Center (FQHC)",
+    "services": [
+      {
+        "fee": 25,
+        "service": "Primary Care"
+      }
+    ],
+    "location": {
+      "lat": 41.3083024,
+      "lng": -72.9022187,
+      "address": "374 Grand Ave, New Haven, CT 06513"
+    },
+    "contact": "(203) 777-7411",
+    "specialties": [
+      "Primary Care",
+      "Dental",
+      "Behavioral Health"
+    ],
+    "acceptedInsurance": [
+      "Medicaid",
+      "Medicare",
+      "HUSKY"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "New Haven",
+    "phone": "(203) 777-7411",
+    "website": "fhchc.org",
+    "rating": 4,
+    "reviewCount": 123,
+    "hours": "Mon-Fri 8am-6pm",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Serving diverse New Haven community.",
+    "priceRange": "low"
+  },
+  {
+    "id": 298,
+    "name": "Charter Oak Health Center",
+    "type": "Community Health Center (FQHC)",
+    "services": [
+      {
+        "fee": 25,
+        "service": "Primary Care"
+      }
+    ],
+    "location": {
+      "lat": 41.7591748,
+      "lng": -72.6853905,
+      "address": "21 Grand St, Hartford, CT 06106"
+    },
+    "contact": "(860) 550-7500",
+    "specialties": [
+      "Primary Care",
+      "Dental",
+      "Behavioral Health"
+    ],
+    "acceptedInsurance": [
+      "Medicaid",
+      "Medicare",
+      "HUSKY"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Hartford",
+    "phone": "(860) 550-7500",
+    "website": "charteroakhealth.org",
+    "rating": 4.1,
+    "reviewCount": 89,
+    "hours": "Mon-Fri 8am-5pm",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Serving Hartford community.",
+    "priceRange": "low"
+  },
+  {
+    "id": 300,
+    "name": "Bridgeport Hospital",
+    "type": "General Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Emergency Care"
+      }
+    ],
+    "location": {
+      "lat": 41.1894709,
+      "lng": -73.1674697,
+      "address": "267 Grant St, Bridgeport, CT 06610"
+    },
+    "contact": "(203) 384-3000",
+    "specialties": [
+      "Emergency",
+      "Cardiology",
+      "Trauma"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Medicaid",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Bridgeport",
+    "phone": "(203) 384-3000",
+    "website": "bridgeporthospital.org",
+    "rating": 3.8,
+    "reviewCount": 234,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish",
+      "Portuguese"
+    ],
+    "additionalInfo": "Level I Trauma Center.",
+    "priceRange": "high"
+  },
+  {
+    "id": 302,
+    "name": "Greenwich Hospital",
+    "type": "General Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Emergency Care"
+      }
+    ],
+    "location": {
+      "lat": 41.034299,
+      "lng": -73.6306463,
+      "address": "5 Perryridge Rd, Greenwich, CT 06830"
+    },
+    "contact": "(203) 863-3000",
+    "specialties": [
+      "Emergency",
+      "Cardiology",
+      "Oncology"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Greenwich",
+    "phone": "(203) 863-3000",
+    "website": "greenhosp.org",
+    "rating": 4.3,
+    "reviewCount": 234,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Part of Yale New Haven Health.",
+    "priceRange": "high"
+  },
+  {
+    "id": 303,
+    "name": "UConn Health",
+    "type": "Academic Medical Center",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Comprehensive Care"
+      }
+    ],
+    "location": {
+      "lat": 41.7334454,
+      "lng": -72.7923453,
+      "address": "263 Farmington Ave, Farmington, CT 06030"
+    },
+    "contact": "(860) 679-2000",
+    "specialties": [
+      "Cancer",
+      "Cardiology",
+      "Orthopedics"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Medicaid",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Farmington",
+    "phone": "(860) 679-2000",
+    "website": "health.uconn.edu",
+    "rating": 4.1,
+    "reviewCount": 267,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Academic medical center.",
+    "priceRange": "high"
+  },
+  {
+    "id": 304,
+    "name": "Norwalk Hospital",
+    "type": "General Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Emergency Care"
+      }
+    ],
+    "location": {
+      "lat": 41.1108289,
+      "lng": -73.4219525,
+      "address": "34 Maple St, Norwalk, CT 06850"
+    },
+    "contact": "(203) 852-2000",
+    "specialties": [
+      "Emergency",
+      "Cardiology",
+      "Oncology"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Medicaid",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Norwalk",
+    "phone": "(203) 852-2000",
+    "website": "norwalkhospital.org",
+    "rating": 4,
+    "reviewCount": 178,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Part of Nuvance Health.",
+    "priceRange": "high"
+  },
+  {
+    "id": 306,
+    "name": "Waterbury Hospital",
+    "type": "General Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Emergency Care"
+      }
+    ],
+    "location": {
+      "lat": 41.5606248,
+      "lng": -73.0592343,
+      "address": "64 Robbins St, Waterbury, CT 06708"
+    },
+    "contact": "(203) 573-6000",
+    "specialties": [
+      "Emergency",
+      "Cardiology",
+      "Oncology"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Medicaid",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Waterbury",
+    "phone": "(203) 573-6000",
+    "website": "waterburyhospital.org",
+    "rating": 3.7,
+    "reviewCount": 178,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Community hospital.",
+    "priceRange": "medium"
+  },
+  {
+    "id": 307,
+    "name": "MidState Medical Center",
+    "type": "General Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Emergency Care"
+      }
+    ],
+    "location": {
+      "lat": 41.5486784,
+      "lng": -72.8013332,
+      "address": "435 Lewis Ave, Meriden, CT 06451"
+    },
+    "contact": "(203) 694-8200",
+    "specialties": [
+      "Emergency",
+      "Cardiology",
+      "Orthopedics"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Medicaid",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Meriden",
+    "phone": "(203) 694-8200",
+    "website": "midstatemedical.org",
+    "rating": 3.8,
+    "reviewCount": 145,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Part of Hartford HealthCare.",
+    "priceRange": "medium"
+  },
+  {
+    "id": 308,
+    "name": "Lawrence + Memorial Hospital",
+    "type": "General Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Emergency Care"
+      }
+    ],
+    "location": {
+      "lat": 41.3363582,
+      "lng": -72.1047255,
+      "address": "365 Montauk Ave, New London, CT 06320"
+    },
+    "contact": "(860) 442-0711",
+    "specialties": [
+      "Emergency",
+      "Cardiology",
+      "Oncology"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Medicaid",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "New London",
+    "phone": "(860) 442-0711",
+    "website": "lmhospital.org",
+    "rating": 3.9,
+    "reviewCount": 156,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Regional hospital.",
+    "priceRange": "medium"
+  },
+  {
+    "id": 309,
+    "name": "Manchester Memorial Hospital",
+    "type": "General Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Emergency Care"
+      }
+    ],
+    "location": {
+      "lat": 41.7816396,
+      "lng": -72.52584,
+      "address": "71 Haynes St, Manchester, CT 06040"
+    },
+    "contact": "(860) 646-1222",
+    "specialties": [
+      "Emergency",
+      "Cardiology",
+      "Orthopedics"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Medicaid",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Manchester",
+    "phone": "(860) 646-1222",
+    "website": "echn.org",
+    "rating": 3.7,
+    "reviewCount": 134,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Community hospital.",
+    "priceRange": "medium"
+  },
+  {
+    "id": 310,
+    "name": "Cornell Scott-Hill Health Center",
+    "type": "Community Health Center (FQHC)",
+    "services": [
+      {
+        "fee": 25,
+        "service": "Primary Care"
+      }
+    ],
+    "location": {
+      "lat": 41.2973547,
+      "lng": -72.9398302,
+      "address": "428 Columbus Ave, New Haven, CT 06519"
+    },
+    "contact": "(203) 503-3000",
+    "specialties": [
+      "Primary Care",
+      "Dental",
+      "Behavioral Health"
+    ],
+    "acceptedInsurance": [
+      "Medicaid",
+      "Medicare",
+      "HUSKY"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "New Haven",
+    "phone": "(203) 503-3000",
+    "website": "cornellscott.org",
+    "rating": 4,
+    "reviewCount": 134,
+    "hours": "Mon-Fri 8am-5pm",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Serving New Haven community.",
+    "priceRange": "low"
+  },
+  {
+    "id": 311,
+    "name": "Southwest Community Health Center",
+    "type": "Community Health Center (FQHC)",
+    "services": [
+      {
+        "fee": 25,
+        "service": "Primary Care"
+      }
+    ],
+    "location": {
+      "lat": 41.1745156,
+      "lng": -73.2031727,
+      "address": "968 Fairfield Ave, Bridgeport, CT 06605"
+    },
+    "contact": "(203) 330-6000",
+    "specialties": [
+      "Primary Care",
+      "Dental",
+      "Behavioral Health"
+    ],
+    "acceptedInsurance": [
+      "Medicaid",
+      "Medicare",
+      "HUSKY"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Bridgeport",
+    "phone": "(203) 330-6000",
+    "website": "swchc.org",
+    "rating": 4.1,
+    "reviewCount": 112,
+    "hours": "Mon-Fri 8am-5pm",
+    "languages": [
+      "English",
+      "Spanish",
+      "Portuguese"
+    ],
+    "additionalInfo": "Serving Bridgeport communities.",
+    "priceRange": "low"
+  },
+  {
+    "id": 312,
+    "name": "Optimus Health Care",
+    "type": "Community Health Center (FQHC)",
+    "services": [
+      {
+        "fee": 25,
+        "service": "Primary Care"
+      }
+    ],
+    "location": {
+      "lat": 41.182359,
+      "lng": -73.1811242,
+      "address": "555 Main St, Bridgeport, CT 06604"
+    },
+    "contact": "(203) 362-2300",
+    "specialties": [
+      "Primary Care",
+      "Dental",
+      "HIV Services"
+    ],
+    "acceptedInsurance": [
+      "Medicaid",
+      "Medicare",
+      "HUSKY"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Bridgeport",
+    "phone": "(203) 362-2300",
+    "website": "optimushealthcare.org",
+    "rating": 4,
+    "reviewCount": 98,
+    "hours": "Mon-Fri 8am-6pm",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Comprehensive community health center.",
+    "priceRange": "low"
+  },
+  {
+    "id": 313,
+    "name": "StayWell Health Center",
+    "type": "Community Health Center (FQHC)",
+    "services": [
+      {
+        "fee": 25,
+        "service": "Primary Care"
+      }
+    ],
+    "location": {
+      "lat": 41.5574281,
+      "lng": -73.0388863,
+      "address": "80 Phoenix Ave, Waterbury, CT 06702"
+    },
+    "contact": "(203) 756-8021",
+    "specialties": [
+      "Primary Care",
+      "Dental",
+      "Behavioral Health"
+    ],
+    "acceptedInsurance": [
+      "Medicaid",
+      "Medicare",
+      "HUSKY"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Waterbury",
+    "phone": "(203) 756-8021",
+    "website": "staywellhealth.org",
+    "rating": 4,
+    "reviewCount": 89,
+    "hours": "Mon-Fri 8am-5pm",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Serving Waterbury community.",
+    "priceRange": "low"
+  },
+  {
+    "id": 315,
+    "name": "Rushford",
+    "type": "Behavioral Health Center",
+    "services": [
+      {
+        "fee": 25,
+        "service": "Behavioral Health"
+      }
+    ],
+    "location": {
+      "lat": 41.5580584,
+      "lng": -72.621877,
+      "address": "1250 Silver St, Middletown, CT 06457"
+    },
+    "contact": "(877) 577-3233",
+    "specialties": [
+      "Substance Abuse",
+      "Mental Health"
+    ],
+    "acceptedInsurance": [
+      "Medicaid",
+      "Medicare",
+      "Private Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Middletown",
+    "phone": "(877) 577-3233",
+    "website": "rushford.org",
+    "rating": 4,
+    "reviewCount": 112,
+    "hours": "24/7 Crisis Line",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Comprehensive addiction services.",
+    "priceRange": "low"
+  },
+  {
+    "id": 314,
+    "name": "Wheeler Clinic",
+    "type": "Behavioral Health Center",
+    "services": [
+      {
+        "fee": 25,
+        "service": "Behavioral Health"
+      }
+    ],
+    "location": {
+      "lat": 41.6921085,
+      "lng": -72.8806615,
+      "address": "91 Northwest Dr, Plainville, CT 06062"
+    },
+    "contact": "(888) 793-3500",
+    "specialties": [
+      "Behavioral Health",
+      "Substance Abuse",
+      "Primary Care"
+    ],
+    "acceptedInsurance": [
+      "Medicaid",
+      "Medicare",
+      "Private Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Plainville",
+    "phone": "(888) 793-3500",
+    "website": "wheelerclinic.org",
+    "rating": 4.1,
+    "reviewCount": 145,
+    "hours": "Mon-Fri 8am-5pm",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Comprehensive behavioral health.",
+    "priceRange": "low"
+  },
+  {
+    "id": 317,
+    "name": "Planned Parenthood of Southern New England",
+    "type": "Reproductive Health",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Reproductive Health"
+      }
+    ],
+    "location": {
+      "lat": 41.3198926,
+      "lng": -72.9182729,
+      "address": "345 Whitney Ave, New Haven, CT 06511"
+    },
+    "contact": "(800) 230-7526",
+    "specialties": [
+      "Reproductive Health",
+      "STI Testing",
+      "Birth Control"
+    ],
+    "acceptedInsurance": [
+      "Medicaid",
+      "Private Insurance",
+      "Sliding Fee"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "New Haven",
+    "phone": "(800) 230-7526",
+    "website": "ppsne.org",
+    "rating": 4.2,
+    "reviewCount": 234,
+    "hours": "Mon-Sat 8am-5pm",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Comprehensive reproductive healthcare.",
+    "priceRange": "low"
+  },
+  {
+    "id": 319,
+    "name": "Mohegan Tribe Health Service",
+    "type": "Tribal Health Center",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Primary Care"
+      }
+    ],
+    "location": {
+      "lat": 41.4833253,
+      "lng": -72.0845513,
+      "address": "13 Crow Hill Rd, Uncasville, CT 06382"
+    },
+    "contact": "(860) 862-6175",
+    "specialties": [
+      "Primary Care",
+      "Dental",
+      "Behavioral Health"
+    ],
+    "acceptedInsurance": [
+      "IHS",
+      "Medicaid",
+      "Medicare"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Uncasville",
+    "phone": "(860) 862-6175",
+    "website": "mohegan.nsn.us",
+    "rating": 4.1,
+    "reviewCount": 45,
+    "hours": "Mon-Fri 8am-5pm",
+    "languages": [
+      "English"
+    ],
+    "additionalInfo": "Serving Mohegan Tribe.",
+    "priceRange": "low"
+  },
+  {
+    "id": 321,
+    "name": "AmeriCares Free Clinic Stamford",
+    "type": "Free Clinic",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Primary Care"
+      }
+    ],
+    "location": {
+      "lat": 41.0523668,
+      "lng": -73.5416901,
+      "address": "909 Washington Blvd, Stamford, CT 06901"
+    },
+    "contact": "(203) 658-9500",
+    "specialties": [
+      "Primary Care",
+      "Chronic Disease"
+    ],
+    "acceptedInsurance": [
+      "Free Care"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Stamford",
+    "phone": "(203) 658-9500",
+    "website": "americares.org",
+    "rating": 4.3,
+    "reviewCount": 67,
+    "hours": "Mon-Thu 5pm-9pm",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Free care for uninsured.",
+    "priceRange": "free"
+  },
+  {
+    "id": 320,
+    "name": "AmeriCares Free Clinic Danbury",
+    "type": "Free Clinic",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Primary Care"
+      }
+    ],
+    "location": {
+      "lat": 41.393184,
+      "lng": -73.462712,
+      "address": "131 West St, Danbury, CT 06810"
+    },
+    "contact": "(203) 748-5421",
+    "specialties": [
+      "Primary Care",
+      "Chronic Disease"
+    ],
+    "acceptedInsurance": [
+      "Free Care"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Danbury",
+    "phone": "(203) 748-5421",
+    "website": "americares.org",
+    "rating": 4.4,
+    "reviewCount": 56,
+    "hours": "Mon-Thu 5pm-9pm",
+    "languages": [
+      "English",
+      "Spanish",
+      "Portuguese"
+    ],
+    "additionalInfo": "Free care for uninsured.",
+    "priceRange": "free"
+  },
+  {
+    "id": 322,
+    "name": "AmeriCares Free Clinic Bridgeport",
+    "type": "Free Clinic",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Primary Care"
+      }
+    ],
+    "location": {
+      "lat": 41.1830172,
+      "lng": -73.1966222,
+      "address": "115 Highland Ave, Bridgeport, CT 06604"
+    },
+    "contact": "(203) 579-6310",
+    "specialties": [
+      "Primary Care",
+      "Chronic Disease"
+    ],
+    "acceptedInsurance": [
+      "Free Care"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Bridgeport",
+    "phone": "(203) 579-6310",
+    "website": "americares.org",
+    "rating": 4.2,
+    "reviewCount": 78,
+    "hours": "Mon-Thu 5pm-9pm",
+    "languages": [
+      "English",
+      "Spanish",
+      "Portuguese"
+    ],
+    "additionalInfo": "Free care for uninsured.",
+    "priceRange": "free"
+  },
+  {
+    "id": 564,
+    "name": "Franklin County Medical Center",
+    "type": "Critical Access Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Emergency Care"
+      }
+    ],
+    "location": {
+      "lat": 42.097481,
+      "lng": -111.873893,
+      "address": "44 N 1st E, Preston, ID 83263"
+    },
+    "contact": "(208) 852-0137",
+    "specialties": [
+      "Emergency",
+      "Primary Care"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Medicaid",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "ID",
+    "city": "Preston",
+    "phone": "(208) 852-0137",
+    "website": "fcmc.org",
+    "rating": 3.8,
+    "reviewCount": 45,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Critical access hospital.",
+    "priceRange": "medium"
+  },
+  {
+    "id": 323,
+    "name": "Middlesex Health",
+    "type": "General Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Emergency Care"
+      }
+    ],
+    "location": {
+      "lat": 41.5543991,
+      "lng": -72.6472261,
+      "address": "28 Crescent St, Middletown, CT 06457"
+    },
+    "contact": "(860) 358-6000",
+    "specialties": [
+      "Emergency",
+      "Cardiology",
+      "Oncology"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Medicaid",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Middletown",
+    "phone": "(860) 358-6000",
+    "website": "middlesexhealth.org",
+    "rating": 4.1,
+    "reviewCount": 189,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Regional hospital.",
+    "priceRange": "medium"
+  },
+  {
+    "id": 326,
+    "name": "Charlotte Hungerford Hospital",
+    "type": "General Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Emergency Care"
+      }
+    ],
+    "location": {
+      "lat": 41.7922705,
+      "lng": -73.1337694,
+      "address": "540 Litchfield St, Torrington, CT 06790"
+    },
+    "contact": "(860) 496-6666",
+    "specialties": [
+      "Emergency",
+      "Primary Care",
+      "Orthopedics"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Medicaid",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Torrington",
+    "phone": "(860) 496-6666",
+    "website": "charlottehungerford.org",
+    "rating": 3.9,
+    "reviewCount": 89,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Regional hospital.",
+    "priceRange": "medium"
+  },
+  {
+    "id": 324,
+    "name": "Griffin Hospital",
+    "type": "General Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Emergency Care"
+      }
+    ],
+    "location": {
+      "lat": 41.3364349,
+      "lng": -73.0905123,
+      "address": "130 Division St, Derby, CT 06418"
+    },
+    "contact": "(203) 735-7421",
+    "specialties": [
+      "Emergency",
+      "Cardiology",
+      "Oncology"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Medicaid",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Derby",
+    "phone": "(203) 735-7421",
+    "website": "griffinhealth.org",
+    "rating": 4,
+    "reviewCount": 145,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Patient-centered care.",
+    "priceRange": "medium"
+  },
+  {
+    "id": 325,
+    "name": "Bristol Hospital",
+    "type": "General Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Emergency Care"
+      }
+    ],
+    "location": {
+      "lat": 41.6766681,
+      "lng": -72.9358073,
+      "address": "41 Brewster Rd, Bristol, CT 06010"
+    },
+    "contact": "(860) 585-3000",
+    "specialties": [
+      "Emergency",
+      "Primary Care",
+      "Orthopedics"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Medicaid",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Bristol",
+    "phone": "(860) 585-3000",
+    "website": "bristolhospital.org",
+    "rating": 3.8,
+    "reviewCount": 112,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Community hospital.",
+    "priceRange": "medium"
+  },
+  {
+    "id": 327,
+    "name": "Day Kimball Hospital",
+    "type": "General Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Emergency Care"
+      }
+    ],
+    "location": {
+      "lat": 41.906093,
+      "lng": -71.9130282,
+      "address": "320 Pomfret St, Putnam, CT 06260"
+    },
+    "contact": "(860) 928-6541",
+    "specialties": [
+      "Emergency",
+      "Primary Care",
+      "Surgery"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Medicaid",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Putnam",
+    "phone": "(860) 928-6541",
+    "website": "daykimball.org",
+    "rating": 3.8,
+    "reviewCount": 78,
+    "hours": "24/7",
+    "languages": [
+      "English"
+    ],
+    "additionalInfo": "Community hospital.",
+    "priceRange": "medium"
+  },
+  {
+    "id": 328,
+    "name": "Milford Hospital",
+    "type": "General Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Emergency Care"
+      }
+    ],
+    "location": {
+      "lat": 41.2165452,
+      "lng": -73.0653604,
+      "address": "300 Seaside Ave, Milford, CT 06460"
+    },
+    "contact": "(203) 876-4000",
+    "specialties": [
+      "Emergency",
+      "Primary Care",
+      "Orthopedics"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Medicaid",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Milford",
+    "phone": "(203) 876-4000",
+    "website": "milfordhospital.org",
+    "rating": 3.9,
+    "reviewCount": 98,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Community hospital.",
+    "priceRange": "medium"
+  },
+  {
+    "id": 331,
+    "name": "Rockville General Hospital",
+    "type": "General Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Emergency Care"
+      }
+    ],
+    "location": {
+      "lat": 41.866395,
+      "lng": -72.4513197,
+      "address": "31 Union St, Rockville, CT 06066"
+    },
+    "contact": "(860) 872-0501",
+    "specialties": [
+      "Emergency",
+      "Primary Care",
+      "Rehabilitation"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Medicaid",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Rockville",
+    "phone": "(860) 872-0501",
+    "website": "echn.org",
+    "rating": 3.8,
+    "reviewCount": 98,
+    "hours": "24/7",
+    "languages": [
+      "English"
+    ],
+    "additionalInfo": "Community hospital.",
+    "priceRange": "medium"
+  },
+  {
+    "id": 332,
+    "name": "William W. Backus Hospital",
+    "type": "General Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Emergency Care"
+      }
+    ],
+    "location": {
+      "lat": 41.5427325,
+      "lng": -72.0886869,
+      "address": "326 Washington St, Norwich, CT 06360"
+    },
+    "contact": "(860) 889-8331",
+    "specialties": [
+      "Emergency",
+      "Cardiology",
+      "Orthopedics"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Medicaid",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Norwich",
+    "phone": "(860) 889-8331",
+    "website": "backushospital.org",
+    "rating": 3.9,
+    "reviewCount": 134,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Regional hospital.",
+    "priceRange": "medium"
+  },
+  {
+    "id": 335,
+    "name": "AFC Urgent Care New Haven",
+    "type": "Urgent Care",
+    "services": [
+      {
+        "fee": 125,
+        "service": "Urgent Care Visit"
+      }
+    ],
+    "location": {
+      "lat": 41.3200938,
+      "lng": -72.9475642,
+      "address": "469 Whalley Ave, New Haven, CT 06511"
+    },
+    "contact": "(203) 397-2273",
+    "specialties": [
+      "Urgent Care",
+      "Occupational Health"
+    ],
+    "acceptedInsurance": [
+      "Most Insurance",
+      "Self-Pay"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "New Haven",
+    "phone": "(203) 397-2273",
+    "website": "afcurgentcare.com",
+    "rating": 4,
+    "reviewCount": 156,
+    "hours": "Mon-Fri 8am-8pm",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Walk-in urgent care.",
+    "priceRange": "medium"
+  },
+  {
+    "id": 333,
+    "name": "Windham Hospital",
+    "type": "General Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Emergency Care"
+      }
+    ],
+    "location": {
+      "lat": 41.7182257,
+      "lng": -72.2272658,
+      "address": "112 Mansfield Ave, Willimantic, CT 06226"
+    },
+    "contact": "(860) 456-9116",
+    "specialties": [
+      "Emergency",
+      "Primary Care"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Medicaid",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Willimantic",
+    "phone": "(860) 456-9116",
+    "website": "windhamhospital.org",
+    "rating": 3.7,
+    "reviewCount": 89,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Community hospital.",
+    "priceRange": "medium"
+  },
+  {
+    "id": 336,
+    "name": "Urgent Care Center of Fairfield",
+    "type": "Urgent Care",
+    "services": [
+      {
+        "fee": 150,
+        "service": "Urgent Care Visit"
+      }
+    ],
+    "location": {
+      "lat": 41.1414249,
+      "lng": -73.2609854,
+      "address": "1700 Post Rd, Fairfield, CT 06824"
+    },
+    "contact": "(203) 254-1700",
+    "specialties": [
+      "Urgent Care",
+      "Occupational Health"
+    ],
+    "acceptedInsurance": [
+      "Most Insurance",
+      "Self-Pay"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Fairfield",
+    "phone": "(203) 254-1700",
+    "website": "urgentcarefairfield.com",
+    "rating": 4.1,
+    "reviewCount": 123,
+    "hours": "Mon-Sun 8am-8pm",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Walk-in urgent care.",
+    "priceRange": "medium"
+  },
+  {
+    "id": 337,
+    "name": "AmeriCares Free Clinic Norwalk",
+    "type": "Free Clinic",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Primary Care"
+      }
+    ],
+    "location": {
+      "lat": 41.0918735,
+      "lng": -73.4196907,
+      "address": "4 Merritt St, Norwalk, CT 06854"
+    },
+    "contact": "(203) 899-2744",
+    "specialties": [
+      "Primary Care",
+      "Chronic Disease"
+    ],
+    "acceptedInsurance": [
+      "Free Care"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Norwalk",
+    "phone": "(203) 899-2744",
+    "website": "americares.org",
+    "rating": 4.3,
+    "reviewCount": 45,
+    "hours": "Mon-Thu 5pm-9pm",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Free care for uninsured.",
+    "priceRange": "free"
+  },
+  {
+    "id": 339,
+    "name": "ChristianaCare Wilmington Hospital",
+    "type": "General Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Emergency Care"
+      }
+    ],
+    "location": {
+      "lat": 39.7514639,
+      "lng": -75.5496618,
+      "address": "501 W 14th St, Wilmington, DE 19801"
+    },
+    "contact": "(302) 733-1000",
+    "specialties": [
+      "Emergency",
+      "Cardiology",
+      "Behavioral Health"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Medicaid",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "DE",
+    "city": "Wilmington",
+    "phone": "(302) 733-1000",
+    "website": "christianacare.org",
+    "rating": 4,
+    "reviewCount": 289,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Urban hospital serving Wilmington.",
+    "priceRange": "high"
+  },
+  {
+    "id": 340,
+    "name": "Nemours/Alfred I. duPont Hospital for Children",
+    "type": "Pediatric Specialty Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Pediatric Care"
+      }
+    ],
+    "location": {
+      "lat": 39.779725,
+      "lng": -75.555041,
+      "address": "1600 Rockland Rd, Wilmington, DE 19803"
+    },
+    "contact": "(302) 651-4000",
+    "specialties": [
+      "Pediatric Cardiology",
+      "Pediatric Orthopedics",
+      "NICU"
+    ],
+    "acceptedInsurance": [
+      "Medicaid",
+      "CHIP",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "DE",
+    "city": "Wilmington",
+    "phone": "(302) 651-4000",
+    "website": "nemours.org",
+    "rating": 4.6,
+    "reviewCount": 345,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Nationally ranked children's hospital.",
+    "priceRange": "high"
+  },
+  {
+    "id": 341,
+    "name": "Bayhealth Kent General Hospital",
+    "type": "General Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Emergency Care"
+      }
+    ],
+    "location": {
+      "lat": 39.1514173,
+      "lng": -75.52357,
+      "address": "640 S State St, Dover, DE 19901"
+    },
+    "contact": "(302) 744-7001",
+    "specialties": [
+      "Emergency",
+      "Cardiology",
+      "Orthopedics"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Medicaid",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "DE",
+    "city": "Dover",
+    "phone": "(302) 744-7001",
+    "website": "bayhealth.org",
+    "rating": 3.9,
+    "reviewCount": 198,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Regional hospital serving central Delaware.",
+    "priceRange": "medium"
+  },
+  {
+    "id": 342,
+    "name": "Bayhealth Sussex Campus",
+    "type": "General Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Emergency Care"
+      }
+    ],
+    "location": {
+      "lat": 38.8869823,
+      "lng": -75.3916778,
+      "address": "100 Wellness Way, Milford, DE 19963"
+    },
+    "contact": "(302) 430-5500",
+    "specialties": [
+      "Emergency",
+      "Cardiology",
+      "Orthopedics"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Medicaid",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "DE",
+    "city": "Milford",
+    "phone": "(302) 430-5500",
+    "website": "bayhealth.org",
+    "rating": 4,
+    "reviewCount": 145,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Modern hospital serving Sussex County.",
+    "priceRange": "medium"
+  },
+  {
+    "id": 343,
+    "name": "Beebe Healthcare",
+    "type": "General Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Emergency Care"
+      }
+    ],
+    "location": {
+      "lat": 38.771412,
+      "lng": -75.1438896,
+      "address": "424 Savannah Rd, Lewes, DE 19958"
+    },
+    "contact": "(302) 645-3300",
+    "specialties": [
+      "Emergency",
+      "Cardiology",
+      "Oncology"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Medicaid",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "DE",
+    "city": "Lewes",
+    "phone": "(302) 645-3300",
+    "website": "beebehealthcare.org",
+    "rating": 4.1,
+    "reviewCount": 234,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Serving Sussex County and beach communities.",
+    "priceRange": "medium"
+  },
+  {
+    "id": 344,
+    "name": "Nanticoke Memorial Hospital",
+    "type": "General Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Emergency Care"
+      }
+    ],
+    "location": {
+      "lat": 38.6416361,
+      "lng": -75.604395,
+      "address": "801 Middleford Rd, Seaford, DE 19973"
+    },
+    "contact": "(302) 629-6611",
+    "specialties": [
+      "Emergency",
+      "Primary Care",
+      "Surgery"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Medicaid",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "DE",
+    "city": "Seaford",
+    "phone": "(302) 629-6611",
+    "website": "nanticoke.org",
+    "rating": 3.8,
+    "reviewCount": 134,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Community hospital.",
+    "priceRange": "medium"
+  },
+  {
+    "id": 346,
+    "name": "Westside Family Healthcare",
+    "type": "Community Health Center (FQHC)",
+    "services": [
+      {
+        "fee": 25,
+        "service": "Primary Care"
+      }
+    ],
+    "location": {
+      "lat": 39.748313,
+      "lng": -75.5708828,
+      "address": "1802 W 4th St, Wilmington, DE 19805"
+    },
+    "contact": "(302) 655-5822",
+    "specialties": [
+      "Primary Care",
+      "Dental",
+      "Behavioral Health"
+    ],
+    "acceptedInsurance": [
+      "Medicaid",
+      "Medicare",
+      "Sliding Fee"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "DE",
+    "city": "Wilmington",
+    "phone": "(302) 655-5822",
+    "website": "westsidefhc.org",
+    "rating": 4.2,
+    "reviewCount": 145,
+    "hours": "Mon-Fri 8am-5pm",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Largest FQHC in Delaware.",
+    "priceRange": "low"
+  },
+  {
+    "id": 348,
+    "name": "Henrietta Johnson Medical Center",
+    "type": "Community Health Center (FQHC)",
+    "services": [
+      {
+        "fee": 25,
+        "service": "Primary Care"
+      }
+    ],
+    "location": {
+      "lat": 39.739894,
+      "lng": -75.545055,
+      "address": "600 N Lombard St, Wilmington, DE 19801"
+    },
+    "contact": "(302) 761-4610",
+    "specialties": [
+      "Primary Care",
+      "Dental",
+      "HIV Services"
+    ],
+    "acceptedInsurance": [
+      "Medicaid",
+      "Medicare",
+      "Sliding Fee"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "DE",
+    "city": "Wilmington",
+    "phone": "(302) 761-4610",
+    "website": "hjmc.org",
+    "rating": 4,
+    "reviewCount": 89,
+    "hours": "Mon-Fri 8am-5pm",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Serving Wilmington underserved communities.",
+    "priceRange": "low"
+  },
+  {
+    "id": 347,
+    "name": "La Red Health Center",
+    "type": "Community Health Center (FQHC)",
+    "services": [
+      {
+        "fee": 25,
+        "service": "Primary Care"
+      }
+    ],
+    "location": {
+      "lat": 38.700434,
+      "lng": -75.4015406,
+      "address": "21444 Dupont Blvd, Georgetown, DE 19947"
+    },
+    "contact": "(302) 855-1233",
+    "specialties": [
+      "Primary Care",
+      "Dental",
+      "Behavioral Health"
+    ],
+    "acceptedInsurance": [
+      "Medicaid",
+      "Medicare",
+      "Sliding Fee"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "DE",
+    "city": "Georgetown",
+    "phone": "(302) 855-1233",
+    "website": "lared.org",
+    "rating": 4.1,
+    "reviewCount": 123,
+    "hours": "Mon-Fri 8am-5pm",
+    "languages": [
+      "English",
+      "Spanish",
+      "Haitian Creole"
+    ],
+    "additionalInfo": "Serving agricultural and immigrant communities.",
+    "priceRange": "low"
+  },
+  {
     "id": 1829,
     "name": "Nanticoke Physician Network - Family Medicine Seaford",
     "type": "Primary Care Clinic",
@@ -17620,6 +20140,53 @@
     "priceRange": "low"
   },
   {
+    "id": 287,
+    "name": "Inner City Health Center",
+    "type": "Community Health Center (FQHC)",
+    "services": [
+      {
+        "fee": 25,
+        "service": "Primary Care"
+      }
+    ],
+    "location": {
+      "lat": 39.769409,
+      "lng": -104.959635,
+      "address": "3800 York St, Denver, CO 80205"
+    },
+    "contact": "(303) 296-1767",
+    "specialties": [
+      "Primary Care",
+      "Dental",
+      "Behavioral Health"
+    ],
+    "acceptedInsurance": [
+      "Medicaid",
+      "Medicare",
+      "CICP"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CO",
+    "city": "Denver",
+    "phone": "(303) 296-1767",
+    "website": "ichcdenver.org",
+    "rating": 4,
+    "reviewCount": 89,
+    "hours": "Mon-Fri 8am-5pm",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Serving Denver inner-city communities.",
+    "priceRange": "low"
+  },
+  {
     "id": 133,
     "name": "Seward Providence Medical and Care Center",
     "type": "Clinic",
@@ -17664,6 +20231,54 @@
     ],
     "additionalInfo": "Small town clinic. Part of Providence network. Urgent care services.",
     "priceRange": "medium"
+  },
+  {
+    "id": 301,
+    "name": "Danbury Hospital",
+    "type": "General Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Emergency Care"
+      }
+    ],
+    "location": {
+      "lat": 41.405218,
+      "lng": -73.4451587,
+      "address": "24 Hospital Ave, Danbury, CT 06810"
+    },
+    "contact": "(203) 739-7000",
+    "specialties": [
+      "Emergency",
+      "Cardiology",
+      "Oncology"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Medicaid",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Danbury",
+    "phone": "(203) 739-7000",
+    "website": "danburyhospital.org",
+    "rating": 4,
+    "reviewCount": 198,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish",
+      "Portuguese"
+    ],
+    "additionalInfo": "Regional medical center.",
+    "priceRange": "high"
   },
   {
     "id": 145,
@@ -17712,6 +20327,53 @@
     "priceRange": "free"
   },
   {
+    "id": 305,
+    "name": "St. Vincent's Medical Center",
+    "type": "General Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Emergency Care"
+      }
+    ],
+    "location": {
+      "lat": 41.2013781,
+      "lng": -73.2014028,
+      "address": "2800 Main St, Bridgeport, CT 06606"
+    },
+    "contact": "(203) 576-6000",
+    "specialties": [
+      "Emergency",
+      "Cardiology",
+      "Oncology"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Medicaid",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Bridgeport",
+    "phone": "(203) 576-6000",
+    "website": "stvincents.org",
+    "rating": 3.9,
+    "reviewCount": 167,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Catholic community hospital.",
+    "priceRange": "medium"
+  },
+  {
     "id": 156,
     "name": "Phoenix Children's Hospital",
     "type": "Pediatric Specialty Hospital",
@@ -17757,6 +20419,53 @@
     ],
     "additionalInfo": "Arizona's only children's hospital.",
     "priceRange": "high"
+  },
+  {
+    "id": 316,
+    "name": "Circle Care Center",
+    "type": "LGBTQ+ Health Center",
+    "services": [
+      {
+        "fee": 25,
+        "service": "Primary Care"
+      }
+    ],
+    "location": {
+      "lat": 41.3217883,
+      "lng": -72.9530689,
+      "address": "618 Whalley Ave, New Haven, CT 06511"
+    },
+    "contact": "(203) 397-2600",
+    "specialties": [
+      "Primary Care",
+      "HIV/AIDS",
+      "Transgender Care"
+    ],
+    "acceptedInsurance": [
+      "Medicaid",
+      "Medicare",
+      "Sliding Fee"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "New Haven",
+    "phone": "(203) 397-2600",
+    "website": "circlecarecenter.org",
+    "rating": 4.3,
+    "reviewCount": 78,
+    "hours": "Mon-Fri 9am-5pm",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "LGBTQ+ focused healthcare.",
+    "priceRange": "low"
   },
   {
     "id": 171,
@@ -17852,6 +20561,51 @@
     "priceRange": "medium"
   },
   {
+    "id": 330,
+    "name": "Sharon Hospital",
+    "type": "Critical Access Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Emergency Care"
+      }
+    ],
+    "location": {
+      "lat": 41.8809636,
+      "lng": -73.481996,
+      "address": "50 Hospital Hill Rd, Sharon, CT 06069"
+    },
+    "contact": "(860) 364-4000",
+    "specialties": [
+      "Emergency",
+      "Primary Care"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Medicaid",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "Sharon",
+    "phone": "(860) 364-4000",
+    "website": "sharonhospital.com",
+    "rating": 3.9,
+    "reviewCount": 56,
+    "hours": "24/7",
+    "languages": [
+      "English"
+    ],
+    "additionalInfo": "Rural critical access hospital.",
+    "priceRange": "medium"
+  },
+  {
     "id": 186,
     "name": "Northwest Medical Center",
     "type": "General Hospital",
@@ -17944,6 +20698,52 @@
     ],
     "additionalInfo": "Level I Trauma Center.",
     "priceRange": "medium"
+  },
+  {
+    "id": 334,
+    "name": "InterCommunity",
+    "type": "Behavioral Health Center",
+    "services": [
+      {
+        "fee": 25,
+        "service": "Behavioral Health"
+      }
+    ],
+    "location": {
+      "lat": 41.742494,
+      "lng": -72.6331685,
+      "address": "281 Main St, East Hartford, CT 06118"
+    },
+    "contact": "(860) 569-5900",
+    "specialties": [
+      "Behavioral Health",
+      "Substance Abuse"
+    ],
+    "acceptedInsurance": [
+      "Medicaid",
+      "Medicare",
+      "Private Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "CT",
+    "city": "East Hartford",
+    "phone": "(860) 569-5900",
+    "website": "intercommunityct.org",
+    "rating": 3.9,
+    "reviewCount": 89,
+    "hours": "Mon-Fri 8am-8pm",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Comprehensive behavioral health.",
+    "priceRange": "low"
   },
   {
     "id": 201,
@@ -18044,5 +20844,52 @@
     ],
     "additionalInfo": "Culturally competent care for Asian communities.",
     "priceRange": "low"
+  },
+  {
+    "id": 345,
+    "name": "St. Francis Hospital",
+    "type": "General Hospital",
+    "services": [
+      {
+        "fee": 0,
+        "service": "Emergency Care"
+      }
+    ],
+    "location": {
+      "lat": 39.7498175,
+      "lng": -75.5677885,
+      "address": "701 N Clayton St, Wilmington, DE 19805"
+    },
+    "contact": "(302) 421-4100",
+    "specialties": [
+      "Emergency",
+      "Cardiology",
+      "Orthopedics"
+    ],
+    "acceptedInsurance": [
+      "Medicare",
+      "Medicaid",
+      "Most Insurance"
+    ],
+    "verificationStatus": "pending",
+    "lastVerifiedAt": null,
+    "lastVerifiedBy": null,
+    "isLocked": false,
+    "lockedReason": null,
+    "lockedBy": null,
+    "lockedAt": null,
+    "state": "DE",
+    "city": "Wilmington",
+    "phone": "(302) 421-4100",
+    "website": "stfrancishealthcare.org",
+    "rating": 3.9,
+    "reviewCount": 156,
+    "hours": "24/7",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "additionalInfo": "Catholic community hospital.",
+    "priceRange": "medium"
   }
 ]
