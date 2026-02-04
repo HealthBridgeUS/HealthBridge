@@ -248,7 +248,7 @@ struct HomeView: View {
                 .foregroundColor(.textMuted)
                 .multilineTextAlignment(.center)
             
-            HStack(spacing: AppTheme.spacingLG) {
+            HStack(spacing: AppTheme.spacingXL) {
                 Link(destination: URL(string: "https://www.instagram.com/health_bridge_us/?hl=en")!) {
                     VStack(spacing: AppTheme.spacingSM) {
                         ZStack {
@@ -273,7 +273,6 @@ struct HomeView: View {
                             .foregroundColor(.textPrimary)
                     }
                 }
-                .glassCard()
                 
                 Link(destination: URL(string: "https://www.reddit.com/user/Health_Bridge/")!) {
                     VStack(spacing: AppTheme.spacingSM) {
@@ -298,10 +297,10 @@ struct HomeView: View {
                             .foregroundColor(.textPrimary)
                     }
                 }
-                .glassCard()
             }
         }
         .padding(.vertical, AppTheme.spacingLG)
+        .glassCard()
     }
 }
 
