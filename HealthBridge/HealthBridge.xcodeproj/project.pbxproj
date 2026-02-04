@@ -24,6 +24,8 @@
                 E51000002B0000010000015 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E51000002B0000000000015 /* Assets.xcassets */; };
                 E51000002B0000010000016 /* EventsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E51000002B0000000000017 /* EventsView.swift */; };
                 E51000002B0000010000017 /* NewsletterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E51000002B0000000000018 /* NewsletterView.swift */; };
+                E51000002B0000010000019 /* LocalDataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E51000002B0000000000019 /* LocalDataManager.swift */; };
+                E51000002B0000010000020 /* clinics.json in Resources */ = {isa = PBXBuildFile; fileRef = E51000002B0000000000020 /* clinics.json */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -46,6 +48,8 @@
                 E51000002B0000000000016 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
                 E51000002B0000000000017 /* EventsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventsView.swift; sourceTree = "<group>"; };
                 E51000002B0000000000018 /* NewsletterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsletterView.swift; sourceTree = "<group>"; };
+                E51000002B0000000000019 /* LocalDataManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalDataManager.swift; sourceTree = "<group>"; };
+                E51000002B0000000000020 /* clinics.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = clinics.json; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -120,6 +124,7 @@
                         isa = PBXGroup;
                         children = (
                                 E51000002B0000000000005 /* NetworkManager.swift */,
+                                E51000002B0000000000019 /* LocalDataManager.swift */,
                         );
                         path = Services;
                         sourceTree = "<group>";
@@ -136,6 +141,7 @@
                         isa = PBXGroup;
                         children = (
                                 E51000002B0000000000015 /* Assets.xcassets */,
+                                E51000002B0000000000020 /* clinics.json */,
                         );
                         path = Resources;
                         sourceTree = "<group>";
@@ -207,6 +213,7 @@
                         buildActionMask = 2147483647;
                         files = (
                                 E51000002B0000010000015 /* Assets.xcassets in Resources */,
+                                E51000002B0000010000020 /* clinics.json in Resources */,
                         );
                         runOnlyForDeploymentPostprocessing = 0;
                 };
@@ -233,6 +240,7 @@
                                 E51000002B0000010000014 /* InsuranceProvidersView.swift in Sources */,
                                 E51000002B0000010000016 /* EventsView.swift in Sources */,
                                 E51000002B0000010000017 /* NewsletterView.swift in Sources */,
+                                E51000002B0000010000019 /* LocalDataManager.swift in Sources */,
                         );
                         runOnlyForDeploymentPostprocessing = 0;
                 };
