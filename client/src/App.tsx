@@ -19,6 +19,7 @@ import AdminPage from "@/pages/admin";
 import SettingsPage from "@/pages/settings";
 import Events from "@/pages/events";
 import InsuranceProviders from "@/pages/insurance-providers";
+import Newsletter from "@/pages/newsletter";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -66,7 +67,8 @@ function Router() {
           <Route path="/contact" component={Contact} />
           <Route path="/donate" component={DonatePage} />
           <Route path="/coverage-quiz" component={CoverageQuizPage} />
-                    <Route path="/events" component={Events} />
+          <Route path="/events" component={Events} />
+          <Route path="/newsletter" component={Newsletter} />
           <Route path="/insurance-providers" component={InsuranceProviders} />
           <Route path="/admin" component={AdminPage} />
           <Route path="/Admin" component={AdminPage} />
