@@ -1320,25 +1320,83 @@ async function initializeDatabase() {
     // Expected minimum clinics count (from CLINICS_DATA in clinicsData.ts)
     const EXPECTED_MIN_CLINICS = 2900;
 
-    if (clinicsCount.length === 0) {
-      console.log("No clinics found, seeding database with mock data...");
+    // Delete placeholder clinics (those with empty state field)
+    const placeholderClinics = clinicsCount.filter(c => !c.state || c.state === '');
+    if (placeholderClinics.length > 0) {
+      console.log(`Found ${placeholderClinics.length} placeholder clinics with empty state. Removing...`);
+      for (const clinic of placeholderClinics) {
+        try {
+          // Delete any notifications referencing this clinic first
+          await db.delete(notifications).where(eq(notifications.clinicId, clinic.id));
+          await db.delete(clinics).where(eq(clinics.id, clinic.id));
+        } catch (deleteError) {
+          console.error(`Error deleting clinic ${clinic.id}:`, deleteError);
+        }
+      }
+      console.log("Placeholder clinics removed successfully");
+    }
 
-      // Insert mock clinics
-      const insertedClinics = await db.insert(clinics).values(
-        mockClinics.map(clinic => ({
-          ...clinic,
-          verificationStatus: 'verified',
-          lastVerifiedAt: new Date(),
-          lastVerifiedBy: 'system'
-        }))
-      ).returning();
-      console.log("Inserted clinics:", insertedClinics);
+    // Refresh count after cleanup
+    const updatedClinicsCount = await db.select().from(clinics);
+    console.log("Updated clinics count after cleanup:", updatedClinicsCount.length);
 
-      // Insert mock eligibility programs
-      const insertedPrograms = await db.insert(eligibilityPrograms).values(mockEligibilityPrograms).returning();
-      console.log("Inserted eligibility programs:", insertedPrograms);
-    } else if (clinicsCount.length < EXPECTED_MIN_CLINICS) {
-      console.log(`Only ${clinicsCount.length} clinics found (expected ${EXPECTED_MIN_CLINICS}+). Re-seeding with full data...`);
+    if (updatedClinicsCount.length === 0) {
+      console.log("No clinics found, seeding with full data from CLINICS_DATA...");
+      
+      // Import and seed from the full clinics data (skip mockClinics)
+      const { CLINICS_DATA } = await import('./clinicsData');
+      console.log(`Seeding ${CLINICS_DATA.length} clinics from clinicsData...`);
+      
+      const newClinics = CLINICS_DATA.map(clinicData => ({
+        name: clinicData.name,
+        type: clinicData.type,
+        services: clinicData.services,
+        location: {
+          lat: 0,
+          lng: 0,
+          address: clinicData.address
+        },
+        contact: clinicData.phone,
+        specialties: clinicData.specialties,
+        acceptedInsurance: clinicData.acceptedInsurance,
+        state: clinicData.state,
+        city: clinicData.city,
+        phone: clinicData.phone,
+        website: clinicData.website,
+        rating: clinicData.rating,
+        reviewCount: clinicData.reviewCount,
+        hours: clinicData.hours,
+        languages: clinicData.languages,
+        additionalInfo: clinicData.additionalInfo,
+        priceRange: clinicData.priceRange,
+        verificationStatus: 'verified' as const,
+        lastVerifiedAt: new Date(),
+        lastVerifiedBy: 'system'
+      }));
+      
+      // Batch insert in chunks of 100
+      const BATCH_SIZE = 100;
+      let seededCount = 0;
+      for (let i = 0; i < newClinics.length; i += BATCH_SIZE) {
+        const batch = newClinics.slice(i, i + BATCH_SIZE);
+        try {
+          await db.insert(clinics).values(batch);
+          seededCount += batch.length;
+          console.log(`Inserted batch ${Math.floor(i / BATCH_SIZE) + 1}, total: ${seededCount}`);
+        } catch (batchError) {
+          console.error(`Error inserting batch starting at ${i}:`, batchError);
+        }
+      }
+      console.log(`Seeded ${seededCount} clinics from scratch`);
+
+      // Also seed eligibility programs if needed
+      const programsCount = await db.select().from(eligibilityPrograms);
+      if (programsCount.length === 0) {
+        const insertedPrograms = await db.insert(eligibilityPrograms).values(mockEligibilityPrograms).returning();
+        console.log("Inserted eligibility programs:", insertedPrograms.length);
+      }
+    } else if (updatedClinicsCount.length < EXPECTED_MIN_CLINICS) {
+      console.log(`Only ${updatedClinicsCount.length} clinics found (expected ${EXPECTED_MIN_CLINICS}+). Re-seeding with full data...`);
       
       // Import and seed from the full clinics data
       const { CLINICS_DATA } = await import('./clinicsData');
@@ -1346,7 +1404,7 @@ async function initializeDatabase() {
       
       // Build set of existing clinic identifiers for fast lookup
       const existingSet = new Set(
-        clinicsCount.map(c => `${c.name}|${c.location?.address || ''}`)
+        updatedClinicsCount.map(c => `${c.name}|${c.location?.address || ''}`)
       );
       
       // Filter to only new clinics and prepare batch
