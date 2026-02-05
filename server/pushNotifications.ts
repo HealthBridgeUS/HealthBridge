@@ -1,44 +1,63 @@
 // Push Notification Service for iOS (APNs)
-// Requires APNs key file (.p8) to be set up in environment
+// Supports both certificate-based (.p12) and token-based (.p8) authentication
 
 import apn from 'apn';
 
 let apnProvider: apn.Provider | null = null;
 
-// Initialize APNs provider - requires:
-// - APNS_KEY_ID: Your APNs Key ID
-// - APNS_TEAM_ID: Your Apple Developer Team ID  
-// - APNS_KEY_PATH: Path to your .p8 key file (or APNS_KEY for the key content)
-// - APNS_BUNDLE_ID: Your app's bundle identifier
+// Initialize APNs provider
+// Certificate-based auth (preferred): APNS_CERT (base64 .p12), APNS_CERT_PASSPHRASE (optional), APNS_BUNDLE_ID
+// Token-based auth: APNS_KEY_ID, APNS_TEAM_ID, APNS_KEY (base64 .p8), APNS_BUNDLE_ID
 function getApnProvider(): apn.Provider | null {
   if (apnProvider) return apnProvider;
   
+  const bundleId = process.env.APNS_BUNDLE_ID;
+  const certContent = process.env.APNS_CERT; // Base64 encoded .p12 certificate
+  const certPassphrase = process.env.APNS_CERT_PASSPHRASE || ''; // Optional passphrase
   const keyId = process.env.APNS_KEY_ID;
   const teamId = process.env.APNS_TEAM_ID;
-  const bundleId = process.env.APNS_BUNDLE_ID;
   const keyContent = process.env.APNS_KEY; // Base64 encoded .p8 key content
   
-  if (!keyId || !teamId || !bundleId || !keyContent) {
-    console.warn('APNs credentials not configured. Push notifications disabled.');
-    console.warn('Required env vars: APNS_KEY_ID, APNS_TEAM_ID, APNS_BUNDLE_ID, APNS_KEY');
+  if (!bundleId) {
+    console.warn('APNS_BUNDLE_ID not configured. Push notifications disabled.');
     return null;
   }
   
   try {
-    // Decode base64 key content
-    const key = Buffer.from(keyContent, 'base64').toString('utf8');
+    // Try certificate-based authentication first (using .p12)
+    if (certContent) {
+      const pfx = Buffer.from(certContent, 'base64');
+      
+      apnProvider = new apn.Provider({
+        pfx: pfx,
+        passphrase: certPassphrase,
+        production: process.env.NODE_ENV === 'production',
+      });
+      
+      console.log('APNs provider initialized with certificate authentication');
+      return apnProvider;
+    }
     
-    apnProvider = new apn.Provider({
-      token: {
-        key: key,
-        keyId: keyId,
-        teamId: teamId,
-      },
-      production: process.env.NODE_ENV === 'production', // Use production APNs in production
-    });
+    // Fall back to token-based authentication (using .p8)
+    if (keyId && teamId && keyContent) {
+      const key = Buffer.from(keyContent, 'base64').toString('utf8');
+      
+      apnProvider = new apn.Provider({
+        token: {
+          key: key,
+          keyId: keyId,
+          teamId: teamId,
+        },
+        production: process.env.NODE_ENV === 'production',
+      });
+      
+      console.log('APNs provider initialized with token authentication');
+      return apnProvider;
+    }
     
-    console.log('APNs provider initialized successfully');
-    return apnProvider;
+    console.warn('APNs credentials not configured. Push notifications disabled.');
+    console.warn('Required: APNS_BUNDLE_ID + (APNS_CERT or APNS_KEY_ID/APNS_TEAM_ID/APNS_KEY)');
+    return null;
   } catch (error) {
     console.error('Failed to initialize APNs provider:', error);
     return null;
