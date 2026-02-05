@@ -17,16 +17,23 @@ export default function Events() {
 
   const upcomingEvents: Event[] = [
     {
-      id: 100,
-      title: "Event with United Cultural Association",
-      date: "2026-01-19",
-      location: "United Cultural Association, 829 63 Street Brooklyn, NY | 10:30 AM - 11:30 AM",
-      description: "Join us for a Q&A session with free gifts and multilingual resources. Connect with healthcare resources and support for underserved communities.",
-      images: ["/attached_assets/HealthBridge_1767390346733.jpeg"]
+      id: 101,
+      title: "Congressional App Challenge Award Ceremony",
+      date: "2026-02-07",
+      location: "Cold Spring Harbor, NY",
+      description: "Join us as we receive our award for winning the Congressional App Challenge! This ceremony celebrates student innovation and the impact of technology in solving real-world problems.",
     }
   ];
 
   const previousEvents: Event[] = [
+    {
+      id: 100,
+      title: "Event with United Cultural Association",
+      date: "2026-01-19",
+      location: "United Cultural Association, 829 63 Street Brooklyn, NY | 10:30 AM - 11:30 AM",
+      description: "Thank you for joining us for a Q&A session with free gifts and multilingual resources. We connected with healthcare resources and support for underserved communities.",
+      images: ["/attached_assets/HealthBridge_1767390346733.jpeg"]
+    },
     {
       id: 4,
       title: "Event with United Cultural Association",

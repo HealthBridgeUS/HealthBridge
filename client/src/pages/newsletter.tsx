@@ -21,7 +21,7 @@ export default function Newsletter() {
   });
 
   const subscribeMutation = useMutation({
-    mutationFn: async (data: { email: string; name: string }) => {
+    mutationFn: async (data: { email: string; fullName: string }) => {
       return apiRequest("POST", "/api/newsletter/subscribe", data);
     },
     onSuccess: () => {
@@ -52,7 +52,7 @@ export default function Newsletter() {
       });
       return;
     }
-    subscribeMutation.mutate({ email: email.trim(), name: name.trim() });
+    subscribeMutation.mutate({ email: email.trim(), fullName: name.trim() || "Subscriber" });
   };
 
   const formatDate = (date: string | Date) => {
