@@ -73,14 +73,12 @@ struct EventsView: View {
     private var upcomingEvents: [EventItem] {
         [
             EventItem(
-                id: 100,
-                title: "Event with United Cultural Association",
-                date: "January 19, 2026",
-                location: "United Cultural Association, 829 63 Street Brooklyn, NY | 10:30 AM - 11:30 AM",
-                description: "Join us for a Q&A session with free gifts and multilingual resources. Connect with healthcare resources and support for underserved communities.",
-                images: [
-                    "https://healthbridgeus.com/attached_assets/HealthBridge_1767390346733.jpeg"
-                ]
+                id: 101,
+                title: "Congressional App Challenge Award Ceremony",
+                date: "February 7, 2026",
+                location: "Cold Spring Harbor, NY",
+                description: "Join us as we receive our award for winning the Congressional App Challenge! This ceremony celebrates student innovation and the impact of technology in solving real-world problems.",
+                images: []
             )
         ]
     }
@@ -88,6 +86,16 @@ struct EventsView: View {
     // MARK: - Previous Events
     private var previousEvents: [EventItem] {
         [
+            EventItem(
+                id: 100,
+                title: "Event with United Cultural Association",
+                date: "January 19, 2026",
+                location: "United Cultural Association, 829 63 Street Brooklyn, NY | 10:30 AM - 11:30 AM",
+                description: "Thank you for joining us for a Q&A session with free gifts and multilingual resources. We connected with healthcare resources and support for underserved communities.",
+                images: [
+                    "https://healthbridgeus.com/attached_assets/HealthBridge_1767390346733.jpeg"
+                ]
+            ),
             EventItem(
                 id: 4,
                 title: "Event with United Cultural Association",
