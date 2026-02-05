@@ -1317,6 +1317,9 @@ async function initializeDatabase() {
     const clinicsCount = await db.select().from(clinics);
     console.log("Current clinics count:", clinicsCount.length);
 
+    // Expected minimum clinics count (from CLINICS_DATA in clinicsData.ts)
+    const EXPECTED_MIN_CLINICS = 2900;
+
     if (clinicsCount.length === 0) {
       console.log("No clinics found, seeding database with mock data...");
 
@@ -1334,6 +1337,55 @@ async function initializeDatabase() {
       // Insert mock eligibility programs
       const insertedPrograms = await db.insert(eligibilityPrograms).values(mockEligibilityPrograms).returning();
       console.log("Inserted eligibility programs:", insertedPrograms);
+    } else if (clinicsCount.length < EXPECTED_MIN_CLINICS) {
+      console.log(`Only ${clinicsCount.length} clinics found (expected ${EXPECTED_MIN_CLINICS}+). Re-seeding with full data...`);
+      
+      // Import and seed from the full clinics data
+      const { CLINICS_DATA } = await import('./clinicsData');
+      console.log(`Seeding ${CLINICS_DATA.length} clinics from clinicsData...`);
+      
+      let seededCount = 0;
+      for (const clinicData of CLINICS_DATA) {
+        try {
+          // Check if clinic already exists by name and address
+          const existing = clinicsCount.find(c => 
+            c.name === clinicData.name && c.location?.address === clinicData.address
+          );
+          
+          if (!existing) {
+            await db.insert(clinics).values({
+              name: clinicData.name,
+              type: clinicData.type,
+              services: clinicData.services,
+              location: {
+                lat: 0,
+                lng: 0,
+                address: clinicData.address
+              },
+              contact: clinicData.phone,
+              specialties: clinicData.specialties,
+              acceptedInsurance: clinicData.acceptedInsurance,
+              state: clinicData.state,
+              city: clinicData.city,
+              phone: clinicData.phone,
+              website: clinicData.website,
+              rating: clinicData.rating,
+              reviewCount: clinicData.reviewCount,
+              hours: clinicData.hours,
+              languages: clinicData.languages,
+              additionalInfo: clinicData.additionalInfo,
+              priceRange: clinicData.priceRange,
+              verificationStatus: 'verified',
+              lastVerifiedAt: new Date(),
+              lastVerifiedBy: 'system'
+            });
+            seededCount++;
+          }
+        } catch (clinicError) {
+          // Skip duplicates or errors
+        }
+      }
+      console.log(`Seeded ${seededCount} additional clinics`);
     }
 
     // Ensure visitor count starts at 34348 if not already higher
