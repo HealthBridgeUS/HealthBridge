@@ -335,6 +335,47 @@ class NetworkManager: ObservableObject {
         return await subscribeToNewsletter(fullName: "", email: email)
     }
     
+    // MARK: - Push Notification Device Token Registration
+    func registerDeviceToken(_ token: String) async -> Bool {
+        guard isOnline else {
+            print("Cannot register device token while offline")
+            return false
+        }
+        
+        do {
+            let body = try JSONEncoder().encode([
+                "deviceToken": token,
+                "platform": "ios"
+            ])
+            let _: DeviceTokenResponse = try await apiRequest(endpoint: "/api/device-tokens", method: "POST", body: body)
+            print("Device token registered successfully")
+            return true
+        } catch {
+            print("Failed to register device token: \(error)")
+            return false
+        }
+    }
+    
+    func deactivateDeviceToken(_ token: String) async -> Bool {
+        guard isOnline else { return false }
+        
+        do {
+            guard let url = URL(string: "\(baseURL)/api/device-tokens/\(token)") else {
+                return false
+            }
+            var request = URLRequest(url: url)
+            request.httpMethod = "DELETE"
+            let (_, response) = try await URLSession.shared.data(for: request)
+            guard let httpResponse = response as? HTTPURLResponse,
+                  200..<300 ~= httpResponse.statusCode else {
+                return false
+            }
+            return true
+        } catch {
+            return false
+        }
+    }
+    
     // MARK: - Eligibility Programs API
     func fetchEligibilityPrograms() async -> [EligibilityProgram] {
         if isOnline {
@@ -454,6 +495,11 @@ struct DonationResponse: Codable {
 struct SubscriptionResponse: Codable {
     let id: Int?
     let message: String?
+}
+
+struct DeviceTokenResponse: Codable {
+    let success: Bool
+    let id: Int?
 }
 
 struct MetricResponse: Codable {

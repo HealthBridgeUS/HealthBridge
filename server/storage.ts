@@ -1,12 +1,13 @@
 import { 
   clinics, clinicChanges, eligibilityPrograms, contactSubmissions, reviews, notifications, siteMetrics, pageViews, siteSettings,
-  users, emailSubscriptions, appointments, donations, newsletterPosts, newsletterSubscriptions, uniqueVisitors,
+  users, emailSubscriptions, appointments, donations, newsletterPosts, newsletterSubscriptions, uniqueVisitors, deviceTokens,
   type Clinic, type ClinicChange, type EligibilityProgram, type ContactSubmission, type Review, type Notification, 
   type InsertClinic, type InsertClinicChange, type InsertEligibilityProgram, type InsertContactSubmission, type InsertReview, type InsertNotification, 
   type SiteMetric, type PageView, type InsertPageView, type SiteSetting, type InsertSiteSetting,
   type User, type InsertUser, type EmailSubscription, type InsertEmailSubscription, type Appointment, type InsertAppointment,
   type Donation, type InsertDonation, type NewsletterPost, type InsertNewsletterPost,
-  type NewsletterSubscription, type InsertNewsletterSubscription, type UniqueVisitor
+  type NewsletterSubscription, type InsertNewsletterSubscription, type UniqueVisitor,
+  type DeviceToken, type InsertDeviceToken
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, count } from "drizzle-orm";
@@ -104,6 +105,11 @@ export interface IStorage {
   // Unique visitors tracking
   checkAndRecordVisitor(ipHash: string): Promise<boolean>;
   getUniqueVisitorCount(): Promise<number>;
+  
+  // Device tokens for push notifications
+  registerDeviceToken(token: InsertDeviceToken): Promise<DeviceToken>;
+  getActiveDeviceTokens(): Promise<string[]>;
+  deactivateDeviceToken(token: string): Promise<void>;
   
   // Other operations
   getEligibilityPrograms(): Promise<EligibilityProgram[]>;
@@ -1241,6 +1247,65 @@ export class DatabaseStorage implements IStorage {
       .select({ count: count() })
       .from(uniqueVisitors);
     return result[0].count;
+  }
+
+  // Device tokens for push notifications
+  async registerDeviceToken(token: InsertDeviceToken): Promise<DeviceToken> {
+    try {
+      // Check if token already exists
+      const [existing] = await db
+        .select()
+        .from(deviceTokens)
+        .where(eq(deviceTokens.deviceToken, token.deviceToken));
+
+      if (existing) {
+        // Update existing token
+        const [updated] = await db
+          .update(deviceTokens)
+          .set({ 
+            isActive: true, 
+            updatedAt: new Date(),
+            subscriberId: token.subscriberId 
+          })
+          .where(eq(deviceTokens.deviceToken, token.deviceToken))
+          .returning();
+        return updated;
+      }
+
+      // Insert new token
+      const [result] = await db
+        .insert(deviceTokens)
+        .values(token)
+        .returning();
+      return result;
+    } catch (error) {
+      console.error("Error registering device token:", error);
+      throw error;
+    }
+  }
+
+  async getActiveDeviceTokens(): Promise<string[]> {
+    try {
+      const tokens = await db
+        .select({ token: deviceTokens.deviceToken })
+        .from(deviceTokens)
+        .where(eq(deviceTokens.isActive, true));
+      return tokens.map(t => t.token);
+    } catch (error) {
+      console.error("Error getting active device tokens:", error);
+      return [];
+    }
+  }
+
+  async deactivateDeviceToken(token: string): Promise<void> {
+    try {
+      await db
+        .update(deviceTokens)
+        .set({ isActive: false, updatedAt: new Date() })
+        .where(eq(deviceTokens.deviceToken, token));
+    } catch (error) {
+      console.error("Error deactivating device token:", error);
+    }
   }
 }
 

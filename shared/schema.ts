@@ -323,3 +323,23 @@ export const uniqueVisitors = pgTable("unique_visitors", {
 });
 
 export type UniqueVisitor = typeof uniqueVisitors.$inferSelect;
+
+// iOS Push Notification Device Tokens
+export const deviceTokens = pgTable("device_tokens", {
+  id: serial("id").primaryKey(),
+  deviceToken: text("device_token").notNull().unique(),
+  platform: text("platform").notNull().default("ios"), // ios, android
+  isActive: boolean("is_active").notNull().default(true),
+  subscriberId: integer("subscriber_id").references(() => newsletterSubscriptions.id),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const insertDeviceTokenSchema = createInsertSchema(deviceTokens).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type DeviceToken = typeof deviceTokens.$inferSelect;
+export type InsertDeviceToken = z.infer<typeof insertDeviceTokenSchema>;

@@ -11,6 +11,8 @@ import { z } from "zod";
 import { registerUserRoutes } from "./userRoutes";
 import { CLINICS_DATA } from "./clinicsData";
 import { sendNewsletterToAllSubscribers } from "./email";
+import { sendNewsletterPushNotification } from "./pushNotifications";
+import { insertDeviceTokenSchema } from "@shared/schema";
 // Removed appointments routes to prevent crashing
 
 // Helper function to get client IP and hash it for privacy
@@ -670,6 +672,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
         // Don't fail the whole request if emails fail
       }
       
+      // Send push notifications to all registered iOS devices
+      try {
+        const deviceTokens = await storage.getActiveDeviceTokens();
+        if (deviceTokens.length > 0) {
+          const pushResult = await sendNewsletterPushNotification(
+            deviceTokens,
+            post.title,
+            post.summary || post.content.substring(0, 100)
+          );
+          console.log(`Push notifications: ${pushResult.sent} sent, ${pushResult.failed} failed`);
+        }
+      } catch (pushError) {
+        console.error("Error sending push notifications:", pushError);
+        // Don't fail the whole request if push notifications fail
+      }
+      
       res.json(post);
     } catch (error) {
       console.error("Error creating newsletter post:", error);
@@ -853,6 +871,41 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Error sending newsletter:', error);
       res.status(500).json({ message: 'Failed to send newsletter' });
+    }
+  });
+
+  // Device token registration for iOS push notifications
+  app.post('/api/device-tokens', async (req, res) => {
+    try {
+      const { deviceToken, platform } = req.body;
+      
+      if (!deviceToken) {
+        return res.status(400).json({ message: 'Device token is required' });
+      }
+      
+      const token = await storage.registerDeviceToken({
+        deviceToken,
+        platform: platform || 'ios',
+        isActive: true,
+      });
+      
+      console.log('Device token registered:', deviceToken.substring(0, 20) + '...');
+      res.json({ success: true, id: token.id });
+    } catch (error) {
+      console.error('Error registering device token:', error);
+      res.status(500).json({ message: 'Failed to register device token' });
+    }
+  });
+
+  // Deactivate device token (for logout or app uninstall)
+  app.delete('/api/device-tokens/:token', async (req, res) => {
+    try {
+      const { token } = req.params;
+      await storage.deactivateDeviceToken(token);
+      res.json({ success: true });
+    } catch (error) {
+      console.error('Error deactivating device token:', error);
+      res.status(500).json({ message: 'Failed to deactivate device token' });
     }
   });
 
