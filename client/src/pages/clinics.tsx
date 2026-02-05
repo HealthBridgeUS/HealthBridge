@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -7,13 +7,15 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Slider } from "@/components/ui/slider";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { LayoutGrid, MapPin, Plus } from "lucide-react";
+import { LayoutGrid, MapPin, Plus, Loader2 } from "lucide-react";
 import GlassButton from "@/components/GlassButton";
 import ClinicCard from "@/components/ClinicCard";
 import ClinicMap from "@/components/ClinicMap";
 import AddClinicForm from "@/components/AddClinicForm";
 import type { Clinic } from "@shared/schema";
 import { useTranslation } from "react-i18next";
+
+const CLINICS_PER_PAGE = 40;
 
 // US States list for filter
 const US_STATES = [
@@ -45,6 +47,9 @@ export default function Clinics() {
   const [selectedInsurance, setSelectedInsurance] = useState<string>("all");
   const [maxPrice, setMaxPrice] = useState<number>(100);
   const [addClinicOpen, setAddClinicOpen] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(CLINICS_PER_PAGE);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
+  const loadMoreRef = useRef<HTMLDivElement>(null);
 
   const { data: clinics, isLoading, error } = useQuery<Clinic[]>({
     queryKey: ['/api/clinics'],
@@ -63,6 +68,41 @@ export default function Clinics() {
     const matchesPrice = !clinic.services || clinic.services.length === 0 || clinic.services.some(service => service.fee <= maxPrice);
     return matchesSearch && matchesState && matchesSpecialty && matchesType && matchesInsurance && matchesPrice;
   });
+
+  const visibleClinics = filteredClinics?.slice(0, visibleCount);
+  const hasMore = filteredClinics && visibleCount < filteredClinics.length;
+
+  // Reset visible count when filters change
+  useEffect(() => {
+    setVisibleCount(CLINICS_PER_PAGE);
+  }, [searchTerm, selectedState, selectedSpecialty, selectedType, selectedInsurance, maxPrice]);
+
+  const loadMore = useCallback(() => {
+    if (!hasMore || isLoadingMore) return;
+    setIsLoadingMore(true);
+    setTimeout(() => {
+      setVisibleCount(prev => prev + CLINICS_PER_PAGE);
+      setIsLoadingMore(false);
+    }, 100);
+  }, [hasMore, isLoadingMore]);
+
+  // Infinite scroll observer
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && hasMore && !isLoadingMore) {
+          loadMore();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (loadMoreRef.current) {
+      observer.observe(loadMoreRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, [hasMore, isLoadingMore, loadMore]);
 
   // Get unique states from clinics data
   const availableStates = Array.from(
@@ -229,11 +269,41 @@ export default function Clinics() {
               ))}
             </div>
           ) : (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredClinics?.map((clinic) => (
-                <ClinicCard key={clinic.id} clinic={clinic} />
-              ))}
-            </div>
+            <>
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {visibleClinics?.map((clinic) => (
+                  <ClinicCard key={clinic.id} clinic={clinic} />
+                ))}
+              </div>
+              
+              {hasMore && (
+                <div 
+                  ref={loadMoreRef}
+                  className="flex flex-col items-center justify-center py-8 gap-4"
+                >
+                  {isLoadingMore ? (
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                      <Loader2 className="h-5 w-5 animate-spin" />
+                      <span>{t("Loading more clinics...")}</span>
+                    </div>
+                  ) : (
+                    <Button 
+                      variant="outline" 
+                      onClick={loadMore}
+                      className="px-8"
+                    >
+                      {t("Load More")} ({filteredClinics!.length - visibleCount} {t("remaining")})
+                    </Button>
+                  )}
+                </div>
+              )}
+              
+              {!hasMore && filteredClinics && filteredClinics.length > CLINICS_PER_PAGE && (
+                <div className="text-center py-6 text-muted-foreground text-sm">
+                  {t("Showing all")} {filteredClinics.length} {t("clinics")}
+                </div>
+              )}
+            </>
           )}
         </TabsContent>
 
