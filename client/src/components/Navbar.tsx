@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { Menu, X, Heart, Settings, Download, Building2 } from "lucide-react";
+import { Menu, X, Heart, Settings, Download, Building2, Mail } from "lucide-react";
 import { useState } from "react";
 import VisitCounter from "./VisitCounter";
 import LanguageSelector from "./LanguageSelector";
@@ -16,6 +16,7 @@ export default function Navbar() {
     { href: "/about", label: t("About") },
     { href: "/resources", label: t("Resources") },
     { href: "/events", label: t("Events") },
+    { href: "/newsletter", label: t("Newsletter"), icon: Mail },
     { href: "/coverage-quiz", label: t("Coverage Quiz"), isNew: true },
     { href: "/insurance-providers", label: t("Insurance Providers"), icon: Building2, isNew: true },
     { href: "/clinics", label: t("Find Clinics") },
