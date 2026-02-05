@@ -54,6 +54,7 @@ export interface IStorage {
 
   // Site analytics
   getMetric(metricName: string): Promise<SiteMetric | undefined>;
+  setMetric(metricName: string, value: number): Promise<SiteMetric>;
   incrementMetric(metricName: string, incrementBy?: number): Promise<SiteMetric>;
   logPageView(pageView: InsertPageView): Promise<PageView>;
   getPageViews(limit?: number): Promise<PageView[]>;
@@ -763,6 +764,42 @@ export class DatabaseStorage implements IStorage {
       return metric;
     } catch (error) {
       console.error(`Error fetching metric ${metricName}:`, error);
+      throw error;
+    }
+  }
+
+  async setMetric(metricName: string, value: number): Promise<SiteMetric> {
+    try {
+      return await db.transaction(async (tx) => {
+        const [currentMetric] = await tx
+          .select()
+          .from(siteMetrics)
+          .where(eq(siteMetrics.metricName, metricName));
+          
+        if (currentMetric) {
+          const [updatedMetric] = await tx
+            .update(siteMetrics)
+            .set({ 
+              metricValue: value,
+              lastUpdated: new Date()
+            })
+            .where(eq(siteMetrics.metricName, metricName))
+            .returning();
+          return updatedMetric;
+        } else {
+          const [newMetric] = await tx
+            .insert(siteMetrics)
+            .values({
+              metricName,
+              metricValue: value,
+              lastUpdated: new Date()
+            })
+            .returning();
+          return newMetric;
+        }
+      });
+    } catch (error) {
+      console.error(`Error setting metric ${metricName}:`, error);
       throw error;
     }
   }

@@ -1092,6 +1092,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Admin endpoint to set visitor count
+  app.post('/api/admin/metrics/set-visitors', async (req, res) => {
+    try {
+      const { password, value } = req.body;
+      const adminPassword = process.env.ADMIN_PASSWORD;
+      
+      if (!adminPassword || password !== adminPassword) {
+        res.status(401).json({ success: false, message: 'Unauthorized' });
+        return;
+      }
+      
+      if (typeof value !== 'number' || value < 0) {
+        res.status(400).json({ success: false, message: 'Invalid value' });
+        return;
+      }
+      
+      const result = await storage.setMetric('total_visits', value);
+      res.json({ success: true, metric: result });
+    } catch (error) {
+      console.error('Error setting visitor count:', error);
+      res.status(500).json({ success: false, message: 'Failed to set visitor count' });
+    }
+  });
+
   // Admin authentication endpoint - password stored in environment variable
   app.post('/api/admin/login', (req, res) => {
     try {
