@@ -306,7 +306,7 @@ class NetworkManager: ObservableObject {
     func fetchNewsletterPosts() async -> [NewsletterPost] {
         if isOnline {
             do {
-                return try await apiRequest(endpoint: "/api/newsletter-posts")
+                return try await apiRequest(endpoint: "/api/newsletter")
             } catch {
                 return localData.loadNewsletterPosts()
             }
@@ -320,7 +320,7 @@ class NetworkManager: ObservableObject {
         if isOnline {
             do {
                 let body = try JSONEncoder().encode(["fullName": fullName, "email": email])
-                let _: SubscriptionResponse = try await apiRequest(endpoint: "/api/email-subscriptions", method: "POST", body: body)
+                let _: SubscriptionResponse = try await apiRequest(endpoint: "/api/newsletter/subscribe", method: "POST", body: body)
                 return true
             } catch {
                 newsletterSubscribers.append(email)

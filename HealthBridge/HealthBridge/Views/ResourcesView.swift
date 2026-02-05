@@ -42,7 +42,7 @@ struct ResourcesView: View {
                             .id(3)
                         }
                         .padding(4)
-                        .background(Color.primaryBlue)
+                        .background(Color.primaryBlueLight)
                         .cornerRadius(30)
                     }
                     .frame(maxWidth: .infinity)
@@ -297,10 +297,10 @@ struct TabButton: View {
                     .font(.caption)
                     .fontWeight(.semibold)
             }
-            .foregroundColor(isSelected ? .primaryBlue : .white)
+            .foregroundColor(isSelected ? .white : .primaryBlue)
             .padding(.horizontal, AppTheme.spacingMD)
             .padding(.vertical, AppTheme.spacingSM)
-            .background(isSelected ? Color.white : Color.clear)
+            .background(isSelected ? Color.primaryBlue : Color.clear)
             .cornerRadius(20)
         }
     }

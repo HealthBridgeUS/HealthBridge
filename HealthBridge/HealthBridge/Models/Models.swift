@@ -124,10 +124,15 @@ struct NewsletterPost: Codable, Identifiable {
     let id: Int
     let title: String
     let content: String
+    let summary: String
     let author: String
+    let isPublished: Bool
+    let publishedAt: String?
     let createdAt: String
-    let imageUrl: String?
+    let updatedAt: String
     let category: String
+    let tags: [String]
+    let priority: String  // "normal", "high", "urgent"
 }
 
 struct NewsletterSubscription: Codable {

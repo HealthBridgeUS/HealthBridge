@@ -104,15 +104,15 @@ struct HomeView: View {
 
                 Text("Congressional App Challenge Winner")
                     .font(.appSubheadline())
-                    .foregroundColor(.white)
+                    .foregroundColor(.textPrimary)
 
                 Text("HealthBridge is proud to announce that we have won 1st place in the Congressional App Challenge for New York's 3rd Congressional District, represented by Congressman Tom Suozzi.")
                     .font(.appBody())
-                    .foregroundColor(Color(hex: "bfdbfe"))
+                    .foregroundColor(.textSecondary)
 
                 Text("Thank you to everyone who supported us on this journey to make healthcare more accessible!")
                     .font(.appCaption())
-                    .foregroundColor(Color(hex: "93c5fd"))
+                    .foregroundColor(.textMuted)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
@@ -126,18 +126,7 @@ struct HomeView: View {
                 .cornerRadius(AppTheme.cornerRadius)
         }
         .padding(AppTheme.spacingLG)
-        .background(
-            LinearGradient(
-                gradient: Gradient(colors: [
-                    Color.congressBlue900,
-                    Color.congressBlue800,
-                    Color.congressRed700
-                ]),
-                startPoint: .leading,
-                endPoint: .trailing
-            )
-        )
-        .cornerRadius(AppTheme.cardCornerRadius)
+        .glassCard()
     }
     
     // MARK: - Feature Cards Section

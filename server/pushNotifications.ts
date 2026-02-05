@@ -1,67 +1,81 @@
 // Push Notification Service for iOS (APNs)
-// Supports both certificate-based (.p12) and token-based (.p8) authentication
+// Supports both certificate-based and token-based auth.
+//
+// Certificate mode (use if you created an APNs cert in Certificates, Identifiers & Profiles):
+//   APNS_CERT  — base64-encoded .p12 file
+//   APNS_CERT_PASSWORD — password you set when exporting the .p12 (can be empty string)
+//   APNS_BUNDLE_ID — your app's bundle identifier
+//
+// Token mode (use if you created a .p8 key):
+//   APNS_KEY       — base64-encoded .p8 file content
+//   APNS_KEY_ID    — Key ID from App Store Connect
+//   APNS_TEAM_ID   — your Apple Developer Team ID
+//   APNS_BUNDLE_ID — your app's bundle identifier
 
 import apn from 'apn';
 
 let apnProvider: apn.Provider | null = null;
 
-// Initialize APNs provider
-// Certificate-based auth (preferred): APNS_CERT (base64 .p12), APNS_CERT_PASSPHRASE (optional), APNS_BUNDLE_ID
-// Token-based auth: APNS_KEY_ID, APNS_TEAM_ID, APNS_KEY (base64 .p8), APNS_BUNDLE_ID
 function getApnProvider(): apn.Provider | null {
   if (apnProvider) return apnProvider;
-  
+
   const bundleId = process.env.APNS_BUNDLE_ID;
-  const certContent = process.env.APNS_CERT; // Base64 encoded .p12 certificate
-  const certPassphrase = process.env.APNS_CERT_PASSPHRASE || ''; // Optional passphrase
-  const keyId = process.env.APNS_KEY_ID;
-  const teamId = process.env.APNS_TEAM_ID;
-  const keyContent = process.env.APNS_KEY; // Base64 encoded .p8 key content
-  
   if (!bundleId) {
-    console.warn('APNS_BUNDLE_ID not configured. Push notifications disabled.');
+    console.warn('APNs not configured: APNS_BUNDLE_ID is missing.');
     return null;
   }
-  
-  try {
-    // Try certificate-based authentication first (using .p12)
-    if (certContent) {
-      const pfx = Buffer.from(certContent, 'base64');
-      
+
+  const isProduction = process.env.NODE_ENV === 'production';
+
+  // --- Certificate-based auth (preferred if you have a .p12) ---
+  const certB64 = process.env.APNS_CERT;
+  if (certB64) {
+    try {
+      const certBuffer = Buffer.from(certB64, 'base64');
+      const password = process.env.APNS_CERT_PASSWORD || '';
+
       apnProvider = new apn.Provider({
-        pfx: pfx,
-        passphrase: certPassphrase,
-        production: process.env.NODE_ENV === 'production',
+        pfx: certBuffer,
+        passphrase: password,
+        production: isProduction,
       });
-      
-      console.log('APNs provider initialized with certificate authentication');
+
+      console.log('APNs provider initialized (certificate mode)');
       return apnProvider;
+    } catch (error) {
+      console.error('Failed to initialize APNs provider (certificate mode):', error);
+      return null;
     }
-    
-    // Fall back to token-based authentication (using .p8)
-    if (keyId && teamId && keyContent) {
+  }
+
+  // --- Token-based auth (fallback if .p8 key is provided) ---
+  const keyContent = process.env.APNS_KEY;
+  const keyId = process.env.APNS_KEY_ID;
+  const teamId = process.env.APNS_TEAM_ID;
+
+  if (keyContent && keyId && teamId) {
+    try {
       const key = Buffer.from(keyContent, 'base64').toString('utf8');
-      
+
       apnProvider = new apn.Provider({
         token: {
           key: key,
           keyId: keyId,
           teamId: teamId,
         },
-        production: process.env.NODE_ENV === 'production',
+        production: isProduction,
       });
-      
-      console.log('APNs provider initialized with token authentication');
+
+      console.log('APNs provider initialized (token mode)');
       return apnProvider;
+    } catch (error) {
+      console.error('Failed to initialize APNs provider (token mode):', error);
+      return null;
     }
-    
-    console.warn('APNs credentials not configured. Push notifications disabled.');
-    console.warn('Required: APNS_BUNDLE_ID + (APNS_CERT or APNS_KEY_ID/APNS_TEAM_ID/APNS_KEY)');
-    return null;
-  } catch (error) {
-    console.error('Failed to initialize APNs provider:', error);
-    return null;
   }
+
+  console.warn('APNs not configured. Set either APNS_CERT or (APNS_KEY + APNS_KEY_ID + APNS_TEAM_ID).');
+  return null;
 }
 
 export interface PushNotificationPayload {
@@ -84,14 +98,14 @@ export async function sendPushNotification(
   payload: PushNotificationPayload
 ): Promise<boolean> {
   const provider = getApnProvider();
-  
+
   if (!provider) {
     console.log('Push notification skipped (APNs not configured):', payload.title);
     return false;
   }
-  
+
   const bundleId = process.env.APNS_BUNDLE_ID!;
-  
+
   const notification = new apn.Notification();
   notification.alert = {
     title: payload.title,
@@ -101,15 +115,15 @@ export async function sendPushNotification(
   notification.badge = payload.badge;
   notification.sound = payload.sound || 'default';
   notification.payload = payload.data || {};
-  
+
   try {
     const result = await provider.send(notification, deviceToken);
-    
+
     if (result.failed.length > 0) {
       console.error('Push notification failed:', result.failed[0].response);
       return false;
     }
-    
+
     console.log('Push notification sent successfully to:', deviceToken.substring(0, 10) + '...');
     return true;
   } catch (error) {
@@ -124,18 +138,18 @@ export async function sendPushNotificationToMultiple(
   payload: PushNotificationPayload
 ): Promise<PushNotificationResult> {
   const result: PushNotificationResult = { sent: 0, failed: 0, errors: [] };
-  
+
   const provider = getApnProvider();
-  
+
   if (!provider) {
     console.log('Push notifications skipped (APNs not configured):', payload.title);
     result.errors.push('APNs not configured');
     result.failed = deviceTokens.length;
     return result;
   }
-  
+
   const bundleId = process.env.APNS_BUNDLE_ID!;
-  
+
   const notification = new apn.Notification();
   notification.alert = {
     title: payload.title,
@@ -145,17 +159,17 @@ export async function sendPushNotificationToMultiple(
   notification.badge = payload.badge;
   notification.sound = payload.sound || 'default';
   notification.payload = payload.data || {};
-  
+
   try {
     const apnResult = await provider.send(notification, deviceTokens);
-    
+
     result.sent = apnResult.sent.length;
     result.failed = apnResult.failed.length;
-    
+
     for (const failure of apnResult.failed) {
       result.errors.push(`${failure.device}: ${failure.response?.reason || 'Unknown error'}`);
     }
-    
+
     console.log(`Push notifications: ${result.sent} sent, ${result.failed} failed`);
     return result;
   } catch (error) {

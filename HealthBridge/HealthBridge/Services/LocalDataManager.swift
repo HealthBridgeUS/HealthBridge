@@ -42,46 +42,71 @@ class LocalDataManager {
                 id: 1,
                 title: "First Glow Community Center Event a Success!",
                 content: "Over 100 seniors attended our inaugural community health event at the Glow Community Center. The event featured free health screenings, nutrition workshops, and social activities. Thank you to all our volunteers and partners who made this possible!",
+                summary: "A recap of our successful community health event at the Glow Community Center.",
                 author: "HealthBridge Team",
+                isPublished: true,
+                publishedAt: "2025-10-12T10:00:00Z",
                 createdAt: "2025-10-12T10:00:00Z",
-                imageUrl: nil,
-                category: "Events"
+                updatedAt: "2025-10-12T10:00:00Z",
+                category: "Events",
+                tags: ["community", "event"],
+                priority: "normal"
             ),
             NewsletterPost(
                 id: 2,
                 title: "New Medicare Open Enrollment Period",
                 content: "Medicare Open Enrollment runs from October 15 to December 7. This is your chance to review and make changes to your Medicare coverage for next year. Our team is available to help you understand your options.",
+                summary: "Medicare Open Enrollment is here — review your coverage options before December 7.",
                 author: "HealthBridge Team",
+                isPublished: true,
+                publishedAt: "2025-10-01T09:00:00Z",
                 createdAt: "2025-10-01T09:00:00Z",
-                imageUrl: nil,
-                category: "Insurance"
+                updatedAt: "2025-10-01T09:00:00Z",
+                category: "Insurance",
+                tags: ["medicare", "enrollment"],
+                priority: "high"
             ),
             NewsletterPost(
                 id: 3,
                 title: "Free Flu Shots Available",
                 content: "Protect yourself and your loved ones this flu season. Many of our partner clinics are offering free flu shots for uninsured and underinsured individuals. Check our clinic finder for locations near you.",
+                summary: "Free flu shots are available at partner clinics for uninsured and underinsured individuals.",
                 author: "HealthBridge Team",
+                isPublished: true,
+                publishedAt: "2025-09-15T08:00:00Z",
                 createdAt: "2025-09-15T08:00:00Z",
-                imageUrl: nil,
-                category: "Health Tips"
+                updatedAt: "2025-09-15T08:00:00Z",
+                category: "Health Tips",
+                tags: ["flu", "vaccination"],
+                priority: "normal"
             ),
             NewsletterPost(
                 id: 4,
                 title: "Understanding Medicaid Expansion",
                 content: "Many states have expanded Medicaid coverage under the Affordable Care Act. If you previously didn't qualify, you may now be eligible. Use our coverage quiz to check your eligibility.",
+                summary: "Learn how Medicaid expansion may make you newly eligible for coverage.",
                 author: "HealthBridge Team",
+                isPublished: true,
+                publishedAt: "2025-09-01T10:00:00Z",
                 createdAt: "2025-09-01T10:00:00Z",
-                imageUrl: nil,
-                category: "Insurance"
+                updatedAt: "2025-09-01T10:00:00Z",
+                category: "Insurance",
+                tags: ["medicaid", "aca"],
+                priority: "normal"
             ),
             NewsletterPost(
                 id: 5,
                 title: "Mental Health Resources Available",
                 content: "Your mental health matters. We've partnered with community health centers across the country to provide accessible mental health services. Many offer sliding scale fees based on income.",
+                summary: "Accessible mental health services are now available through our partner clinics.",
                 author: "HealthBridge Team",
+                isPublished: true,
+                publishedAt: "2025-08-20T11:00:00Z",
                 createdAt: "2025-08-20T11:00:00Z",
-                imageUrl: nil,
-                category: "Resources"
+                updatedAt: "2025-08-20T11:00:00Z",
+                category: "Resources",
+                tags: ["mental health", "wellness"],
+                priority: "normal"
             )
         ]
         
