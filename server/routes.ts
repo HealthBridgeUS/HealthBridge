@@ -10,6 +10,7 @@ import {
 import { z } from "zod";
 import { registerUserRoutes } from "./userRoutes";
 import { CLINICS_DATA } from "./clinicsData";
+import { sendNewsletterToAllSubscribers } from "./email";
 // Removed appointments routes to prevent crashing
 
 // Helper function to get client IP and hash it for privacy
@@ -774,6 +775,46 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Error deleting newsletter subscriber:', error);
       res.status(500).json({ message: 'Failed to delete subscriber' });
+    }
+  });
+
+  // Send newsletter to all active subscribers (admin)
+  app.post('/api/admin/newsletter/:id/send', async (req, res) => {
+    try {
+      const postId = Number(req.params.id);
+      
+      // Get the newsletter post
+      const posts = await storage.getNewsletterPosts();
+      const post = posts.find(p => p.id === postId);
+      
+      if (!post) {
+        return res.status(404).json({ message: 'Newsletter post not found' });
+      }
+      
+      // Get all active subscribers
+      const subscribers = await storage.getNewsletterSubscriptions();
+      const activeSubscribers = subscribers.filter(s => s.status === 'active');
+      
+      if (activeSubscribers.length === 0) {
+        return res.json({ sent: 0, failed: 0, message: 'No active subscribers to send to' });
+      }
+      
+      // Send newsletter to all active subscribers
+      const result = await sendNewsletterToAllSubscribers(
+        activeSubscribers.map(s => ({ id: s.id, email: s.email })),
+        post.title,
+        post.content
+      );
+      
+      res.json({
+        sent: result.sent,
+        failed: result.failed,
+        totalSubscribers: activeSubscribers.length,
+        message: `Newsletter sent to ${result.sent} subscribers${result.failed > 0 ? `, ${result.failed} failed` : ''}`
+      });
+    } catch (error) {
+      console.error('Error sending newsletter:', error);
+      res.status(500).json({ message: 'Failed to send newsletter' });
     }
   });
 

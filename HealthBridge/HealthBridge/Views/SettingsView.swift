@@ -1,4 +1,5 @@
 import SwiftUI
+import UserNotifications
 
 struct SettingsView: View {
     @AppStorage("offlineEnabled") private var offlineEnabled = true
@@ -6,6 +7,8 @@ struct SettingsView: View {
     
     @State private var showClearDataAlert = false
     @State private var showUpdateAlert = false
+    @State private var notificationStatus: UNAuthorizationStatus = .notDetermined
+    @State private var showNotificationDeniedAlert = false
     
     var body: some View {
         ScrollView {
@@ -51,19 +54,54 @@ struct SettingsView: View {
                             Text("Notifications")
                                 .font(.appBody())
                                 .foregroundColor(.textPrimary)
-                            Text("Receive updates about clinics and services")
+                            Text("Receive updates about clinics and newsletter")
                                 .font(.appCaption())
                                 .foregroundColor(.textMuted)
+                            
+                            if notificationStatus == .denied {
+                                Text("Notifications are disabled in Settings")
+                                    .font(.appCaption())
+                                    .foregroundColor(.red)
+                            }
                         }
                         
                         Spacer()
                         
-                        Toggle("", isOn: $notificationsEnabled)
-                            .tint(.primaryBlue)
+                        Toggle("", isOn: Binding(
+                            get: { notificationsEnabled },
+                            set: { newValue in
+                                if newValue {
+                                    requestNotificationPermission()
+                                } else {
+                                    notificationsEnabled = false
+                                }
+                            }
+                        ))
+                        .tint(.primaryBlue)
+                    }
+                    
+                    if notificationStatus == .denied {
+                        Button(action: openNotificationSettings) {
+                            HStack {
+                                Image(systemName: "gear")
+                                Text("Open Settings to Enable")
+                            }
+                            .font(.appCaption())
+                            .foregroundColor(.primaryBlue)
+                        }
                     }
                 }
                 .padding(AppTheme.spacingLG)
                 .glassCard()
+                .onAppear {
+                    checkNotificationStatus()
+                }
+                .alert("Notifications Disabled", isPresented: $showNotificationDeniedAlert) {
+                    Button("Open Settings", action: openNotificationSettings)
+                    Button("Cancel", role: .cancel) { }
+                } message: {
+                    Text("Please enable notifications in your device Settings to receive updates about healthcare resources and newsletter.")
+                }
                 
                 // App Installation Section
                 VStack(alignment: .leading, spacing: AppTheme.spacingMD) {
@@ -231,6 +269,54 @@ struct SettingsView: View {
     private func clearAllData() {
         if let bundleID = Bundle.main.bundleIdentifier {
             UserDefaults.standard.removePersistentDomain(forName: bundleID)
+        }
+    }
+    
+    private func checkNotificationStatus() {
+        UNUserNotificationCenter.current().getNotificationSettings { settings in
+            DispatchQueue.main.async {
+                notificationStatus = settings.authorizationStatus
+                if settings.authorizationStatus == .authorized {
+                    notificationsEnabled = true
+                } else if settings.authorizationStatus == .denied {
+                    notificationsEnabled = false
+                }
+            }
+        }
+    }
+    
+    private func requestNotificationPermission() {
+        UNUserNotificationCenter.current().getNotificationSettings { settings in
+            DispatchQueue.main.async {
+                switch settings.authorizationStatus {
+                case .notDetermined:
+                    UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { granted, error in
+                        DispatchQueue.main.async {
+                            notificationsEnabled = granted
+                            notificationStatus = granted ? .authorized : .denied
+                            if granted {
+                                UIApplication.shared.registerForRemoteNotifications()
+                            }
+                        }
+                    }
+                case .authorized, .provisional, .ephemeral:
+                    notificationsEnabled = true
+                    notificationStatus = .authorized
+                    UIApplication.shared.registerForRemoteNotifications()
+                case .denied:
+                    notificationsEnabled = false
+                    notificationStatus = .denied
+                    showNotificationDeniedAlert = true
+                @unknown default:
+                    break
+                }
+            }
+        }
+    }
+    
+    private func openNotificationSettings() {
+        if let url = URL(string: UIApplication.openSettingsURLString) {
+            UIApplication.shared.open(url)
         }
     }
 }

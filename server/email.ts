@@ -252,3 +252,82 @@ export async function sendContactFormResponse(
     `
   });
 }
+
+export async function sendNewsletterEmail(
+  recipientEmail: string,
+  title: string,
+  content: string,
+  subscriberId?: number
+): Promise<boolean> {
+  const unsubscribeUrl = subscriberId 
+    ? `https://healthbridgeus.com/newsletter/unsubscribe/${subscriberId}`
+    : 'https://healthbridgeus.com/newsletter';
+    
+  return await sendEmail({
+    to: recipientEmail,
+    subject: `HealthBridge Newsletter: ${title}`,
+    html: `
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      </head>
+      <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 0; background-color: #f5ebe0;">
+        <div style="background: linear-gradient(135deg, #1a75ff 0%, #0056b3 100%); color: white; padding: 30px; text-align: center;">
+          <h1 style="margin: 0; font-size: 28px;">HealthBridge</h1>
+          <p style="margin: 10px 0 0 0; opacity: 0.9;">Healthcare Resources for Everyone</p>
+        </div>
+        <div style="background: #ffffff; padding: 30px; border-radius: 0 0 12px 12px;">
+          <h2 style="color: #1a75ff; margin-top: 0;">${title}</h2>
+          <div style="color: #333; line-height: 1.8;">
+            ${content}
+          </div>
+          <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee;">
+            <a href="https://healthbridgeus.com" style="display: inline-block; background: #1a75ff; color: white; padding: 12px 24px; text-decoration: none; border-radius: 8px; font-weight: 500;">Visit HealthBridge</a>
+          </div>
+        </div>
+        <div style="text-align: center; padding: 20px; color: #666; font-size: 12px;">
+          <p>You received this email because you subscribed to the HealthBridge newsletter.</p>
+          <p>
+            <a href="${unsubscribeUrl}" style="color: #1a75ff;">Unsubscribe</a> | 
+            <a href="https://healthbridgeus.com" style="color: #1a75ff;">Visit HealthBridge</a>
+          </p>
+          <p style="margin-top: 15px;">HealthBridge - Connecting Communities with Healthcare</p>
+        </div>
+      </body>
+      </html>
+    `
+  });
+}
+
+export interface NewsletterSendResult {
+  sent: number;
+  failed: number;
+  errors: string[];
+}
+
+export async function sendNewsletterToAllSubscribers(
+  subscribers: { id: number; email: string }[],
+  title: string,
+  content: string
+): Promise<NewsletterSendResult> {
+  const result: NewsletterSendResult = { sent: 0, failed: 0, errors: [] };
+  
+  for (const subscriber of subscribers) {
+    try {
+      const success = await sendNewsletterEmail(subscriber.email, title, content, subscriber.id);
+      if (success) {
+        result.sent++;
+      } else {
+        result.failed++;
+        result.errors.push(`Failed to send to ${subscriber.email}`);
+      }
+    } catch (error) {
+      result.failed++;
+      result.errors.push(`Error sending to ${subscriber.email}: ${error instanceof Error ? error.message : 'Unknown error'}`);
+    }
+  }
+  
+  return result;
+}

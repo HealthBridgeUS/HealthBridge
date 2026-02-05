@@ -1654,6 +1654,26 @@ function NewsletterTab() {
     },
   });
 
+  // Send newsletter to subscribers mutation
+  const sendNewsletter = useMutation({
+    mutationFn: async (id: number) => {
+      return apiRequest('POST', `/api/admin/newsletter/${id}/send`, { password: 'Healthbridge2025' });
+    },
+    onSuccess: (data: any) => {
+      toast({
+        title: "Newsletter Sent",
+        description: data.message || `Newsletter sent to ${data.sent} subscribers.`,
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to send newsletter. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
   const handleSubmit = (data: NewsletterFormData) => {
     if (editingPost) {
       updatePost.mutate({ id: editingPost.id, data });
@@ -1921,6 +1941,17 @@ function NewsletterTab() {
                       >
                         <Send className="h-4 w-4 mr-1" />
                         Publish
+                      </Button>
+                    )}
+                    {post.isPublished && (
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => sendNewsletter.mutate(post.id)}
+                        disabled={sendNewsletter.isPending}
+                      >
+                        <Mail className="h-4 w-4 mr-1" />
+                        {sendNewsletter.isPending ? "Sending..." : "Send to Subscribers"}
                       </Button>
                     )}
                     <AlertDialog>
