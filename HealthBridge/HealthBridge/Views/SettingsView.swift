@@ -1,5 +1,6 @@
 import SwiftUI
 import UserNotifications
+import UIKit
 
 struct SettingsView: View {
     @AppStorage("offlineEnabled") private var offlineEnabled = true

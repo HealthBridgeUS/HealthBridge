@@ -781,6 +781,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Send newsletter to all active subscribers (admin)
   app.post('/api/admin/newsletter/:id/send', async (req, res) => {
     try {
+      // Validate admin password
+      const { password } = req.body;
+      const adminPassword = process.env.ADMIN_PASSWORD || 'Healthbridge2025';
+      if (password !== adminPassword) {
+        return res.status(401).json({ message: 'Unauthorized' });
+      }
+      
       const postId = Number(req.params.id);
       
       // Get the newsletter post
@@ -789,6 +796,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       if (!post) {
         return res.status(404).json({ message: 'Newsletter post not found' });
+      }
+      
+      // Only allow sending published posts
+      if (!post.isPublished) {
+        return res.status(400).json({ message: 'Cannot send unpublished newsletter posts' });
       }
       
       // Get all active subscribers
