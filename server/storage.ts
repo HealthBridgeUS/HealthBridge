@@ -1270,6 +1270,30 @@ async function initializeDatabase() {
       const insertedPrograms = await db.insert(eligibilityPrograms).values(mockEligibilityPrograms).returning();
       console.log("Inserted eligibility programs:", insertedPrograms);
     }
+
+    // Ensure visitor count starts at 34348 if not already higher
+    const [currentVisitors] = await db
+      .select()
+      .from(siteMetrics)
+      .where(eq(siteMetrics.metricName, 'total_visits'));
+    
+    if (!currentVisitors) {
+      // Create the metric with the baseline value
+      await db.insert(siteMetrics).values({
+        metricName: 'total_visits',
+        metricValue: 34348,
+        lastUpdated: new Date()
+      });
+      console.log("Initialized visitor count to 34348");
+    } else if (currentVisitors.metricValue < 34348) {
+      // Update to baseline if current value is lower
+      await db
+        .update(siteMetrics)
+        .set({ metricValue: 34348, lastUpdated: new Date() })
+        .where(eq(siteMetrics.metricName, 'total_visits'));
+      console.log("Updated visitor count to 34348 (was lower)");
+    }
+
     console.log("Database initialization completed successfully");
   } catch (error) {
     console.error("Error during database initialization:", error);
