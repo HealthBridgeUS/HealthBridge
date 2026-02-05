@@ -237,6 +237,23 @@ struct FilterPicker: View {
 struct ClinicCardView: View {
     let clinic: Clinic
     
+    private var locationText: String {
+        if !clinic.city.isEmpty && !clinic.state.isEmpty {
+            return "\(clinic.city), \(clinic.state)"
+        } else if !clinic.state.isEmpty {
+            return clinic.state
+        } else if !clinic.city.isEmpty {
+            return clinic.city
+        } else {
+            // Extract from address as fallback
+            let parts = clinic.location.address.components(separatedBy: ", ")
+            if parts.count >= 2 {
+                return parts.suffix(2).joined(separator: ", ")
+            }
+            return clinic.location.address
+        }
+    }
+    
     var body: some View {
         VStack(alignment: .leading, spacing: AppTheme.spacingSM) {
             // Name and Type
@@ -245,18 +262,42 @@ struct ClinicCardView: View {
                 .foregroundColor(.textPrimary)
                 .lineLimit(2)
             
-            Text(clinic.type)
-                .font(.caption)
-                .foregroundColor(.primaryBlue)
+            if !clinic.type.isEmpty {
+                Text(clinic.type)
+                    .font(.caption)
+                    .foregroundColor(.primaryBlue)
+            }
             
             // Location
             HStack {
                 Image(systemName: "mappin")
                     .font(.caption)
                     .foregroundColor(.textMuted)
-                Text("\(clinic.city), \(clinic.state)")
+                Text(locationText)
                     .font(.caption)
                     .foregroundColor(.textSecondary)
+                    .lineLimit(1)
+            }
+            
+            // Phone (if available)
+            if !clinic.phone.isEmpty {
+                HStack {
+                    Image(systemName: "phone")
+                        .font(.caption)
+                        .foregroundColor(.textMuted)
+                    Text(clinic.phone)
+                        .font(.caption)
+                        .foregroundColor(.textSecondary)
+                }
+            } else if !clinic.contact.isEmpty {
+                HStack {
+                    Image(systemName: "phone")
+                        .font(.caption)
+                        .foregroundColor(.textMuted)
+                    Text(clinic.contact)
+                        .font(.caption)
+                        .foregroundColor(.textSecondary)
+                }
             }
             
             // Rating
@@ -354,9 +395,11 @@ struct ClinicDetailView: View {
                         .font(.appHeadline())
                         .foregroundColor(.textPrimary)
                     
-                    Text(clinic.type)
-                        .font(.appBody())
-                        .foregroundColor(.primaryBlue)
+                    if !clinic.type.isEmpty {
+                        Text(clinic.type)
+                            .font(.appBody())
+                            .foregroundColor(.primaryBlue)
+                    }
                     
                     if let rating = clinic.rating, rating > 0 {
                         HStack {
@@ -378,11 +421,20 @@ struct ClinicDetailView: View {
                         .foregroundColor(.textPrimary)
                     
                     InfoRow(icon: "mappin", text: clinic.location.address)
-                    InfoRow(icon: "phone", text: clinic.phone)
+                    
+                    if !clinic.phone.isEmpty {
+                        InfoRow(icon: "phone", text: clinic.phone)
+                    } else if !clinic.contact.isEmpty {
+                        InfoRow(icon: "phone", text: clinic.contact)
+                    }
+                    
                     if !clinic.website.isEmpty {
                         InfoRow(icon: "globe", text: clinic.website)
                     }
-                    InfoRow(icon: "clock", text: clinic.hours)
+                    
+                    if !clinic.hours.isEmpty {
+                        InfoRow(icon: "clock", text: clinic.hours)
+                    }
                 }
                 .padding(AppTheme.spacingLG)
                 .glassCard()

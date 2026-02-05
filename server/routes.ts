@@ -1224,6 +1224,66 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.post('/api/admin/reseed-clinics', async (req, res) => {
+    try {
+      const { password } = req.body;
+      const adminPassword = process.env.ADMIN_PASSWORD;
+      
+      if (password !== adminPassword) {
+        res.status(401).json({ success: false, message: 'Unauthorized' });
+        return;
+      }
+
+      const existingClinics = await storage.getClinics();
+      const existingNames = new Set(existingClinics.map(c => c.name.toLowerCase()));
+      
+      const newClinics = CLINICS_DATA.filter(c => !existingNames.has(c.name.toLowerCase()));
+      console.log(`Found ${newClinics.length} clinics to add (${existingClinics.length} existing)`);
+
+      let addedCount = 0;
+      for (const clinicData of newClinics) {
+        try {
+          await storage.createClinic({
+            name: clinicData.name,
+            type: clinicData.type,
+            services: clinicData.services,
+            location: { lat: 0, lng: 0, address: clinicData.address },
+            contact: clinicData.phone,
+            specialties: clinicData.specialties,
+            acceptedInsurance: clinicData.acceptedInsurance,
+            state: clinicData.state,
+            city: clinicData.city,
+            phone: clinicData.phone,
+            website: clinicData.website,
+            rating: clinicData.rating,
+            reviewCount: clinicData.reviewCount,
+            hours: clinicData.hours,
+            languages: clinicData.languages,
+            additionalInfo: clinicData.additionalInfo,
+            priceRange: clinicData.priceRange,
+            verificationStatus: 'verified',
+            lastVerifiedAt: new Date(),
+            lastVerifiedBy: 'system'
+          });
+          addedCount++;
+        } catch (err) {
+          console.error(`Failed to add clinic ${clinicData.name}:`, err);
+        }
+      }
+
+      const totalClinics = await storage.getClinics();
+      res.json({ 
+        success: true, 
+        added: addedCount,
+        total: totalClinics.length,
+        message: `Added ${addedCount} clinics. Total: ${totalClinics.length}` 
+      });
+    } catch (error) {
+      console.error('Error reseeding clinics:', error);
+      res.status(500).json({ success: false, message: 'Reseed failed' });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
