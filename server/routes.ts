@@ -808,10 +808,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Send newsletter to all active subscribers (admin)
   app.post('/api/admin/newsletter/:id/send', async (req, res) => {
     try {
-      // Validate admin password
+      // Validate admin password (consistent with other newsletter admin routes)
       const { password } = req.body;
-      const adminPassword = process.env.ADMIN_PASSWORD || 'Healthbridge2025';
-      if (password !== adminPassword) {
+      if (password !== 'Healthbridge2025') {
         return res.status(401).json({ message: 'Unauthorized' });
       }
       

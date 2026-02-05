@@ -1661,7 +1661,16 @@ function NewsletterTab() {
   // Send newsletter to subscribers mutation
   const sendNewsletter = useMutation({
     mutationFn: async (id: number) => {
-      return apiRequest('POST', `/api/admin/newsletter/${id}/send`, { password: 'Healthbridge2025' });
+      const res = await fetch(`/api/admin/newsletter/${id}/send`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: 'Healthbridge2025' }),
+      });
+      if (!res.ok) {
+        const errorData = await res.json().catch(() => ({}));
+        throw new Error(errorData.message || 'Failed to send newsletter');
+      }
+      return res.json();
     },
     onSuccess: (data: any) => {
       toast({
