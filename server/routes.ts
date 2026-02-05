@@ -2,8 +2,10 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { createHash } from "crypto";
 import { storage } from "./storage";
-import { 
-  insertClinicSchema, insertContactSubmissionSchema, insertReviewSchema, 
+import { db } from "./db";
+import {
+  clinics as clinicsTable,
+  insertClinicSchema, insertContactSubmissionSchema, insertReviewSchema,
   insertClinicChangeSchema, insertPageViewSchema, insertSiteSettingSchema,
   insertNewsletterSubscriptionSchema
 } from "@shared/schema";
@@ -100,7 +102,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(401).json({ message: 'Unauthorized' });
       }
       
-      // Clear existing clinics and seed with new data
+      // Clear existing clinics before seeding
+      await db.delete().from(clinicsTable);
+      console.log('Cleared existing clinics');
+
+      // Seed with comprehensive data
       let seededCount = 0;
       for (const clinicData of CLINICS_DATA) {
         try {
