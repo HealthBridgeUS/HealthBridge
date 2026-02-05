@@ -642,7 +642,34 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (password !== 'Healthbridge2025') {
         return res.status(401).json({ error: 'Unauthorized' });
       }
-      const post = await storage.createNewsletterPost(req.body);
+      
+      // Create post with isPublished = true so it shows on website immediately
+      const postData = {
+        ...req.body,
+        isPublished: true,
+      };
+      delete postData.password; // Remove password from the post data
+      
+      const post = await storage.createNewsletterPost(postData);
+      
+      // Automatically send emails to all active subscribers
+      try {
+        const subscribers = await storage.getNewsletterSubscriptions();
+        const activeSubscribers = subscribers.filter(s => s.status === 'active');
+        
+        if (activeSubscribers.length > 0) {
+          const emailResult = await sendNewsletterToAllSubscribers(
+            activeSubscribers.map(s => ({ id: s.id, email: s.email })),
+            post.title,
+            post.content
+          );
+          console.log(`Newsletter sent to ${emailResult.sent} subscribers, ${emailResult.failed} failed`);
+        }
+      } catch (emailError) {
+        console.error("Error sending newsletter emails:", emailError);
+        // Don't fail the whole request if emails fail
+      }
+      
       res.json(post);
     } catch (error) {
       console.error("Error creating newsletter post:", error);

@@ -1548,7 +1548,11 @@ function NewsletterTab() {
   // Fetch all newsletter posts for admin
   const { data: posts = [], isLoading } = useQuery({
     queryKey: ["/api/admin/newsletter"],
-    queryFn: () => apiRequest('GET', '/api/admin/newsletter', {}, { password: 'Healthbridge2025' }),
+    queryFn: async () => {
+      const res = await fetch('/api/admin/newsletter?password=Healthbridge2025');
+      if (!res.ok) throw new Error('Failed to fetch posts');
+      return res.json();
+    },
     enabled: true,
   });
 
