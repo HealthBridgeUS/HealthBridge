@@ -1344,45 +1344,63 @@ async function initializeDatabase() {
       const { CLINICS_DATA } = await import('./clinicsData');
       console.log(`Seeding ${CLINICS_DATA.length} clinics from clinicsData...`);
       
+      // Build set of existing clinic identifiers for fast lookup
+      const existingSet = new Set(
+        clinicsCount.map(c => `${c.name}|${c.location?.address || ''}`)
+      );
+      
+      // Filter to only new clinics and prepare batch
+      const newClinics = CLINICS_DATA
+        .filter(clinicData => !existingSet.has(`${clinicData.name}|${clinicData.address}`))
+        .map(clinicData => ({
+          name: clinicData.name,
+          type: clinicData.type,
+          services: clinicData.services,
+          location: {
+            lat: 0,
+            lng: 0,
+            address: clinicData.address
+          },
+          contact: clinicData.phone,
+          specialties: clinicData.specialties,
+          acceptedInsurance: clinicData.acceptedInsurance,
+          state: clinicData.state,
+          city: clinicData.city,
+          phone: clinicData.phone,
+          website: clinicData.website,
+          rating: clinicData.rating,
+          reviewCount: clinicData.reviewCount,
+          hours: clinicData.hours,
+          languages: clinicData.languages,
+          additionalInfo: clinicData.additionalInfo,
+          priceRange: clinicData.priceRange,
+          verificationStatus: 'verified' as const,
+          lastVerifiedAt: new Date(),
+          lastVerifiedBy: 'system'
+        }));
+      
+      console.log(`Found ${newClinics.length} new clinics to add...`);
+      
+      // Batch insert in chunks of 100 for efficiency
+      const BATCH_SIZE = 100;
       let seededCount = 0;
-      for (const clinicData of CLINICS_DATA) {
+      for (let i = 0; i < newClinics.length; i += BATCH_SIZE) {
+        const batch = newClinics.slice(i, i + BATCH_SIZE);
         try {
-          // Check if clinic already exists by name and address
-          const existing = clinicsCount.find(c => 
-            c.name === clinicData.name && c.location?.address === clinicData.address
-          );
-          
-          if (!existing) {
-            await db.insert(clinics).values({
-              name: clinicData.name,
-              type: clinicData.type,
-              services: clinicData.services,
-              location: {
-                lat: 0,
-                lng: 0,
-                address: clinicData.address
-              },
-              contact: clinicData.phone,
-              specialties: clinicData.specialties,
-              acceptedInsurance: clinicData.acceptedInsurance,
-              state: clinicData.state,
-              city: clinicData.city,
-              phone: clinicData.phone,
-              website: clinicData.website,
-              rating: clinicData.rating,
-              reviewCount: clinicData.reviewCount,
-              hours: clinicData.hours,
-              languages: clinicData.languages,
-              additionalInfo: clinicData.additionalInfo,
-              priceRange: clinicData.priceRange,
-              verificationStatus: 'verified',
-              lastVerifiedAt: new Date(),
-              lastVerifiedBy: 'system'
-            });
-            seededCount++;
+          await db.insert(clinics).values(batch);
+          seededCount += batch.length;
+          console.log(`Inserted batch ${Math.floor(i / BATCH_SIZE) + 1}, total: ${seededCount}`);
+        } catch (batchError) {
+          console.error(`Error inserting batch starting at ${i}:`, batchError);
+          // Try inserting one by one as fallback
+          for (const clinic of batch) {
+            try {
+              await db.insert(clinics).values(clinic);
+              seededCount++;
+            } catch {
+              // Skip individual errors
+            }
           }
-        } catch (clinicError) {
-          // Skip duplicates or errors
         }
       }
       console.log(`Seeded ${seededCount} additional clinics`);
