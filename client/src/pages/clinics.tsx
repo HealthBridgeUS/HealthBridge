@@ -7,7 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Slider } from "@/components/ui/slider";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { LayoutGrid, MapPin, Plus, Loader2 } from "lucide-react";
+import { LayoutGrid, MapPin, Plus, Loader2, X } from "lucide-react";
 import GlassButton from "@/components/GlassButton";
 import ClinicCard from "@/components/ClinicCard";
 import ClinicMap from "@/components/ClinicMap";
@@ -49,6 +49,7 @@ export default function Clinics() {
   const [addClinicOpen, setAddClinicOpen] = useState(false);
   const [visibleCount, setVisibleCount] = useState(CLINICS_PER_PAGE);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
+  const [disclaimerHidden, setDisclaimerHidden] = useState(() => localStorage.getItem("hideClinicDisclaimer") === "true");
   const loadMoreRef = useRef<HTMLDivElement>(null);
 
   const { data: clinics, isLoading, error } = useQuery<Clinic[]>({
@@ -313,21 +314,33 @@ export default function Clinics() {
       </Tabs>
 
       {/* Disclaimer */}
-      <Card className="mt-8 border-dashed border-2 border-muted-foreground/30">
-        <CardContent className="pt-6">
-          <div className="text-center space-y-2">
-            <p className="text-sm text-muted-foreground">
-              <strong>{t("Note")}:</strong> {t("This clinic database is a gradual rollout feature. While we strive to include comprehensive healthcare facilities across all 50 states, our database may not include every clinic or healthcare provider in your area.")}
-            </p>
-            <p className="text-xs text-muted-foreground">
-              {t("We currently feature hospitals, community health centers (FQHCs), specialty clinics, free clinics, tribal health centers, urgent care facilities, and more. New clinics are added regularly as we continue to expand our coverage.")}
-            </p>
-            <p className="text-xs text-muted-foreground italic">
-              {t("If you know of a clinic that should be listed, please use the 'Add Clinic' button above to submit it for review.")}
-            </p>
-          </div>
-        </CardContent>
-      </Card>
+      {!disclaimerHidden && (
+        <Card className="mt-8 border-dashed border-2 border-muted-foreground/30 relative">
+          <button
+            onClick={() => {
+              setDisclaimerHidden(true);
+              localStorage.setItem("hideClinicDisclaimer", "true");
+            }}
+            className="absolute top-2 right-2 p-1 rounded-full hover:bg-muted transition-colors text-muted-foreground hover:text-foreground"
+            aria-label="Dismiss disclaimer"
+          >
+            <X className="h-4 w-4" />
+          </button>
+          <CardContent className="pt-6 pr-8">
+            <div className="text-center space-y-2">
+              <p className="text-sm text-muted-foreground">
+                <strong>{t("Note")}:</strong> {t("This clinic database is a gradual rollout feature. While we strive to include comprehensive healthcare facilities across all 50 states, our database may not include every clinic or healthcare provider in your area.")}
+              </p>
+              <p className="text-xs text-muted-foreground">
+                {t("We currently feature hospitals, community health centers (FQHCs), specialty clinics, free clinics, tribal health centers, urgent care facilities, and more. New clinics are added regularly as we continue to expand our coverage.")}
+              </p>
+              <p className="text-xs text-muted-foreground italic">
+                {t("If you know of a clinic that should be listed, please use the 'Add Clinic' button above to submit it for review.")}
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+      )}
     </div>
   );
 }
