@@ -3,6 +3,7 @@ import SwiftUI
 struct InsuranceProvidersView: View {
     @State private var searchText = ""
     @State private var selectedType = "all"
+    @AppStorage("hideInsuranceDisclaimer") private var hideDisclaimer = false
     
     let providers: [InsuranceProviderItem] = [
         // MEDICAID MANAGED CARE ORGANIZATIONS
@@ -143,22 +144,40 @@ struct InsuranceProvidersView: View {
                     }
                 }
                 
-                // Disclaimer
-                VStack(spacing: AppTheme.spacingSM) {
-                    Text("Note: This list is not exhaustive. Coverage and availability vary by state. Always verify plan details directly with the insurance provider.")
-                        .font(.caption2)
-                        .foregroundColor(.textMuted)
-                        .multilineTextAlignment(.center)
-                    
-                    NavigationLink(destination: CoverageQuizView()) {
-                        HStack {
-                            Image(systemName: "list.clipboard")
-                            Text("Take Coverage Quiz to Find the Best Plan")
+                if !hideDisclaimer {
+                    ZStack(alignment: .topTrailing) {
+                        VStack(spacing: AppTheme.spacingSM) {
+                            Text("Note: This list is not exhaustive. Coverage and availability vary by state. Always verify plan details directly with the insurance provider.")
+                                .font(.caption2)
+                                .foregroundColor(.textMuted)
+                                .multilineTextAlignment(.center)
+                            
+                            NavigationLink(destination: CoverageQuizView()) {
+                                HStack {
+                                    Image(systemName: "list.clipboard")
+                                    Text("Take Coverage Quiz to Find the Best Plan")
+                                }
+                                .glassButtonStyle()
+                            }
                         }
-                        .glassButtonStyle()
+                        .padding(AppTheme.spacingMD)
+                        .padding(.trailing, 20)
+                        
+                        Button(action: {
+                            withAnimation {
+                                hideDisclaimer = true
+                            }
+                        }) {
+                            Image(systemName: "xmark")
+                                .font(.caption2)
+                                .foregroundColor(.textMuted)
+                                .padding(6)
+                                .background(Color.textMuted.opacity(0.1))
+                                .clipShape(Circle())
+                        }
+                        .padding(8)
                     }
                 }
-                .padding(AppTheme.spacingMD)
             }
             .padding(AppTheme.spacingMD)
         }

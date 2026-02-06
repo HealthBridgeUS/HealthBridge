@@ -5,6 +5,7 @@ struct ClinicsView: View {
     @StateObject private var viewModel = ClinicsViewModel()
     @State private var selectedView: ViewMode = .grid
     @State private var showAddClinic = false
+    @AppStorage("hideClinicDisclaimer") private var hideDisclaimer = false
     
     enum ViewMode {
         case grid, map
@@ -75,8 +76,9 @@ struct ClinicsView: View {
                 }
             }
             
-            // Disclaimer
-            disclaimerSection
+            if !hideDisclaimer {
+                disclaimerSection
+            }
         }
         .background(Color.siteBg)
         .navigationTitle("Clinics")
@@ -177,19 +179,36 @@ struct ClinicsView: View {
     
     // MARK: - Disclaimer
     private var disclaimerSection: some View {
-        VStack(spacing: AppTheme.spacingSM) {
-            Text("Note: This clinic database is a gradual rollout feature. While we strive to include comprehensive healthcare facilities across all 50 states, our database may not include every clinic or healthcare provider in your area.")
-                .font(.caption2)
-                .foregroundColor(.textMuted)
-                .multilineTextAlignment(.center)
+        ZStack(alignment: .topTrailing) {
+            VStack(spacing: AppTheme.spacingSM) {
+                Text("Note: This clinic database is a gradual rollout feature. While we strive to include comprehensive healthcare facilities across all 50 states, our database may not include every clinic or healthcare provider in your area.")
+                    .font(.caption2)
+                    .foregroundColor(.textMuted)
+                    .multilineTextAlignment(.center)
+                
+                Text("If you know of a clinic that should be listed, please use the 'Add Clinic' button above to submit it for review.")
+                    .font(.caption2)
+                    .foregroundColor(.textMuted)
+                    .italic()
+                    .multilineTextAlignment(.center)
+            }
+            .padding(AppTheme.spacingMD)
+            .padding(.trailing, 20)
             
-            Text("If you know of a clinic that should be listed, please use the 'Add Clinic' button above to submit it for review.")
-                .font(.caption2)
-                .foregroundColor(.textMuted)
-                .italic()
-                .multilineTextAlignment(.center)
+            Button(action: {
+                withAnimation {
+                    hideDisclaimer = true
+                }
+            }) {
+                Image(systemName: "xmark")
+                    .font(.caption2)
+                    .foregroundColor(.textMuted)
+                    .padding(6)
+                    .background(Color.textMuted.opacity(0.1))
+                    .clipShape(Circle())
+            }
+            .padding(8)
         }
-        .padding(AppTheme.spacingMD)
         .background(Color.cardBg)
         .overlay(
             RoundedRectangle(cornerRadius: AppTheme.cornerRadius)
