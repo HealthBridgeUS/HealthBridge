@@ -20,6 +20,7 @@ import SettingsPage from "@/pages/settings";
 import Events from "@/pages/events";
 import InsuranceProviders from "@/pages/insurance-providers";
 import Newsletter from "@/pages/newsletter";
+import PrivacyPolicy from "@/pages/privacy-policy";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -73,6 +74,7 @@ function Router() {
           <Route path="/admin" component={AdminPage} />
           <Route path="/Admin" component={AdminPage} />
           <Route path="/settings" component={SettingsPage} />
+          <Route path="/privacy-policy" component={PrivacyPolicy} />
           <Route component={NotFound} />
         </Switch>
       </main>
