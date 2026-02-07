@@ -4,6 +4,11 @@
 HealthBridge is a comprehensive healthcare resource platform providing multilingual digital solutions for health information and service navigation. The platform serves low-income individuals and families by connecting them with healthcare resources, insurance eligibility information, and clinic locations.
 
 ## Recent Changes
+- **February 7, 2026**: Complete internationalization overhaul - all 18 languages now have ~480-520 translation keys each
+  - Added ~130 new English translation keys for donate, coverage quiz, settings, and privacy policy pages
+  - Created 17 modular translation files in client/src/lib/translations/ directory (es, zh, fr, it, ar, hi, bn, ru, pt, ja, de, ko, vi, tl, ur, pl, ha)
+  - Refactored i18n.ts to import from external files instead of inline definitions (reduced from 2233 to 591 lines)
+  - Every page is now fully translatable across all 18 languages
 - **February 4, 2026**: Made iOS Swift app work completely offline for Apple Swift Student Challenge submission
   - Created LocalDataManager to load data from bundled JSON files instead of API calls
   - Exported 417 geocoded clinics to local JSON (covers NY, CA, FL, AK, AZ, AL, GA, CO, DE, HI, AR, CT)
