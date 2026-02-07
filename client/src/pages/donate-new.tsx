@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -104,6 +105,7 @@ type DonationFormValues = z.infer<typeof donationFormSchema>;
 const CATEGORIES = ["All", ...Array.from(new Set(CHARITIES.map(c => c.category)))];
 
 export default function DonatePage() {
+  const { t } = useTranslation();
   const { toast } = useToast();
   const [isProcessing, setIsProcessing] = useState(false);
   const [charitySearch, setCharitySearch] = useState("");
@@ -148,8 +150,8 @@ export default function DonatePage() {
       if (data.paymentMethod === "venmo") {
         // Venmo flow - open with amount pre-set
         toast({
-          title: "Thank you for your donation intent!",
-          description: "You'll be redirected to Venmo to complete your donation.",
+          title: t("Thank you for your donation intent!"),
+          description: t("You'll be redirected to Venmo to complete your donation."),
         });
         
         setTimeout(() => {
@@ -161,8 +163,8 @@ export default function DonatePage() {
       } else {
         // PayPal flow
         toast({
-          title: "Thank you for your donation intent!",
-          description: "You'll be redirected to PayPal to complete your donation.",
+          title: t("Thank you for your donation intent!"),
+          description: t("You'll be redirected to PayPal to complete your donation."),
         });
         
         // Set a delay before redirecting to PayPal
@@ -176,8 +178,8 @@ export default function DonatePage() {
     } catch (error) {
       console.error("Error processing donation:", error);
       toast({
-        title: "Error",
-        description: "There was a problem processing your donation. Please try again.",
+        title: t("Error"),
+        description: t("There was a problem processing your donation. Please try again."),
         variant: "destructive",
       });
       setIsProcessing(false);
@@ -188,9 +190,9 @@ export default function DonatePage() {
     <div className="container mx-auto py-12 px-4">
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-10">
-          <h1 className="text-3xl font-bold mb-4">Support Our Mission</h1>
+          <h1 className="text-3xl font-bold mb-4">{t("Support Our Mission")}</h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Your donation helps us provide essential healthcare resources and information to underserved communities.
+            {t("Your donation helps us provide essential healthcare resources and information to underserved communities.")}
           </p>
         </div>
         
@@ -198,18 +200,18 @@ export default function DonatePage() {
           <div className="md:col-span-5">
             <Card>
               <CardHeader>
-                <CardTitle>Why Donate?</CardTitle>
+                <CardTitle>{t("Why Donate?")}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <p>
-                  Your support enables us to:
+                  {t("Your support enables us to:")}
                 </p>
                 <ul className="list-disc pl-5 space-y-2">
-                  <li>Increase access to healthcare information for low-income families</li>
-                  <li>Develop multilingual resources in 18+ languages</li>
-                  <li>Expand our database of affordable clinics and health services</li>
-                  <li>Create educational content about health insurance options</li>
-                  <li>Maintain and enhance our digital platforms</li>
+                  <li>{t("Increase access to healthcare information for low-income families")}</li>
+                  <li>{t("Develop multilingual resources in 18+ languages")}</li>
+                  <li>{t("Expand our database of affordable clinics and health services")}</li>
+                  <li>{t("Create educational content about health insurance options")}</li>
+                  <li>{t("Maintain and enhance our digital platforms")}</li>
                 </ul>
                 
                 <Separator className="my-6" />
@@ -217,10 +219,10 @@ export default function DonatePage() {
                 <div className="bg-primary/5 p-4 rounded-lg">
                   <h3 className="font-medium flex items-center mb-2">
                     <Instagram className="mr-2 h-5 w-5" />
-                    Follow Us on Social Media
+                    {t("Follow Us on Social Media")}
                   </h3>
                   <p className="text-sm mb-3">
-                    Join our community and stay updated with the latest resources and information.
+                    {t("Join our community and stay updated with the latest resources and information.")}
                   </p>
                   <Button variant="outline" size="sm" asChild>
                     <a 
@@ -242,9 +244,9 @@ export default function DonatePage() {
           <div className="md:col-span-7">
             <Card>
               <CardHeader>
-                <CardTitle>Make a Donation</CardTitle>
+                <CardTitle>{t("Make a Donation")}</CardTitle>
                 <CardDescription>
-                  Please enter your information below to complete your donation via PayPal or Venmo.
+                  {t("Please enter your information below to complete your donation via PayPal or Venmo.")}
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -256,7 +258,7 @@ export default function DonatePage() {
                           name="fullName"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel>Full Name</FormLabel>
+                              <FormLabel>{t("Full Name")}</FormLabel>
                               <FormControl>
                                 <Input {...field} />
                               </FormControl>
@@ -270,7 +272,7 @@ export default function DonatePage() {
                           name="email"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel>Email</FormLabel>
+                              <FormLabel>{t("Email")}</FormLabel>
                               <FormControl>
                                 <Input type="email" {...field} />
                               </FormControl>
@@ -284,10 +286,10 @@ export default function DonatePage() {
                           name="amount"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel>Donation Amount ($)</FormLabel>
+                              <FormLabel>{t("Donation Amount ($)")}</FormLabel>
                               <FormControl>
                                 <Input 
-                                  placeholder="Amount" 
+                                  placeholder={t("Amount")} 
                                   type="number" 
                                   min="1" 
                                   step="1" 
@@ -304,13 +306,13 @@ export default function DonatePage() {
                           name="charity"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel>Select Charity</FormLabel>
+                              <FormLabel>{t("Select Charity")}</FormLabel>
                               <div className="space-y-2">
                                 {/* Search input */}
                                 <div className="relative">
                                   <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                                   <Input
-                                    placeholder="Search charities..."
+                                    placeholder={t("Search charities...")}
                                     value={charitySearch}
                                     onChange={(e) => setCharitySearch(e.target.value)}
                                     className="pl-9"
@@ -342,7 +344,7 @@ export default function DonatePage() {
                                 >
                                   <FormControl>
                                     <SelectTrigger>
-                                      <SelectValue placeholder="Select a charity to support" />
+                                      <SelectValue placeholder={t("Select a charity to support")} />
                                     </SelectTrigger>
                                   </FormControl>
                                   <SelectContent className="max-h-[200px]">
@@ -356,7 +358,7 @@ export default function DonatePage() {
                                     ))}
                                     {filteredCharities.length === 0 && (
                                       <div className="p-2 text-sm text-muted-foreground text-center">
-                                        No charities found
+                                        {t("No charities found")}
                                       </div>
                                     )}
                                   </SelectContent>
@@ -374,9 +376,9 @@ export default function DonatePage() {
                             name="otherCharityName"
                             render={({ field }) => (
                               <FormItem>
-                                <FormLabel>Charity Name</FormLabel>
+                                <FormLabel>{t("Charity Name")}</FormLabel>
                                 <FormControl>
-                                  <Input placeholder="Enter the charity name" {...field} />
+                                  <Input placeholder={t("Enter the charity name")} {...field} />
                                 </FormControl>
                                 <FormMessage />
                               </FormItem>
@@ -389,9 +391,9 @@ export default function DonatePage() {
                           name="message"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel>Message (Optional)</FormLabel>
+                              <FormLabel>{t("Message (Optional)")}</FormLabel>
                               <FormControl>
-                                <Input placeholder="Your message" {...field} />
+                                <Input placeholder={t("Your message")} {...field} />
                               </FormControl>
                               <FormMessage />
                             </FormItem>
@@ -403,7 +405,7 @@ export default function DonatePage() {
                           name="paymentMethod"
                           render={({ field }) => (
                             <FormItem className="space-y-3">
-                              <FormLabel>Payment Method</FormLabel>
+                              <FormLabel>{t("Payment Method")}</FormLabel>
                               <div className="flex flex-col space-y-2">
                                 <div className="flex items-center space-x-2 rounded-md border p-3 cursor-pointer" 
                                     onClick={() => field.onChange("paypal")}>
@@ -444,11 +446,11 @@ export default function DonatePage() {
                         className="w-full"
                         disabled={isProcessing}
                       >
-                        {isProcessing ? "Processing..." : "Donate Now"}
+                        {isProcessing ? t("Processing...") : t("Donate Now")}
                       </Button>
                       
                       <p className="text-xs text-center text-muted-foreground mt-4">
-                        All payments are secure. 100% of your donation goes directly to your selected charity.
+                        {t("All payments are secure. 100% of your donation goes directly to your selected charity.")}
                       </p>
                     </form>
                 </Form>
