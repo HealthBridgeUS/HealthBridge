@@ -224,10 +224,17 @@ struct FilterPicker: View {
     let title: String
     @Binding var selection: String
     let options: [String]
-    
+
+    private var pluralTitle: String {
+        if title == "Specialty" {
+            return "Specialties"
+        }
+        return "\(title)s"
+    }
+
     var body: some View {
         Menu {
-            Button("All \(title)s") {
+            Button("All \(pluralTitle)") {
                 selection = "all"
             }
             ForEach(options, id: \.self) { option in
