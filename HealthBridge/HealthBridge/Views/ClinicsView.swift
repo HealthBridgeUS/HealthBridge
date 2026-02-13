@@ -369,41 +369,74 @@ struct ClinicMapView: View {
         span: MKCoordinateSpan(latitudeDelta: 30, longitudeDelta: 30)
     ))
     @State private var currentSpan: Double = 30
-    
-    private var isZoomedIn: Bool {
-        currentSpan < 5
+
+    private let zoomThreshold: Double = 8.0
+
+    private var shouldShowClinics: Bool {
+        currentSpan < zoomThreshold
     }
-    
+
+    private var isZoomedIn: Bool {
+        currentSpan < 2.0
+    }
+
+    private var visibleClinics: [Clinic] {
+        guard shouldShowClinics else { return [] }
+        return clinics
+    }
+
     var body: some View {
-        Map(position: $position) {
-            ForEach(clinics.filter { $0.location.lat != 0 }) { clinic in
-                if isZoomedIn {
-                    Annotation(clinic.name, coordinate: CLLocationCoordinate2D(latitude: clinic.location.lat, longitude: clinic.location.lng)) {
-                        VStack(spacing: 2) {
-                            Image(systemName: "mappin.circle.fill")
-                                .font(.title2)
-                                .foregroundColor(.primaryBlue)
-                            Text(clinic.name)
-                                .font(.caption2)
-                                .foregroundColor(.textPrimary)
-                                .lineLimit(1)
-                                .padding(.horizontal, 4)
-                                .padding(.vertical, 2)
-                                .background(Color.white.opacity(0.9))
-                                .cornerRadius(4)
+        ZStack {
+            Map(position: $position) {
+                ForEach(visibleClinics) { clinic in
+                    if isZoomedIn {
+                        Annotation(clinic.name, coordinate: CLLocationCoordinate2D(
+                            latitude: clinic.location.lat, longitude: clinic.location.lng
+                        )) {
+                            VStack(spacing: 2) {
+                                Image(systemName: "mappin.circle.fill")
+                                    .font(.title2)
+                                    .foregroundColor(.primaryBlue)
+                                Text(clinic.name)
+                                    .font(.caption2)
+                                    .foregroundColor(.textPrimary)
+                                    .lineLimit(1)
+                                    .padding(.horizontal, 4)
+                                    .padding(.vertical, 2)
+                                    .background(Color.white.opacity(0.9))
+                                    .cornerRadius(4)
+                            }
                         }
-                    }
-                } else {
-                    Annotation("", coordinate: CLLocationCoordinate2D(latitude: clinic.location.lat, longitude: clinic.location.lng)) {
-                        Image(systemName: "mappin.circle.fill")
-                            .font(.caption)
-                            .foregroundColor(.primaryBlue)
+                    } else {
+                        Annotation("", coordinate: CLLocationCoordinate2D(
+                            latitude: clinic.location.lat, longitude: clinic.location.lng
+                        )) {
+                            Image(systemName: "mappin.circle.fill")
+                                .font(.caption)
+                                .foregroundColor(.primaryBlue)
+                        }
                     }
                 }
             }
-        }
-        .onMapCameraChange { context in
-            currentSpan = context.region.span.latitudeDelta
+            .onMapCameraChange { context in
+                currentSpan = context.region.span.latitudeDelta
+            }
+
+            if !shouldShowClinics {
+                VStack {
+                    Spacer()
+                    HStack(spacing: 6) {
+                        Image(systemName: "map.magnifyingglass")
+                        Text("Zoom in to see clinics")
+                            .font(.subheadline)
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 10)
+                    .background(.regularMaterial)
+                    .cornerRadius(20)
+                    .padding(.bottom, 40)
+                }
+            }
         }
     }
 }
