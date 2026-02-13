@@ -274,6 +274,7 @@ export const newsletterPosts = pgTable("newsletter_posts", {
   content: text("content").notNull(),
   summary: text("summary").notNull(),
   author: text("author").notNull(),
+  imageUrl: text("image_url"),
   isPublished: boolean("is_published").default(false).notNull(),
   publishedAt: timestamp("published_at"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
