@@ -1080,13 +1080,9 @@ class ClinicsViewModel: ObservableObject {
         isLoading = true
         errorMessage = nil
         
-        Task {
-            let fetchedClinics = await NetworkManager.shared.fetchClinics()
-            await MainActor.run {
-                self.clinics = fetchedClinics
-                self.isLoading = false
-            }
-        }
+        let fetchedClinics = LocalDataManager.shared.loadClinics()
+        self.clinics = fetchedClinics
+        self.isLoading = false
     }
 }
 
