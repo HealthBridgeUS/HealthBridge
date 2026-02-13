@@ -366,78 +366,268 @@ struct ClinicMapView: View {
     let clinics: [Clinic]
     @State private var position: MapCameraPosition = .region(MKCoordinateRegion(
         center: CLLocationCoordinate2D(latitude: 39.8283, longitude: -98.5795),
-        span: MKCoordinateSpan(latitudeDelta: 30, longitudeDelta: 30)
+        span: MKCoordinateSpan(latitudeDelta: 50, longitudeDelta: 50)
     ))
-    @State private var currentSpan: Double = 30
+    @State private var selectedState: String = "all"
+    @State private var showStatePicker = false
 
-    private let zoomThreshold: Double = 8.0
+    private static let stateCenters: [String: (lat: Double, lng: Double, zoom: Double)] = [
+        "AL": (32.806671, -86.791130, 6), "AK": (61.370716, -152.404419, 10),
+        "AZ": (33.729759, -111.431221, 7), "AR": (34.969704, -92.373123, 6),
+        "CA": (36.116203, -119.681564, 8), "CO": (39.059811, -105.311104, 7),
+        "CT": (41.597782, -72.755371, 4), "DE": (39.318523, -75.507141, 4),
+        "FL": (27.766279, -81.686783, 7), "GA": (33.040619, -83.643074, 7),
+        "HI": (21.094318, -157.498337, 5), "ID": (44.240459, -114.478828, 7),
+        "IL": (40.349457, -88.986137, 7), "IN": (39.849426, -86.258278, 6),
+        "IA": (42.011539, -93.210526, 6), "KS": (38.526600, -96.726486, 7),
+        "KY": (37.668140, -84.670067, 6), "LA": (31.169546, -91.867805, 6),
+        "ME": (44.693947, -69.381927, 5), "MD": (39.063946, -76.802101, 5),
+        "MA": (42.230171, -71.530106, 4), "MI": (43.326618, -84.536095, 7),
+        "MN": (45.694454, -93.900192, 7), "MS": (32.741646, -89.678696, 6),
+        "MO": (38.456085, -92.288368, 7), "MT": (46.921925, -110.454353, 8),
+        "NE": (41.125370, -98.268082, 7), "NV": (38.313515, -117.055374, 8),
+        "NH": (43.452492, -71.563896, 4), "NJ": (40.298904, -74.521011, 4),
+        "NM": (34.840515, -106.248482, 7), "NY": (42.165726, -74.948051, 7),
+        "NC": (35.630066, -79.806419, 6), "ND": (47.528912, -99.784012, 7),
+        "OH": (40.388783, -82.764915, 6), "OK": (35.565342, -96.928917, 7),
+        "OR": (44.572021, -122.070938, 7), "PA": (40.590752, -77.209755, 6),
+        "RI": (41.680893, -71.511780, 3), "SC": (33.856892, -80.945007, 5),
+        "SD": (44.299782, -99.438828, 7), "TN": (35.747845, -86.692345, 6),
+        "TX": (31.054487, -97.563461, 9), "UT": (40.150032, -111.862434, 7),
+        "VT": (44.045876, -72.710686, 4), "VA": (37.769337, -78.169968, 6),
+        "WA": (47.400902, -121.490494, 7), "WV": (38.491226, -80.954456, 5),
+        "WI": (44.268543, -89.616508, 7), "WY": (42.755966, -107.302490, 8),
+        "DC": (38.897438, -77.026817, 3)
+    ]
 
-    private var shouldShowClinics: Bool {
-        currentSpan < zoomThreshold
-    }
-
-    private var isZoomedIn: Bool {
-        currentSpan < 2.0
+    private var availableStates: [String] {
+        Array(Set(clinics.compactMap { $0.state.isEmpty ? nil : $0.state })).sorted()
     }
 
     private var visibleClinics: [Clinic] {
-        guard shouldShowClinics else { return [] }
-        return clinics
+        if selectedState == "all" { return [] }
+        return clinics.filter { $0.state == selectedState }
+    }
+
+    private var clinicCountForState: Int {
+        if selectedState == "all" { return clinics.count }
+        return clinics.filter { $0.state == selectedState }.count
     }
 
     var body: some View {
         ZStack {
             Map(position: $position) {
                 ForEach(visibleClinics) { clinic in
-                    if isZoomedIn {
-                        Annotation(clinic.name, coordinate: CLLocationCoordinate2D(
-                            latitude: clinic.location.lat, longitude: clinic.location.lng
-                        )) {
-                            VStack(spacing: 2) {
-                                Image(systemName: "mappin.circle.fill")
-                                    .font(.title2)
-                                    .foregroundColor(.primaryBlue)
-                                Text(clinic.name)
-                                    .font(.caption2)
-                                    .foregroundColor(.textPrimary)
-                                    .lineLimit(1)
-                                    .padding(.horizontal, 4)
-                                    .padding(.vertical, 2)
-                                    .background(Color.white.opacity(0.9))
-                                    .cornerRadius(4)
-                            }
-                        }
-                    } else {
-                        Annotation("", coordinate: CLLocationCoordinate2D(
-                            latitude: clinic.location.lat, longitude: clinic.location.lng
-                        )) {
-                            Image(systemName: "mappin.circle.fill")
-                                .font(.caption)
-                                .foregroundColor(.primaryBlue)
-                        }
+                    Annotation("", coordinate: CLLocationCoordinate2D(
+                        latitude: clinic.location.lat, longitude: clinic.location.lng
+                    )) {
+                        Image(systemName: "mappin.circle.fill")
+                            .font(.caption)
+                            .foregroundColor(.primaryBlue)
                     }
                 }
             }
-            .onMapCameraChange { context in
-                currentSpan = context.region.span.latitudeDelta
-            }
 
-            if !shouldShowClinics {
-                VStack {
-                    Spacer()
-                    HStack(spacing: 6) {
-                        Image(systemName: "map.magnifyingglass")
-                        Text("Zoom in to see clinics")
-                            .font(.subheadline)
+            VStack {
+                HStack {
+                    Button(action: { showStatePicker = true }) {
+                        HStack(spacing: 6) {
+                            Image(systemName: "map")
+                                .font(.caption)
+                            Text(selectedState == "all" ? "Select a State" : stateFullName(selectedState))
+                                .font(.subheadline.weight(.medium))
+                            Image(systemName: "chevron.down")
+                                .font(.caption2)
+                        }
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 10)
+                        .background(.regularMaterial)
+                        .cornerRadius(20)
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 10)
-                    .background(.regularMaterial)
-                    .cornerRadius(20)
-                    .padding(.bottom, 40)
+                    .foregroundColor(.textPrimary)
+
+                    Spacer()
+
+                    if selectedState != "all" {
+                        Button(action: {
+                            selectedState = "all"
+                            withAnimation {
+                                position = .region(MKCoordinateRegion(
+                                    center: CLLocationCoordinate2D(latitude: 39.8283, longitude: -98.5795),
+                                    span: MKCoordinateSpan(latitudeDelta: 50, longitudeDelta: 50)
+                                ))
+                            }
+                        }) {
+                            HStack(spacing: 4) {
+                                Image(systemName: "arrow.counterclockwise")
+                                    .font(.caption)
+                                Text("Reset")
+                                    .font(.caption)
+                            }
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 8)
+                            .background(.regularMaterial)
+                            .cornerRadius(16)
+                        }
+                        .foregroundColor(.textPrimary)
+                    }
+                }
+                .padding(.horizontal, 16)
+                .padding(.top, 12)
+
+                Spacer()
+
+                HStack(spacing: 8) {
+                    Image(systemName: "cross.circle.fill")
+                        .font(.caption)
+                        .foregroundColor(.primaryBlue)
+                    Text(selectedState == "all"
+                        ? "Select a state to view \(clinics.count) clinics"
+                        : "\(clinicCountForState) clinics in \(stateFullName(selectedState))")
+                        .font(.caption)
+                        .foregroundColor(.textPrimary)
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 8)
+                .background(.regularMaterial)
+                .cornerRadius(16)
+                .padding(.bottom, 16)
+            }
+        }
+        .sheet(isPresented: $showStatePicker) {
+            StatePickerSheet(
+                states: availableStates,
+                clinics: clinics,
+                selectedState: $selectedState,
+                onSelect: { state in
+                    selectedState = state
+                    showStatePicker = false
+                    if let center = ClinicMapView.stateCenters[state] {
+                        withAnimation {
+                            position = .region(MKCoordinateRegion(
+                                center: CLLocationCoordinate2D(latitude: center.lat, longitude: center.lng),
+                                span: MKCoordinateSpan(latitudeDelta: center.zoom, longitudeDelta: center.zoom)
+                            ))
+                        }
+                    }
+                }
+            )
+        }
+    }
+
+    private func stateFullName(_ code: String) -> String {
+        let names: [String: String] = [
+            "AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas",
+            "CA": "California", "CO": "Colorado", "CT": "Connecticut", "DE": "Delaware",
+            "FL": "Florida", "GA": "Georgia", "HI": "Hawaii", "ID": "Idaho",
+            "IL": "Illinois", "IN": "Indiana", "IA": "Iowa", "KS": "Kansas",
+            "KY": "Kentucky", "LA": "Louisiana", "ME": "Maine", "MD": "Maryland",
+            "MA": "Massachusetts", "MI": "Michigan", "MN": "Minnesota", "MS": "Mississippi",
+            "MO": "Missouri", "MT": "Montana", "NE": "Nebraska", "NV": "Nevada",
+            "NH": "New Hampshire", "NJ": "New Jersey", "NM": "New Mexico", "NY": "New York",
+            "NC": "North Carolina", "ND": "North Dakota", "OH": "Ohio", "OK": "Oklahoma",
+            "OR": "Oregon", "PA": "Pennsylvania", "RI": "Rhode Island", "SC": "South Carolina",
+            "SD": "South Dakota", "TN": "Tennessee", "TX": "Texas", "UT": "Utah",
+            "VT": "Vermont", "VA": "Virginia", "WA": "Washington", "WV": "West Virginia",
+            "WI": "Wisconsin", "WY": "Wyoming", "DC": "Washington D.C."
+        ]
+        return names[code] ?? code
+    }
+}
+
+// MARK: - State Picker Sheet
+struct StatePickerSheet: View {
+    let states: [String]
+    let clinics: [Clinic]
+    @Binding var selectedState: String
+    let onSelect: (String) -> Void
+    @Environment(\.dismiss) private var dismiss
+    @State private var searchText = ""
+
+    private func clinicCount(for state: String) -> Int {
+        clinics.filter { $0.state == state }.count
+    }
+
+    private var filteredStates: [String] {
+        if searchText.isEmpty { return states }
+        let search = searchText.lowercased()
+        return states.filter { state in
+            state.lowercased().contains(search) ||
+            stateFullName(state).lowercased().contains(search)
+        }
+    }
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 0) {
+                HStack {
+                    Image(systemName: "magnifyingglass")
+                        .foregroundColor(.textMuted)
+                    TextField("Search states...", text: $searchText)
+                        .font(.body)
+                }
+                .padding(12)
+                .background(Color.inputBg)
+                .cornerRadius(10)
+                .padding(.horizontal)
+                .padding(.top, 8)
+
+                List(filteredStates, id: \.self) { state in
+                    Button(action: { onSelect(state) }) {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(stateFullName(state))
+                                    .font(.body)
+                                    .foregroundColor(.textPrimary)
+                                Text(state)
+                                    .font(.caption)
+                                    .foregroundColor(.textMuted)
+                            }
+                            Spacer()
+                            Text("\(clinicCount(for: state)) clinics")
+                                .font(.caption)
+                                .foregroundColor(.textSecondary)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 4)
+                                .background(Color.primaryBlueLight)
+                                .cornerRadius(12)
+                            if selectedState == state {
+                                Image(systemName: "checkmark")
+                                    .foregroundColor(.primaryBlue)
+                            }
+                        }
+                    }
+                }
+                .listStyle(.plain)
+            }
+            .background(Color.siteBg)
+            .navigationTitle("Select State")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Done") { dismiss() }
                 }
             }
         }
+    }
+
+    private func stateFullName(_ code: String) -> String {
+        let names: [String: String] = [
+            "AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas",
+            "CA": "California", "CO": "Colorado", "CT": "Connecticut", "DE": "Delaware",
+            "FL": "Florida", "GA": "Georgia", "HI": "Hawaii", "ID": "Idaho",
+            "IL": "Illinois", "IN": "Indiana", "IA": "Iowa", "KS": "Kansas",
+            "KY": "Kentucky", "LA": "Louisiana", "ME": "Maine", "MD": "Maryland",
+            "MA": "Massachusetts", "MI": "Michigan", "MN": "Minnesota", "MS": "Mississippi",
+            "MO": "Missouri", "MT": "Montana", "NE": "Nebraska", "NV": "Nevada",
+            "NH": "New Hampshire", "NJ": "New Jersey", "NM": "New Mexico", "NY": "New York",
+            "NC": "North Carolina", "ND": "North Dakota", "OH": "Ohio", "OK": "Oklahoma",
+            "OR": "Oregon", "PA": "Pennsylvania", "RI": "Rhode Island", "SC": "South Carolina",
+            "SD": "South Dakota", "TN": "Tennessee", "TX": "Texas", "UT": "Utah",
+            "VT": "Vermont", "VA": "Virginia", "WA": "Washington", "WV": "West Virginia",
+            "WI": "Wisconsin", "WY": "Wyoming", "DC": "Washington D.C."
+        ]
+        return names[code] ?? code
     }
 }
 
