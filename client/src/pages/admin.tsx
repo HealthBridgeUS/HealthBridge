@@ -20,7 +20,7 @@ import { getQueryFn, apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { formatDistance, format } from "date-fns";
 import { useAdminAuth } from "@/hooks/useAdminAuth";
-import { Trash2, Mail, CheckCircle, AlertCircle, Archive, RefreshCw, Lock, Unlock, BarChart4, Activity, Globe, Settings, Clock, Users, List, MapPin, ThumbsUp, ThumbsDown, Eye, MonitorSmartphone, ChevronDown, ChevronUp, DollarSign, CreditCard, Edit3, Plus, Send, FileText } from "lucide-react";
+import { Trash2, Mail, CheckCircle, AlertCircle, Archive, RefreshCw, Lock, Unlock, BarChart4, Activity, Globe, Settings, Clock, Users, List, MapPin, ThumbsUp, ThumbsDown, Eye, MonitorSmartphone, ChevronDown, ChevronUp, DollarSign, CreditCard, Edit3, Plus, Send, FileText, ImagePlus, X } from "lucide-react";
 import NotificationBadge from "@/components/NotificationBadge";
 import { BarChart, PieChart, Cell, Bar, Pie, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
 import { useTranslation } from "react-i18next";
@@ -1530,6 +1530,46 @@ function NewsletterTab() {
   const queryClient = useQueryClient();
   const [isCreating, setIsCreating] = useState(false);
   const [editingPost, setEditingPost] = useState<NewsletterPost | null>(null);
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [uploadingImage, setUploadingImage] = useState(false);
+
+  const handleImageSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setImageFile(file);
+      const reader = new FileReader();
+      reader.onloadend = () => setImagePreview(reader.result as string);
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const clearImage = () => {
+    setImageFile(null);
+    setImagePreview(null);
+  };
+
+  const uploadImage = async (): Promise<string | null> => {
+    if (!imageFile) return null;
+    setUploadingImage(true);
+    try {
+      const formData = new FormData();
+      formData.append('image', imageFile);
+      formData.append('password', 'Healthbridge2025');
+      const res = await fetch('/api/admin/newsletter/upload-image', {
+        method: 'POST',
+        body: formData,
+      });
+      if (!res.ok) throw new Error('Upload failed');
+      const data = await res.json();
+      return data.imageUrl;
+    } catch (error) {
+      toast({ title: "Error", description: "Failed to upload image.", variant: "destructive" });
+      return null;
+    } finally {
+      setUploadingImage(false);
+    }
+  };
 
   // Form for creating/editing newsletter posts
   const form = useForm<NewsletterFormData>({
@@ -1574,6 +1614,7 @@ function NewsletterTab() {
         description: "Newsletter post has been created successfully.",
       });
       form.reset();
+      clearImage();
       setIsCreating(false);
     },
     onError: () => {
@@ -1603,6 +1644,7 @@ function NewsletterTab() {
         description: "Newsletter post has been updated successfully.",
       });
       form.reset();
+      clearImage();
       setEditingPost(null);
     },
     onError: () => {
@@ -1687,11 +1729,18 @@ function NewsletterTab() {
     },
   });
 
-  const handleSubmit = (data: NewsletterFormData) => {
+  const handleSubmit = async (data: NewsletterFormData) => {
+    let imageUrl: string | null = null;
+    if (imageFile) {
+      imageUrl = await uploadImage();
+    } else if (editingPost?.imageUrl && imagePreview) {
+      imageUrl = editingPost.imageUrl;
+    }
+    const dataWithImage = { ...data, imageUrl };
     if (editingPost) {
-      updatePost.mutate({ id: editingPost.id, data });
+      updatePost.mutate({ id: editingPost.id, data: dataWithImage as any });
     } else {
-      createPost.mutate(data);
+      createPost.mutate(dataWithImage as any);
     }
   };
 
@@ -1706,12 +1755,18 @@ function NewsletterTab() {
       priority: post.priority as "low" | "medium" | "high",
       tags: Array.isArray(post.tags) ? post.tags.join(', ') : '',
     });
+    if (post.imageUrl) {
+      setImagePreview(post.imageUrl);
+    } else {
+      clearImage();
+    }
     setIsCreating(true);
   };
 
   const handleCancelEdit = () => {
     setEditingPost(null);
     setIsCreating(false);
+    clearImage();
     form.reset();
   };
 
@@ -1822,6 +1877,28 @@ function NewsletterTab() {
                     </FormItem>
                   )}
                 />
+
+                <div className="space-y-2">
+                  <Label>Image (optional)</Label>
+                  <div className="flex items-center gap-4">
+                    <label className="cursor-pointer inline-flex items-center gap-2 px-4 py-2 border border-dashed border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+                      <ImagePlus className="h-4 w-4 text-muted-foreground" />
+                      <span className="text-sm text-muted-foreground">{imageFile ? imageFile.name : 'Choose image'}</span>
+                      <input type="file" accept="image/jpeg,image/png,image/gif,image/webp" onChange={handleImageSelect} className="hidden" />
+                    </label>
+                    {imagePreview && (
+                      <Button type="button" variant="ghost" size="sm" onClick={clearImage}>
+                        <X className="h-4 w-4" />
+                      </Button>
+                    )}
+                  </div>
+                  {imagePreview && (
+                    <div className="mt-2">
+                      <img src={imagePreview} alt="Preview" className="max-h-48 rounded-lg object-cover" />
+                    </div>
+                  )}
+                  {uploadingImage && <p className="text-sm text-muted-foreground">Uploading image...</p>}
+                </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <FormField
@@ -1996,6 +2073,11 @@ function NewsletterTab() {
                 </div>
               </CardHeader>
               <CardContent>
+                {post.imageUrl && (
+                  <div className="mb-3">
+                    <img src={post.imageUrl} alt={post.title} className="max-h-32 rounded-lg object-cover" />
+                  </div>
+                )}
                 <p className="text-sm text-muted-foreground mb-2">{post.summary}</p>
                 <div className="text-xs text-muted-foreground">
                   Created: {format(new Date(post.createdAt), 'PPP')}

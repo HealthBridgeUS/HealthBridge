@@ -257,11 +257,16 @@ export async function sendNewsletterEmail(
   recipientEmail: string,
   title: string,
   content: string,
-  subscriberId?: number
+  subscriberId?: number,
+  imageUrl?: string | null
 ): Promise<boolean> {
   const unsubscribeUrl = subscriberId 
     ? `https://healthbridgeus.com/newsletter/unsubscribe/${subscriberId}`
     : 'https://healthbridgeus.com/newsletter';
+
+  const imageHtml = imageUrl 
+    ? `<div style="margin-bottom: 20px;"><img src="https://healthbridgeus.com${imageUrl}" alt="${title}" style="width: 100%; max-width: 560px; height: auto; border-radius: 8px; display: block;" /></div>`
+    : '';
     
   return await sendEmail({
     to: recipientEmail,
@@ -280,6 +285,7 @@ export async function sendNewsletterEmail(
         </div>
         <div style="background: #ffffff; padding: 30px; border-radius: 0 0 12px 12px;">
           <h2 style="color: #1a75ff; margin-top: 0;">${title}</h2>
+          ${imageHtml}
           <div style="color: #333; line-height: 1.8;">
             ${content}
           </div>
@@ -310,13 +316,14 @@ export interface NewsletterSendResult {
 export async function sendNewsletterToAllSubscribers(
   subscribers: { id: number; email: string }[],
   title: string,
-  content: string
+  content: string,
+  imageUrl?: string | null
 ): Promise<NewsletterSendResult> {
   const result: NewsletterSendResult = { sent: 0, failed: 0, errors: [] };
   
   for (const subscriber of subscribers) {
     try {
-      const success = await sendNewsletterEmail(subscriber.email, title, content, subscriber.id);
+      const success = await sendNewsletterEmail(subscriber.email, title, content, subscriber.id, imageUrl);
       if (success) {
         result.sent++;
       } else {

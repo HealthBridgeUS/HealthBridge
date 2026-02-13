@@ -149,6 +149,15 @@ export default function Newsletter() {
           <div className="space-y-6">
             {posts.map((post) => (
               <Card key={post.id} className="glass-effect hover:shadow-lg transition-shadow">
+                {post.imageUrl && (
+                  <div className="w-full">
+                    <img 
+                      src={post.imageUrl} 
+                      alt={post.title} 
+                      className="w-full h-64 object-cover rounded-t-lg"
+                    />
+                  </div>
+                )}
                 <CardHeader>
                   <div className="flex items-center gap-2 text-sm text-gray-500 mb-2">
                     <Calendar className="h-4 w-4" />

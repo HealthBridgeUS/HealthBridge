@@ -4,6 +4,13 @@
 HealthBridge is a comprehensive healthcare resource platform providing multilingual digital solutions for health information and service navigation. The platform serves low-income individuals and families by connecting them with healthcare resources, insurance eligibility information, and clinic locations.
 
 ## Recent Changes
+- **February 13, 2026**: Added newsletter image upload functionality
+  - Added imageUrl column to newsletter_posts schema
+  - Created secure image upload endpoint with multer (5MB limit, JPEG/PNG/GIF/WebP)
+  - Added image upload UI to admin newsletter form with preview and clear
+  - Newsletter page displays post images as hero banners
+  - Email template includes images when present
+  - Added PUT route for updating newsletter posts
 - **February 7, 2026**: Complete internationalization overhaul - all 18 languages now have ~480-520 translation keys each
   - Added ~130 new English translation keys for donate, coverage quiz, settings, and privacy policy pages
   - Created 17 modular translation files in client/src/lib/translations/ directory (es, zh, fr, it, ar, hi, bn, ru, pt, ja, de, ko, vi, tl, ur, pl, ha)

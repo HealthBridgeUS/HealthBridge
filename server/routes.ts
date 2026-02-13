@@ -1,6 +1,8 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { createHash } from "crypto";
+import path from "path";
+import multer from "multer";
 import { storage } from "./storage";
 import { db } from "./db";
 import {
@@ -15,7 +17,23 @@ import { CLINICS_DATA } from "./clinicsData";
 import { sendNewsletterToAllSubscribers } from "./email";
 import { sendNewsletterPushNotification } from "./pushNotifications";
 import { insertDeviceTokenSchema } from "@shared/schema";
-// Removed appointments routes to prevent crashing
+
+const uploadDir = path.join(process.cwd(), "client", "public", "uploads", "newsletter");
+const upload = multer({
+  storage: multer.diskStorage({
+    destination: (_req, _file, cb) => cb(null, uploadDir),
+    filename: (_req, file, cb) => {
+      const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
+      const ext = path.extname(file.originalname);
+      cb(null, uniqueSuffix + ext);
+    }
+  }),
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (_req, file, cb) => {
+    const allowed = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+    cb(null, allowed.includes(file.mimetype));
+  }
+});
 
 // Helper function to get client IP and hash it for privacy
 function getHashedIP(req: any): string {
@@ -629,6 +647,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.post("/api/admin/newsletter/upload-image", upload.single('image'), (req, res) => {
+    try {
+      const password = req.body.password;
+      if (password !== 'Healthbridge2025') {
+        return res.status(401).json({ error: 'Unauthorized' });
+      }
+      if (!req.file) {
+        return res.status(400).json({ message: "No image file uploaded" });
+      }
+      const imageUrl = `/uploads/newsletter/${req.file.filename}`;
+      res.json({ imageUrl });
+    } catch (error) {
+      console.error("Error uploading image:", error);
+      res.status(500).json({ message: "Failed to upload image" });
+    }
+  });
+
   // Admin newsletter routes
   app.get("/api/admin/newsletter", async (req, res) => {
     try {
@@ -669,7 +704,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
           const emailResult = await sendNewsletterToAllSubscribers(
             activeSubscribers.map(s => ({ id: s.id, email: s.email })),
             post.title,
-            post.content
+            post.content,
+            post.imageUrl
           );
           console.log(`Newsletter sent to ${emailResult.sent} subscribers, ${emailResult.failed} failed`);
         }
@@ -698,6 +734,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error creating newsletter post:", error);
       res.status(500).json({ message: "Failed to create newsletter post" });
+    }
+  });
+
+  app.put("/api/admin/newsletter/:id", async (req, res) => {
+    try {
+      const password = req.body.password;
+      if (password !== 'Healthbridge2025') {
+        return res.status(401).json({ error: 'Unauthorized' });
+      }
+      const id = parseInt(req.params.id);
+      const updateData = { ...req.body };
+      delete updateData.password;
+      const post = await storage.updateNewsletterPost(id, updateData);
+      if (!post) {
+        return res.status(404).json({ message: "Newsletter post not found" });
+      }
+      res.json(post);
+    } catch (error) {
+      console.error("Error updating newsletter post:", error);
+      res.status(500).json({ message: "Failed to update newsletter post" });
     }
   });
 
@@ -861,11 +917,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.json({ sent: 0, failed: 0, message: 'No active subscribers to send to' });
       }
       
-      // Send newsletter to all active subscribers
       const result = await sendNewsletterToAllSubscribers(
         activeSubscribers.map(s => ({ id: s.id, email: s.email })),
         post.title,
-        post.content
+        post.content,
+        post.imageUrl
       );
       
       res.json({
