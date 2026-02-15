@@ -14,7 +14,7 @@ import {
 import { z } from "zod";
 import { registerUserRoutes } from "./userRoutes";
 import { CLINICS_DATA } from "./clinicsData";
-import { sendNewsletterToAllSubscribers } from "./email";
+import { sendNewsletterToAllSubscribers, sendTestEmail } from "./email";
 import { sendNewsletterPushNotification } from "./pushNotifications";
 import { insertDeviceTokenSchema } from "@shared/schema";
 
@@ -644,6 +644,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching newsletter count:", error);
       res.status(500).json({ message: "Failed to fetch newsletter count" });
+    }
+  });
+
+  app.post("/api/admin/send-test-email", async (req, res) => {
+    try {
+      const { password, email } = req.body;
+      if (password !== 'Healthbridge2025') {
+        return res.status(401).json({ error: 'Unauthorized' });
+      }
+      if (!email) {
+        return res.status(400).json({ message: 'Email is required' });
+      }
+      const success = await sendTestEmail(email);
+      if (success) {
+        res.json({ message: `Test email sent to ${email}` });
+      } else {
+        res.status(500).json({ message: 'Failed to send test email' });
+      }
+    } catch (error) {
+      console.error('Error sending test email:', error);
+      res.status(500).json({ message: 'Failed to send test email' });
     }
   });
 

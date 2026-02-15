@@ -42,6 +42,8 @@ async function getUncachableResendClient() {
 }
 
 const EMAIL_LOGO_URL = 'https://healthbridgeus.com/healthbridge-logo.png';
+const INSTAGRAM_URL = 'https://www.instagram.com/health_bridge_us/';
+const WEBSITE_URL = 'https://healthbridgeus.com';
 
 function emailHeader(): string {
   return `
@@ -54,10 +56,13 @@ function emailHeader(): string {
 
 function emailFooter(extra?: string): string {
   return `
-    <div style="text-align: center; padding: 20px; color: #666; font-size: 12px;">
+    <div style="text-align: center; padding: 24px 20px; color: #666; font-size: 12px;">
       ${extra || ''}
-      <p style="margin-top: 10px;">HealthBridge &mdash; Connecting Communities with Healthcare</p>
-      <p><a href="https://healthbridgeus.com" style="color: #1a75ff;">healthbridgeus.com</a></p>
+      <div style="margin: 16px 0;">
+        <a href="${WEBSITE_URL}" style="display: inline-block; margin: 0 8px; padding: 8px 16px; background: rgba(26, 117, 255, 0.08); border: 1px solid rgba(26, 117, 255, 0.15); border-radius: 20px; color: #1a75ff; text-decoration: none; font-size: 13px; font-weight: 500;">&#127760; Website</a>
+        <a href="${INSTAGRAM_URL}" style="display: inline-block; margin: 0 8px; padding: 8px 16px; background: rgba(168, 85, 247, 0.08); border: 1px solid rgba(168, 85, 247, 0.15); border-radius: 20px; color: #a855f7; text-decoration: none; font-size: 13px; font-weight: 500;">&#128247; Instagram</a>
+      </div>
+      <p style="margin-top: 12px; color: #999;">HealthBridge &mdash; Connecting Communities with Healthcare</p>
     </div>`;
 }
 
@@ -68,10 +73,40 @@ function emailWrapper(body: string): string {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
-<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 0; background-color: #f5ebe0;">
-  ${body}
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px 10px; background-color: #f0f2f5;">
+  <div style="background: rgba(255, 255, 255, 0.7); border-radius: 16px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.6); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);">
+    ${body}
+  </div>
 </body>
 </html>`;
+}
+
+export async function sendTestEmail(recipientEmail: string): Promise<boolean> {
+  return await sendEmail({
+    to: recipientEmail,
+    subject: 'HealthBridge - Email Template Preview',
+    html: emailWrapper(`
+      ${emailHeader()}
+      <div style="background: rgba(255, 255, 255, 0.85); padding: 30px;">
+        <h2 style="color: #1a75ff; margin-top: 0; font-size: 22px;">Welcome to the new HealthBridge emails!</h2>
+        <p style="color: #444; line-height: 1.7;">This is a preview of our updated email design. Every email from HealthBridge will now feature our branded header with the logo at the top.</p>
+        <div style="background: rgba(26, 117, 255, 0.06); border: 1px solid rgba(26, 117, 255, 0.12); border-radius: 12px; padding: 20px; margin: 20px 0;">
+          <p style="margin: 0 0 8px 0; font-weight: 600; color: #1a75ff;">What's included in our emails:</p>
+          <ul style="margin: 0; padding-left: 20px; color: #555;">
+            <li style="margin-bottom: 6px;">Newsletter updates and health resources</li>
+            <li style="margin-bottom: 6px;">Clinic and appointment notifications</li>
+            <li style="margin-bottom: 6px;">Contact form responses</li>
+            <li style="margin-bottom: 6px;">Community updates and events</li>
+          </ul>
+        </div>
+        <p style="color: #444; line-height: 1.7;">All emails now have a consistent, modern design with easy access to our website and social media.</p>
+        <div style="margin-top: 24px;">
+          <a href="${WEBSITE_URL}" style="display: inline-block; background: linear-gradient(135deg, #1a75ff, #0056b3); color: white; padding: 12px 28px; text-decoration: none; border-radius: 10px; font-weight: 600; font-size: 15px; box-shadow: 0 4px 12px rgba(26, 117, 255, 0.3);">Visit HealthBridge</a>
+        </div>
+      </div>
+      ${emailFooter('<p style="color: #888;">This is a test email to preview the new template design.</p>')}
+    `)
+  });
 }
 
 export type EmailTemplate = 'clinic_update' | 'appointment_reminder' | 'welcome' | 'password_reset';
