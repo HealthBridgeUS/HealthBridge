@@ -309,7 +309,7 @@ export default function Clinics() {
         </TabsContent>
 
         <TabsContent value="map">
-          {filteredClinics && <ClinicMap clinics={filteredClinics} />}
+          {filteredClinics && <ClinicMap clinics={filteredClinics} selectedState={selectedState} onStateChange={setSelectedState} />}
         </TabsContent>
       </Tabs>
 
