@@ -2,13 +2,14 @@ import { db } from "../server/db";
 import { clinics } from "../shared/schema";
 import { eq, sql } from "drizzle-orm";
 
+const BATCH_SIZE = 50;
 const DELAY_MS = 1100; // Nominatim rate limit: 1 request per second
 
 async function geocodeAddress(address: string): Promise<{ lat: number; lng: number } | null> {
   try {
     const encoded = encodeURIComponent(address);
     const response = await fetch(
-      `https://nominatim.openstreetmap.org/search?format=json&q=${encoded}&limit=1&countrycodes=us`,
+      `https://nominatim.openstreetmap.org/search?format=json&q=${encoded}&limit=1`,
       {
         headers: {
           "User-Agent": "HealthBridge/1.0 (healthbridgeus.com)",
@@ -17,7 +18,7 @@ async function geocodeAddress(address: string): Promise<{ lat: number; lng: numb
     );
 
     if (!response.ok) {
-      console.error(`  HTTP error ${response.status}`);
+      console.error(`Geocoding failed for: ${address}`);
       return null;
     }
 
@@ -30,7 +31,7 @@ async function geocodeAddress(address: string): Promise<{ lat: number; lng: numb
     }
     return null;
   } catch (error) {
-    console.error(`  Error: ${error}`);
+    console.error(`Error geocoding ${address}:`, error);
     return null;
   }
 }
@@ -42,6 +43,7 @@ async function sleep(ms: number) {
 async function main() {
   console.log("Starting geocoding process...");
 
+  // Get all clinics with 0,0 coordinates
   const clinicsToGeocode = await db
     .select()
     .from(clinics)
@@ -49,7 +51,7 @@ async function main() {
       sql`(${clinics.location}->>'lat')::float = 0 OR (${clinics.location}->>'lng')::float = 0`
     );
 
-  console.log(`Found ${clinicsToGeocode.length} clinics to geocode\n`);
+  console.log(`Found ${clinicsToGeocode.length} clinics to geocode`);
 
   let successCount = 0;
   let failCount = 0;
@@ -59,25 +61,20 @@ async function main() {
     const address = clinic.location.address;
 
     if (!address || address.trim() === "") {
-      console.log(`[${i + 1}/${clinicsToGeocode.length}] Skipping ${clinic.name}: no address`);
+      console.log(`Skipping clinic ${clinic.id}: no address`);
       failCount++;
       continue;
     }
 
-    console.log(`[${i + 1}/${clinicsToGeocode.length}] ${clinic.name}`);
-
-    // Try 1: Full address as-is
-    let coords = await geocodeAddress(address);
-    await sleep(DELAY_MS);
-
-    // Try 2: City + State fallback
-    if (!coords && clinic.city && clinic.state) {
-      console.log(`  Retrying with city: ${clinic.city}, ${clinic.state}`);
-      coords = await geocodeAddress(`${clinic.city}, ${clinic.state}, USA`);
-      await sleep(DELAY_MS);
-    }
+    // Add city and state for better geocoding
+    const fullAddress = `${address}, ${clinic.city}, ${clinic.state}, USA`;
+    
+    console.log(`[${i + 1}/${clinicsToGeocode.length}] Geocoding: ${clinic.name}`);
+    
+    const coords = await geocodeAddress(fullAddress);
 
     if (coords && coords.lat !== 0 && coords.lng !== 0) {
+      // Update the clinic with new coordinates
       await db
         .update(clinics)
         .set({
@@ -89,15 +86,19 @@ async function main() {
         })
         .where(eq(clinics.id, clinic.id));
 
-      console.log(`  ✓ ${coords.lat.toFixed(4)}, ${coords.lng.toFixed(4)}`);
+      console.log(`  ✓ Updated: ${coords.lat}, ${coords.lng}`);
       successCount++;
     } else {
-      console.log(`  ✗ Failed`);
+      console.log(`  ✗ Failed to geocode`);
       failCount++;
     }
 
+    // Rate limiting
+    await sleep(DELAY_MS);
+
+    // Progress update every 100 clinics
     if ((i + 1) % 100 === 0) {
-      console.log(`\n--- Progress: ${i + 1}/${clinicsToGeocode.length} (${successCount} success, ${failCount} failed) ---\n`);
+      console.log(`\nProgress: ${i + 1}/${clinicsToGeocode.length} (${successCount} success, ${failCount} failed)\n`);
     }
   }
 

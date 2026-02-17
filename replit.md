@@ -4,15 +4,6 @@
 HealthBridge is a comprehensive healthcare resource platform providing multilingual digital solutions for health information and service navigation. The platform serves low-income individuals and families by connecting them with healthcare resources, insurance eligibility information, and clinic locations.
 
 ## Recent Changes
-- **February 15, 2026**: Geocoded all 2,948 clinics with real Google Maps coordinates
-  - Every clinic has its own unique coordinates from Google Maps Geocoding API (exact street address resolution)
-  - 100% success rate — zero failures across all 2,948 clinics
-  - Rebuilt web ClinicMap component with state-selection UX (matching iOS pattern)
-  - Map requires user to select a state before showing clinics (prevents loading all 2,948 at once)
-  - State picker with search, clinic counts per state, and smooth map fly-to animation
-  - Map state selector syncs with page-level state filter
-  - Exported all 2,948 geocoded clinics to iOS app's clinics.json
-  - Clinic popups include name, address, phone, type, and Google Maps directions link
 - **February 13, 2026**: Added newsletter image upload functionality
   - Added imageUrl column to newsletter_posts schema
   - Created secure image upload endpoint with multer (5MB limit, JPEG/PNG/GIF/WebP)
