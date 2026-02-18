@@ -1,42 +1,43 @@
 import SwiftUI
 
 struct ResourcesView: View {
+    @EnvironmentObject var lang: LanguageManager
     @State private var selectedTab = 0
-    
+
     var body: some View {
         ScrollView {
             VStack(spacing: AppTheme.spacingLG) {
                 // Header
                 VStack(alignment: .leading, spacing: AppTheme.spacingMD) {
-                    Text("Healthcare Resources")
+                    Text(lang.t("resources.header.title"))
                         .font(.appTitle())
                         .foregroundColor(.textPrimary)
-                    
-                    Text("Access comprehensive information about healthcare programs, insurance options, and financial assistance.")
+
+                    Text(lang.t("resources.header.subtitle"))
                         .font(.appBody())
                         .foregroundColor(.textMuted)
                 }
                 .padding(AppTheme.spacingLG)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .glassCard()
-                
+
                 // Tab Selector
                 ScrollViewReader { proxy in
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 0) {
-                            TabButton(title: "Insurance", icon: "shield", isSelected: selectedTab == 0) {
+                            TabButton(title: lang.t("resources.tab.insurance"), icon: "shield", isSelected: selectedTab == 0) {
                                 withAnimation { selectedTab = 0 }
                             }
                             .id(0)
-                            TabButton(title: "Providers", icon: "heart", isSelected: selectedTab == 1) {
+                            TabButton(title: lang.t("resources.tab.providers"), icon: "heart", isSelected: selectedTab == 1) {
                                 withAnimation { selectedTab = 1 }
                             }
                             .id(1)
-                            TabButton(title: "Financial Help", icon: "dollarsign.circle", isSelected: selectedTab == 2) {
+                            TabButton(title: lang.t("resources.tab.financial"), icon: "dollarsign.circle", isSelected: selectedTab == 2) {
                                 withAnimation { selectedTab = 2 }
                             }
                             .id(2)
-                            TabButton(title: "Prescriptions", icon: "pills", isSelected: selectedTab == 3) {
+                            TabButton(title: lang.t("resources.tab.prescriptions"), icon: "pills", isSelected: selectedTab == 3) {
                                 withAnimation { selectedTab = 3 }
                             }
                             .id(3)
@@ -56,96 +57,87 @@ struct ResourcesView: View {
                         }
                     )
                     .onChange(of: selectedTab) { _, newValue in
-                        withAnimation {
-                            proxy.scrollTo(newValue, anchor: .center)
-                        }
+                        withAnimation { proxy.scrollTo(newValue, anchor: .center) }
                     }
                 }
-                
+
                 // Tab Content
                 Group {
                     switch selectedTab {
-                    case 0:
-                        insuranceContent
-                    case 1:
-                        providersContent
-                    case 2:
-                        financialContent
-                    case 3:
-                        prescriptionsContent
-                    default:
-                        insuranceContent
+                    case 0: insuranceContent
+                    case 1: providersContent
+                    case 2: financialContent
+                    case 3: prescriptionsContent
+                    default: insuranceContent
                     }
                 }
             }
             .padding(AppTheme.spacingMD)
         }
         .background(Color.siteBg)
-        .navigationTitle("Resources")
+        .navigationTitle(lang.t("nav.resources"))
         .navigationBarTitleDisplayMode(.inline)
     }
-    
+
     // MARK: - Insurance Content
     private var insuranceContent: some View {
         VStack(spacing: AppTheme.spacingMD) {
-            // Understanding Health Insurance Plans
             ResourceCard(
                 icon: "info.circle",
-                title: "Understanding Health Insurance Plans",
-                subtitle: "Compare different types of health insurance plans and their features"
+                title: lang.t("resources.insurance.plans.title"),
+                subtitle: lang.t("resources.insurance.plans.subtitle")
             ) {
                 VStack(alignment: .leading, spacing: AppTheme.spacingLG) {
                     PlanComparison(
-                        title: "HMO (Health Maintenance Organization)",
-                        pros: ["Lower monthly premiums", "Lower out-of-pocket costs", "Primary care physician coordinates care"],
-                        cons: ["Limited network of providers", "Referral needed for specialists", "No out-of-network coverage"]
+                        title: lang.t("resources.insurance.hmo.title"),
+                        pros: [lang.t("resources.insurance.hmo.pro1"), lang.t("resources.insurance.hmo.pro2"), lang.t("resources.insurance.hmo.pro3")],
+                        cons: [lang.t("resources.insurance.hmo.con1"), lang.t("resources.insurance.hmo.con2"), lang.t("resources.insurance.hmo.con3")]
                     )
-                    
+
                     PlanComparison(
-                        title: "PPO (Preferred Provider Organization)",
-                        pros: ["Large network of providers", "No referrals needed", "Out-of-network coverage available"],
-                        cons: ["Higher monthly premiums", "Higher out-of-pocket costs", "More expensive for families"]
+                        title: lang.t("resources.insurance.ppo.title"),
+                        pros: [lang.t("resources.insurance.ppo.pro1"), lang.t("resources.insurance.ppo.pro2"), lang.t("resources.insurance.ppo.pro3")],
+                        cons: [lang.t("resources.insurance.ppo.con1"), lang.t("resources.insurance.ppo.con2"), lang.t("resources.insurance.ppo.con3")]
                     )
-                    
+
                     VStack(alignment: .leading, spacing: AppTheme.spacingSM) {
-                        Text("Key Terms to Know")
+                        Text(lang.t("resources.insurance.terms.title"))
                             .font(.headline)
                             .foregroundColor(.textPrimary)
-                        
-                        TermDefinition(term: "Premium", definition: "Monthly payment for insurance coverage")
-                        TermDefinition(term: "Deductible", definition: "Amount you pay before insurance begins coverage")
-                        TermDefinition(term: "Copay", definition: "Fixed amount you pay for covered services")
-                        TermDefinition(term: "Coinsurance", definition: "Percentage of costs you pay after deductible")
+
+                        TermDefinition(term: lang.t("resources.insurance.term.premium"), definition: lang.t("resources.insurance.term.premium.def"))
+                        TermDefinition(term: lang.t("resources.insurance.term.deductible"), definition: lang.t("resources.insurance.term.deductible.def"))
+                        TermDefinition(term: lang.t("resources.insurance.term.copay"), definition: lang.t("resources.insurance.term.copay.def"))
+                        TermDefinition(term: lang.t("resources.insurance.term.coinsurance"), definition: lang.t("resources.insurance.term.coinsurance.def"))
                     }
                 }
             }
-            
-            // Medicaid & CHIP
+
             ResourceCard(
                 icon: "shield",
-                title: "Medicaid & CHIP",
-                subtitle: "Free or low-cost health coverage for eligible individuals and families"
+                title: lang.t("resources.medicaid.title"),
+                subtitle: lang.t("resources.medicaid.subtitle")
             ) {
                 VStack(alignment: .leading, spacing: AppTheme.spacingMD) {
-                    Text("What is Medicaid?")
+                    Text(lang.t("resources.medicaid.what.title"))
                         .font(.headline)
-                    
-                    BulletPoint(text: "Joint federal and state program that provides free or low-cost health coverage")
-                    BulletPoint(text: "Covers essential health benefits including doctor visits, hospital stays, preventive care, and prescriptions")
-                    BulletPoint(text: "May include dental, vision, and long-term care services")
-                    
-                    Text("Who Can Qualify?")
+
+                    BulletPoint(text: lang.t("resources.medicaid.what.1"))
+                    BulletPoint(text: lang.t("resources.medicaid.what.2"))
+                    BulletPoint(text: lang.t("resources.medicaid.what.3"))
+
+                    Text(lang.t("resources.medicaid.who.title"))
                         .font(.headline)
                         .padding(.top, AppTheme.spacingSM)
-                    
-                    BulletPoint(text: "Low-income adults")
-                    BulletPoint(text: "Children and teenagers up to age 19")
-                    BulletPoint(text: "Pregnant women")
-                    BulletPoint(text: "Elderly individuals")
-                    BulletPoint(text: "People with disabilities")
-                    
+
+                    BulletPoint(text: lang.t("resources.medicaid.who.1"))
+                    BulletPoint(text: lang.t("resources.medicaid.who.2"))
+                    BulletPoint(text: lang.t("resources.medicaid.who.3"))
+                    BulletPoint(text: lang.t("resources.medicaid.who.4"))
+                    BulletPoint(text: lang.t("resources.medicaid.who.5"))
+
                     NavigationLink(destination: CoverageQuizView()) {
-                        Text("Check Eligibility")
+                        Text(lang.t("resources.medicaid.check"))
                             .glassButtonStyle()
                     }
                     .padding(.top, AppTheme.spacingSM)
@@ -153,90 +145,90 @@ struct ResourcesView: View {
             }
         }
     }
-    
+
     // MARK: - Providers Content
     private var providersContent: some View {
         VStack(spacing: AppTheme.spacingMD) {
             ResourceCard(
                 icon: "building.2",
-                title: "Finding Healthcare Providers",
-                subtitle: "Tips for finding the right doctors and clinics"
+                title: lang.t("resources.providers.find.title"),
+                subtitle: lang.t("resources.providers.find.subtitle")
             ) {
                 VStack(alignment: .leading, spacing: AppTheme.spacingMD) {
-                    BulletPoint(text: "Check if the provider accepts your insurance")
-                    BulletPoint(text: "Read reviews from other patients")
-                    BulletPoint(text: "Consider location and office hours")
-                    BulletPoint(text: "Ask about sliding fee scales for the uninsured")
-                    BulletPoint(text: "Look for community health centers (FQHCs)")
-                    
+                    BulletPoint(text: lang.t("resources.providers.find.1"))
+                    BulletPoint(text: lang.t("resources.providers.find.2"))
+                    BulletPoint(text: lang.t("resources.providers.find.3"))
+                    BulletPoint(text: lang.t("resources.providers.find.4"))
+                    BulletPoint(text: lang.t("resources.providers.find.5"))
+
                     NavigationLink(destination: InsuranceProvidersView()) {
-                        Text("View Insurance Providers")
+                        Text(lang.t("resources.providers.view"))
                             .glassButtonStyle()
                     }
                     .padding(.top, AppTheme.spacingSM)
                 }
             }
-            
+
             ResourceCard(
                 icon: "heart",
-                title: "Community Health Centers",
-                subtitle: "Federally Qualified Health Centers (FQHCs)"
+                title: lang.t("resources.providers.fqhc.title"),
+                subtitle: lang.t("resources.providers.fqhc.subtitle")
             ) {
                 VStack(alignment: .leading, spacing: AppTheme.spacingMD) {
-                    Text("FQHCs provide healthcare to all patients regardless of ability to pay. Services include:")
+                    Text(lang.t("resources.providers.fqhc.body"))
                         .font(.appBody())
                         .foregroundColor(.textSecondary)
-                    
-                    BulletPoint(text: "Primary medical care")
-                    BulletPoint(text: "Dental services")
-                    BulletPoint(text: "Mental health counseling")
-                    BulletPoint(text: "Substance abuse treatment")
-                    BulletPoint(text: "Pharmacy services")
+
+                    BulletPoint(text: lang.t("resources.providers.fqhc.1"))
+                    BulletPoint(text: lang.t("resources.providers.fqhc.2"))
+                    BulletPoint(text: lang.t("resources.providers.fqhc.3"))
+                    BulletPoint(text: lang.t("resources.providers.fqhc.4"))
+                    BulletPoint(text: lang.t("resources.providers.fqhc.5"))
                 }
             }
         }
     }
-    
+
     // MARK: - Financial Content
     private var financialContent: some View {
         VStack(spacing: AppTheme.spacingMD) {
             ResourceCard(
                 icon: "dollarsign.circle",
-                title: "Financial Assistance Programs",
-                subtitle: "Help paying for healthcare costs"
+                title: lang.t("resources.financial.title"),
+                subtitle: lang.t("resources.financial.subtitle")
             ) {
                 VStack(alignment: .leading, spacing: AppTheme.spacingMD) {
-                    Text("Premium Tax Credits")
+                    Text(lang.t("resources.financial.tax.title"))
                         .font(.headline)
-                    BulletPoint(text: "Lower your monthly insurance premiums through the Marketplace")
-                    BulletPoint(text: "Based on income and household size")
-                    
-                    Text("Cost-Sharing Reductions")
-                        .font(.headline)
-                        .padding(.top, AppTheme.spacingSM)
-                    BulletPoint(text: "Lower out-of-pocket costs like deductibles and copays")
-                    BulletPoint(text: "Available with Silver plans on the Marketplace")
-                    
-                    Text("Charity Care Programs")
+                    BulletPoint(text: lang.t("resources.financial.tax.1"))
+                    BulletPoint(text: lang.t("resources.financial.tax.2"))
+
+                    Text(lang.t("resources.financial.csr.title"))
                         .font(.headline)
                         .padding(.top, AppTheme.spacingSM)
-                    BulletPoint(text: "Many hospitals offer free or reduced-cost care")
-                    BulletPoint(text: "Ask about financial assistance before or after treatment")
+                    BulletPoint(text: lang.t("resources.financial.csr.1"))
+                    BulletPoint(text: lang.t("resources.financial.csr.2"))
+
+                    Text(lang.t("resources.financial.charity.title"))
+                        .font(.headline)
+                        .padding(.top, AppTheme.spacingSM)
+                    BulletPoint(text: lang.t("resources.financial.charity.1"))
+                    BulletPoint(text: lang.t("resources.financial.charity.2"))
                 }
             }
-            
+
             ResourceCard(
                 icon: "phone",
-                title: "Get Help",
-                subtitle: "Free assistance is available"
+                title: lang.t("resources.financial.help.title"),
+                subtitle: lang.t("resources.financial.help.subtitle")
             ) {
                 VStack(alignment: .leading, spacing: AppTheme.spacingMD) {
-                    BulletPoint(text: "Contact a local insurance navigator for free assistance")
-                    BulletPoint(text: "Call the Marketplace Call Center: 1-800-318-2596")
-                    BulletPoint(text: "Visit a local enrollment center for in-person help")
-                    
+                    BulletPoint(text: lang.t("resources.financial.help.1"))
+                    BulletPoint(text: lang.t("resources.financial.help.2"))
+                    BulletPoint(text: lang.t("resources.financial.help.3"))
+
                     Link(destination: URL(string: "https://www.healthcare.gov")!) {
-                        Text("Visit Healthcare.gov")
+                        Text(lang.t("resources.financial.visit"))
                             .secondaryButtonStyle()
                     }
                     .padding(.top, AppTheme.spacingSM)
@@ -244,37 +236,37 @@ struct ResourcesView: View {
             }
         }
     }
-    
+
     // MARK: - Prescriptions Content
     private var prescriptionsContent: some View {
         VStack(spacing: AppTheme.spacingMD) {
             ResourceCard(
                 icon: "pills",
-                title: "Saving on Prescriptions",
-                subtitle: "Ways to reduce medication costs"
+                title: lang.t("resources.rx.saving.title"),
+                subtitle: lang.t("resources.rx.saving.subtitle")
             ) {
                 VStack(alignment: .leading, spacing: AppTheme.spacingMD) {
-                    BulletPoint(text: "Ask your doctor about generic alternatives")
-                    BulletPoint(text: "Compare prices at different pharmacies")
-                    BulletPoint(text: "Use prescription discount cards like GoodRx")
-                    BulletPoint(text: "Check manufacturer patient assistance programs")
-                    BulletPoint(text: "Look into state pharmaceutical assistance programs")
+                    BulletPoint(text: lang.t("resources.rx.saving.1"))
+                    BulletPoint(text: lang.t("resources.rx.saving.2"))
+                    BulletPoint(text: lang.t("resources.rx.saving.3"))
+                    BulletPoint(text: lang.t("resources.rx.saving.4"))
+                    BulletPoint(text: lang.t("resources.rx.saving.5"))
                 }
             }
-            
+
             ResourceCard(
                 icon: "cross.case",
-                title: "Patient Assistance Programs",
-                subtitle: "Free or low-cost medications from manufacturers"
+                title: lang.t("resources.rx.patient.title"),
+                subtitle: lang.t("resources.rx.patient.subtitle")
             ) {
                 VStack(alignment: .leading, spacing: AppTheme.spacingMD) {
-                    Text("Many pharmaceutical companies offer programs to help patients who cannot afford their medications.")
+                    Text(lang.t("resources.rx.patient.body"))
                         .font(.appBody())
                         .foregroundColor(.textSecondary)
-                    
-                    BulletPoint(text: "Check the manufacturer's website for your medication")
-                    BulletPoint(text: "Ask your doctor's office to help you apply")
-                    BulletPoint(text: "Visit NeedyMeds.org for a database of programs")
+
+                    BulletPoint(text: lang.t("resources.rx.patient.1"))
+                    BulletPoint(text: lang.t("resources.rx.patient.2"))
+                    BulletPoint(text: lang.t("resources.rx.patient.3"))
                 }
             }
         }
@@ -287,7 +279,7 @@ struct TabButton: View {
     let icon: String
     let isSelected: Bool
     let action: () -> Void
-    
+
     var body: some View {
         Button(action: action) {
             HStack(spacing: 4) {
@@ -312,14 +304,14 @@ struct ResourceCard<Content: View>: View {
     let title: String
     let subtitle: String
     let content: Content
-    
+
     init(icon: String, title: String, subtitle: String, @ViewBuilder content: () -> Content) {
         self.icon = icon
         self.title = title
         self.subtitle = subtitle
         self.content = content()
     }
-    
+
     var body: some View {
         VStack(alignment: .leading, spacing: AppTheme.spacingMD) {
             HStack(spacing: AppTheme.spacingSM) {
@@ -329,13 +321,13 @@ struct ResourceCard<Content: View>: View {
                     .font(.headline)
                     .foregroundColor(.textPrimary)
             }
-            
+
             Text(subtitle)
                 .font(.appCaption())
                 .foregroundColor(.textMuted)
-            
+
             Divider()
-            
+
             content
         }
         .padding(AppTheme.spacingLG)
@@ -349,16 +341,18 @@ struct PlanComparison: View {
     let title: String
     let pros: [String]
     let cons: [String]
-    
+
+    @EnvironmentObject var lang: LanguageManager
+
     var body: some View {
         VStack(alignment: .leading, spacing: AppTheme.spacingSM) {
             Text(title)
                 .font(.headline)
                 .foregroundColor(.textPrimary)
-            
+
             HStack(alignment: .top, spacing: AppTheme.spacingMD) {
                 VStack(alignment: .leading, spacing: AppTheme.spacingXS) {
-                    Text("Pros:")
+                    Text(lang.t("resources.pros"))
                         .font(.caption)
                         .fontWeight(.medium)
                     ForEach(pros, id: \.self) { pro in
@@ -372,9 +366,9 @@ struct PlanComparison: View {
                         }
                     }
                 }
-                
+
                 VStack(alignment: .leading, spacing: AppTheme.spacingXS) {
-                    Text("Cons:")
+                    Text(lang.t("resources.cons"))
                         .font(.caption)
                         .fontWeight(.medium)
                     ForEach(cons, id: \.self) { con in
@@ -397,7 +391,7 @@ struct PlanComparison: View {
 struct TermDefinition: View {
     let term: String
     let definition: String
-    
+
     var body: some View {
         HStack(alignment: .top, spacing: 4) {
             Image(systemName: "arrow.right")
@@ -418,4 +412,5 @@ struct TermDefinition: View {
     NavigationStack {
         ResourcesView()
     }
+    .environmentObject(LanguageManager.shared)
 }

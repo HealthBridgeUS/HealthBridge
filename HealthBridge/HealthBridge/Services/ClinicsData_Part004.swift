@@ -277,7 +277,7 @@ let clinicsPart004: [Clinic] = [
       name: "Copper River Native Association",
       type: "Tribal Health Center",
       services: [Service(service: "Primary Care", fee: 0)],
-      location: Location(lat: 63.9032732, lng: -153.4347159, address: "Mile 111 Richardson Hwy, Glennallen, AK 99588"),
+      location: Location(lat: 62.1072510, lng: -145.5302050, address: "Mile 111 Richardson Hwy, Glennallen, AK 99588"),
       contact: "(907) 822-5241",
       specialties: ["Primary Care", "Dental", "Behavioral Health"],
       acceptedInsurance: ["IHS", "Medicaid", "Medicare"],

@@ -1,0 +1,75 @@
+import Foundation
+
+let translations_vi_app: [String: String] = [
+    // Tab labels
+    "app.tab.home": "Trang chủ",
+    "app.tab.clinics": "Phòng khám",
+    "app.tab.quiz": "Câu hỏi",
+    "app.tab.resources": "Tài nguyên",
+    "app.tab.menu": "Menu",
+    // Menu view header
+    "menu.title": "HealthBridge",
+    "menu.subtitle": "Kết nối chăm sóc sức khỏe cho mọi người",
+    // Menu section titles
+    "menu.section.explore": "Khám phá",
+    "menu.section.support": "Hỗ trợ",
+    "menu.section.app": "Ứng dụng",
+    // Menu row titles
+    "menu.row.about": "Về chúng tôi",
+    "menu.row.about.subtitle": "Tìm hiểu về sứ mệnh của chúng tôi",
+    "menu.row.events": "Sự kiện",
+    "menu.row.events.subtitle": "Sự kiện sức khỏe cộng đồng",
+    "menu.row.insurance": "Nhà cung cấp bảo hiểm",
+    "menu.row.insurance.subtitle": "Duyệt qua 50+ nhà cung cấp",
+    "menu.row.newsletter": "Bản tin",
+    "menu.row.newsletter.subtitle": "Đăng ký nhận cập nhật",
+    "menu.row.contact": "Liên hệ chúng tôi",
+    "menu.row.contact.subtitle": "Liên lạc với chúng tôi",
+    "menu.row.donate": "Quyên góp",
+    "menu.row.donate.subtitle": "Hỗ trợ sứ mệnh của chúng tôi",
+    "menu.row.settings": "Cài đặt",
+    "menu.row.settings.subtitle": "Tùy chỉnh ứng dụng",
+    // Social section
+    "menu.social.title": "Kết nối với chúng tôi",
+    "menu.social.instagram": "Instagram",
+    "menu.social.reddit": "Reddit",
+    "menu.social.website": "Trang web",
+    // Congressional banner
+    "menu.congressional.title": "Thách thức ứng dụng Quốc hội",
+    "menu.congressional.subtitle": "Giải nhất - Quận NY số 3",
+    // Version
+    "app.version": "HealthBridge v1.0 © 2025",
+    // Navigation titles
+    "nav.menu": "Menu",
+    "nav.clinics": "Phòng khám",
+    "nav.quiz": "Câu hỏi về bảo hiểm",
+    "nav.resources": "Tài nguyên",
+    "nav.settings": "Cài đặt",
+    "nav.about": "Về chúng tôi",
+    "nav.events": "Sự kiện",
+    "nav.insurance": "Nhà cung cấp bảo hiểm",
+    "nav.newsletter": "Bản tin",
+    "nav.contact": "Liên hệ",
+    "nav.donate": "Quyên góp",
+    "nav.privacy": "Chính sách bảo mật",
+    "nav.terms": "Điều khoản dịch vụ",
+    "nav.clinic_detail": "Chi tiết phòng khám",
+    "nav.add_clinic": "Thêm phòng khám mới",
+    "nav.select_state": "Chọn tiểu bang",
+    // Common actions
+    "action.done": "Xong",
+    "action.cancel": "Hủy",
+    "action.ok": "OK",
+    "action.retry": "Thử lại",
+    "action.close": "Đóng",
+    "action.learn_more": "Tìm hiểu thêm",
+    "action.get_help": "Nhận trợ giúp",
+    "action.send_message": "Gửi tin nhắn",
+    "action.sending": "Đang gửi...",
+    // Common labels
+    "common.loading": "Đang tải...",
+    "common.error": "Lỗi",
+    "common.success": "Thành công",
+    "common.search": "Tìm kiếm",
+    "common.by": "Bởi",
+]

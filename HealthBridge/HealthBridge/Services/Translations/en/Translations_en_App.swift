@@ -1,0 +1,75 @@
+import Foundation
+
+let translations_en_app: [String: String] = [
+    // Tab labels
+    "app.tab.home": "Home",
+    "app.tab.clinics": "Clinics",
+    "app.tab.quiz": "Quiz",
+    "app.tab.resources": "Resources",
+    "app.tab.menu": "Menu",
+    // Menu view header
+    "menu.title": "HealthBridge",
+    "menu.subtitle": "Making healthcare accessible",
+    // Menu section titles
+    "menu.section.explore": "Explore",
+    "menu.section.support": "Support",
+    "menu.section.app": "App",
+    // Menu row titles
+    "menu.row.about": "About Us",
+    "menu.row.about.subtitle": "Learn about our mission",
+    "menu.row.events": "Events",
+    "menu.row.events.subtitle": "Community health events",
+    "menu.row.insurance": "Insurance Providers",
+    "menu.row.insurance.subtitle": "Browse 50+ providers",
+    "menu.row.newsletter": "Newsletter",
+    "menu.row.newsletter.subtitle": "Subscribe for updates",
+    "menu.row.contact": "Contact Us",
+    "menu.row.contact.subtitle": "Get in touch",
+    "menu.row.donate": "Donate",
+    "menu.row.donate.subtitle": "Support our mission",
+    "menu.row.settings": "Settings",
+    "menu.row.settings.subtitle": "App preferences",
+    // Social section
+    "menu.social.title": "Connect With Us",
+    "menu.social.instagram": "Instagram",
+    "menu.social.reddit": "Reddit",
+    "menu.social.website": "Website",
+    // Congressional banner
+    "menu.congressional.title": "Congressional App Challenge",
+    "menu.congressional.subtitle": "1st Place Winner - NY District 3",
+    // Version
+    "app.version": "HealthBridge v1.0 © 2025",
+    // Navigation titles
+    "nav.menu": "Menu",
+    "nav.clinics": "Clinics",
+    "nav.quiz": "Coverage Quiz",
+    "nav.resources": "Resources",
+    "nav.settings": "Settings",
+    "nav.about": "About",
+    "nav.events": "Events",
+    "nav.insurance": "Insurance Providers",
+    "nav.newsletter": "Newsletter",
+    "nav.contact": "Contact",
+    "nav.donate": "Donate",
+    "nav.privacy": "Privacy Policy",
+    "nav.terms": "Terms of Service",
+    "nav.clinic_detail": "Clinic Details",
+    "nav.add_clinic": "Add New Clinic",
+    "nav.select_state": "Select State",
+    // Common actions
+    "action.done": "Done",
+    "action.cancel": "Cancel",
+    "action.ok": "OK",
+    "action.retry": "Try Again",
+    "action.close": "Close",
+    "action.learn_more": "Learn More",
+    "action.get_help": "Get Help",
+    "action.send_message": "Send Message",
+    "action.sending": "Sending...",
+    // Common labels
+    "common.loading": "Loading...",
+    "common.error": "Error",
+    "common.success": "Success",
+    "common.search": "Search",
+    "common.by": "By",
+]

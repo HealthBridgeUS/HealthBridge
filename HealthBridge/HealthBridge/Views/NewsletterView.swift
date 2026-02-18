@@ -1,11 +1,11 @@
 import SwiftUI
 
 struct NewsletterView: View {
+    @EnvironmentObject var lang: LanguageManager
     @State private var posts: [NewsletterPost] = []
     @State private var isLoading = true
     @State private var expandedPostId: Int? = nil
 
-    // Subscribe form state
     @State private var email = ""
     @State private var isSubscribing = false
     @State private var showSuccess = false
@@ -20,11 +20,11 @@ struct NewsletterView: View {
                         .font(.system(size: 48))
                         .foregroundColor(.primaryBlue)
 
-                    Text("Newsletter")
+                    Text(lang.t("newsletter.header.title"))
                         .font(.appHeadline())
                         .foregroundColor(.textPrimary)
 
-                    Text("Stay up to date with the latest from HealthBridge")
+                    Text(lang.t("newsletter.header.subtitle"))
                         .font(.appBody())
                         .foregroundColor(.textMuted)
                         .multilineTextAlignment(.center)
@@ -41,10 +41,10 @@ struct NewsletterView: View {
                         Image(systemName: "newspaper")
                             .font(.system(size: 36))
                             .foregroundColor(.textMuted)
-                        Text("No posts yet")
+                        Text(lang.t("newsletter.empty.title"))
                             .font(.appBody())
                             .foregroundColor(.textMuted)
-                        Text("Check back soon for updates!")
+                        Text(lang.t("newsletter.empty.subtitle"))
                             .font(.appCaption())
                             .foregroundColor(.textMuted)
                     }
@@ -68,19 +68,19 @@ struct NewsletterView: View {
                     HStack(spacing: AppTheme.spacingSM) {
                         Image(systemName: "envelope.fill")
                             .foregroundColor(.primaryBlue)
-                        Text("Subscribe to Newsletter")
+                        Text(lang.t("newsletter.subscribe.title"))
                             .font(.headline)
                             .foregroundColor(.textPrimary)
                     }
 
-                    Text("Get new posts delivered straight to your inbox.")
+                    Text(lang.t("newsletter.subscribe.subtitle"))
                         .font(.appCaption())
                         .foregroundColor(.textMuted)
 
                     FormField(
-                        label: "Email Address",
+                        label: lang.t("newsletter.subscribe.email"),
                         text: $email,
-                        placeholder: "your@email.com",
+                        placeholder: lang.t("newsletter.subscribe.email_placeholder"),
                         isRequired: true,
                         keyboardType: .emailAddress
                     )
@@ -90,10 +90,10 @@ struct NewsletterView: View {
                             if isSubscribing {
                                 ProgressView()
                                     .progressViewStyle(CircularProgressViewStyle(tint: .white))
-                                Text("Subscribing...")
+                                Text(lang.t("newsletter.subscribe.subscribing"))
                             } else {
                                 Image(systemName: "envelope.badge.fill")
-                                Text("Subscribe")
+                                Text(lang.t("newsletter.subscribe.button"))
                             }
                         }
                         .frame(maxWidth: .infinity)
@@ -103,15 +103,15 @@ struct NewsletterView: View {
 
                     if showSuccess {
                         ToastView(
-                            title: "Subscribed!",
-                            message: "Thank you for subscribing to our newsletter.",
+                            title: lang.t("newsletter.toast.success.title"),
+                            message: lang.t("newsletter.toast.success.message"),
                             type: .success
                         )
                     }
 
                     if let error = errorMessage {
                         ToastView(
-                            title: "Error",
+                            title: lang.t("common.error"),
                             message: error,
                             type: .error
                         )
@@ -125,7 +125,7 @@ struct NewsletterView: View {
                     Image(systemName: "lock.shield")
                         .foregroundColor(.primaryBlue)
 
-                    Text("We respect your privacy. Your email will only be used to send newsletter updates. You can unsubscribe at any time.")
+                    Text(lang.t("newsletter.privacy"))
                         .font(.appCaption())
                         .foregroundColor(.textMuted)
                 }
@@ -136,20 +136,18 @@ struct NewsletterView: View {
             .padding(AppTheme.spacingMD)
         }
         .background(Color.siteBg)
-        .navigationTitle("Newsletter")
+        .navigationTitle(lang.t("nav.newsletter"))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             loadPosts()
         }
     }
 
-    // MARK: - Load Posts
     private func loadPosts() {
         isLoading = true
         Task {
             let fetched = await NetworkManager.shared.fetchNewsletterPosts()
             await MainActor.run {
-                // Sort by publishedAt descending (newest first)
                 posts = fetched.sorted { a, b in
                     let dateA = a.publishedAt ?? a.createdAt
                     let dateB = b.publishedAt ?? b.createdAt
@@ -160,7 +158,6 @@ struct NewsletterView: View {
         }
     }
 
-    // MARK: - Subscribe
     private func subscribe() {
         guard !email.isEmpty && email.contains("@") else { return }
 
@@ -194,12 +191,12 @@ struct NewsletterPostCard: View {
     let isExpanded: Bool
     let onTap: () -> Void
 
+    @EnvironmentObject var lang: LanguageManager
+
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            // Tappable header row
             Button(action: onTap) {
                 VStack(alignment: .leading, spacing: AppTheme.spacingSM) {
-                    // Category + Priority badges
                     HStack(spacing: AppTheme.spacingSM) {
                         CategoryBadge(category: post.category)
                         if post.priority != "normal" {
@@ -211,13 +208,11 @@ struct NewsletterPostCard: View {
                             .foregroundColor(.textMuted)
                     }
 
-                    // Title
                     Text(post.title)
                         .font(.appSubheadline())
                         .foregroundColor(.textPrimary)
                         .lineLimit(isExpanded ? nil : 2)
 
-                    // Summary (collapsed) or nothing (we show content expanded)
                     if !isExpanded {
                         Text(post.summary)
                             .font(.appCaption())
@@ -225,9 +220,8 @@ struct NewsletterPostCard: View {
                             .lineLimit(2)
                     }
 
-                    // Author + Date
                     HStack {
-                        Text("By \(post.author)")
+                        Text(lang.t("newsletter.post.by", post.author))
                             .font(.caption2)
                             .foregroundColor(.textMuted)
                         Spacer()
@@ -241,7 +235,6 @@ struct NewsletterPostCard: View {
             }
             .buttonStyle(PlainButtonStyle())
 
-            // Expanded content
             if isExpanded {
                 Divider()
                     .padding(.horizontal, AppTheme.spacingLG)
@@ -251,7 +244,6 @@ struct NewsletterPostCard: View {
                         .font(.appBody())
                         .foregroundColor(.textSecondary)
 
-                    // Tags
                     if !post.tags.isEmpty {
                         HStack(spacing: AppTheme.spacingXS) {
                             ForEach(post.tags, id: \.self) { tag in
@@ -282,7 +274,6 @@ struct NewsletterPostCard: View {
             df.timeStyle = .none
             return df.string(from: date)
         }
-        // Fallback: try without fractional seconds
         let formatter2 = ISO8601DateFormatter()
         if let date = formatter2.date(from: dateString) {
             let df = DateFormatter()
@@ -300,11 +291,11 @@ struct CategoryBadge: View {
 
     private var color: Color {
         switch category.lowercased() {
-        case "events":    return Color(hex: "7c3aed")
-        case "insurance": return Color(hex: "2563eb")
+        case "events":      return Color(hex: "7c3aed")
+        case "insurance":   return Color(hex: "2563eb")
         case "health tips": return Color(hex: "16a34a")
-        case "resources": return Color(hex: "ea580c")
-        default:          return .primaryBlue
+        case "resources":   return Color(hex: "ea580c")
+        default:            return .primaryBlue
         }
     }
 
@@ -324,10 +315,12 @@ struct CategoryBadge: View {
 struct PriorityBadge: View {
     let priority: String
 
+    @EnvironmentObject var lang: LanguageManager
+
     private var label: String {
         switch priority {
-        case "urgent": return "🔴 Urgent"
-        case "high":   return "🟠 Important"
+        case "urgent": return lang.t("newsletter.priority.urgent")
+        case "high":   return lang.t("newsletter.priority.important")
         default:       return priority.capitalized
         }
     }
@@ -364,4 +357,5 @@ struct PriorityBadge: View {
     NavigationStack {
         NewsletterView()
     }
+    .environmentObject(LanguageManager.shared)
 }

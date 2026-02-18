@@ -1,0 +1,93 @@
+import Foundation
+
+let translations_fr_quiz: [String: String] = [
+    // Navigation
+    "quiz.nav.title": "Quiz de couverture",
+    // Form header
+    "quiz.header.title": "Quiz d'éligibilité à la couverture santé",
+    "quiz.header.subtitle": "Répondez à quelques questions pour découvrir quelles options d'assurance maladie correspondent à votre situation. Cet outil couvre les 50 états et fournit des recommandations personnalisées.",
+    // Household section
+    "quiz.household.title": "Informations sur le ménage",
+    "quiz.household.subtitle": "Parlez-nous de la taille de votre ménage et de vos revenus",
+    "quiz.household.income": "Revenu annuel du ménage",
+    "quiz.household.income_placeholder": "ex. : 45 000 ou 45000",
+    "quiz.household.size": "Taille du ménage",
+    "quiz.household.size_placeholder": "Choisir la taille du ménage",
+    "quiz.household.people_one": "1 personne",
+    "quiz.household.people_many": "%d personnes",
+    "quiz.household.people_eleven_plus": "11 personnes ou plus",
+    // Location section
+    "quiz.location.title": "Lieu et informations personnelles",
+    "quiz.location.state": "État de résidence",
+    "quiz.location.state_placeholder": "Choisissez votre état",
+    "quiz.location.age": "Âge de la personne ayant besoin d'une couverture",
+    "quiz.location.age_placeholder": "ex. : 35",
+    // Additional info section
+    "quiz.additional.title": "Informations supplémentaires",
+    "quiz.additional.subtitle": "Ces questions nous aident à fournir des recommandations plus précises (facultatif)",
+    "quiz.additional.pregnant": "Actuellement enceinte",
+    "quiz.additional.pregnant_desc": "Les femmes enceintes peuvent être éligibles à une couverture Medicaid élargie",
+    "quiz.additional.disability": "Avoir un handicap",
+    "quiz.additional.disability_desc": "Peut être éligible à des aides et services supplémentaires",
+    "quiz.additional.undocumented": "Statut migratoire sans papiers",
+    "quiz.additional.undocumented_desc": "Le Medicaid d'urgence et d'autres options peuvent être disponibles",
+    "quiz.additional.lost_insurance": "A récemment perdu son assurance maladie",
+    "quiz.additional.lost_insurance_desc": "Peut être éligible à des périodes d'inscription spéciales",
+    // Submit button
+    "quiz.submit.calculating": "Calcul en cours...",
+    "quiz.submit.get_results": "Voir mes résultats",
+    // Info notice
+    "quiz.info.title": "Comment fonctionne cet outil",
+    "quiz.info.body": "Ce calculateur d'éligibilité utilise les directives du niveau de pauvreté fédéral 2025 et les règles Medicaid/CHIP spécifiques à chaque état pour fournir des recommandations personnalisées. Les résultats sont des estimations ; l'éligibilité finale est déterminée par le système d'inscription de votre état.",
+    // Results header
+    "quiz.results.title": "Vos résultats de couverture santé",
+    "quiz.results.subtitle": "Sur la base de vos informations, voici ce que nous avons trouvé pour vous :",
+    // Results sections
+    "quiz.results.programs": "Programmes disponibles",
+    "quiz.results.benefits": "Avantages de la couverture",
+    "quiz.results.next_steps": "Que faire ensuite",
+    "quiz.results.notes": "Remarques importantes",
+    "quiz.results.privacy.title": "Confidentialité et sécurité",
+    "quiz.results.privacy.body": "Vos informations ne sont jamais enregistrées ni conservées. Cet outil fonctionne localement et ne collecte aucune donnée personnelle.",
+    "quiz.results.enroll": "Visiter le site d'inscription",
+    "quiz.results.reset": "Refaire le quiz",
+    // Medicaid result
+    "quiz.result.medicaid.message": "Vous pourriez être éligible au Medicaid !",
+    "quiz.result.medicaid.explanation": "Sur la base de votre revenu de %1@ $, vous semblez être éligible à la couverture Medicaid dans %2@.",
+    "quiz.result.medicaid.benefit1": "Couverture santé gratuite ou à très faible coût",
+    "quiz.result.medicaid.benefit2": "Consultations médicales et hospitalisations",
+    "quiz.result.medicaid.benefit3": "Médicaments sur ordonnance",
+    "quiz.result.medicaid.benefit4": "Soins préventifs",
+    "quiz.result.medicaid.benefit5": "Services de santé mentale",
+    "quiz.result.medicaid.step1": "Visitez le site Medicaid de votre état pour faire une demande",
+    "quiz.result.medicaid.step2": "Rassemblez les documents requis (pièce d'identité, justificatif de revenus, domicile)",
+    "quiz.result.medicaid.step3": "Soumettez votre demande en ligne, par téléphone ou en personne",
+    "quiz.result.medicaid.step4": "Attendez la décision d'éligibilité (généralement 45 jours)",
+    // Marketplace result
+    "quiz.result.marketplace.message": "Vous pourriez être éligible à des aides sur le Marketplace !",
+    "quiz.result.marketplace.explanation": "Sur la base de vos revenus, vous pourriez être éligible à des crédits d'impôt sur les primes et à des réductions de frais partagés via le Marketplace de l'assurance maladie.",
+    "quiz.result.marketplace.benefit1": "Primes mensuelles réduites",
+    "quiz.result.marketplace.benefit2": "Frais à votre charge réduits",
+    "quiz.result.marketplace.benefit3": "Choix de plans de santé",
+    "quiz.result.marketplace.benefit4": "Tous les avantages de santé essentiels couverts",
+    "quiz.result.marketplace.step1": "Visitez Healthcare.gov pour comparer les plans",
+    "quiz.result.marketplace.step2": "Créez un compte et remplissez votre demande",
+    "quiz.result.marketplace.step3": "Vérifiez le montant de votre aide",
+    "quiz.result.marketplace.step4": "Choisissez un plan adapté à vos besoins et votre budget",
+    // Private result
+    "quiz.result.private.message": "Plans du Marketplace disponibles",
+    "quiz.result.private.explanation": "Bien que vous ne soyez peut-être pas éligible aux aides, vous pouvez quand même souscrire une assurance maladie via le Marketplace ou directement auprès de compagnies d'assurance.",
+    "quiz.result.private.benefit1": "Couverture santé complète",
+    "quiz.result.private.benefit2": "Protection contre les frais médicaux élevés",
+    "quiz.result.private.benefit3": "Accès aux soins préventifs",
+    "quiz.result.private.benefit4": "Tranquillité d'esprit",
+    "quiz.result.private.step1": "Comparez les plans sur Healthcare.gov",
+    "quiz.result.private.step2": "Renseignez-vous sur l'assurance proposée par votre employeur si disponible",
+    "quiz.result.private.step3": "Explorez les plans à franchise élevée avec compte épargne santé (HSA)",
+    // Special notes
+    "quiz.note.pregnant": "Les femmes enceintes sont souvent éligibles à une couverture Medicaid élargie, même avec des revenus plus élevés.",
+    "quiz.note.disability": "Vous pourriez être éligible à Medicare ou à des prestations Medicaid supplémentaires en raison de votre handicap.",
+    "quiz.note.undocumented": "Le Medicaid d'urgence est disponible quelle que soit la situation migratoire. Certains états offrent des options de couverture supplémentaires.",
+    "quiz.note.lost_insurance": "Vous êtes éligible à une période d'inscription spéciale ! Vous disposez de 60 jours à compter de la perte de couverture pour vous inscrire.",
+    "quiz.note.medicare": "À 65 ans ou plus, vous pourriez être éligible à Medicare. Visitez medicare.gov pour plus d'informations.",
+]

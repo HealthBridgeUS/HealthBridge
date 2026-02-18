@@ -1,0 +1,75 @@
+import Foundation
+
+let translations_bn_app: [String: String] = [
+    // Tab labels
+    "app.tab.home": "হোম",
+    "app.tab.clinics": "ক্লিনিক",
+    "app.tab.quiz": "কুইজ",
+    "app.tab.resources": "সম্পদ",
+    "app.tab.menu": "মেনু",
+    // Menu view header
+    "menu.title": "HealthBridge",
+    "menu.subtitle": "স্বাস্থ্যসেবা সহজলভ্য করা",
+    // Menu section titles
+    "menu.section.explore": "অন্বেষণ করুন",
+    "menu.section.support": "সহায়তা",
+    "menu.section.app": "অ্যাপ",
+    // Menu row titles
+    "menu.row.about": "আমাদের সম্পর্কে",
+    "menu.row.about.subtitle": "আমাদের লক্ষ্য সম্পর্কে জানুন",
+    "menu.row.events": "ইভেন্ট",
+    "menu.row.events.subtitle": "সম্প্রদায় স্বাস্থ্য ইভেন্ট",
+    "menu.row.insurance": "বীমা প্রদানকারী",
+    "menu.row.insurance.subtitle": "৫০+ প্রদানকারী দেখুন",
+    "menu.row.newsletter": "নিউজলেটার",
+    "menu.row.newsletter.subtitle": "আপডেটের জন্য সাবস্ক্রাইব করুন",
+    "menu.row.contact": "যোগাযোগ করুন",
+    "menu.row.contact.subtitle": "যোগাযোগ করুন",
+    "menu.row.donate": "দান করুন",
+    "menu.row.donate.subtitle": "আমাদের লক্ষ্য সমর্থন করুন",
+    "menu.row.settings": "সেটিংস",
+    "menu.row.settings.subtitle": "অ্যাপ পছন্দসমূহ",
+    // Social section
+    "menu.social.title": "আমাদের সাথে যুক্ত হন",
+    "menu.social.instagram": "ইনস্টাগ্রাম",
+    "menu.social.reddit": "রেডিট",
+    "menu.social.website": "ওয়েবসাইট",
+    // Congressional banner
+    "menu.congressional.title": "কংগ্রেশনাল অ্যাপ চ্যালেঞ্জ",
+    "menu.congressional.subtitle": "প্রথম স্থান বিজয়ী - নিউ ইয়র্ক জেলা ৩",
+    // Version
+    "app.version": "HealthBridge v1.0 © 2025",
+    // Navigation titles
+    "nav.menu": "মেনু",
+    "nav.clinics": "ক্লিনিক",
+    "nav.quiz": "কভারেজ কুইজ",
+    "nav.resources": "সম্পদ",
+    "nav.settings": "সেটিংস",
+    "nav.about": "সম্পর্কে",
+    "nav.events": "ইভেন্ট",
+    "nav.insurance": "বীমা প্রদানকারী",
+    "nav.newsletter": "নিউজলেটার",
+    "nav.contact": "যোগাযোগ",
+    "nav.donate": "দান করুন",
+    "nav.privacy": "গোপনীয়তা নীতি",
+    "nav.terms": "সেবার শর্তাবলী",
+    "nav.clinic_detail": "ক্লিনিকের বিবরণ",
+    "nav.add_clinic": "নতুন ক্লিনিক যোগ করুন",
+    "nav.select_state": "রাজ্য নির্বাচন করুন",
+    // Common actions
+    "action.done": "সম্পন্ন",
+    "action.cancel": "বাতিল",
+    "action.ok": "ঠিক আছে",
+    "action.retry": "আবার চেষ্টা করুন",
+    "action.close": "বন্ধ করুন",
+    "action.learn_more": "আরও জানুন",
+    "action.get_help": "সাহায্য নিন",
+    "action.send_message": "বার্তা পাঠান",
+    "action.sending": "পাঠানো হচ্ছে...",
+    // Common labels
+    "common.loading": "লোড হচ্ছে...",
+    "common.error": "ত্রুটি",
+    "common.success": "সফল",
+    "common.search": "অনুসন্ধান",
+    "common.by": "দ্বারা",
+]

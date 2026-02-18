@@ -1,0 +1,93 @@
+import Foundation
+
+let translations_it_quiz: [String: String] = [
+    // Navigation
+    "quiz.nav.title": "Quiz sulla copertura",
+    // Form header
+    "quiz.header.title": "Quiz sull'idoneità alla copertura sanitaria",
+    "quiz.header.subtitle": "Rispondi ad alcune domande per scoprire quali opzioni di assicurazione sanitaria si adattano alla tua situazione. Questo strumento copre tutti i 50 stati e fornisce raccomandazioni personalizzate.",
+    // Household section
+    "quiz.household.title": "Informazioni sul nucleo familiare",
+    "quiz.household.subtitle": "Parlaci delle dimensioni del tuo nucleo familiare e del tuo reddito",
+    "quiz.household.income": "Reddito annuo del nucleo familiare",
+    "quiz.household.income_placeholder": "es. 45.000 o 45000",
+    "quiz.household.size": "Dimensione del nucleo familiare",
+    "quiz.household.size_placeholder": "Seleziona la dimensione del nucleo familiare",
+    "quiz.household.people_one": "1 persona",
+    "quiz.household.people_many": "%d persone",
+    "quiz.household.people_eleven_plus": "11 o più persone",
+    // Location section
+    "quiz.location.title": "Luogo e informazioni personali",
+    "quiz.location.state": "Stato di residenza",
+    "quiz.location.state_placeholder": "Seleziona il tuo stato",
+    "quiz.location.age": "Età della persona che ha bisogno di copertura",
+    "quiz.location.age_placeholder": "es. 35",
+    // Additional info section
+    "quiz.additional.title": "Informazioni aggiuntive",
+    "quiz.additional.subtitle": "Queste domande ci aiutano a fornire raccomandazioni più accurate (facoltativo)",
+    "quiz.additional.pregnant": "Attualmente incinta",
+    "quiz.additional.pregnant_desc": "Le donne incinte possono avere diritto a una copertura Medicaid ampliata",
+    "quiz.additional.disability": "Avere una disabilità",
+    "quiz.additional.disability_desc": "Potrebbe avere diritto a supporto e servizi aggiuntivi",
+    "quiz.additional.undocumented": "Status migratorio senza documenti",
+    "quiz.additional.undocumented_desc": "Il Medicaid d'emergenza e altre opzioni potrebbero essere disponibili",
+    "quiz.additional.lost_insurance": "Ha perso recentemente l'assicurazione sanitaria",
+    "quiz.additional.lost_insurance_desc": "Potrebbe avere diritto a periodi di iscrizione speciali",
+    // Submit button
+    "quiz.submit.calculating": "Calcolo in corso...",
+    "quiz.submit.get_results": "Visualizza i miei risultati",
+    // Info notice
+    "quiz.info.title": "Come funziona questo strumento",
+    "quiz.info.body": "Questo calcolatore di idoneità utilizza le linee guida sul livello di povertà federale 2025 e le regole Medicaid/CHIP specifiche di ogni stato per fornire raccomandazioni personalizzate. I risultati sono stime; l'idoneità definitiva è determinata dal sistema di iscrizione del tuo stato.",
+    // Results header
+    "quiz.results.title": "I tuoi risultati sulla copertura sanitaria",
+    "quiz.results.subtitle": "In base alle tue informazioni, ecco cosa abbiamo trovato per te:",
+    // Results sections
+    "quiz.results.programs": "Programmi disponibili",
+    "quiz.results.benefits": "Benefici della copertura",
+    "quiz.results.next_steps": "Cosa fare ora",
+    "quiz.results.notes": "Note importanti",
+    "quiz.results.privacy.title": "Privacy e sicurezza",
+    "quiz.results.privacy.body": "Le tue informazioni non vengono mai salvate né conservate. Questo strumento funziona localmente e non raccoglie dati personali.",
+    "quiz.results.enroll": "Visita il sito di iscrizione",
+    "quiz.results.reset": "Rifai il quiz",
+    // Medicaid result
+    "quiz.result.medicaid.message": "Potresti avere diritto al Medicaid!",
+    "quiz.result.medicaid.explanation": "In base al tuo reddito di %1@ $, sembri essere idoneo alla copertura Medicaid in %2@.",
+    "quiz.result.medicaid.benefit1": "Copertura sanitaria gratuita o a costo molto basso",
+    "quiz.result.medicaid.benefit2": "Visite mediche e ricoveri ospedalieri",
+    "quiz.result.medicaid.benefit3": "Farmaci su prescrizione",
+    "quiz.result.medicaid.benefit4": "Cure preventive",
+    "quiz.result.medicaid.benefit5": "Servizi di salute mentale",
+    "quiz.result.medicaid.step1": "Visita il sito Medicaid del tuo stato per fare domanda",
+    "quiz.result.medicaid.step2": "Raccogli i documenti richiesti (documento d'identità, prova del reddito, residenza)",
+    "quiz.result.medicaid.step3": "Invia la tua domanda online, per telefono o di persona",
+    "quiz.result.medicaid.step4": "Attendi la determinazione dell'idoneità (di solito 45 giorni)",
+    // Marketplace result
+    "quiz.result.marketplace.message": "Potresti avere diritto ai sussidi del Marketplace!",
+    "quiz.result.marketplace.explanation": "In base al tuo reddito, potresti avere diritto a crediti d'imposta sui premi e riduzioni dei costi condivisi tramite il Marketplace dell'assicurazione sanitaria.",
+    "quiz.result.marketplace.benefit1": "Premi mensili più bassi",
+    "quiz.result.marketplace.benefit2": "Costi a tuo carico ridotti",
+    "quiz.result.marketplace.benefit3": "Scelta dei piani sanitari",
+    "quiz.result.marketplace.benefit4": "Tutte le prestazioni sanitarie essenziali coperte",
+    "quiz.result.marketplace.step1": "Visita Healthcare.gov per confrontare i piani",
+    "quiz.result.marketplace.step2": "Crea un account e completa la tua domanda",
+    "quiz.result.marketplace.step3": "Controlla l'importo del tuo sussidio",
+    "quiz.result.marketplace.step4": "Scegli un piano adatto alle tue esigenze e al tuo budget",
+    // Private result
+    "quiz.result.private.message": "Piani del Marketplace disponibili",
+    "quiz.result.private.explanation": "Anche se potresti non avere diritto ai sussidi, puoi comunque acquistare un'assicurazione sanitaria tramite il Marketplace o direttamente dalle compagnie assicurative.",
+    "quiz.result.private.benefit1": "Copertura sanitaria completa",
+    "quiz.result.private.benefit2": "Protezione da costi medici elevati",
+    "quiz.result.private.benefit3": "Accesso alle cure preventive",
+    "quiz.result.private.benefit4": "Tranquillità",
+    "quiz.result.private.step1": "Confronta i piani su Healthcare.gov",
+    "quiz.result.private.step2": "Considera l'assicurazione offerta dal datore di lavoro se disponibile",
+    "quiz.result.private.step3": "Esplora i piani ad alta franchigia con conto risparmio sanitario (HSA)",
+    // Special notes
+    "quiz.note.pregnant": "Le donne in gravidanza spesso hanno diritto a una copertura Medicaid ampliata anche con redditi più alti.",
+    "quiz.note.disability": "Potresti avere diritto a Medicare o a ulteriori benefici Medicaid a causa della disabilità.",
+    "quiz.note.undocumented": "Il Medicaid d'emergenza è disponibile indipendentemente dallo status migratorio. Alcuni stati offrono ulteriori opzioni di copertura.",
+    "quiz.note.lost_insurance": "Hai diritto a un periodo di iscrizione speciale! Hai 60 giorni dalla perdita della copertura per iscriverti.",
+    "quiz.note.medicare": "A 65 anni o più, potresti avere diritto a Medicare. Visita medicare.gov per ulteriori informazioni.",
+]

@@ -1,0 +1,93 @@
+import Foundation
+
+let translations_ko_quiz: [String: String] = [
+    // Navigation
+    "quiz.nav.title": "보험 퀴즈",
+    // Form header
+    "quiz.header.title": "건강 보험 자격 퀴즈",
+    "quiz.header.subtitle": "몇 가지 질문에 답하여 귀하의 상황에 맞는 건강 보험 옵션을 찾아보세요. 이 도구는 모든 50개 주를 지원하며 개인화된 추천을 제공합니다.",
+    // Household section
+    "quiz.household.title": "가구 정보",
+    "quiz.household.subtitle": "가구 규모와 소득에 대해 알려주세요",
+    "quiz.household.income": "연간 가구 소득",
+    "quiz.household.income_placeholder": "예: 45,000 또는 45000",
+    "quiz.household.size": "가구 규모",
+    "quiz.household.size_placeholder": "가구 규모 선택",
+    "quiz.household.people_one": "1명",
+    "quiz.household.people_many": "%d명",
+    "quiz.household.people_eleven_plus": "11명 이상",
+    // Location section
+    "quiz.location.title": "위치 및 개인 정보",
+    "quiz.location.state": "거주 주",
+    "quiz.location.state_placeholder": "거주하는 주를 선택하세요",
+    "quiz.location.age": "보험이 필요한 사람의 나이",
+    "quiz.location.age_placeholder": "예: 35",
+    // Additional info section
+    "quiz.additional.title": "추가 정보",
+    "quiz.additional.subtitle": "이 질문들은 더 정확한 추천을 위한 것입니다 (선택 사항)",
+    "quiz.additional.pregnant": "현재 임신 중",
+    "quiz.additional.pregnant_desc": "임산부는 더 넓은 보험 혜택을 받을 수 있습니다",
+    "quiz.additional.disability": "장애가 있는 경우",
+    "quiz.additional.disability_desc": "추가 지원 및 서비스를 받을 수 있습니다",
+    "quiz.additional.undocumented": "미등록 이민 신분",
+    "quiz.additional.undocumented_desc": "응급 메디케이드 및 기타 옵션을 이용할 수 있습니다",
+    "quiz.additional.lost_insurance": "최근 건강 보험을 잃은 경우",
+    "quiz.additional.lost_insurance_desc": "특별 가입 기간 자격이 있을 수 있습니다",
+    // Submit button
+    "quiz.submit.calculating": "계산 중...",
+    "quiz.submit.get_results": "결과 보기",
+    // Info notice
+    "quiz.info.title": "이 도구의 작동 방식",
+    "quiz.info.body": "이 자격 계산기는 2025년 연방 빈곤선 지침과 주별 메디케이드/CHIP 규정을 사용하여 개인화된 추천을 제공합니다. 결과는 추정치이며 최종 자격은 귀하의 주 등록 시스템에 의해 결정됩니다.",
+    // Results header
+    "quiz.results.title": "건강 보험 결과",
+    "quiz.results.subtitle": "귀하의 정보를 바탕으로 다음을 찾았습니다:",
+    // Results sections
+    "quiz.results.programs": "이용 가능한 프로그램",
+    "quiz.results.benefits": "보험 혜택",
+    "quiz.results.next_steps": "다음 단계",
+    "quiz.results.notes": "중요 안내",
+    "quiz.results.privacy.title": "개인정보 보호 및 보안",
+    "quiz.results.privacy.body": "귀하의 정보는 저장되거나 기록되지 않습니다. 이 도구는 로컬에서 실행되며 개인 데이터를 수집하지 않습니다.",
+    "quiz.results.enroll": "등록 사이트 방문",
+    "quiz.results.reset": "퀴즈 다시 하기",
+    // Medicaid result
+    "quiz.result.medicaid.message": "메디케이드 자격이 있을 수 있습니다!",
+    "quiz.result.medicaid.explanation": "%1@의 소득을 바탕으로 %2@에서 메디케이드 보험 자격이 있는 것으로 보입니다.",
+    "quiz.result.medicaid.benefit1": "무료 또는 매우 저렴한 건강 보험",
+    "quiz.result.medicaid.benefit2": "병원 진료 및 입원",
+    "quiz.result.medicaid.benefit3": "처방 의약품",
+    "quiz.result.medicaid.benefit4": "예방 의료",
+    "quiz.result.medicaid.benefit5": "정신 건강 서비스",
+    "quiz.result.medicaid.step1": "귀하의 주 메디케이드 웹사이트를 방문하여 신청하세요",
+    "quiz.result.medicaid.step2": "필요 서류를 준비하세요 (신분증, 소득 증명, 거주 증명)",
+    "quiz.result.medicaid.step3": "온라인, 전화 또는 직접 방문으로 신청서를 제출하세요",
+    "quiz.result.medicaid.step4": "자격 결정을 기다리세요 (보통 45일)",
+    // Marketplace result
+    "quiz.result.marketplace.message": "마켓플레이스 보조금 자격이 있을 수 있습니다!",
+    "quiz.result.marketplace.explanation": "귀하의 소득을 바탕으로 건강 보험 마켓플레이스를 통한 보험료 세액 공제 및 비용 분담 절감 혜택을 받을 수 있습니다.",
+    "quiz.result.marketplace.benefit1": "월 보험료 절감",
+    "quiz.result.marketplace.benefit2": "자기 부담 비용 절감",
+    "quiz.result.marketplace.benefit3": "건강 플랜 선택",
+    "quiz.result.marketplace.benefit4": "모든 필수 건강 혜택 적용",
+    "quiz.result.marketplace.step1": "Healthcare.gov에서 플랜을 비교하세요",
+    "quiz.result.marketplace.step2": "계정을 만들고 신청서를 작성하세요",
+    "quiz.result.marketplace.step3": "보조금 금액을 확인하세요",
+    "quiz.result.marketplace.step4": "귀하의 필요와 예산에 맞는 플랜을 선택하세요",
+    // Private result
+    "quiz.result.private.message": "마켓플레이스 플랜 이용 가능",
+    "quiz.result.private.explanation": "보조금 자격이 없더라도 마켓플레이스 또는 보험 회사에서 직접 건강 보험을 구입할 수 있습니다.",
+    "quiz.result.private.benefit1": "포괄적인 건강 보험",
+    "quiz.result.private.benefit2": "높은 의료비로부터의 보호",
+    "quiz.result.private.benefit3": "예방 의료 접근",
+    "quiz.result.private.benefit4": "마음의 평안",
+    "quiz.result.private.step1": "Healthcare.gov에서 플랜을 비교하세요",
+    "quiz.result.private.step2": "이용 가능한 경우 고용주 지원 보험을 고려하세요",
+    "quiz.result.private.step3": "HSA가 있는 고공제 건강 플랜을 탐색해 보세요",
+    // Special notes
+    "quiz.note.pregnant": "임산부는 종종 소득이 높아도 확대된 메디케이드 보장 자격을 얻는 경우가 많습니다.",
+    "quiz.note.disability": "장애로 인해 메디케어 또는 추가 메디케이드 혜택을 받을 수 있습니다.",
+    "quiz.note.undocumented": "응급 메디케이드는 이민 신분에 관계없이 이용 가능합니다. 일부 주에서는 추가 보험 옵션을 제공합니다.",
+    "quiz.note.lost_insurance": "특별 가입 기간 자격이 있습니다! 보험을 잃은 후 60일 이내에 가입할 수 있습니다.",
+    "quiz.note.medicare": "65세 이상인 경우 메디케어 자격이 있을 수 있습니다. 자세한 정보는 medicare.gov를 방문하세요.",
+]

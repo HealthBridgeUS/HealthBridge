@@ -1,0 +1,93 @@
+import Foundation
+
+let translations_ur_quiz: [String: String] = [
+    // Navigation
+    "quiz.nav.title": "کوریج کوئز",
+    // Form header
+    "quiz.header.title": "صحت کوریج اہلیت کوئز",
+    "quiz.header.subtitle": "چند سوالات کے جوابات دیں تاکہ معلوم ہو سکے کہ کون سے صحت انشورنس کے اختیارات آپ کی صورتحال سے مطابقت رکھتے ہیں۔ یہ آلہ تمام 50 ریاستوں کو سپورٹ کرتا ہے اور ذاتی نوعیت کی سفارشات فراہم کرتا ہے۔",
+    // Household section
+    "quiz.household.title": "گھرانے کی معلومات",
+    "quiz.household.subtitle": "ہمیں اپنے گھرانے کے سائز اور آمدنی کے بارے میں بتائیں",
+    "quiz.household.income": "سالانہ گھرانے کی آمدنی",
+    "quiz.household.income_placeholder": "مثلاً، 45,000 یا 45000",
+    "quiz.household.size": "گھرانے کا سائز",
+    "quiz.household.size_placeholder": "گھرانے کا سائز منتخب کریں",
+    "quiz.household.people_one": "1 شخص",
+    "quiz.household.people_many": "%d افراد",
+    "quiz.household.people_eleven_plus": "11+ افراد",
+    // Location section
+    "quiz.location.title": "مقام اور ذاتی معلومات",
+    "quiz.location.state": "رہائش کی ریاست",
+    "quiz.location.state_placeholder": "اپنی ریاست منتخب کریں",
+    "quiz.location.age": "کوریج کی ضرورت والے شخص کی عمر",
+    "quiz.location.age_placeholder": "مثلاً، 35",
+    // Additional info section
+    "quiz.additional.title": "اضافی معلومات",
+    "quiz.additional.subtitle": "یہ سوالات ہمیں زیادہ درست سفارشات فراہم کرنے میں مدد کرتے ہیں (اختیاری)",
+    "quiz.additional.pregnant": "فی الحال حاملہ",
+    "quiz.additional.pregnant_desc": "حاملہ افراد توسیع شدہ کوریج کے اہل ہو سکتے ہیں",
+    "quiz.additional.disability": "معذوری ہے",
+    "quiz.additional.disability_desc": "اضافی مدد اور خدمات کے اہل ہو سکتے ہیں",
+    "quiz.additional.undocumented": "غیر دستاویزی امیگریشن کا درجہ",
+    "quiz.additional.undocumented_desc": "ایمرجنسی Medicaid اور دیگر اختیارات دستیاب ہو سکتے ہیں",
+    "quiz.additional.lost_insurance": "حال ہی میں صحت انشورنس کھو دی",
+    "quiz.additional.lost_insurance_desc": "خصوصی اندراج کی مدت کے اہل ہو سکتے ہیں",
+    // Submit button
+    "quiz.submit.calculating": "حساب لگایا جا رہا ہے...",
+    "quiz.submit.get_results": "میرے نتائج حاصل کریں",
+    // Info notice
+    "quiz.info.title": "یہ آلہ کیسے کام کرتا ہے",
+    "quiz.info.body": "یہ اہلیت کیلکولیٹر 2025 وفاقی غربت کی سطح کے رہنما اصولوں اور ریاستی مخصوص Medicaid/CHIP قوانین کا استعمال کرتا ہے تاکہ ذاتی نوعیت کی سفارشات فراہم کی جا سکیں۔ نتائج تخمینے ہیں اور حتمی اہلیت آپ کی ریاست کے اندراج کے نظام سے طے ہوتی ہے۔",
+    // Results header
+    "quiz.results.title": "آپ کے صحت کوریج کے نتائج",
+    "quiz.results.subtitle": "آپ کی معلومات کی بنیاد پر، یہ ہے جو ہمیں آپ کے لیے ملا:",
+    // Results sections
+    "quiz.results.programs": "دستیاب پروگرام",
+    "quiz.results.benefits": "کوریج کے فوائد",
+    "quiz.results.next_steps": "آگے کیا کریں",
+    "quiz.results.notes": "اہم نوٹس",
+    "quiz.results.privacy.title": "رازداری اور سیکیورٹی",
+    "quiz.results.privacy.body": "آپ کی معلومات کبھی محفوظ یا ذخیرہ نہیں کی جاتی۔ یہ آلہ مقامی طور پر چلتا ہے اور ذاتی ڈیٹا جمع نہیں کرتا۔",
+    "quiz.results.enroll": "اندراج سائٹ ملاحظہ کریں",
+    "quiz.results.reset": "کوئز دوبارہ دیں",
+    // Medicaid result
+    "quiz.result.medicaid.message": "آپ Medicaid کے اہل ہو سکتے ہیں!",
+    "quiz.result.medicaid.explanation": "آپ کی $%1@ آمدنی کی بنیاد پر، آپ %2@ میں Medicaid کوریج کے اہل لگتے ہیں۔",
+    "quiz.result.medicaid.benefit1": "مفت یا بہت کم لاگت والی صحت کوریج",
+    "quiz.result.medicaid.benefit2": "ڈاکٹر کے دورے اور ہسپتال میں قیام",
+    "quiz.result.medicaid.benefit3": "نسخے کی دوائیں",
+    "quiz.result.medicaid.benefit4": "احتیاطی دیکھ بھال",
+    "quiz.result.medicaid.benefit5": "ذہنی صحت کی خدمات",
+    "quiz.result.medicaid.step1": "درخواست دینے کے لیے اپنی ریاست کی Medicaid ویب سائٹ ملاحظہ کریں",
+    "quiz.result.medicaid.step2": "ضروری دستاویزات جمع کریں (شناختی کارڈ، آمدنی کا ثبوت، رہائش)",
+    "quiz.result.medicaid.step3": "آن لائن، فون پر یا ذاتی طور پر درخواست جمع کریں",
+    "quiz.result.medicaid.step4": "اہلیت کے تعین کا انتظار کریں (عموماً 45 دن)",
+    // Marketplace result
+    "quiz.result.marketplace.message": "آپ Marketplace سبسیڈیز کے اہل ہو سکتے ہیں!",
+    "quiz.result.marketplace.explanation": "آپ کی آمدنی کی بنیاد پر، آپ ہیلتھ انشورنس مارکیٹ پلیس کے ذریعے پریمیم ٹیکس کریڈٹ اور لاگت کے اشتراک میں کمی کے اہل ہو سکتے ہیں۔",
+    "quiz.result.marketplace.benefit1": "کم ماہانہ پریمیم",
+    "quiz.result.marketplace.benefit2": "جیب سے خرچ میں کمی",
+    "quiz.result.marketplace.benefit3": "صحت کے منصوبوں کا انتخاب",
+    "quiz.result.marketplace.benefit4": "تمام ضروری صحت فوائد شامل",
+    "quiz.result.marketplace.step1": "منصوبوں کا موازنہ کرنے کے لیے Healthcare.gov ملاحظہ کریں",
+    "quiz.result.marketplace.step2": "اکاؤنٹ بنائیں اور اپنی درخواست مکمل کریں",
+    "quiz.result.marketplace.step3": "اپنی سبسیڈی کی رقم کا جائزہ لیں",
+    "quiz.result.marketplace.step4": "ایسا منصوبہ منتخب کریں جو آپ کی ضروریات اور بجٹ کے مطابق ہو",
+    // Private result
+    "quiz.result.private.message": "Marketplace منصوبے دستیاب ہیں",
+    "quiz.result.private.explanation": "اگرچہ آپ سبسیڈی کے اہل نہیں ہو سکتے، آپ Marketplace کے ذریعے یا براہ راست انشورنس کمپنیوں سے صحت انشورنس خرید سکتے ہیں۔",
+    "quiz.result.private.benefit1": "جامع صحت کوریج",
+    "quiz.result.private.benefit2": "زیادہ طبی اخراجات سے تحفظ",
+    "quiz.result.private.benefit3": "احتیاطی دیکھ بھال تک رسائی",
+    "quiz.result.private.benefit4": "ذہنی سکون",
+    "quiz.result.private.step1": "Healthcare.gov پر منصوبوں کا موازنہ کریں",
+    "quiz.result.private.step2": "اگر دستیاب ہو تو آجر کی طرف سے اسپانسر شدہ انشورنس پر غور کریں",
+    "quiz.result.private.step3": "HSAs کے ساتھ ہائی ڈیڈکٹیبل ہیلتھ پلانز تلاش کریں",
+    // Special notes
+    "quiz.note.pregnant": "حاملہ خواتین اکثر زیادہ آمدنی کی سطح پر بھی توسیع شدہ Medicaid کوریج کے اہل ہوتی ہیں۔",
+    "quiz.note.disability": "معذوری کی وجہ سے آپ Medicare یا اضافی Medicaid فوائد کے اہل ہو سکتے ہیں۔",
+    "quiz.note.undocumented": "ایمرجنسی Medicaid امیگریشن کی حیثیت سے قطع نظر دستیاب ہے۔ کچھ ریاستیں اضافی کوریج کے اختیارات پیش کرتی ہیں۔",
+    "quiz.note.lost_insurance": "آپ خصوصی اندراج کی مدت کے اہل ہیں! کوریج کھونے سے 60 دنوں کے اندر آپ کو اندراج کرانا ہو گا۔",
+    "quiz.note.medicare": "65 سال یا اس سے زیادہ عمر میں، آپ Medicare کے اہل ہو سکتے ہیں۔ مزید معلومات کے لیے medicare.gov ملاحظہ کریں۔",
+]

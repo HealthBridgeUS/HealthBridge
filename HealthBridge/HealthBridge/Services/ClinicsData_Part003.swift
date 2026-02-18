@@ -34,7 +34,7 @@ let clinicsPart003: [Clinic] = [
       name: "Pickens County Medical Center",
       type: "General Hospital",
       services: [Service(service: "Emergency Care", fee: 0)],
-      location: Location(lat: 32.4982582, lng: -87.0582677, address: "241 Robert K Wilson Dr, Carrollton, AL 35447"),
+      location: Location(lat: 33.2617871, lng: -88.0950263, address: "241 Robert K Wilson Dr, Carrollton, AL 35447"),
       contact: "(205) 367-8111",
       specialties: ["Emergency Care", "Primary Care"],
       acceptedInsurance: ["Medicare", "Medicaid", "Private Insurance"],

@@ -2,57 +2,49 @@ import SwiftUI
 import MapKit
 
 struct ClinicsView: View {
+    @EnvironmentObject var lang: LanguageManager
     @StateObject private var viewModel = ClinicsViewModel()
     @State private var selectedView: ViewMode = .grid
-    @State private var showAddClinic = false
     @AppStorage("hideClinicDisclaimer") private var hideDisclaimer = false
-    
+
     enum ViewMode {
         case grid, map
     }
-    
+
     var body: some View {
         VStack(spacing: 0) {
             // Header
             VStack(alignment: .leading, spacing: AppTheme.spacingSM) {
                 HStack {
                     VStack(alignment: .leading) {
-                        Text("Find a Clinic")
+                        Text(lang.t("clinics.header.title"))
                             .font(.appTitle())
                             .foregroundColor(.textPrimary)
-                        Text("Locate affordable healthcare providers in your area")
+                        Text(lang.t("clinics.header.subtitle"))
                             .font(.appBody())
                             .foregroundColor(.textMuted)
                     }
-                    
+
                     Spacer()
-                    
-                    Button(action: { showAddClinic = true }) {
-                        HStack {
-                            Image(systemName: "plus")
-                            Text("Add Clinic")
-                        }
-                        .glassButtonStyle()
-                    }
                 }
             }
             .padding(AppTheme.spacingMD)
-            
+
             // Filters
             filtersSection
-            
+
             // View Toggle & Results Count
             HStack {
-                Text("\(viewModel.filteredClinics.count) clinics found")
+                Text(lang.t("clinics.results_count", count: viewModel.filteredClinics.count))
                     .font(.appCaption())
                     .foregroundColor(.textMuted)
-                
+
                 Spacer()
-                
-                Picker("View", selection: $selectedView) {
-                    Label("Grid View", systemImage: "square.grid.2x2")
+
+                Picker(lang.t("clinics.view.grid"), selection: $selectedView) {
+                    Label(lang.t("clinics.view.grid"), systemImage: "square.grid.2x2")
                         .tag(ViewMode.grid)
-                    Label("Map View", systemImage: "map")
+                    Label(lang.t("clinics.view.map"), systemImage: "map")
                         .tag(ViewMode.map)
                 }
                 .pickerStyle(SegmentedPickerStyle())
@@ -60,10 +52,10 @@ struct ClinicsView: View {
             }
             .padding(.horizontal, AppTheme.spacingMD)
             .padding(.vertical, AppTheme.spacingSM)
-            
+
             // Content
             if viewModel.isLoading {
-                LoadingView(message: "Loading clinics...")
+                LoadingView(message: lang.t("clinics.loading"))
             } else if let error = viewModel.errorMessage {
                 ErrorView(message: error) {
                     viewModel.loadClinics()
@@ -81,11 +73,8 @@ struct ClinicsView: View {
             }
         }
         .background(Color.siteBg)
-        .navigationTitle("Clinics")
+        .navigationTitle(lang.t("nav.clinics"))
         .navigationBarTitleDisplayMode(.inline)
-        .sheet(isPresented: $showAddClinic) {
-            AddClinicSheet()
-        }
         .onAppear {
             viewModel.loadClinics()
         }
@@ -99,7 +88,7 @@ struct ClinicsView: View {
                 HStack {
                     Image(systemName: "magnifyingglass")
                         .foregroundColor(.textMuted)
-                    TextField("Search by name, city, or address", text: $viewModel.searchTerm)
+                    TextField(lang.t("clinics.filter.search"), text: $viewModel.searchTerm)
                         .font(.appCaption())
                 }
                 .padding(AppTheme.spacingSM)
@@ -109,35 +98,39 @@ struct ClinicsView: View {
                 
                 // State Filter
                 FilterPicker(
-                    title: "State",
+                    title: lang.t("clinics.filter.state"),
+                    allLabel: lang.t("clinics.filter.all_states"),
                     selection: $viewModel.selectedState,
                     options: viewModel.availableStates
                 )
-                
+
                 // Specialty Filter
                 FilterPicker(
-                    title: "Specialty",
+                    title: lang.t("clinics.filter.specialty"),
+                    allLabel: lang.t("clinics.filter.all_specialties"),
                     selection: $viewModel.selectedSpecialty,
                     options: viewModel.availableSpecialties
                 )
-                
+
                 // Type Filter
                 FilterPicker(
-                    title: "Clinic Type",
+                    title: lang.t("clinics.filter.type"),
+                    allLabel: lang.t("clinics.filter.all_types"),
                     selection: $viewModel.selectedType,
                     options: viewModel.availableTypes
                 )
-                
+
                 // Insurance Filter
                 FilterPicker(
-                    title: "Insurance",
+                    title: lang.t("clinics.filter.insurance"),
+                    allLabel: lang.t("clinics.filter.all_insurance"),
                     selection: $viewModel.selectedInsurance,
                     options: viewModel.availableInsurance
                 )
-                
+
                 // Price Slider
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Max Price: $\(Int(viewModel.maxPrice))")
+                    Text(lang.t("clinics.filter.max_price", count: Int(viewModel.maxPrice)))
                         .font(.caption2)
                         .foregroundColor(.textMuted)
                     Slider(value: $viewModel.maxPrice, in: 0...100, step: 5)
@@ -181,15 +174,9 @@ struct ClinicsView: View {
     private var disclaimerSection: some View {
         ZStack(alignment: .topTrailing) {
             VStack(spacing: AppTheme.spacingSM) {
-                Text("Note: This clinic database is a gradual rollout feature. While we strive to include comprehensive healthcare facilities across all 50 states, our database may not include every clinic or healthcare provider in your area.")
+                Text(lang.t("clinics.disclaimer"))
                     .font(.caption2)
                     .foregroundColor(.textMuted)
-                    .multilineTextAlignment(.center)
-                
-                Text("If you know of a clinic that should be listed, please use the 'Add Clinic' button above to submit it for review.")
-                    .font(.caption2)
-                    .foregroundColor(.textMuted)
-                    .italic()
                     .multilineTextAlignment(.center)
             }
             .padding(AppTheme.spacingMD)
@@ -222,19 +209,13 @@ struct ClinicsView: View {
 // MARK: - Filter Picker
 struct FilterPicker: View {
     let title: String
+    let allLabel: String
     @Binding var selection: String
     let options: [String]
 
-    private var pluralTitle: String {
-        if title == "Specialty" {
-            return "Specialties"
-        }
-        return "\(title)s"
-    }
-
     var body: some View {
         Menu {
-            Button("All \(pluralTitle)") {
+            Button(allLabel) {
                 selection = "all"
             }
             ForEach(options, id: \.self) { option in
@@ -363,6 +344,7 @@ struct ClinicCardView: View {
 
 // MARK: - Clinic Map View
 struct ClinicMapView: View {
+    @EnvironmentObject var lang: LanguageManager
     let clinics: [Clinic]
     @State private var position: MapCameraPosition = .region(MKCoordinateRegion(
         center: CLLocationCoordinate2D(latitude: 39.8283, longitude: -98.5795),
@@ -409,6 +391,20 @@ struct ClinicMapView: View {
         return clinics.filter { $0.state == selectedState }
     }
 
+    private func coordinate(for clinic: Clinic) -> CLLocationCoordinate2D {
+        if clinic.location.lat != 0 || clinic.location.lng != 0 {
+            return CLLocationCoordinate2D(latitude: clinic.location.lat, longitude: clinic.location.lng)
+        }
+        // Fall back to state center for clinics without valid coordinates
+        if let center = Self.stateCenters[clinic.state] {
+            // Use clinic ID to create a deterministic spread so pins don't all stack
+            let latOffset = Double(clinic.id % 17) * 0.04 - 0.32
+            let lngOffset = Double(clinic.id % 13) * 0.05 - 0.30
+            return CLLocationCoordinate2D(latitude: center.lat + latOffset, longitude: center.lng + lngOffset)
+        }
+        return CLLocationCoordinate2D(latitude: clinic.location.lat, longitude: clinic.location.lng)
+    }
+
     private var clinicCountForState: Int {
         if selectedState == "all" { return clinics.count }
         return clinics.filter { $0.state == selectedState }.count
@@ -418,9 +414,7 @@ struct ClinicMapView: View {
         ZStack {
             Map(position: $position) {
                 ForEach(visibleClinics) { clinic in
-                    Annotation("", coordinate: CLLocationCoordinate2D(
-                        latitude: clinic.location.lat, longitude: clinic.location.lng
-                    )) {
+                    Annotation("", coordinate: coordinate(for: clinic)) {
                         Image(systemName: "mappin.circle.fill")
                             .font(.caption)
                             .foregroundColor(.primaryBlue)
@@ -434,7 +428,7 @@ struct ClinicMapView: View {
                         HStack(spacing: 6) {
                             Image(systemName: "map")
                                 .font(.caption)
-                            Text(selectedState == "all" ? "Select a State" : stateFullName(selectedState))
+                            Text(selectedState == "all" ? lang.t("clinics.map.select_state") : stateFullName(selectedState))
                                 .font(.subheadline.weight(.medium))
                             Image(systemName: "chevron.down")
                                 .font(.caption2)
@@ -461,7 +455,7 @@ struct ClinicMapView: View {
                             HStack(spacing: 4) {
                                 Image(systemName: "arrow.counterclockwise")
                                     .font(.caption)
-                                Text("Reset")
+                                Text(lang.t("clinics.map.reset"))
                                     .font(.caption)
                             }
                             .padding(.horizontal, 12)
@@ -482,8 +476,8 @@ struct ClinicMapView: View {
                         .font(.caption)
                         .foregroundColor(.primaryBlue)
                     Text(selectedState == "all"
-                        ? "Select a state to view \(clinics.count) clinics"
-                        : "\(clinicCountForState) clinics in \(stateFullName(selectedState))")
+                        ? lang.t("clinics.select_state_prompt", count: clinics.count)
+                        : lang.t("clinics.in_state", "\(clinicCountForState)", stateFullName(selectedState)))
                         .font(.caption)
                         .foregroundColor(.textPrimary)
                 }
@@ -537,6 +531,7 @@ struct ClinicMapView: View {
 
 // MARK: - State Picker Sheet
 struct StatePickerSheet: View {
+    @EnvironmentObject var lang: LanguageManager
     let states: [String]
     let clinics: [Clinic]
     @Binding var selectedState: String
@@ -563,7 +558,7 @@ struct StatePickerSheet: View {
                 HStack {
                     Image(systemName: "magnifyingglass")
                         .foregroundColor(.textMuted)
-                    TextField("Search states...", text: $searchText)
+                    TextField(lang.t("clinics.statepicker.search"), text: $searchText)
                         .font(.body)
                 }
                 .padding(12)
@@ -584,7 +579,7 @@ struct StatePickerSheet: View {
                                     .foregroundColor(.textMuted)
                             }
                             Spacer()
-                            Text("\(clinicCount(for: state)) clinics")
+                            Text(lang.t("clinics.statepicker.clinics_count", count: clinicCount(for: state)))
                                 .font(.caption)
                                 .foregroundColor(.textSecondary)
                                 .padding(.horizontal, 10)
@@ -601,11 +596,11 @@ struct StatePickerSheet: View {
                 .listStyle(.plain)
             }
             .background(Color.siteBg)
-            .navigationTitle("Select State")
+            .navigationTitle(lang.t("nav.select_state"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Done") { dismiss() }
+                    Button(lang.t("action.done")) { dismiss() }
                 }
             }
         }
@@ -633,8 +628,9 @@ struct StatePickerSheet: View {
 
 // MARK: - Clinic Detail View
 struct ClinicDetailView: View {
+    @EnvironmentObject var lang: LanguageManager
     let clinic: Clinic
-    
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: AppTheme.spacingMD) {
@@ -653,7 +649,7 @@ struct ClinicDetailView: View {
                     if let rating = clinic.rating, rating > 0 {
                         HStack {
                             StarRating(rating: rating)
-                            Text("(\(clinic.reviewCount ?? 0) reviews)")
+                            Text(lang.t("clinics.detail.reviews", count: clinic.reviewCount ?? 0))
                                 .font(.appCaption())
                                 .foregroundColor(.textMuted)
                         }
@@ -665,7 +661,7 @@ struct ClinicDetailView: View {
                 
                 // Contact Info
                 VStack(alignment: .leading, spacing: AppTheme.spacingSM) {
-                    Text("Contact Information")
+                    Text(lang.t("clinics.detail.contact"))
                         .font(.headline)
                         .foregroundColor(.textPrimary)
                     
@@ -691,7 +687,7 @@ struct ClinicDetailView: View {
                 // Specialties
                 if !clinic.specialties.isEmpty {
                     VStack(alignment: .leading, spacing: AppTheme.spacingSM) {
-                        Text("Specialties")
+                        Text(lang.t("clinics.detail.specialties"))
                             .font(.headline)
                             .foregroundColor(.textPrimary)
                         
@@ -706,7 +702,7 @@ struct ClinicDetailView: View {
                 // Insurance Accepted
                 if !clinic.acceptedInsurance.isEmpty {
                     VStack(alignment: .leading, spacing: AppTheme.spacingSM) {
-                        Text("Insurance Accepted")
+                        Text(lang.t("clinics.detail.insurance"))
                             .font(.headline)
                             .foregroundColor(.textPrimary)
                         
@@ -721,7 +717,7 @@ struct ClinicDetailView: View {
                 // Languages
                 if !clinic.languages.isEmpty {
                     VStack(alignment: .leading, spacing: AppTheme.spacingSM) {
-                        Text("Languages Spoken")
+                        Text(lang.t("clinics.detail.languages"))
                             .font(.headline)
                             .foregroundColor(.textPrimary)
                         
@@ -736,7 +732,7 @@ struct ClinicDetailView: View {
                 // Additional Info
                 if !clinic.additionalInfo.isEmpty {
                     VStack(alignment: .leading, spacing: AppTheme.spacingSM) {
-                        Text("Additional Information")
+                        Text(lang.t("clinics.detail.additional"))
                             .font(.headline)
                             .foregroundColor(.textPrimary)
                         
@@ -751,7 +747,7 @@ struct ClinicDetailView: View {
             .padding(AppTheme.spacingMD)
         }
         .background(Color.siteBg)
-        .navigationTitle("Clinic Details")
+        .navigationTitle(lang.t("nav.clinic_detail"))
         .navigationBarTitleDisplayMode(.inline)
     }
 }
@@ -792,6 +788,7 @@ struct FlowLayout<Data: RandomAccessCollection, Content: View>: View where Data.
 
 // MARK: - Add Clinic Sheet
 struct AddClinicSheet: View {
+    @EnvironmentObject var lang: LanguageManager
     @Environment(\.dismiss) private var dismiss
     @StateObject private var viewModel = AddClinicViewModel()
     @ObservedObject private var networkManager = NetworkManager.shared
@@ -815,22 +812,22 @@ struct AddClinicSheet: View {
                 .padding(AppTheme.spacingMD)
             }
             .background(Color.siteBg)
-            .navigationTitle("Add New Clinic")
+            .navigationTitle(lang.t("nav.add_clinic"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
-                    Button("Cancel") {
+                    Button(lang.t("action.cancel")) {
                         dismiss()
                     }
                 }
             }
-            .alert("Success", isPresented: $viewModel.showSuccess) {
-                Button("OK") { dismiss() }
+            .alert(lang.t("common.success"), isPresented: $viewModel.showSuccess) {
+                Button(lang.t("action.ok")) { dismiss() }
             } message: {
-                Text("Your clinic submission has been received and will be reviewed by our team.")
+                Text(lang.t("clinics.add.success"))
             }
-            .alert("Error", isPresented: $viewModel.showError) {
-                Button("OK") { }
+            .alert(lang.t("common.error"), isPresented: $viewModel.showError) {
+                Button(lang.t("action.ok")) { }
             } message: {
                 Text(viewModel.errorMessage)
             }
@@ -841,7 +838,7 @@ struct AddClinicSheet: View {
         HStack {
             Image(systemName: "wifi.slash")
                 .foregroundColor(.orange)
-            Text("You're offline. Adding clinics requires an internet connection.")
+            Text(lang.t("clinics.add.offline_warning"))
                 .font(.appCaption())
                 .foregroundColor(.orange)
         }
@@ -1080,7 +1077,7 @@ struct AddClinicSheet: View {
                         .progressViewStyle(CircularProgressViewStyle(tint: .white))
                 } else {
                     Image(systemName: "plus.circle.fill")
-                    Text("Submit Clinic for Review")
+                    Text(lang.t("clinics.add.submit"))
                 }
             }
             .frame(maxWidth: .infinity)
@@ -1269,7 +1266,7 @@ class ClinicsViewModel: ObservableObject {
     func loadClinics() {
         isLoading = true
         errorMessage = nil
-        
+
         let fetchedClinics = LocalDataManager.shared.loadClinics()
         self.clinics = fetchedClinics
         self.isLoading = false
@@ -1280,4 +1277,5 @@ class ClinicsViewModel: ObservableObject {
     NavigationStack {
         ClinicsView()
     }
+    .environmentObject(LanguageManager.shared)
 }

@@ -1,0 +1,93 @@
+import Foundation
+
+let translations_hi_quiz: [String: String] = [
+    // Navigation
+    "quiz.nav.title": "कवरेज क्विज़",
+    // Form header
+    "quiz.header.title": "स्वास्थ्य कवरेज पात्रता क्विज़",
+    "quiz.header.subtitle": "यह जानने के लिए कुछ प्रश्नों का उत्तर दें कि कौन से स्वास्थ्य बीमा विकल्प आपकी स्थिति से मेल खाते हैं। यह टूल सभी 50 राज्यों का समर्थन करता है और व्यक्तिगत सिफारिशें प्रदान करता है।",
+    // Household section
+    "quiz.household.title": "घरेलू जानकारी",
+    "quiz.household.subtitle": "अपने घर के आकार और आय के बारे में बताएं",
+    "quiz.household.income": "वार्षिक घरेलू आय",
+    "quiz.household.income_placeholder": "जैसे, 45,000 या 45000",
+    "quiz.household.size": "घर का आकार",
+    "quiz.household.size_placeholder": "घर का आकार चुनें",
+    "quiz.household.people_one": "1 व्यक्ति",
+    "quiz.household.people_many": "%d लोग",
+    "quiz.household.people_eleven_plus": "11+ लोग",
+    // Location section
+    "quiz.location.title": "स्थान और व्यक्तिगत जानकारी",
+    "quiz.location.state": "निवास राज्य",
+    "quiz.location.state_placeholder": "अपना राज्य चुनें",
+    "quiz.location.age": "कवरेज की जरूरत वाले व्यक्ति की उम्र",
+    "quiz.location.age_placeholder": "जैसे, 35",
+    // Additional info section
+    "quiz.additional.title": "अतिरिक्त जानकारी",
+    "quiz.additional.subtitle": "ये प्रश्न हमें अधिक सटीक सिफारिशें देने में मदद करते हैं (वैकल्पिक)",
+    "quiz.additional.pregnant": "वर्तमान में गर्भवती",
+    "quiz.additional.pregnant_desc": "गर्भवती महिलाएं विस्तारित कवरेज के लिए पात्र हो सकती हैं",
+    "quiz.additional.disability": "विकलांगता है",
+    "quiz.additional.disability_desc": "अतिरिक्त सहायता और सेवाओं के लिए पात्र हो सकते हैं",
+    "quiz.additional.undocumented": "अनिर्दिष्ट आप्रवासन स्थिति",
+    "quiz.additional.undocumented_desc": "आपातकालीन मेडिकेड और अन्य विकल्प उपलब्ध हो सकते हैं",
+    "quiz.additional.lost_insurance": "हाल ही में स्वास्थ्य बीमा खो दिया",
+    "quiz.additional.lost_insurance_desc": "विशेष नामांकन अवधि के लिए पात्र हो सकते हैं",
+    // Submit button
+    "quiz.submit.calculating": "गणना हो रही है...",
+    "quiz.submit.get_results": "मेरे परिणाम प्राप्त करें",
+    // Info notice
+    "quiz.info.title": "यह टूल कैसे काम करता है",
+    "quiz.info.body": "यह पात्रता कैलकुलेटर 2025 के संघीय गरीबी स्तर के दिशानिर्देशों और राज्य-विशिष्ट मेडिकेड/CHIP नियमों का उपयोग करके व्यक्तिगत सिफारिशें प्रदान करता है। परिणाम अनुमान हैं और अंतिम पात्रता आपके राज्य की नामांकन प्रणाली द्वारा निर्धारित की जाती है।",
+    // Results header
+    "quiz.results.title": "आपके स्वास्थ्य कवरेज परिणाम",
+    "quiz.results.subtitle": "आपकी जानकारी के आधार पर, हमने यह पाया:",
+    // Results sections
+    "quiz.results.programs": "उपलब्ध कार्यक्रम",
+    "quiz.results.benefits": "कवरेज लाभ",
+    "quiz.results.next_steps": "आगे क्या करें",
+    "quiz.results.notes": "महत्वपूर्ण नोट्स",
+    "quiz.results.privacy.title": "गोपनीयता और सुरक्षा",
+    "quiz.results.privacy.body": "आपकी जानकारी कभी सहेजी या संग्रहीत नहीं की जाती। यह टूल स्थानीय रूप से चलता है और व्यक्तिगत डेटा एकत्र नहीं करता।",
+    "quiz.results.enroll": "नामांकन साइट पर जाएं",
+    "quiz.results.reset": "क्विज़ फिर से लें",
+    // Medicaid result
+    "quiz.result.medicaid.message": "आप मेडिकेड के लिए पात्र हो सकते हैं!",
+    "quiz.result.medicaid.explanation": "आपकी $%1@ की आय के आधार पर, आप %2@ में मेडिकेड कवरेज के लिए पात्र प्रतीत होते हैं।",
+    "quiz.result.medicaid.benefit1": "मुफ्त या बहुत कम लागत वाली स्वास्थ्य कवरेज",
+    "quiz.result.medicaid.benefit2": "डॉक्टर के दौरे और अस्पताल में भर्ती",
+    "quiz.result.medicaid.benefit3": "प्रिस्क्रिप्शन दवाएं",
+    "quiz.result.medicaid.benefit4": "निवारक देखभाल",
+    "quiz.result.medicaid.benefit5": "मानसिक स्वास्थ्य सेवाएं",
+    "quiz.result.medicaid.step1": "आवेदन के लिए अपने राज्य की मेडिकेड वेबसाइट पर जाएं",
+    "quiz.result.medicaid.step2": "आवश्यक दस्तावेज इकट्ठा करें (ID, आय का प्रमाण, निवास)",
+    "quiz.result.medicaid.step3": "ऑनलाइन, फोन या व्यक्तिगत रूप से अपना आवेदन जमा करें",
+    "quiz.result.medicaid.step4": "पात्रता निर्धारण की प्रतीक्षा करें (आमतौर पर 45 दिन)",
+    // Marketplace result
+    "quiz.result.marketplace.message": "आप मार्केटप्लेस सब्सिडी के लिए पात्र हो सकते हैं!",
+    "quiz.result.marketplace.explanation": "आपकी आय के आधार पर, आप स्वास्थ्य बीमा मार्केटप्लेस के माध्यम से प्रीमियम टैक्स क्रेडिट और लागत-साझाकरण कटौती के लिए पात्र हो सकते हैं।",
+    "quiz.result.marketplace.benefit1": "कम मासिक प्रीमियम",
+    "quiz.result.marketplace.benefit2": "कम जेब से खर्च",
+    "quiz.result.marketplace.benefit3": "स्वास्थ्य योजनाओं का चुनाव",
+    "quiz.result.marketplace.benefit4": "सभी आवश्यक स्वास्थ्य लाभ कवर",
+    "quiz.result.marketplace.step1": "योजनाओं की तुलना के लिए Healthcare.gov पर जाएं",
+    "quiz.result.marketplace.step2": "एक खाता बनाएं और अपना आवेदन पूरा करें",
+    "quiz.result.marketplace.step3": "अपनी सब्सिडी राशि की समीक्षा करें",
+    "quiz.result.marketplace.step4": "अपनी जरूरतों और बजट के अनुसार योजना चुनें",
+    // Private result
+    "quiz.result.private.message": "मार्केटप्लेस योजनाएं उपलब्ध हैं",
+    "quiz.result.private.explanation": "हालांकि आप सब्सिडी के लिए पात्र नहीं हो सकते, आप मार्केटप्लेस या सीधे बीमा कंपनियों से स्वास्थ्य बीमा खरीद सकते हैं।",
+    "quiz.result.private.benefit1": "व्यापक स्वास्थ्य कवरेज",
+    "quiz.result.private.benefit2": "उच्च चिकित्सा लागत से सुरक्षा",
+    "quiz.result.private.benefit3": "निवारक देखभाल तक पहुंच",
+    "quiz.result.private.benefit4": "मन की शांति",
+    "quiz.result.private.step1": "Healthcare.gov पर योजनाओं की तुलना करें",
+    "quiz.result.private.step2": "उपलब्ध होने पर नियोक्ता-प्रायोजित बीमा पर विचार करें",
+    "quiz.result.private.step3": "HSA के साथ उच्च-कटौती योग्य स्वास्थ्य योजनाओं का पता लगाएं",
+    // Special notes
+    "quiz.note.pregnant": "गर्भवती महिलाएं अक्सर उच्च आय स्तर पर भी विस्तारित मेडिकेड कवरेज के लिए पात्र होती हैं।",
+    "quiz.note.disability": "विकलांगता के कारण आप मेडिकेयर या अतिरिक्त मेडिकेड लाभों के लिए पात्र हो सकते हैं।",
+    "quiz.note.undocumented": "आव्रजन स्थिति की परवाह किए बिना आपातकालीन मेडिकेड उपलब्ध है। कुछ राज्य अतिरिक्त कवरेज विकल्प प्रदान करते हैं।",
+    "quiz.note.lost_insurance": "आप एक विशेष नामांकन अवधि के लिए पात्र हैं! कवरेज खोने से 60 दिनों के भीतर नामांकन करें।",
+    "quiz.note.medicare": "65 या उससे अधिक उम्र में, आप मेडिकेयर के लिए पात्र हो सकते हैं। अधिक जानकारी के लिए medicare.gov पर जाएं।",
+]

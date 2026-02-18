@@ -1,0 +1,75 @@
+import Foundation
+
+let translations_ha_app: [String: String] = [
+    // Tab labels
+    "app.tab.home": "Gida",
+    "app.tab.clinics": "Asibitoci",
+    "app.tab.quiz": "Gwaji",
+    "app.tab.resources": "Albarkatu",
+    "app.tab.menu": "Menu",
+    // Menu view header
+    "menu.title": "HealthBridge",
+    "menu.subtitle": "Sauƙaƙa samun kiwon lafiya",
+    // Menu section titles
+    "menu.section.explore": "Bincika",
+    "menu.section.support": "Taimako",
+    "menu.section.app": "App",
+    // Menu row titles
+    "menu.row.about": "Game da Mu",
+    "menu.row.about.subtitle": "Koyi game da aikinmu",
+    "menu.row.events": "Abubuwan da ke faruwa",
+    "menu.row.events.subtitle": "Abubuwan kiwon lafiya na al'umma",
+    "menu.row.insurance": "Masu Ba da Inshora",
+    "menu.row.insurance.subtitle": "Duba masu ba da inshora sama da 50",
+    "menu.row.newsletter": "Wasikar Labarai",
+    "menu.row.newsletter.subtitle": "Yi rajista don samun sabuntawa",
+    "menu.row.contact": "Tuntuɓe Mu",
+    "menu.row.contact.subtitle": "Tuntube mu",
+    "menu.row.donate": "Bayar da Gudummawa",
+    "menu.row.donate.subtitle": "Tallafa aikinmu",
+    "menu.row.settings": "Saituna",
+    "menu.row.settings.subtitle": "Zaɓuɓɓukan app",
+    // Social section
+    "menu.social.title": "Haɗu da Mu",
+    "menu.social.instagram": "Instagram",
+    "menu.social.reddit": "Reddit",
+    "menu.social.website": "Gidan yanar gizo",
+    // Congressional banner
+    "menu.congressional.title": "Ƙalubalen App na Majalisar Wakilai",
+    "menu.congressional.subtitle": "Wanda ya lashe matsayi na farko - NY Yanki na 3",
+    // Version
+    "app.version": "HealthBridge v1.0 © 2025",
+    // Navigation titles
+    "nav.menu": "Menu",
+    "nav.clinics": "Asibitoci",
+    "nav.quiz": "Gwajin Inshorar",
+    "nav.resources": "Albarkatu",
+    "nav.settings": "Saituna",
+    "nav.about": "Game da Mu",
+    "nav.events": "Abubuwan da ke faruwa",
+    "nav.insurance": "Masu Ba da Inshora",
+    "nav.newsletter": "Wasikar Labarai",
+    "nav.contact": "Tuntuɓe",
+    "nav.donate": "Gudummawa",
+    "nav.privacy": "Manufar Sirri",
+    "nav.terms": "Sharuɗɗan Amfani",
+    "nav.clinic_detail": "Bayanan Asibiti",
+    "nav.add_clinic": "Ƙara Asibiti Sabon",
+    "nav.select_state": "Zaɓi Jiha",
+    // Common actions
+    "action.done": "An gama",
+    "action.cancel": "Soke",
+    "action.ok": "To",
+    "action.retry": "Sake Gwadawa",
+    "action.close": "Rufe",
+    "action.learn_more": "Koyi Kari",
+    "action.get_help": "Sami Taimako",
+    "action.send_message": "Aika Saƙo",
+    "action.sending": "Ana aika...",
+    // Common labels
+    "common.loading": "Ana loda...",
+    "common.error": "Kuskure",
+    "common.success": "Nasara",
+    "common.search": "Bincika",
+    "common.by": "Ta",
+]

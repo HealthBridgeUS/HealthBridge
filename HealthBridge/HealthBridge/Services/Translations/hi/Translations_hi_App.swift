@@ -1,0 +1,75 @@
+import Foundation
+
+let translations_hi_app: [String: String] = [
+    // Tab labels
+    "app.tab.home": "होम",
+    "app.tab.clinics": "क्लिनिक",
+    "app.tab.quiz": "क्विज़",
+    "app.tab.resources": "संसाधन",
+    "app.tab.menu": "मेनू",
+    // Menu view header
+    "menu.title": "हेल्थब्रिज",
+    "menu.subtitle": "स्वास्थ्य सेवा को सुलभ बनाना",
+    // Menu section titles
+    "menu.section.explore": "अन्वेषण करें",
+    "menu.section.support": "सहायता",
+    "menu.section.app": "ऐप",
+    // Menu row titles
+    "menu.row.about": "हमारे बारे में",
+    "menu.row.about.subtitle": "हमारे मिशन के बारे में जानें",
+    "menu.row.events": "कार्यक्रम",
+    "menu.row.events.subtitle": "सामुदायिक स्वास्थ्य कार्यक्रम",
+    "menu.row.insurance": "बीमा प्रदाता",
+    "menu.row.insurance.subtitle": "50+ प्रदाता देखें",
+    "menu.row.newsletter": "न्यूज़लेटर",
+    "menu.row.newsletter.subtitle": "अपडेट के लिए सदस्यता लें",
+    "menu.row.contact": "हमसे संपर्क करें",
+    "menu.row.contact.subtitle": "संपर्क में रहें",
+    "menu.row.donate": "दान करें",
+    "menu.row.donate.subtitle": "हमारे मिशन का समर्थन करें",
+    "menu.row.settings": "सेटिंग्स",
+    "menu.row.settings.subtitle": "ऐप प्राथमिकताएं",
+    // Social section
+    "menu.social.title": "हमसे जुड़ें",
+    "menu.social.instagram": "इंस्टाग्राम",
+    "menu.social.reddit": "रेडिट",
+    "menu.social.website": "वेबसाइट",
+    // Congressional banner
+    "menu.congressional.title": "कांग्रेसनल ऐप चैलेंज",
+    "menu.congressional.subtitle": "प्रथम स्थान विजेता - NY जिला 3",
+    // Version
+    "app.version": "हेल्थब्रिज v1.0 © 2025",
+    // Navigation titles
+    "nav.menu": "मेनू",
+    "nav.clinics": "क्लिनिक",
+    "nav.quiz": "कवरेज क्विज़",
+    "nav.resources": "संसाधन",
+    "nav.settings": "सेटिंग्स",
+    "nav.about": "हमारे बारे में",
+    "nav.events": "कार्यक्रम",
+    "nav.insurance": "बीमा प्रदाता",
+    "nav.newsletter": "न्यूज़लेटर",
+    "nav.contact": "संपर्क",
+    "nav.donate": "दान करें",
+    "nav.privacy": "गोपनीयता नीति",
+    "nav.terms": "सेवा की शर्तें",
+    "nav.clinic_detail": "क्लिनिक विवरण",
+    "nav.add_clinic": "नया क्लिनिक जोड़ें",
+    "nav.select_state": "राज्य चुनें",
+    // Common actions
+    "action.done": "हो गया",
+    "action.cancel": "रद्द करें",
+    "action.ok": "ठीक है",
+    "action.retry": "पुनः प्रयास करें",
+    "action.close": "बंद करें",
+    "action.learn_more": "और जानें",
+    "action.get_help": "सहायता लें",
+    "action.send_message": "संदेश भेजें",
+    "action.sending": "भेजा जा रहा है...",
+    // Common labels
+    "common.loading": "लोड हो रहा है...",
+    "common.error": "त्रुटि",
+    "common.success": "सफलता",
+    "common.search": "खोजें",
+    "common.by": "द्वारा",
+]

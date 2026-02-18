@@ -1,0 +1,75 @@
+import Foundation
+
+let translations_ru_app: [String: String] = [
+    // Tab labels
+    "app.tab.home": "Главная",
+    "app.tab.clinics": "Клиники",
+    "app.tab.quiz": "Тест",
+    "app.tab.resources": "Ресурсы",
+    "app.tab.menu": "Меню",
+    // Menu view header
+    "menu.title": "HealthBridge",
+    "menu.subtitle": "Делаем здравоохранение доступным",
+    // Menu section titles
+    "menu.section.explore": "Обзор",
+    "menu.section.support": "Поддержка",
+    "menu.section.app": "Приложение",
+    // Menu row titles
+    "menu.row.about": "О нас",
+    "menu.row.about.subtitle": "Узнайте о нашей миссии",
+    "menu.row.events": "Мероприятия",
+    "menu.row.events.subtitle": "Мероприятия для здоровья сообщества",
+    "menu.row.insurance": "Страховые провайдеры",
+    "menu.row.insurance.subtitle": "Более 50 провайдеров",
+    "menu.row.newsletter": "Новостная рассылка",
+    "menu.row.newsletter.subtitle": "Подписаться на обновления",
+    "menu.row.contact": "Связаться с нами",
+    "menu.row.contact.subtitle": "Написать нам",
+    "menu.row.donate": "Пожертвовать",
+    "menu.row.donate.subtitle": "Поддержать нашу миссию",
+    "menu.row.settings": "Настройки",
+    "menu.row.settings.subtitle": "Параметры приложения",
+    // Social section
+    "menu.social.title": "Присоединяйтесь к нам",
+    "menu.social.instagram": "Instagram",
+    "menu.social.reddit": "Reddit",
+    "menu.social.website": "Сайт",
+    // Congressional banner
+    "menu.congressional.title": "Congressional App Challenge",
+    "menu.congressional.subtitle": "Победитель 1-го места — округ Нью-Йорк 3",
+    // Version
+    "app.version": "HealthBridge v1.0 © 2025",
+    // Navigation titles
+    "nav.menu": "Меню",
+    "nav.clinics": "Клиники",
+    "nav.quiz": "Тест на страховку",
+    "nav.resources": "Ресурсы",
+    "nav.settings": "Настройки",
+    "nav.about": "О приложении",
+    "nav.events": "Мероприятия",
+    "nav.insurance": "Страховые провайдеры",
+    "nav.newsletter": "Новостная рассылка",
+    "nav.contact": "Контакты",
+    "nav.donate": "Пожертвовать",
+    "nav.privacy": "Политика конфиденциальности",
+    "nav.terms": "Условия использования",
+    "nav.clinic_detail": "Информация о клинике",
+    "nav.add_clinic": "Добавить новую клинику",
+    "nav.select_state": "Выбрать штат",
+    // Common actions
+    "action.done": "Готово",
+    "action.cancel": "Отмена",
+    "action.ok": "ОК",
+    "action.retry": "Попробовать снова",
+    "action.close": "Закрыть",
+    "action.learn_more": "Подробнее",
+    "action.get_help": "Получить помощь",
+    "action.send_message": "Отправить сообщение",
+    "action.sending": "Отправка...",
+    // Common labels
+    "common.loading": "Загрузка...",
+    "common.error": "Ошибка",
+    "common.success": "Успешно",
+    "common.search": "Поиск",
+    "common.by": "Автор",
+]

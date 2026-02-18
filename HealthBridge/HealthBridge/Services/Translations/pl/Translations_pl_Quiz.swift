@@ -1,0 +1,93 @@
+import Foundation
+
+let translations_pl_quiz: [String: String] = [
+    // Navigation
+    "quiz.nav.title": "Quiz o ubezpieczeniu",
+    // Form header
+    "quiz.header.title": "Quiz kwalifikowalności do ubezpieczenia zdrowotnego",
+    "quiz.header.subtitle": "Odpowiedz na kilka pytań, aby odkryć, które opcje ubezpieczenia zdrowotnego pasują do Twojej sytuacji. To narzędzie obsługuje wszystkie 50 stanów i zapewnia spersonalizowane rekomendacje.",
+    // Household section
+    "quiz.household.title": "Informacje o gospodarstwie domowym",
+    "quiz.household.subtitle": "Powiedz nam o rozmiarze i dochodach swojego gospodarstwa domowego",
+    "quiz.household.income": "Roczny dochód gospodarstwa domowego",
+    "quiz.household.income_placeholder": "np. 45 000 lub 45000",
+    "quiz.household.size": "Rozmiar gospodarstwa domowego",
+    "quiz.household.size_placeholder": "Wybierz rozmiar gospodarstwa domowego",
+    "quiz.household.people_one": "1 osoba",
+    "quiz.household.people_many": "%d osób",
+    "quiz.household.people_eleven_plus": "11+ osób",
+    // Location section
+    "quiz.location.title": "Lokalizacja i informacje osobiste",
+    "quiz.location.state": "Stan zamieszkania",
+    "quiz.location.state_placeholder": "Wybierz swój stan",
+    "quiz.location.age": "Wiek osoby potrzebującej ubezpieczenia",
+    "quiz.location.age_placeholder": "np. 35",
+    // Additional info section
+    "quiz.additional.title": "Dodatkowe informacje",
+    "quiz.additional.subtitle": "Te pytania pomagają nam zapewnić dokładniejsze rekomendacje (opcjonalnie)",
+    "quiz.additional.pregnant": "Obecnie w ciąży",
+    "quiz.additional.pregnant_desc": "Kobiety w ciąży mogą kwalifikować się do rozszerzonego ubezpieczenia",
+    "quiz.additional.disability": "Mam niepełnosprawność",
+    "quiz.additional.disability_desc": "Możesz kwalifikować się do dodatkowego wsparcia i usług",
+    "quiz.additional.undocumented": "Nieuregulowany status imigracyjny",
+    "quiz.additional.undocumented_desc": "Medicaid w nagłych przypadkach i inne opcje mogą być dostępne",
+    "quiz.additional.lost_insurance": "Niedawno utracono ubezpieczenie zdrowotne",
+    "quiz.additional.lost_insurance_desc": "Możesz kwalifikować się do specjalnych okresów rejestracji",
+    // Submit button
+    "quiz.submit.calculating": "Obliczanie...",
+    "quiz.submit.get_results": "Uzyskaj moje wyniki",
+    // Info notice
+    "quiz.info.title": "Jak działa to narzędzie",
+    "quiz.info.body": "Ten kalkulator kwalifikowalności używa wytycznych Federalnego Poziomu Ubóstwa z 2025 r. i stanowych zasad Medicaid/CHIP, aby zapewnić spersonalizowane rekomendacje. Wyniki są szacunkowe, a ostateczna kwalifikowalność jest ustalana przez system rejestracji Twojego stanu.",
+    // Results header
+    "quiz.results.title": "Twoje wyniki ubezpieczenia zdrowotnego",
+    "quiz.results.subtitle": "Na podstawie Twoich informacji, oto co znaleźliśmy dla Ciebie:",
+    // Results sections
+    "quiz.results.programs": "Dostępne programy",
+    "quiz.results.benefits": "Świadczenia ubezpieczeniowe",
+    "quiz.results.next_steps": "Co zrobić dalej",
+    "quiz.results.notes": "Ważne uwagi",
+    "quiz.results.privacy.title": "Prywatność i bezpieczeństwo",
+    "quiz.results.privacy.body": "Twoje informacje nigdy nie są zapisywane ani przechowywane. To narzędzie działa lokalnie i nie zbiera danych osobowych.",
+    "quiz.results.enroll": "Odwiedź stronę rejestracji",
+    "quiz.results.reset": "Zrób quiz jeszcze raz",
+    // Medicaid result
+    "quiz.result.medicaid.message": "Możesz kwalifikować się do Medicaid!",
+    "quiz.result.medicaid.explanation": "Na podstawie Twojego dochodu $%1@, wydaje się, że kwalifikujesz się do ubezpieczenia Medicaid w %2@.",
+    "quiz.result.medicaid.benefit1": "Bezpłatne lub bardzo tanie ubezpieczenie zdrowotne",
+    "quiz.result.medicaid.benefit2": "Wizyty u lekarza i hospitalizacje",
+    "quiz.result.medicaid.benefit3": "Leki na receptę",
+    "quiz.result.medicaid.benefit4": "Opieka profilaktyczna",
+    "quiz.result.medicaid.benefit5": "Usługi zdrowia psychicznego",
+    "quiz.result.medicaid.step1": "Odwiedź stronę Medicaid swojego stanu, aby złożyć wniosek",
+    "quiz.result.medicaid.step2": "Zbierz wymagane dokumenty (dowód tożsamości, dowód dochodów, miejsce zamieszkania)",
+    "quiz.result.medicaid.step3": "Prześlij wniosek online, telefonicznie lub osobiście",
+    "quiz.result.medicaid.step4": "Poczekaj na ustalenie kwalifikowalności (zwykle 45 dni)",
+    // Marketplace result
+    "quiz.result.marketplace.message": "Możesz kwalifikować się do dopłat Marketplace!",
+    "quiz.result.marketplace.explanation": "Na podstawie Twoich dochodów możesz kwalifikować się do podatkowych kredytów na składki i redukcji kosztów za pośrednictwem Giełdy Ubezpieczeń Zdrowotnych.",
+    "quiz.result.marketplace.benefit1": "Niższe miesięczne składki",
+    "quiz.result.marketplace.benefit2": "Zmniejszone koszty własne",
+    "quiz.result.marketplace.benefit3": "Wybór planów zdrowotnych",
+    "quiz.result.marketplace.benefit4": "Wszystkie podstawowe świadczenia zdrowotne objęte",
+    "quiz.result.marketplace.step1": "Odwiedź Healthcare.gov, aby porównać plany",
+    "quiz.result.marketplace.step2": "Utwórz konto i wypełnij wniosek",
+    "quiz.result.marketplace.step3": "Przejrzyj kwotę swojej dopłaty",
+    "quiz.result.marketplace.step4": "Wybierz plan odpowiedni do Twoich potrzeb i budżetu",
+    // Private result
+    "quiz.result.private.message": "Plany Marketplace dostępne",
+    "quiz.result.private.explanation": "Choć możesz nie kwalifikować się do dopłat, nadal możesz kupić ubezpieczenie zdrowotne przez Marketplace lub bezpośrednio od firm ubezpieczeniowych.",
+    "quiz.result.private.benefit1": "Kompleksowe ubezpieczenie zdrowotne",
+    "quiz.result.private.benefit2": "Ochrona przed wysokimi kosztami medycznymi",
+    "quiz.result.private.benefit3": "Dostęp do opieki profilaktycznej",
+    "quiz.result.private.benefit4": "Spokój ducha",
+    "quiz.result.private.step1": "Porównaj plany na Healthcare.gov",
+    "quiz.result.private.step2": "Rozważ ubezpieczenie sponsorowane przez pracodawcę, jeśli dostępne",
+    "quiz.result.private.step3": "Sprawdź plany wysokich odliczeń z kontami HSA",
+    // Special notes
+    "quiz.note.pregnant": "Kobiety w ciąży często kwalifikują się do rozszerzonego ubezpieczenia Medicaid nawet przy wyższych dochodach.",
+    "quiz.note.disability": "Możesz kwalifikować się do Medicare lub dodatkowych świadczeń Medicaid z powodu niepełnosprawności.",
+    "quiz.note.undocumented": "Medicaid w nagłych przypadkach jest dostępny bez względu na status imigracyjny. Niektóre stany oferują dodatkowe opcje ubezpieczenia.",
+    "quiz.note.lost_insurance": "Kwalifikujesz się do Specjalnego Okresu Rejestracji! Masz 60 dni od utraty ubezpieczenia na zapisanie się.",
+    "quiz.note.medicare": "W wieku 65 lat lub starszym możesz kwalifikować się do Medicare. Odwiedź medicare.gov, aby uzyskać więcej informacji.",
+]

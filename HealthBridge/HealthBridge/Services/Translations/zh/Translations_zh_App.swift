@@ -1,0 +1,75 @@
+import Foundation
+
+let translations_zh_app: [String: String] = [
+    // Tab labels
+    "app.tab.home": "首页",
+    "app.tab.clinics": "诊所",
+    "app.tab.quiz": "测验",
+    "app.tab.resources": "资源",
+    "app.tab.menu": "菜单",
+    // Menu view header
+    "menu.title": "HealthBridge",
+    "menu.subtitle": "让医疗保健触手可及",
+    // Menu section titles
+    "menu.section.explore": "探索",
+    "menu.section.support": "支持",
+    "menu.section.app": "应用",
+    // Menu row titles
+    "menu.row.about": "关于我们",
+    "menu.row.about.subtitle": "了解我们的使命",
+    "menu.row.events": "活动",
+    "menu.row.events.subtitle": "社区健康活动",
+    "menu.row.insurance": "保险提供商",
+    "menu.row.insurance.subtitle": "浏览50余家提供商",
+    "menu.row.newsletter": "电子报",
+    "menu.row.newsletter.subtitle": "订阅获取最新资讯",
+    "menu.row.contact": "联系我们",
+    "menu.row.contact.subtitle": "与我们取得联系",
+    "menu.row.donate": "捐款",
+    "menu.row.donate.subtitle": "支持我们的使命",
+    "menu.row.settings": "设置",
+    "menu.row.settings.subtitle": "应用偏好设置",
+    // Social section
+    "menu.social.title": "关注我们",
+    "menu.social.instagram": "Instagram",
+    "menu.social.reddit": "Reddit",
+    "menu.social.website": "官方网站",
+    // Congressional banner
+    "menu.congressional.title": "国会应用挑战赛",
+    "menu.congressional.subtitle": "第一名 - 纽约第3选区",
+    // Version
+    "app.version": "HealthBridge v1.0 © 2025",
+    // Navigation titles
+    "nav.menu": "菜单",
+    "nav.clinics": "诊所",
+    "nav.quiz": "保障测验",
+    "nav.resources": "资源",
+    "nav.settings": "设置",
+    "nav.about": "关于",
+    "nav.events": "活动",
+    "nav.insurance": "保险提供商",
+    "nav.newsletter": "电子报",
+    "nav.contact": "联系",
+    "nav.donate": "捐款",
+    "nav.privacy": "隐私政策",
+    "nav.terms": "服务条款",
+    "nav.clinic_detail": "诊所详情",
+    "nav.add_clinic": "添加新诊所",
+    "nav.select_state": "选择州",
+    // Common actions
+    "action.done": "完成",
+    "action.cancel": "取消",
+    "action.ok": "确定",
+    "action.retry": "重试",
+    "action.close": "关闭",
+    "action.learn_more": "了解更多",
+    "action.get_help": "获取帮助",
+    "action.send_message": "发送消息",
+    "action.sending": "发送中...",
+    // Common labels
+    "common.loading": "加载中...",
+    "common.error": "错误",
+    "common.success": "成功",
+    "common.search": "搜索",
+    "common.by": "作者",
+]

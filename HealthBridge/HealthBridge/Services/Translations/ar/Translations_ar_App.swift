@@ -1,0 +1,75 @@
+import Foundation
+
+let translations_ar_app: [String: String] = [
+    // Tab labels
+    "app.tab.home": "الرئيسية",
+    "app.tab.clinics": "العيادات",
+    "app.tab.quiz": "الاختبار",
+    "app.tab.resources": "الموارد",
+    "app.tab.menu": "القائمة",
+    // Menu view header
+    "menu.title": "هيلث بريدج",
+    "menu.subtitle": "نجعل الرعاية الصحية في متناول الجميع",
+    // Menu section titles
+    "menu.section.explore": "استكشاف",
+    "menu.section.support": "الدعم",
+    "menu.section.app": "التطبيق",
+    // Menu row titles
+    "menu.row.about": "من نحن",
+    "menu.row.about.subtitle": "تعرف على مهمتنا",
+    "menu.row.events": "الفعاليات",
+    "menu.row.events.subtitle": "فعاليات صحية مجتمعية",
+    "menu.row.insurance": "مزودو التأمين",
+    "menu.row.insurance.subtitle": "تصفح أكثر من 50 مزوداً",
+    "menu.row.newsletter": "النشرة الإخبارية",
+    "menu.row.newsletter.subtitle": "اشترك للحصول على التحديثات",
+    "menu.row.contact": "تواصل معنا",
+    "menu.row.contact.subtitle": "ابقَ على تواصل",
+    "menu.row.donate": "تبرع",
+    "menu.row.donate.subtitle": "ادعم مهمتنا",
+    "menu.row.settings": "الإعدادات",
+    "menu.row.settings.subtitle": "تفضيلات التطبيق",
+    // Social section
+    "menu.social.title": "تواصل معنا",
+    "menu.social.instagram": "إنستغرام",
+    "menu.social.reddit": "ريديت",
+    "menu.social.website": "الموقع الإلكتروني",
+    // Congressional banner
+    "menu.congressional.title": "تحدي التطبيقات البرلماني",
+    "menu.congressional.subtitle": "الفائز بالمركز الأول - المنطقة 3 بنيويورك",
+    // Version
+    "app.version": "هيلث بريدج الإصدار 1.0 © 2025",
+    // Navigation titles
+    "nav.menu": "القائمة",
+    "nav.clinics": "العيادات",
+    "nav.quiz": "اختبار التغطية",
+    "nav.resources": "الموارد",
+    "nav.settings": "الإعدادات",
+    "nav.about": "من نحن",
+    "nav.events": "الفعاليات",
+    "nav.insurance": "مزودو التأمين",
+    "nav.newsletter": "النشرة الإخبارية",
+    "nav.contact": "تواصل معنا",
+    "nav.donate": "تبرع",
+    "nav.privacy": "سياسة الخصوصية",
+    "nav.terms": "شروط الخدمة",
+    "nav.clinic_detail": "تفاصيل العيادة",
+    "nav.add_clinic": "إضافة عيادة جديدة",
+    "nav.select_state": "اختر الولاية",
+    // Common actions
+    "action.done": "تم",
+    "action.cancel": "إلغاء",
+    "action.ok": "موافق",
+    "action.retry": "حاول مجدداً",
+    "action.close": "إغلاق",
+    "action.learn_more": "اعرف المزيد",
+    "action.get_help": "احصل على مساعدة",
+    "action.send_message": "إرسال رسالة",
+    "action.sending": "جارٍ الإرسال...",
+    // Common labels
+    "common.loading": "جارٍ التحميل...",
+    "common.error": "خطأ",
+    "common.success": "نجاح",
+    "common.search": "بحث",
+    "common.by": "بواسطة",
+]

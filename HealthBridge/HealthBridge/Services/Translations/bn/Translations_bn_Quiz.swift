@@ -1,0 +1,93 @@
+import Foundation
+
+let translations_bn_quiz: [String: String] = [
+    // Navigation
+    "quiz.nav.title": "কভারেজ কুইজ",
+    // Form header
+    "quiz.header.title": "স্বাস্থ্য কভারেজ যোগ্যতা কুইজ",
+    "quiz.header.subtitle": "কোন স্বাস্থ্য বীমার বিকল্পগুলি আপনার পরিস্থিতির সাথে মেলে তা আবিষ্কার করতে কয়েকটি প্রশ্নের উত্তর দিন। এই টুলটি সমস্ত ৫০টি রাজ্য সমর্থন করে এবং ব্যক্তিগতকৃত সুপারিশ প্রদান করে।",
+    // Household section
+    "quiz.household.title": "পরিবারের তথ্য",
+    "quiz.household.subtitle": "আপনার পরিবারের আকার এবং আয় সম্পর্কে বলুন",
+    "quiz.household.income": "বার্ষিক পারিবারিক আয়",
+    "quiz.household.income_placeholder": "যেমন, ৪৫,০০০ বা ৪৫০০০",
+    "quiz.household.size": "পরিবারের আকার",
+    "quiz.household.size_placeholder": "পরিবারের আকার নির্বাচন করুন",
+    "quiz.household.people_one": "১ জন",
+    "quiz.household.people_many": "%d জন",
+    "quiz.household.people_eleven_plus": "১১+ জন",
+    // Location section
+    "quiz.location.title": "অবস্থান ও ব্যক্তিগত তথ্য",
+    "quiz.location.state": "বাসস্থানের রাজ্য",
+    "quiz.location.state_placeholder": "আপনার রাজ্য নির্বাচন করুন",
+    "quiz.location.age": "কভারেজ প্রয়োজন ব্যক্তির বয়স",
+    "quiz.location.age_placeholder": "যেমন, ৩৫",
+    // Additional info section
+    "quiz.additional.title": "অতিরিক্ত তথ্য",
+    "quiz.additional.subtitle": "এই প্রশ্নগুলি আমাদের আরও সঠিক সুপারিশ প্রদান করতে সাহায্য করে (ঐচ্ছিক)",
+    "quiz.additional.pregnant": "বর্তমানে গর্ভবতী",
+    "quiz.additional.pregnant_desc": "গর্ভবতী ব্যক্তিরা উচ্চ আয়ের মাত্রায়ও বিস্তারিত কভারেজের জন্য যোগ্য হতে পারেন",
+    "quiz.additional.disability": "প্রতিবন্ধিতা আছে",
+    "quiz.additional.disability_desc": "অতিরিক্ত সহায়তা ও পরিষেবার জন্য যোগ্য হতে পারেন",
+    "quiz.additional.undocumented": "অনথিভুক্ত অভিবাসন মর্যাদা",
+    "quiz.additional.undocumented_desc": "জরুরি Medicaid এবং অন্যান্য বিকল্প পাওয়া যেতে পারে",
+    "quiz.additional.lost_insurance": "সম্প্রতি স্বাস্থ্য বীমা হারিয়েছেন",
+    "quiz.additional.lost_insurance_desc": "বিশেষ নথিভুক্তি সময়ের জন্য যোগ্য হতে পারেন",
+    // Submit button
+    "quiz.submit.calculating": "গণনা করা হচ্ছে...",
+    "quiz.submit.get_results": "আমার ফলাফল দেখুন",
+    // Info notice
+    "quiz.info.title": "এই টুলটি কীভাবে কাজ করে",
+    "quiz.info.body": "এই যোগ্যতা ক্যালকুলেটর ব্যক্তিগতকৃত সুপারিশ প্রদান করতে ২০২৫ ফেডারেল দারিদ্র্য স্তরের নির্দেশিকা এবং রাজ্য-নির্দিষ্ট Medicaid/CHIP নিয়ম ব্যবহার করে। ফলাফলগুলি অনুমান এবং চূড়ান্ত যোগ্যতা আপনার রাজ্যের নথিভুক্তি সিস্টেম দ্বারা নির্ধারিত হয়।",
+    // Results header
+    "quiz.results.title": "আপনার স্বাস্থ্য কভারেজ ফলাফল",
+    "quiz.results.subtitle": "আপনার তথ্যের উপর ভিত্তি করে, আমরা আপনার জন্য যা খুঁজে পেয়েছি:",
+    // Results sections
+    "quiz.results.programs": "উপলব্ধ কার্যক্রম",
+    "quiz.results.benefits": "কভারেজের সুবিধা",
+    "quiz.results.next_steps": "পরবর্তী কী করবেন",
+    "quiz.results.notes": "গুরুত্বপূর্ণ নোট",
+    "quiz.results.privacy.title": "গোপনীয়তা ও নিরাপত্তা",
+    "quiz.results.privacy.body": "আপনার তথ্য কখনও সংরক্ষিত বা সঞ্চিত হয় না। এই টুলটি স্থানীয়ভাবে চলে এবং ব্যক্তিগত ডেটা সংগ্রহ করে না।",
+    "quiz.results.enroll": "নথিভুক্তি সাইট পরিদর্শন করুন",
+    "quiz.results.reset": "কুইজ আবার নিন",
+    // Medicaid result
+    "quiz.result.medicaid.message": "আপনি Medicaid-এর জন্য যোগ্য হতে পারেন!",
+    "quiz.result.medicaid.explanation": "আপনার $%1@ আয়ের উপর ভিত্তি করে, আপনি %2@-এ Medicaid কভারেজের জন্য যোগ্য বলে মনে হচ্ছে।",
+    "quiz.result.medicaid.benefit1": "বিনামূল্যে বা অত্যন্ত কম খরচে স্বাস্থ্য কভারেজ",
+    "quiz.result.medicaid.benefit2": "ডাক্তারের ভিজিট এবং হাসপাতালে থাকা",
+    "quiz.result.medicaid.benefit3": "প্রেসক্রিপশনের ওষুধ",
+    "quiz.result.medicaid.benefit4": "প্রতিরোধমূলক যত্ন",
+    "quiz.result.medicaid.benefit5": "মানসিক স্বাস্থ্য সেবা",
+    "quiz.result.medicaid.step1": "আবেদন করতে আপনার রাজ্যের Medicaid ওয়েবসাইট পরিদর্শন করুন",
+    "quiz.result.medicaid.step2": "প্রয়োজনীয় নথি সংগ্রহ করুন (পরিচয়পত্র, আয়ের প্রমাণ, বাসস্থান)",
+    "quiz.result.medicaid.step3": "অনলাইনে, ফোনে বা সশরীরে আবেদন জমা দিন",
+    "quiz.result.medicaid.step4": "যোগ্যতা নির্ধারণের জন্য অপেক্ষা করুন (সাধারণত ৪৫ দিন)",
+    // Marketplace result
+    "quiz.result.marketplace.message": "আপনি মার্কেটপ্লেস ভর্তুকির জন্য যোগ্য হতে পারেন!",
+    "quiz.result.marketplace.explanation": "আপনার আয়ের উপর ভিত্তি করে, আপনি স্বাস্থ্য বীমা মার্কেটপ্লেসের মাধ্যমে প্রিমিয়াম ট্যাক্স ক্রেডিট এবং ব্যয়-ভাগাভাগি হ্রাসের জন্য যোগ্য হতে পারেন।",
+    "quiz.result.marketplace.benefit1": "কম মাসিক প্রিমিয়াম",
+    "quiz.result.marketplace.benefit2": "কম পকেট-থেকে-পেমেন্ট খরচ",
+    "quiz.result.marketplace.benefit3": "স্বাস্থ্য পরিকল্পনার পছন্দ",
+    "quiz.result.marketplace.benefit4": "সমস্ত প্রয়োজনীয় স্বাস্থ্য সুবিধা অন্তর্ভুক্ত",
+    "quiz.result.marketplace.step1": "পরিকল্পনা তুলনা করতে Healthcare.gov পরিদর্শন করুন",
+    "quiz.result.marketplace.step2": "একটি অ্যাকাউন্ট তৈরি করুন এবং আপনার আবেদন সম্পূর্ণ করুন",
+    "quiz.result.marketplace.step3": "আপনার ভর্তুকির পরিমাণ পর্যালোচনা করুন",
+    "quiz.result.marketplace.step4": "আপনার প্রয়োজন এবং বাজেটের সাথে মানানসই একটি পরিকল্পনা বেছে নিন",
+    // Private result
+    "quiz.result.private.message": "মার্কেটপ্লেস পরিকল্পনা উপলব্ধ",
+    "quiz.result.private.explanation": "যদিও আপনি ভর্তুকির জন্য যোগ্য নাও হতে পারেন, আপনি এখনও মার্কেটপ্লেসের মাধ্যমে বা সরাসরি বীমা কোম্পানি থেকে স্বাস্থ্য বীমা কিনতে পারেন।",
+    "quiz.result.private.benefit1": "ব্যাপক স্বাস্থ্য কভারেজ",
+    "quiz.result.private.benefit2": "উচ্চ চিকিৎসা খরচ থেকে সুরক্ষা",
+    "quiz.result.private.benefit3": "প্রতিরোধমূলক যত্নে অ্যাক্সেস",
+    "quiz.result.private.benefit4": "মানসিক শান্তি",
+    "quiz.result.private.step1": "Healthcare.gov-এ পরিকল্পনা তুলনা করুন",
+    "quiz.result.private.step2": "উপলব্ধ হলে নিয়োগকর্তা-স্পন্সর বীমা বিবেচনা করুন",
+    "quiz.result.private.step3": "HSA সহ উচ্চ-ডিডাক্টিবল স্বাস্থ্য পরিকল্পনা অন্বেষণ করুন",
+    // Special notes
+    "quiz.note.pregnant": "গর্ভবতী মহিলারা প্রায়ই উচ্চ আয়ের মাত্রায়ও বিস্তারিত Medicaid কভারেজের জন্য যোগ্য হন।",
+    "quiz.note.disability": "প্রতিবন্ধিতার কারণে আপনি Medicare বা অতিরিক্ত Medicaid সুবিধার জন্য যোগ্য হতে পারেন।",
+    "quiz.note.undocumented": "অভিবাসন মর্যাদা নির্বিশেষে জরুরি Medicaid পাওয়া যায়। কিছু রাজ্য অতিরিক্ত কভারেজের বিকল্প প্রদান করে।",
+    "quiz.note.lost_insurance": "আপনি একটি বিশেষ নথিভুক্তি সময়ের জন্য যোগ্য! কভারেজ হারানোর পর থেকে আপনার ৬০ দিন সময় আছে।",
+    "quiz.note.medicare": "৬৫ বা তার বেশি বয়সে, আপনি Medicare-এর জন্য যোগ্য হতে পারেন। আরও তথ্যের জন্য medicare.gov পরিদর্শন করুন।",
+]

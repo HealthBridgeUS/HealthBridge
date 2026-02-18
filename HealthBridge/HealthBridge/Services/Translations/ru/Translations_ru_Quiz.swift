@@ -1,0 +1,93 @@
+import Foundation
+
+let translations_ru_quiz: [String: String] = [
+    // Navigation
+    "quiz.nav.title": "Тест на страховку",
+    // Form header
+    "quiz.header.title": "Тест на право получения медицинской страховки",
+    "quiz.header.subtitle": "Ответьте на несколько вопросов, чтобы узнать, какие варианты медицинского страхования подходят вашей ситуации. Инструмент охватывает все 50 штатов и даёт персональные рекомендации.",
+    // Household section
+    "quiz.household.title": "Информация о домохозяйстве",
+    "quiz.household.subtitle": "Расскажите нам о размере и доходе вашей семьи",
+    "quiz.household.income": "Годовой доход домохозяйства",
+    "quiz.household.income_placeholder": "напр., 45 000 или 45000",
+    "quiz.household.size": "Размер домохозяйства",
+    "quiz.household.size_placeholder": "Выберите размер домохозяйства",
+    "quiz.household.people_one": "1 человек",
+    "quiz.household.people_many": "%d человека/человек",
+    "quiz.household.people_eleven_plus": "11+ человек",
+    // Location section
+    "quiz.location.title": "Местоположение и личные данные",
+    "quiz.location.state": "Штат проживания",
+    "quiz.location.state_placeholder": "Выберите ваш штат",
+    "quiz.location.age": "Возраст человека, которому нужна страховка",
+    "quiz.location.age_placeholder": "напр., 35",
+    // Additional info section
+    "quiz.additional.title": "Дополнительная информация",
+    "quiz.additional.subtitle": "Эти вопросы помогут нам дать более точные рекомендации (необязательно)",
+    "quiz.additional.pregnant": "Беременна",
+    "quiz.additional.pregnant_desc": "Беременные женщины могут иметь право на расширенное покрытие",
+    "quiz.additional.disability": "Есть инвалидность",
+    "quiz.additional.disability_desc": "Могут быть доступны дополнительная поддержка и услуги",
+    "quiz.additional.undocumented": "Нелегальный иммиграционный статус",
+    "quiz.additional.undocumented_desc": "Может быть доступна экстренная помощь по Medicaid и другие варианты",
+    "quiz.additional.lost_insurance": "Недавно потеряли медицинскую страховку",
+    "quiz.additional.lost_insurance_desc": "Может быть доступен специальный период регистрации",
+    // Submit button
+    "quiz.submit.calculating": "Вычисление...",
+    "quiz.submit.get_results": "Получить результаты",
+    // Info notice
+    "quiz.info.title": "Как работает этот инструмент",
+    "quiz.info.body": "Этот калькулятор права использует руководства федерального уровня бедности 2025 года и специфические для каждого штата правила Medicaid/CHIP для персональных рекомендаций. Результаты являются приблизительными; окончательное право определяется системой регистрации вашего штата.",
+    // Results header
+    "quiz.results.title": "Ваши результаты по медицинскому страхованию",
+    "quiz.results.subtitle": "На основе вашей информации мы нашли для вас следующее:",
+    // Results sections
+    "quiz.results.programs": "Доступные программы",
+    "quiz.results.benefits": "Льготы страховки",
+    "quiz.results.next_steps": "Что делать дальше",
+    "quiz.results.notes": "Важные примечания",
+    "quiz.results.privacy.title": "Конфиденциальность и безопасность",
+    "quiz.results.privacy.body": "Ваша информация никогда не сохраняется и не хранится. Этот инструмент работает локально и не собирает личные данные.",
+    "quiz.results.enroll": "Перейти на сайт регистрации",
+    "quiz.results.reset": "Пройти тест снова",
+    // Medicaid result
+    "quiz.result.medicaid.message": "Вы можете иметь право на Medicaid!",
+    "quiz.result.medicaid.explanation": "На основе вашего дохода в $%1@, вы, похоже, имеете право на покрытие Medicaid в %2@.",
+    "quiz.result.medicaid.benefit1": "Бесплатное или очень недорогое медицинское страхование",
+    "quiz.result.medicaid.benefit2": "Визиты к врачу и госпитализация",
+    "quiz.result.medicaid.benefit3": "Рецептурные препараты",
+    "quiz.result.medicaid.benefit4": "Профилактическая помощь",
+    "quiz.result.medicaid.benefit5": "Услуги психического здоровья",
+    "quiz.result.medicaid.step1": "Посетите сайт Medicaid вашего штата для подачи заявки",
+    "quiz.result.medicaid.step2": "Соберите необходимые документы (удостоверение личности, подтверждение дохода, место жительства)",
+    "quiz.result.medicaid.step3": "Подайте заявку онлайн, по телефону или лично",
+    "quiz.result.medicaid.step4": "Ожидайте определения права (обычно 45 дней)",
+    // Marketplace result
+    "quiz.result.marketplace.message": "Вы можете иметь право на субсидии Marketplace!",
+    "quiz.result.marketplace.explanation": "На основе вашего дохода вы можете иметь право на налоговые льготы и сокращение расходов через Рынок медицинского страхования.",
+    "quiz.result.marketplace.benefit1": "Более низкие ежемесячные взносы",
+    "quiz.result.marketplace.benefit2": "Сниженные расходы из собственного кармана",
+    "quiz.result.marketplace.benefit3": "Выбор планов медицинского страхования",
+    "quiz.result.marketplace.benefit4": "Все основные льготы здравоохранения включены",
+    "quiz.result.marketplace.step1": "Посетите Healthcare.gov для сравнения планов",
+    "quiz.result.marketplace.step2": "Создайте аккаунт и заполните заявку",
+    "quiz.result.marketplace.step3": "Проверьте размер вашей субсидии",
+    "quiz.result.marketplace.step4": "Выберите план, соответствующий вашим потребностям и бюджету",
+    // Private result
+    "quiz.result.private.message": "Доступны планы Marketplace",
+    "quiz.result.private.explanation": "Хотя вы можете не иметь права на субсидии, вы всё равно можете купить медицинское страхование через Marketplace или напрямую у страховых компаний.",
+    "quiz.result.private.benefit1": "Комплексное медицинское страхование",
+    "quiz.result.private.benefit2": "Защита от высоких медицинских расходов",
+    "quiz.result.private.benefit3": "Доступ к профилактической помощи",
+    "quiz.result.private.benefit4": "Уверенность и спокойствие",
+    "quiz.result.private.step1": "Сравните планы на Healthcare.gov",
+    "quiz.result.private.step2": "Рассмотрите страхование через работодателя, если доступно",
+    "quiz.result.private.step3": "Изучите планы с высокими вычетами с накопительными счетами HSA",
+    // Special notes
+    "quiz.note.pregnant": "Беременные женщины часто имеют право на расширенное покрытие Medicaid даже при более высоком уровне дохода.",
+    "quiz.note.disability": "Из-за инвалидности вы можете иметь право на Medicare или дополнительные льготы Medicaid.",
+    "quiz.note.undocumented": "Экстренная помощь по Medicaid доступна независимо от иммиграционного статуса. В некоторых штатах доступны дополнительные варианты покрытия.",
+    "quiz.note.lost_insurance": "Вы имеете право на специальный период регистрации! У вас есть 60 дней с момента потери страховки для регистрации.",
+    "quiz.note.medicare": "В 65 лет и старше вы можете иметь право на Medicare. Посетите medicare.gov для получения дополнительной информации.",
+]

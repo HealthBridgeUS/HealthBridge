@@ -3,71 +3,93 @@ import UserNotifications
 import UIKit
 
 struct SettingsView: View {
+    @EnvironmentObject var lang: LanguageManager
     @AppStorage("offlineEnabled") private var offlineEnabled = true
     @AppStorage("notificationsEnabled") private var notificationsEnabled = false
-    
+
     @State private var showClearDataAlert = false
     @State private var showUpdateAlert = false
     @State private var notificationStatus: UNAuthorizationStatus = .notDetermined
     @State private var showNotificationDeniedAlert = false
-    
+    @State private var showLanguagePicker = false
+
     var body: some View {
         ScrollView {
             VStack(spacing: AppTheme.spacingLG) {
                 // Header
-                Text("Settings")
+                Text(lang.t("settings.title"))
                     .font(.appTitle())
                     .foregroundColor(.textPrimary)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                
-                // App Preferences
+
+                // Language Section
                 VStack(alignment: .leading, spacing: AppTheme.spacingMD) {
-                    Text("App Preferences")
+                    Text(lang.t("settings.language.title"))
                         .font(.headline)
                         .foregroundColor(.textPrimary)
-                    
-                    Text("Manage your application settings")
+
+                    Text(lang.t("settings.language.subtitle"))
                         .font(.appCaption())
                         .foregroundColor(.textMuted)
-                    
+
                     Divider()
-                    
+
+                    LanguagePickerButton(showPicker: $showLanguagePicker)
+                }
+                .padding(AppTheme.spacingLG)
+                .glassCard()
+                .sheet(isPresented: $showLanguagePicker) {
+                    LanguagePickerSheet()
+                }
+
+                // App Preferences
+                VStack(alignment: .leading, spacing: AppTheme.spacingMD) {
+                    Text(lang.t("settings.prefs.title"))
+                        .font(.headline)
+                        .foregroundColor(.textPrimary)
+
+                    Text(lang.t("settings.prefs.subtitle"))
+                        .font(.appCaption())
+                        .foregroundColor(.textMuted)
+
+                    Divider()
+
                     // Offline Mode Toggle
                     HStack {
                         VStack(alignment: .leading, spacing: AppTheme.spacingXS) {
-                            Text("Offline Mode")
+                            Text(lang.t("settings.prefs.offline"))
                                 .font(.appBody())
                                 .foregroundColor(.textPrimary)
-                            Text("Cache content for offline use")
+                            Text(lang.t("settings.prefs.offline.subtitle"))
                                 .font(.appCaption())
                                 .foregroundColor(.textMuted)
                         }
-                        
+
                         Spacer()
-                        
+
                         Toggle("", isOn: $offlineEnabled)
                             .tint(.primaryBlue)
                     }
-                    
+
                     // Notifications Toggle
                     HStack {
                         VStack(alignment: .leading, spacing: AppTheme.spacingXS) {
-                            Text("Notifications")
+                            Text(lang.t("settings.prefs.notifications"))
                                 .font(.appBody())
                                 .foregroundColor(.textPrimary)
-                            Text("Receive updates about clinics and newsletter")
+                            Text(lang.t("settings.prefs.notifications.subtitle"))
                                 .font(.appCaption())
                                 .foregroundColor(.textMuted)
-                            
+
                             if notificationStatus == .denied {
-                                Text("Notifications are disabled in Settings")
+                                Text(lang.t("settings.prefs.notifications.denied"))
                                     .font(.appCaption())
                                     .foregroundColor(.red)
                             }
                         }
-                        
+
                         Spacer()
-                        
+
                         Toggle("", isOn: Binding(
                             get: { notificationsEnabled },
                             set: { newValue in
@@ -80,12 +102,12 @@ struct SettingsView: View {
                         ))
                         .tint(.primaryBlue)
                     }
-                    
+
                     if notificationStatus == .denied {
                         Button(action: openNotificationSettings) {
                             HStack {
                                 Image(systemName: "gear")
-                                Text("Open Settings to Enable")
+                                Text(lang.t("settings.prefs.open_settings"))
                             }
                             .font(.appCaption())
                             .foregroundColor(.primaryBlue)
@@ -97,90 +119,90 @@ struct SettingsView: View {
                 .onAppear {
                     checkNotificationStatus()
                 }
-                .alert("Notifications Disabled", isPresented: $showNotificationDeniedAlert) {
-                    Button("Open Settings", action: openNotificationSettings)
-                    Button("Cancel", role: .cancel) { }
+                .alert(lang.t("settings.prefs.notifications.denied.title"), isPresented: $showNotificationDeniedAlert) {
+                    Button(lang.t("settings.prefs.open_settings"), action: openNotificationSettings)
+                    Button(lang.t("action.cancel"), role: .cancel) { }
                 } message: {
-                    Text("Please enable notifications in your device Settings to receive updates about healthcare resources and newsletter.")
+                    Text(lang.t("settings.prefs.notifications.denied.message"))
                 }
-                
+
                 // App Installation Section
                 VStack(alignment: .leading, spacing: AppTheme.spacingMD) {
                     HStack {
                         Image(systemName: "arrow.down.circle")
                             .foregroundColor(.primaryBlue)
-                        Text("App Installation")
+                        Text(lang.t("settings.install.title"))
                             .font(.headline)
                             .foregroundColor(.primaryBlue)
                     }
-                    
-                    Text("iOS App")
+
+                    Text(lang.t("settings.install.subtitle"))
                         .font(.appCaption())
                         .foregroundColor(.textMuted)
-                    
+
                     Divider()
-                    
+
                     HStack {
                         VStack(alignment: .leading, spacing: AppTheme.spacingXS) {
-                            Text("Installation Status")
+                            Text(lang.t("settings.install.status"))
                                 .font(.appBody())
                                 .foregroundColor(.textPrimary)
-                            Text("Running as native iOS app")
+                            Text(lang.t("settings.install.status.value"))
                                 .font(.appCaption())
                                 .foregroundColor(.textMuted)
                         }
-                        
+
                         Spacer()
-                        
+
                         HStack {
                             Image(systemName: "checkmark.circle.fill")
                                 .foregroundColor(.successGreen)
-                            Text("Installed")
+                            Text(lang.t("settings.install.installed"))
                                 .font(.appCaption())
                                 .foregroundColor(.successGreen)
                         }
                     }
-                    
+
                     HStack(alignment: .top, spacing: AppTheme.spacingSM) {
                         Image(systemName: "info.circle")
                             .foregroundColor(.primaryBlue)
-                        
-                        Text("This is the native iOS version of HealthBridge. Visit healthbridgeus.com for the web version.")
+
+                        Text(lang.t("settings.install.info"))
                             .font(.appCaption())
                             .foregroundColor(Color(hex: "1d4ed8"))
                     }
                     .padding(AppTheme.spacingMD)
                     .background(Color(hex: "eff6ff"))
                     .cornerRadius(AppTheme.cornerRadius)
-                    
+
                     Divider()
-                    
+
                     HStack {
                         VStack(alignment: .leading, spacing: AppTheme.spacingXS) {
-                            Text("Cached Data")
+                            Text(lang.t("settings.install.cached_data"))
                                 .font(.appBody())
                                 .foregroundColor(.textPrimary)
-                            Text("5 MB used")
+                            Text(lang.t("settings.install.cached_value"))
                                 .font(.appCaption())
                                 .foregroundColor(.textMuted)
                         }
-                        
+
                         Spacer()
-                        
+
                         HStack(spacing: AppTheme.spacingSM) {
                             Button(action: { showUpdateAlert = true }) {
                                 HStack {
                                     Image(systemName: "arrow.clockwise")
-                                    Text("Update App")
+                                    Text(lang.t("settings.install.update"))
                                 }
                                 .font(.appCaption())
                                 .secondaryButtonStyle()
                             }
-                            
+
                             Button(action: { showClearDataAlert = true }) {
                                 HStack {
                                     Image(systemName: "trash")
-                                    Text("Clear Data")
+                                    Text(lang.t("settings.install.clear"))
                                 }
                                 .font(.appCaption())
                                 .foregroundColor(.white)
@@ -195,34 +217,34 @@ struct SettingsView: View {
                 .padding(AppTheme.spacingLG)
                 .background(Color(hex: "eff6ff"))
                 .glassCard()
-                
+
                 // About Section
                 VStack(alignment: .leading, spacing: AppTheme.spacingMD) {
-                    Text("About")
+                    Text(lang.t("settings.about.title"))
                         .font(.headline)
                         .foregroundColor(.textPrimary)
-                    
-                    Text("Health Bridge App v1.0")
+
+                    Text(lang.t("settings.about.version"))
                         .font(.appBody())
                         .foregroundColor(.textSecondary)
-                    
-                    Text("A comprehensive healthcare resource platform providing extensive multilingual digital solutions for health information and service navigation.")
+
+                    Text(lang.t("settings.about.description"))
                         .font(.appCaption())
                         .foregroundColor(.textMuted)
-                    
-                    Text("© 2025 Health Bridge")
+
+                    Text(lang.t("settings.about.copyright"))
                         .font(.appCaption())
                         .foregroundColor(.textMuted)
                 }
                 .padding(AppTheme.spacingLG)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .glassCard()
-                
+
                 // Legal Links
                 VStack(spacing: AppTheme.spacingMD) {
                     NavigationLink(destination: PrivacyPolicyView()) {
                         HStack {
-                            Text("Privacy Policy")
+                            Text(lang.t("settings.legal.privacy"))
                                 .font(.appBody())
                                 .foregroundColor(.textPrimary)
                             Spacer()
@@ -230,12 +252,12 @@ struct SettingsView: View {
                                 .foregroundColor(.textMuted)
                         }
                     }
-                    
+
                     Divider()
-                    
+
                     NavigationLink(destination: TermsOfServiceView()) {
                         HStack {
-                            Text("Terms of Service")
+                            Text(lang.t("settings.legal.terms"))
                                 .font(.appBody())
                                 .foregroundColor(.textPrimary)
                             Spacer()
@@ -250,29 +272,29 @@ struct SettingsView: View {
             .padding(AppTheme.spacingMD)
         }
         .background(Color.siteBg)
-        .navigationTitle("Settings")
+        .navigationTitle(lang.t("nav.settings"))
         .navigationBarTitleDisplayMode(.inline)
-        .alert("Clear All Data?", isPresented: $showClearDataAlert) {
-            Button("Cancel", role: .cancel) { }
-            Button("Clear", role: .destructive) {
+        .alert(lang.t("settings.install.clear.confirm.title"), isPresented: $showClearDataAlert) {
+            Button(lang.t("action.cancel"), role: .cancel) { }
+            Button(lang.t("settings.install.clear"), role: .destructive) {
                 clearAllData()
             }
         } message: {
-            Text("This will remove all cached data from the app.")
+            Text(lang.t("settings.install.clear.confirm.message"))
         }
-        .alert("App Updated", isPresented: $showUpdateAlert) {
-            Button("OK", role: .cancel) { }
+        .alert(lang.t("settings.install.update.title"), isPresented: $showUpdateAlert) {
+            Button(lang.t("action.ok"), role: .cancel) { }
         } message: {
-            Text("The app is already up to date.")
+            Text(lang.t("settings.install.update.message"))
         }
     }
-    
+
     private func clearAllData() {
         if let bundleID = Bundle.main.bundleIdentifier {
             UserDefaults.standard.removePersistentDomain(forName: bundleID)
         }
     }
-    
+
     private func checkNotificationStatus() {
         UNUserNotificationCenter.current().getNotificationSettings { settings in
             DispatchQueue.main.async {
@@ -285,7 +307,7 @@ struct SettingsView: View {
             }
         }
     }
-    
+
     private func requestNotificationPermission() {
         UNUserNotificationCenter.current().getNotificationSettings { settings in
             DispatchQueue.main.async {
@@ -314,7 +336,7 @@ struct SettingsView: View {
             }
         }
     }
-    
+
     private func openNotificationSettings() {
         if let url = URL(string: UIApplication.openSettingsURLString) {
             UIApplication.shared.open(url)
@@ -324,40 +346,42 @@ struct SettingsView: View {
 
 // MARK: - Privacy Policy View
 struct PrivacyPolicyView: View {
+    @EnvironmentObject var lang: LanguageManager
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: AppTheme.spacingMD) {
-                Text("Privacy Policy")
+                Text(lang.t("settings.privacy.title"))
                     .font(.appTitle())
                     .foregroundColor(.textPrimary)
-                
-                Text("Last updated: January 2025")
+
+                Text(lang.t("settings.privacy.updated"))
                     .font(.appCaption())
                     .foregroundColor(.textMuted)
-                
+
                 VStack(alignment: .leading, spacing: AppTheme.spacingSM) {
-                    Text("Your Privacy Matters")
+                    Text(lang.t("settings.privacy.matters.title"))
                         .font(.headline)
-                    
-                    Text("HealthBridge is committed to protecting your privacy. We collect minimal data necessary to provide our services and never sell your personal information to third parties.")
+
+                    Text(lang.t("settings.privacy.matters.body"))
                         .font(.appBody())
                         .foregroundColor(.textSecondary)
                 }
-                
+
                 VStack(alignment: .leading, spacing: AppTheme.spacingSM) {
-                    Text("Data We Collect")
+                    Text(lang.t("settings.privacy.collect.title"))
                         .font(.headline)
-                    
-                    Text("• Contact form submissions (name, email, message)\n• Anonymous usage analytics\n• Donation intent information\n• Newsletter subscriptions")
+
+                    Text(lang.t("settings.privacy.collect.body"))
                         .font(.appBody())
                         .foregroundColor(.textSecondary)
                 }
-                
+
                 VStack(alignment: .leading, spacing: AppTheme.spacingSM) {
-                    Text("Coverage Quiz Privacy")
+                    Text(lang.t("settings.privacy.quiz.title"))
                         .font(.headline)
-                    
-                    Text("The Coverage Eligibility Quiz runs entirely in your browser/device. Your health and income information is never stored or transmitted to our servers.")
+
+                    Text(lang.t("settings.privacy.quiz.body"))
                         .font(.appBody())
                         .foregroundColor(.textSecondary)
                 }
@@ -365,47 +389,49 @@ struct PrivacyPolicyView: View {
             .padding(AppTheme.spacingMD)
         }
         .background(Color.siteBg)
-        .navigationTitle("Privacy Policy")
+        .navigationTitle(lang.t("nav.privacy"))
         .navigationBarTitleDisplayMode(.inline)
     }
 }
 
 // MARK: - Terms of Service View
 struct TermsOfServiceView: View {
+    @EnvironmentObject var lang: LanguageManager
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: AppTheme.spacingMD) {
-                Text("Terms of Service")
+                Text(lang.t("settings.terms.title"))
                     .font(.appTitle())
                     .foregroundColor(.textPrimary)
-                
-                Text("Last updated: January 2025")
+
+                Text(lang.t("settings.terms.updated"))
                     .font(.appCaption())
                     .foregroundColor(.textMuted)
-                
+
                 VStack(alignment: .leading, spacing: AppTheme.spacingSM) {
-                    Text("Acceptance of Terms")
+                    Text(lang.t("settings.terms.acceptance.title"))
                         .font(.headline)
-                    
-                    Text("By using HealthBridge, you agree to these terms of service. Our platform provides healthcare information and resources but does not provide medical advice, diagnosis, or treatment.")
+
+                    Text(lang.t("settings.terms.acceptance.body"))
                         .font(.appBody())
                         .foregroundColor(.textSecondary)
                 }
-                
+
                 VStack(alignment: .leading, spacing: AppTheme.spacingSM) {
-                    Text("Eligibility Information")
+                    Text(lang.t("settings.terms.eligibility.title"))
                         .font(.headline)
-                    
-                    Text("The eligibility calculator provides estimates only. Actual eligibility is determined by your state's enrollment system. HealthBridge is not responsible for eligibility decisions made by government agencies.")
+
+                    Text(lang.t("settings.terms.eligibility.body"))
                         .font(.appBody())
                         .foregroundColor(.textSecondary)
                 }
-                
+
                 VStack(alignment: .leading, spacing: AppTheme.spacingSM) {
-                    Text("Clinic Information")
+                    Text(lang.t("settings.terms.clinic.title"))
                         .font(.headline)
-                    
-                    Text("We strive to maintain accurate clinic information, but details may change. Please verify clinic information directly before visiting.")
+
+                    Text(lang.t("settings.terms.clinic.body"))
                         .font(.appBody())
                         .foregroundColor(.textSecondary)
                 }
@@ -413,7 +439,7 @@ struct TermsOfServiceView: View {
             .padding(AppTheme.spacingMD)
         }
         .background(Color.siteBg)
-        .navigationTitle("Terms of Service")
+        .navigationTitle(lang.t("nav.terms"))
         .navigationBarTitleDisplayMode(.inline)
     }
 }
@@ -422,4 +448,5 @@ struct TermsOfServiceView: View {
     NavigationStack {
         SettingsView()
     }
+    .environmentObject(LanguageManager.shared)
 }

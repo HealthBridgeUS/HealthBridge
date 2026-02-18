@@ -1,0 +1,75 @@
+import Foundation
+
+let translations_tl_app: [String: String] = [
+    // Tab labels
+    "app.tab.home": "Home",
+    "app.tab.clinics": "Mga Klinika",
+    "app.tab.quiz": "Pagsusulit",
+    "app.tab.resources": "Mga Mapagkukunan",
+    "app.tab.menu": "Menu",
+    // Menu view header
+    "menu.title": "HealthBridge",
+    "menu.subtitle": "Pinapadali ang pangangalagang pangkalusugan",
+    // Menu section titles
+    "menu.section.explore": "I-explore",
+    "menu.section.support": "Suporta",
+    "menu.section.app": "App",
+    // Menu row titles
+    "menu.row.about": "Tungkol sa Amin",
+    "menu.row.about.subtitle": "Alamin ang aming misyon",
+    "menu.row.events": "Mga Kaganapan",
+    "menu.row.events.subtitle": "Mga kaganapang pangkalusugan ng komunidad",
+    "menu.row.insurance": "Mga Tagapagbigay ng Seguro",
+    "menu.row.insurance.subtitle": "Mag-browse ng 50+ tagapagbigay",
+    "menu.row.newsletter": "Newsletter",
+    "menu.row.newsletter.subtitle": "Mag-subscribe para sa mga update",
+    "menu.row.contact": "Makipag-ugnayan sa Amin",
+    "menu.row.contact.subtitle": "Makipag-ugnayan",
+    "menu.row.donate": "Mag-donate",
+    "menu.row.donate.subtitle": "Suportahan ang aming misyon",
+    "menu.row.settings": "Mga Setting",
+    "menu.row.settings.subtitle": "Mga kagustuhan ng app",
+    // Social section
+    "menu.social.title": "Makipag-ugnayan sa Amin",
+    "menu.social.instagram": "Instagram",
+    "menu.social.reddit": "Reddit",
+    "menu.social.website": "Website",
+    // Congressional banner
+    "menu.congressional.title": "Congressional App Challenge",
+    "menu.congressional.subtitle": "Unang Lugar na Nanalo - NY District 3",
+    // Version
+    "app.version": "HealthBridge v1.0 © 2025",
+    // Navigation titles
+    "nav.menu": "Menu",
+    "nav.clinics": "Mga Klinika",
+    "nav.quiz": "Pagsusulit sa Coverage",
+    "nav.resources": "Mga Mapagkukunan",
+    "nav.settings": "Mga Setting",
+    "nav.about": "Tungkol sa Amin",
+    "nav.events": "Mga Kaganapan",
+    "nav.insurance": "Mga Tagapagbigay ng Seguro",
+    "nav.newsletter": "Newsletter",
+    "nav.contact": "Makipag-ugnayan",
+    "nav.donate": "Mag-donate",
+    "nav.privacy": "Patakaran sa Privacy",
+    "nav.terms": "Mga Tuntunin ng Serbisyo",
+    "nav.clinic_detail": "Mga Detalye ng Klinika",
+    "nav.add_clinic": "Magdagdag ng Bagong Klinika",
+    "nav.select_state": "Pumili ng Estado",
+    // Common actions
+    "action.done": "Tapos",
+    "action.cancel": "Kanselahin",
+    "action.ok": "OK",
+    "action.retry": "Subukan Muli",
+    "action.close": "Isara",
+    "action.learn_more": "Matuto Pa",
+    "action.get_help": "Humingi ng Tulong",
+    "action.send_message": "Magpadala ng Mensahe",
+    "action.sending": "Nagpapadala...",
+    // Common labels
+    "common.loading": "Naglo-load...",
+    "common.error": "Error",
+    "common.success": "Tagumpay",
+    "common.search": "Maghanap",
+    "common.by": "Ni",
+]

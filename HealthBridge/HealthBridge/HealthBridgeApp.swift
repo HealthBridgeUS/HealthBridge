@@ -44,18 +44,21 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
 @main
 struct HealthBridgeApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
-    
+    @StateObject private var languageManager = LanguageManager.shared
+
     var body: some Scene {
         WindowGroup {
             ContentView()
                 .preferredColorScheme(.light)
+                .environmentObject(languageManager)
         }
     }
 }
 
 struct ContentView: View {
+    @EnvironmentObject var lang: LanguageManager
     @State private var selectedTab = 0
-    
+
     var body: some View {
         TabView(selection: $selectedTab) {
             // Home Tab
@@ -64,56 +67,60 @@ struct ContentView: View {
             }
             .tabItem {
                 Image(systemName: "house.fill")
-                Text("Home")
+                Text(lang.t("app.tab.home"))
             }
             .tag(0)
-            
+
             // Clinics Tab
             NavigationStack {
                 ClinicsView()
             }
             .tabItem {
                 Image(systemName: "cross.case.fill")
-                Text("Clinics")
+                Text(lang.t("app.tab.clinics"))
             }
             .tag(1)
-            
+
             // Coverage Quiz Tab
             NavigationStack {
                 CoverageQuizView()
             }
             .tabItem {
                 Image(systemName: "list.clipboard.fill")
-                Text("Quiz")
+                Text(lang.t("app.tab.quiz"))
             }
             .tag(2)
-            
+
             // Resources Tab
             NavigationStack {
                 ResourcesView()
             }
             .tabItem {
                 Image(systemName: "book.fill")
-                Text("Resources")
+                Text(lang.t("app.tab.resources"))
             }
             .tag(3)
-            
+
             // Menu Tab (Hamburger menu style)
             NavigationStack {
                 MenuView()
             }
             .tabItem {
                 Image(systemName: "line.3.horizontal")
-                Text("Menu")
+                Text(lang.t("app.tab.menu"))
             }
             .tag(4)
         }
         .tint(.primaryBlue)
+        .environment(\.layoutDirection, lang.layoutDirection)
     }
 }
 
 // MARK: - Menu View (Hamburger Menu Style)
 struct MenuView: View {
+    @EnvironmentObject var lang: LanguageManager
+    @State private var showLanguagePicker = false
+
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
@@ -121,11 +128,11 @@ struct MenuView: View {
                 VStack(spacing: AppTheme.spacingSM) {
                     HealthBridgeLogo(size: 100, showText: false)
                     
-                    Text("HealthBridge")
+                    Text(lang.t("menu.title"))
                         .font(.appHeadline())
                         .foregroundColor(.textPrimary)
-                    
-                    Text("Making healthcare accessible")
+
+                    Text(lang.t("menu.subtitle"))
                         .font(.appCaption())
                         .foregroundColor(.textMuted)
                 }
@@ -135,41 +142,69 @@ struct MenuView: View {
                 
                 // Main Menu Items
                 VStack(spacing: 0) {
-                    MenuSection(title: "Explore") {
-                        MenuRow(icon: "info.circle.fill", title: "About Us", subtitle: "Learn about our mission", destination: AnyView(AboutView()))
-                        MenuRow(icon: "calendar", title: "Events", subtitle: "Community health events", destination: AnyView(EventsView()))
-                        MenuRow(icon: "building.2.fill", title: "Insurance Providers", subtitle: "Browse 50+ providers", destination: AnyView(InsuranceProvidersView()))
-                        MenuRow(icon: "newspaper.fill", title: "Newsletter", subtitle: "Subscribe for updates", destination: AnyView(NewsletterView()))
+                    MenuSection(title: lang.t("menu.section.explore")) {
+                        MenuRow(icon: "info.circle.fill", title: lang.t("menu.row.about"), subtitle: lang.t("menu.row.about.subtitle"), destination: AnyView(AboutView()))
+                        MenuRow(icon: "calendar", title: lang.t("menu.row.events"), subtitle: lang.t("menu.row.events.subtitle"), destination: AnyView(EventsView()))
+                        MenuRow(icon: "building.2.fill", title: lang.t("menu.row.insurance"), subtitle: lang.t("menu.row.insurance.subtitle"), destination: AnyView(InsuranceProvidersView()))
+                        MenuRow(icon: "newspaper.fill", title: lang.t("menu.row.newsletter"), subtitle: lang.t("menu.row.newsletter.subtitle"), destination: AnyView(NewsletterView()))
                     }
-                    
-                    MenuSection(title: "Support") {
-                        MenuRow(icon: "envelope.fill", title: "Contact Us", subtitle: "Get in touch", destination: AnyView(ContactView()))
-                        MenuRow(icon: "heart.fill", title: "Donate", subtitle: "Support our mission", destination: AnyView(DonateView()), iconColor: .errorRed)
+
+                    MenuSection(title: lang.t("menu.section.support")) {
+                        MenuRow(icon: "envelope.fill", title: lang.t("menu.row.contact"), subtitle: lang.t("menu.row.contact.subtitle"), destination: AnyView(ContactView()))
+                        MenuRow(icon: "heart.fill", title: lang.t("menu.row.donate"), subtitle: lang.t("menu.row.donate.subtitle"), destination: AnyView(DonateView()), iconColor: .errorRed)
                     }
-                    
-                    MenuSection(title: "App") {
-                        MenuRow(icon: "gearshape.fill", title: "Settings", subtitle: "App preferences", destination: AnyView(SettingsView()))
+
+                    MenuSection(title: lang.t("menu.section.app")) {
+                        MenuRow(icon: "gearshape.fill", title: lang.t("menu.row.settings"), subtitle: lang.t("menu.row.settings.subtitle"), destination: AnyView(SettingsView()))
+                        Button {
+                            showLanguagePicker = true
+                        } label: {
+                            HStack(spacing: AppTheme.spacingMD) {
+                                ZStack {
+                                    RoundedRectangle(cornerRadius: 8)
+                                        .fill(Color.primaryBlue.opacity(0.1))
+                                        .frame(width: 36, height: 36)
+                                    Image(systemName: "globe")
+                                        .font(.body)
+                                        .foregroundColor(.primaryBlue)
+                                }
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(lang.t("home.language.title"))
+                                        .font(.body)
+                                        .foregroundColor(.textPrimary)
+                                    Text(lang.t("home.language.button"))
+                                        .font(.caption)
+                                        .foregroundColor(.textMuted)
+                                }
+                                Spacer()
+                                Image(systemName: "chevron.right")
+                                    .font(.caption)
+                                    .foregroundColor(.textMuted)
+                            }
+                            .padding(.horizontal, AppTheme.spacingMD)
+                            .padding(.vertical, AppTheme.spacingSM)
+                        }
                     }
                 }
                 .padding(.top, AppTheme.spacingMD)
                 
                 // Social Links
                 VStack(spacing: AppTheme.spacingMD) {
-                    Text("Connect With Us")
+                    Text(lang.t("menu.social.title"))
                         .font(.headline)
                         .foregroundColor(.textPrimary)
-                    
+
                     HStack(spacing: AppTheme.spacingLG) {
                         Link(destination: URL(string: "https://www.instagram.com/health_bridge_us/")!) {
-                            SocialButton(icon: "camera", platform: "Instagram", colors: [Color(hex: "a855f7"), Color(hex: "ec4899")])
+                            SocialButton(icon: "camera", platform: lang.t("menu.social.instagram"), colors: [Color(hex: "a855f7"), Color(hex: "ec4899")])
                         }
-                        
+
                         Link(destination: URL(string: "https://www.reddit.com/user/Health_Bridge/")!) {
-                            SocialButton(icon: "globe", platform: "Reddit", colors: [Color(hex: "ea580c"), Color(hex: "ef4444")])
+                            SocialButton(icon: "globe", platform: lang.t("menu.social.reddit"), colors: [Color(hex: "ea580c"), Color(hex: "ef4444")])
                         }
-                        
+
                         Link(destination: URL(string: "https://healthbridgeus.com")!) {
-                            SocialButton(icon: "globe", platform: "Website", colors: [Color.primaryBlue, Color(hex: "22c55e")])
+                            SocialButton(icon: "globe", platform: lang.t("menu.social.website"), colors: [Color.primaryBlue, Color(hex: "22c55e")])
                         }
                     }
                 }
@@ -188,12 +223,12 @@ struct MenuView: View {
                             .foregroundColor(.warningYellow)
                         
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Congressional App Challenge")
+                            Text(lang.t("menu.congressional.title"))
                                 .font(.caption)
                                 .fontWeight(.bold)
                                 .foregroundColor(.white)
-                            
-                            Text("1st Place Winner - NY District 3")
+
+                            Text(lang.t("menu.congressional.subtitle"))
                                 .font(.caption2)
                                 .foregroundColor(Color(hex: "93c5fd"))
                         }
@@ -213,7 +248,7 @@ struct MenuView: View {
                 .padding(.top, AppTheme.spacingMD)
                 
                 // Version Info
-                Text("HealthBridge v1.0 © 2025")
+                Text(lang.t("app.version"))
                     .font(.caption2)
                     .foregroundColor(.textMuted)
                     .padding(.top, AppTheme.spacingLG)
@@ -221,8 +256,12 @@ struct MenuView: View {
             }
         }
         .background(Color.siteBg)
-        .navigationTitle("Menu")
+        .navigationTitle(lang.t("nav.menu"))
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $showLanguagePicker) {
+            LanguagePickerSheet()
+                .environmentObject(lang)
+        }
     }
 }
 

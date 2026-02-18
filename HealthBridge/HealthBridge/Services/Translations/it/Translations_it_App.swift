@@ -1,0 +1,75 @@
+import Foundation
+
+let translations_it_app: [String: String] = [
+    // Tab labels
+    "app.tab.home": "Home",
+    "app.tab.clinics": "Cliniche",
+    "app.tab.quiz": "Quiz",
+    "app.tab.resources": "Risorse",
+    "app.tab.menu": "Menu",
+    // Menu view header
+    "menu.title": "HealthBridge",
+    "menu.subtitle": "Rendere la sanità accessibile",
+    // Menu section titles
+    "menu.section.explore": "Esplora",
+    "menu.section.support": "Supporto",
+    "menu.section.app": "App",
+    // Menu row titles
+    "menu.row.about": "Chi siamo",
+    "menu.row.about.subtitle": "Scopri la nostra missione",
+    "menu.row.events": "Eventi",
+    "menu.row.events.subtitle": "Eventi di salute comunitaria",
+    "menu.row.insurance": "Assicuratori",
+    "menu.row.insurance.subtitle": "Sfoglia 50+ assicuratori",
+    "menu.row.newsletter": "Newsletter",
+    "menu.row.newsletter.subtitle": "Iscriviti per aggiornamenti",
+    "menu.row.contact": "Contattaci",
+    "menu.row.contact.subtitle": "Mettiti in contatto con noi",
+    "menu.row.donate": "Dona",
+    "menu.row.donate.subtitle": "Sostieni la nostra missione",
+    "menu.row.settings": "Impostazioni",
+    "menu.row.settings.subtitle": "Preferenze dell'app",
+    // Social section
+    "menu.social.title": "Seguici",
+    "menu.social.instagram": "Instagram",
+    "menu.social.reddit": "Reddit",
+    "menu.social.website": "Sito web",
+    // Congressional banner
+    "menu.congressional.title": "Congressional App Challenge",
+    "menu.congressional.subtitle": "1° posto - Distretto NY 3",
+    // Version
+    "app.version": "HealthBridge v1.0 © 2025",
+    // Navigation titles
+    "nav.menu": "Menu",
+    "nav.clinics": "Cliniche",
+    "nav.quiz": "Quiz sulla copertura",
+    "nav.resources": "Risorse",
+    "nav.settings": "Impostazioni",
+    "nav.about": "Chi siamo",
+    "nav.events": "Eventi",
+    "nav.insurance": "Assicuratori",
+    "nav.newsletter": "Newsletter",
+    "nav.contact": "Contatto",
+    "nav.donate": "Dona",
+    "nav.privacy": "Informativa sulla privacy",
+    "nav.terms": "Termini di servizio",
+    "nav.clinic_detail": "Dettagli della clinica",
+    "nav.add_clinic": "Aggiungi una clinica",
+    "nav.select_state": "Seleziona lo stato",
+    // Common actions
+    "action.done": "Fatto",
+    "action.cancel": "Annulla",
+    "action.ok": "OK",
+    "action.retry": "Riprova",
+    "action.close": "Chiudi",
+    "action.learn_more": "Scopri di più",
+    "action.get_help": "Ottieni aiuto",
+    "action.send_message": "Invia messaggio",
+    "action.sending": "Invio in corso...",
+    // Common labels
+    "common.loading": "Caricamento...",
+    "common.error": "Errore",
+    "common.success": "Successo",
+    "common.search": "Cerca",
+    "common.by": "Di",
+]

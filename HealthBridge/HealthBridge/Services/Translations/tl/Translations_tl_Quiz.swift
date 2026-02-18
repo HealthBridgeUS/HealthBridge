@@ -1,0 +1,93 @@
+import Foundation
+
+let translations_tl_quiz: [String: String] = [
+    // Navigation
+    "quiz.nav.title": "Pagsusulit sa Coverage",
+    // Form header
+    "quiz.header.title": "Pagsusulit sa Pagiging Karapat-dapat sa Coverage sa Kalusugan",
+    "quiz.header.subtitle": "Sagutin ang ilang tanong upang matuklasan kung aling mga opsyon sa segurong pangkalusugan ang akma sa iyong sitwasyon. Sinusuportahan ng tool na ito ang lahat ng 50 estado at nagbibigay ng mga personalisadong rekomendasyon.",
+    // Household section
+    "quiz.household.title": "Impormasyon ng Sambahayan",
+    "quiz.household.subtitle": "Sabihin sa amin ang tungkol sa laki at kita ng iyong sambahayan",
+    "quiz.household.income": "Taunang Kita ng Sambahayan",
+    "quiz.household.income_placeholder": "hal., 45,000 o 45000",
+    "quiz.household.size": "Laki ng Sambahayan",
+    "quiz.household.size_placeholder": "Pumili ng laki ng sambahayan",
+    "quiz.household.people_one": "1 tao",
+    "quiz.household.people_many": "%d tao",
+    "quiz.household.people_eleven_plus": "11+ tao",
+    // Location section
+    "quiz.location.title": "Lokasyon at Personal na Impormasyon",
+    "quiz.location.state": "Estado ng Tirahan",
+    "quiz.location.state_placeholder": "Pumili ng iyong estado",
+    "quiz.location.age": "Edad ng Taong Nangangailangan ng Coverage",
+    "quiz.location.age_placeholder": "hal., 35",
+    // Additional info section
+    "quiz.additional.title": "Karagdagang Impormasyon",
+    "quiz.additional.subtitle": "Ang mga tanong na ito ay tumutulong sa amin na magbigay ng mas tumpak na mga rekomendasyon (opsyonal)",
+    "quiz.additional.pregnant": "Kasalukuyang buntis",
+    "quiz.additional.pregnant_desc": "Ang mga buntis na indibidwal ay maaaring maging karapat-dapat sa pinalawak na coverage",
+    "quiz.additional.disability": "Mayroon kapansanan",
+    "quiz.additional.disability_desc": "Maaaring maging karapat-dapat sa karagdagang suporta at mga serbisyo",
+    "quiz.additional.undocumented": "Walang dokumentong katayuan sa imigrasyon",
+    "quiz.additional.undocumented_desc": "Ang Emergency Medicaid at iba pang mga opsyon ay maaaring available",
+    "quiz.additional.lost_insurance": "Kamakailan na nawalan ng segurong pangkalusugan",
+    "quiz.additional.lost_insurance_desc": "Maaaring maging karapat-dapat sa mga espesyal na panahon ng pagpapatala",
+    // Submit button
+    "quiz.submit.calculating": "Kinakalkula...",
+    "quiz.submit.get_results": "Makita ang Aking Mga Resulta",
+    // Info notice
+    "quiz.info.title": "Paano Gumagana ang Tool na Ito",
+    "quiz.info.body": "Ang calculator ng pagiging karapat-dapat na ito ay gumagamit ng 2025 Federal Poverty Level na mga alituntunin at mga patakaran ng Medicaid/CHIP na partikular sa estado upang magbigay ng mga personalisadong rekomendasyon. Ang mga resulta ay mga tantya at ang panghuling pagiging karapat-dapat ay tinutukoy ng sistema ng pagpapatala ng iyong estado.",
+    // Results header
+    "quiz.results.title": "Ang Iyong Mga Resulta sa Coverage sa Kalusugan",
+    "quiz.results.subtitle": "Batay sa iyong impormasyon, narito ang aming natuklasan para sa iyo:",
+    // Results sections
+    "quiz.results.programs": "Mga Available na Programa",
+    "quiz.results.benefits": "Mga Benepisyo ng Coverage",
+    "quiz.results.next_steps": "Ang Gagawin Susunod",
+    "quiz.results.notes": "Mahahalagang Tala",
+    "quiz.results.privacy.title": "Privacy at Seguridad",
+    "quiz.results.privacy.body": "Ang iyong impormasyon ay hindi kailanman nai-save o naimbak. Ang tool na ito ay tumatakbo nang lokal at hindi nangongolekta ng personal na data.",
+    "quiz.results.enroll": "Bisitahin ang Site ng Pagpapatala",
+    "quiz.results.reset": "Gawin Muli ang Pagsusulit",
+    // Medicaid result
+    "quiz.result.medicaid.message": "Maaari Kang Maging Karapat-dapat sa Medicaid!",
+    "quiz.result.medicaid.explanation": "Batay sa iyong kita na $%1@, tila karapat-dapat ka sa coverage ng Medicaid sa %2@.",
+    "quiz.result.medicaid.benefit1": "Libreng o napakababang gastos na coverage sa kalusugan",
+    "quiz.result.medicaid.benefit2": "Mga pagbisita sa doktor at pananatili sa ospital",
+    "quiz.result.medicaid.benefit3": "Mga gamot sa reseta",
+    "quiz.result.medicaid.benefit4": "Pag-aalaga sa pag-iwas",
+    "quiz.result.medicaid.benefit5": "Mga serbisyo sa kalusugang pangkaisipan",
+    "quiz.result.medicaid.step1": "Bisitahin ang website ng Medicaid ng iyong estado upang mag-apply",
+    "quiz.result.medicaid.step2": "Tipunin ang mga kinakailangang dokumento (ID, patunay ng kita, tirahan)",
+    "quiz.result.medicaid.step3": "Isumite ang iyong aplikasyon online, sa telepono, o personal",
+    "quiz.result.medicaid.step4": "Maghintay para sa pagtukoy ng pagiging karapat-dapat (karaniwang 45 araw)",
+    // Marketplace result
+    "quiz.result.marketplace.message": "Maaari Kang Maging Karapat-dapat sa Mga Subsidyo ng Marketplace!",
+    "quiz.result.marketplace.explanation": "Batay sa iyong kita, maaari kang maging karapat-dapat sa mga premium tax credit at cost-sharing reductions sa pamamagitan ng Health Insurance Marketplace.",
+    "quiz.result.marketplace.benefit1": "Mas mababang buwanang premium",
+    "quiz.result.marketplace.benefit2": "Nabawasang mga gastos sa sariling bulsa",
+    "quiz.result.marketplace.benefit3": "Pagpili ng mga plano sa kalusugan",
+    "quiz.result.marketplace.benefit4": "Lahat ng mahahalagang benepisyo sa kalusugan ay saklaw",
+    "quiz.result.marketplace.step1": "Bisitahin ang Healthcare.gov upang ikumpara ang mga plano",
+    "quiz.result.marketplace.step2": "Lumikha ng account at kumpletuhin ang iyong aplikasyon",
+    "quiz.result.marketplace.step3": "Suriin ang iyong halaga ng subsidyo",
+    "quiz.result.marketplace.step4": "Pumili ng plano na akma sa iyong mga pangangailangan at badyet",
+    // Private result
+    "quiz.result.private.message": "Mga Plano ng Marketplace ay Available",
+    "quiz.result.private.explanation": "Bagaman maaari kang hindi maging karapat-dapat sa mga subsidyo, maaari ka pa ring bumili ng segurong pangkalusugan sa pamamagitan ng Marketplace o direkta mula sa mga kumpanya ng seguro.",
+    "quiz.result.private.benefit1": "Komprehensibong coverage sa kalusugan",
+    "quiz.result.private.benefit2": "Proteksyon mula sa mataas na gastos sa medikal",
+    "quiz.result.private.benefit3": "Access sa pag-aalaga sa pag-iwas",
+    "quiz.result.private.benefit4": "Kapayapaan ng isip",
+    "quiz.result.private.step1": "Ikumpara ang mga plano sa Healthcare.gov",
+    "quiz.result.private.step2": "Isaalang-alang ang segurong pina-sponsor ng employer kung available",
+    "quiz.result.private.step3": "Tuklasin ang mga high-deductible health plan na may HSA",
+    // Special notes
+    "quiz.note.pregnant": "Ang mga buntis na kababaihan ay madalas na karapat-dapat sa pinalawak na coverage ng Medicaid kahit sa mas mataas na antas ng kita.",
+    "quiz.note.disability": "Maaari kang maging karapat-dapat sa Medicare o karagdagang mga benepisyo ng Medicaid dahil sa kapansanan.",
+    "quiz.note.undocumented": "Ang Emergency Medicaid ay available anuman ang katayuan sa imigrasyon. Ang ilang estado ay nag-aalok ng karagdagang mga opsyon sa coverage.",
+    "quiz.note.lost_insurance": "Karapat-dapat ka sa Espesyal na Panahon ng Pagpapatala! Mayroon kang 60 araw mula nang mawala ang coverage upang mag-enroll.",
+    "quiz.note.medicare": "Sa edad na 65 o mas matanda, maaari kang maging karapat-dapat sa Medicare. Bisitahin ang medicare.gov para sa karagdagang impormasyon.",
+]

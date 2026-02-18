@@ -1,0 +1,93 @@
+import Foundation
+
+let translations_zh_quiz: [String: String] = [
+    // Navigation
+    "quiz.nav.title": "保障测验",
+    // Form header
+    "quiz.header.title": "医疗保障资格测验",
+    "quiz.header.subtitle": "回答几个问题，了解哪种医疗保险方案最适合您的情况。本工具覆盖全美50个州，提供个性化建议。",
+    // Household section
+    "quiz.household.title": "家庭信息",
+    "quiz.household.subtitle": "请告诉我们您的家庭人数和收入情况",
+    "quiz.household.income": "家庭年收入",
+    "quiz.household.income_placeholder": "例如：45,000 或 45000",
+    "quiz.household.size": "家庭人口",
+    "quiz.household.size_placeholder": "选择家庭人数",
+    "quiz.household.people_one": "1人",
+    "quiz.household.people_many": "%d人",
+    "quiz.household.people_eleven_plus": "11人以上",
+    // Location section
+    "quiz.location.title": "所在地及个人信息",
+    "quiz.location.state": "居住州",
+    "quiz.location.state_placeholder": "选择您所在的州",
+    "quiz.location.age": "需要保险的人员年龄",
+    "quiz.location.age_placeholder": "例如：35",
+    // Additional info section
+    "quiz.additional.title": "其他信息",
+    "quiz.additional.subtitle": "这些问题帮助我们提供更准确的建议（可选）",
+    "quiz.additional.pregnant": "目前怀孕",
+    "quiz.additional.pregnant_desc": "孕妇可能符合扩展保险的资格",
+    "quiz.additional.disability": "有残疾",
+    "quiz.additional.disability_desc": "可能符合额外支持和服务的资格",
+    "quiz.additional.undocumented": "无证件移民身份",
+    "quiz.additional.undocumented_desc": "紧急 Medicaid 及其他选项可能适用",
+    "quiz.additional.lost_insurance": "最近失去医疗保险",
+    "quiz.additional.lost_insurance_desc": "可能符合特别注册期的资格",
+    // Submit button
+    "quiz.submit.calculating": "计算中...",
+    "quiz.submit.get_results": "查看我的结果",
+    // Info notice
+    "quiz.info.title": "本工具的使用方法",
+    "quiz.info.body": "本资格计算器依据2025年联邦贫困线标准及各州 Medicaid/CHIP 规定，提供个性化建议。结果仅供参考，最终资格由您所在州的注册系统决定。",
+    // Results header
+    "quiz.results.title": "您的医疗保障结果",
+    "quiz.results.subtitle": "根据您的信息，以下是我们为您找到的内容：",
+    // Results sections
+    "quiz.results.programs": "可用项目",
+    "quiz.results.benefits": "保障权益",
+    "quiz.results.next_steps": "下一步行动",
+    "quiz.results.notes": "重要说明",
+    "quiz.results.privacy.title": "隐私与安全",
+    "quiz.results.privacy.body": "您的信息不会被保存或存储。本工具在本地运行，不收集个人数据。",
+    "quiz.results.enroll": "访问注册网站",
+    "quiz.results.reset": "重新参加测验",
+    // Medicaid result
+    "quiz.result.medicaid.message": "您可能符合 Medicaid 资格！",
+    "quiz.result.medicaid.explanation": "根据您 $%1@ 的收入，您似乎符合 %2@ 的 Medicaid 保险资格。",
+    "quiz.result.medicaid.benefit1": "免费或极低价的医疗保险",
+    "quiz.result.medicaid.benefit2": "门诊和住院服务",
+    "quiz.result.medicaid.benefit3": "处方药",
+    "quiz.result.medicaid.benefit4": "预防保健",
+    "quiz.result.medicaid.benefit5": "心理健康服务",
+    "quiz.result.medicaid.step1": "访问您所在州的 Medicaid 网站进行申请",
+    "quiz.result.medicaid.step2": "准备所需文件（身份证、收入证明、居住证明）",
+    "quiz.result.medicaid.step3": "在线、电话或亲自提交申请",
+    "quiz.result.medicaid.step4": "等待资格审定（通常需要45天）",
+    // Marketplace result
+    "quiz.result.marketplace.message": "您可能符合市场补贴资格！",
+    "quiz.result.marketplace.explanation": "根据您的收入，您可能有资格通过医疗保险市场获得保费税收抵免和费用分摊减免。",
+    "quiz.result.marketplace.benefit1": "更低的月保费",
+    "quiz.result.marketplace.benefit2": "减少自付费用",
+    "quiz.result.marketplace.benefit3": "可选择医疗方案",
+    "quiz.result.marketplace.benefit4": "涵盖所有基本医疗权益",
+    "quiz.result.marketplace.step1": "访问 Healthcare.gov 比较方案",
+    "quiz.result.marketplace.step2": "创建账户并完成申请",
+    "quiz.result.marketplace.step3": "查看您的补贴金额",
+    "quiz.result.marketplace.step4": "选择适合您需求和预算的方案",
+    // Private result
+    "quiz.result.private.message": "市场方案可供选择",
+    "quiz.result.private.explanation": "虽然您可能不符合补贴资格，但仍可通过市场或直接从保险公司购买医疗保险。",
+    "quiz.result.private.benefit1": "全面的医疗保险",
+    "quiz.result.private.benefit2": "抵御高额医疗费用的保障",
+    "quiz.result.private.benefit3": "享有预防保健服务",
+    "quiz.result.private.benefit4": "安心保障",
+    "quiz.result.private.step1": "在 Healthcare.gov 上比较方案",
+    "quiz.result.private.step2": "如有可能，考虑雇主提供的医疗保险",
+    "quiz.result.private.step3": "了解配有健康储蓄账户（HSA）的高免赔额方案",
+    // Special notes
+    "quiz.note.pregnant": "孕妇通常即使收入较高也符合扩展 Medicaid 保险的资格。",
+    "quiz.note.disability": "因残疾，您可能符合 Medicare 或额外 Medicaid 福利的资格。",
+    "quiz.note.undocumented": "紧急 Medicaid 不受移民身份限制均可申请。部分州提供额外保险选项。",
+    "quiz.note.lost_insurance": "您符合特别注册期资格！从失去保险之日起60天内可注册。",
+    "quiz.note.medicare": "65岁或以上者可能符合 Medicare 资格。请访问 medicare.gov 了解更多信息。",
+]

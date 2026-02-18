@@ -1,0 +1,93 @@
+import Foundation
+
+let translations_ar_quiz: [String: String] = [
+    // Navigation
+    "quiz.nav.title": "اختبار التغطية",
+    // Form header
+    "quiz.header.title": "اختبار أهلية التغطية الصحية",
+    "quiz.header.subtitle": "أجب على بعض الأسئلة لاكتشاف خيارات التأمين الصحي التي تناسب وضعك. تدعم هذه الأداة جميع الولايات الخمسين وتقدم توصيات شخصية.",
+    // Household section
+    "quiz.household.title": "معلومات الأسرة",
+    "quiz.household.subtitle": "أخبرنا عن حجم أسرتك ودخلها",
+    "quiz.household.income": "الدخل السنوي للأسرة",
+    "quiz.household.income_placeholder": "مثال: 45,000 أو 45000",
+    "quiz.household.size": "حجم الأسرة",
+    "quiz.household.size_placeholder": "اختر حجم الأسرة",
+    "quiz.household.people_one": "شخص واحد",
+    "quiz.household.people_many": "%d أشخاص",
+    "quiz.household.people_eleven_plus": "أكثر من 11 شخصاً",
+    // Location section
+    "quiz.location.title": "الموقع والمعلومات الشخصية",
+    "quiz.location.state": "ولاية الإقامة",
+    "quiz.location.state_placeholder": "اختر ولايتك",
+    "quiz.location.age": "عمر الشخص الذي يحتاج التغطية",
+    "quiz.location.age_placeholder": "مثال: 35",
+    // Additional info section
+    "quiz.additional.title": "معلومات إضافية",
+    "quiz.additional.subtitle": "تساعدنا هذه الأسئلة في تقديم توصيات أكثر دقة (اختيارية)",
+    "quiz.additional.pregnant": "حامل حالياً",
+    "quiz.additional.pregnant_desc": "قد تكون الحوامل مؤهلات للحصول على تغطية موسعة",
+    "quiz.additional.disability": "لديك إعاقة",
+    "quiz.additional.disability_desc": "قد تكون مؤهلاً للحصول على دعم وخدمات إضافية",
+    "quiz.additional.undocumented": "وضع مهاجر غير موثق",
+    "quiz.additional.undocumented_desc": "قد يتوفر ميديكيد الطارئ وخيارات أخرى",
+    "quiz.additional.lost_insurance": "فقدت التأمين الصحي مؤخراً",
+    "quiz.additional.lost_insurance_desc": "قد تكون مؤهلاً لفترات تسجيل خاصة",
+    // Submit button
+    "quiz.submit.calculating": "جارٍ الحساب...",
+    "quiz.submit.get_results": "احصل على نتائجي",
+    // Info notice
+    "quiz.info.title": "كيف تعمل هذه الأداة",
+    "quiz.info.body": "تستخدم هذه الآلة الحاسبة للأهلية إرشادات مستوى الفقر الفيدرالية لعام 2025 وقواعد ميديكيد/CHIP الخاصة بكل ولاية لتقديم توصيات شخصية. النتائج تقديرية والأهلية النهائية تحددها منظومة التسجيل في ولايتك.",
+    // Results header
+    "quiz.results.title": "نتائج تغطيتك الصحية",
+    "quiz.results.subtitle": "بناءً على معلوماتك، إليك ما وجدناه لك:",
+    // Results sections
+    "quiz.results.programs": "البرامج المتاحة",
+    "quiz.results.benefits": "مزايا التغطية",
+    "quiz.results.next_steps": "ماذا تفعل بعد ذلك",
+    "quiz.results.notes": "ملاحظات مهمة",
+    "quiz.results.privacy.title": "الخصوصية والأمان",
+    "quiz.results.privacy.body": "لن يتم حفظ معلوماتك أو تخزينها أبداً. تعمل هذه الأداة محلياً ولا تجمع بيانات شخصية.",
+    "quiz.results.enroll": "زيارة موقع التسجيل",
+    "quiz.results.reset": "أعد الاختبار",
+    // Medicaid result
+    "quiz.result.medicaid.message": "قد تكون مؤهلاً للحصول على ميديكيد!",
+    "quiz.result.medicaid.explanation": "بناءً على دخلك البالغ $%1@، يبدو أنك مؤهل للحصول على تغطية ميديكيد في %2@.",
+    "quiz.result.medicaid.benefit1": "تغطية صحية مجانية أو منخفضة التكلفة جداً",
+    "quiz.result.medicaid.benefit2": "زيارات الأطباء والإقامة في المستشفى",
+    "quiz.result.medicaid.benefit3": "الأدوية الموصوفة",
+    "quiz.result.medicaid.benefit4": "الرعاية الوقائية",
+    "quiz.result.medicaid.benefit5": "خدمات الصحة النفسية",
+    "quiz.result.medicaid.step1": "زر موقع ميديكيد في ولايتك للتقديم",
+    "quiz.result.medicaid.step2": "احضر المستندات المطلوبة (هوية، إثبات دخل، إقامة)",
+    "quiz.result.medicaid.step3": "قدّم طلبك إلكترونياً أو هاتفياً أو شخصياً",
+    "quiz.result.medicaid.step4": "انتظر قرار الأهلية (عادةً 45 يوماً)",
+    // Marketplace result
+    "quiz.result.marketplace.message": "قد تكون مؤهلاً للحصول على دعم السوق!",
+    "quiz.result.marketplace.explanation": "بناءً على دخلك، قد تكون مؤهلاً للحصول على اعتمادات ضريبية للأقساط وتخفيضات في تقاسم التكاليف عبر سوق التأمين الصحي.",
+    "quiz.result.marketplace.benefit1": "أقساط شهرية مخفضة",
+    "quiz.result.marketplace.benefit2": "تكاليف خارج الجيب مخفضة",
+    "quiz.result.marketplace.benefit3": "اختيار من بين خطط صحية متعددة",
+    "quiz.result.marketplace.benefit4": "تغطية جميع المزايا الصحية الأساسية",
+    "quiz.result.marketplace.step1": "زر Healthcare.gov لمقارنة الخطط",
+    "quiz.result.marketplace.step2": "أنشئ حساباً وأكمل طلبك",
+    "quiz.result.marketplace.step3": "راجع مبلغ الدعم الخاص بك",
+    "quiz.result.marketplace.step4": "اختر خطة تناسب احتياجاتك وميزانيتك",
+    // Private result
+    "quiz.result.private.message": "خطط السوق متاحة",
+    "quiz.result.private.explanation": "على الرغم من أنك قد لا تكون مؤهلاً للدعم، يمكنك شراء التأمين الصحي عبر السوق أو مباشرةً من شركات التأمين.",
+    "quiz.result.private.benefit1": "تغطية صحية شاملة",
+    "quiz.result.private.benefit2": "حماية من التكاليف الطبية المرتفعة",
+    "quiz.result.private.benefit3": "الوصول إلى الرعاية الوقائية",
+    "quiz.result.private.benefit4": "راحة البال",
+    "quiz.result.private.step1": "قارن الخطط على Healthcare.gov",
+    "quiz.result.private.step2": "فكّر في التأمين المدعوم من صاحب العمل إن كان متاحاً",
+    "quiz.result.private.step3": "استكشف خطط التحمل العالي مع حسابات التوفير الصحي",
+    // Special notes
+    "quiz.note.pregnant": "غالباً ما تكون النساء الحوامل مؤهلات للحصول على تغطية ميديكيد الموسعة حتى عند مستويات دخل أعلى.",
+    "quiz.note.disability": "قد تكون مؤهلاً للحصول على ميديكير أو مزايا ميديكيد إضافية بسبب الإعاقة.",
+    "quiz.note.undocumented": "ميديكيد الطارئ متاح بصرف النظر عن وضع الهجرة. تقدم بعض الولايات خيارات تغطية إضافية.",
+    "quiz.note.lost_insurance": "أنت مؤهل لفترة تسجيل خاصة! لديك 60 يوماً من فقدان التغطية للتسجيل.",
+    "quiz.note.medicare": "في سن 65 أو أكبر، قد تكون مؤهلاً للحصول على ميديكير. زر medicare.gov للمزيد من المعلومات.",
+]

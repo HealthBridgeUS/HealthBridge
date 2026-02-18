@@ -1,0 +1,93 @@
+import Foundation
+
+let translations_vi_quiz: [String: String] = [
+    // Navigation
+    "quiz.nav.title": "Câu hỏi bảo hiểm",
+    // Form header
+    "quiz.header.title": "Câu hỏi kiểm tra điều kiện bảo hiểm y tế",
+    "quiz.header.subtitle": "Trả lời một vài câu hỏi để khám phá các lựa chọn bảo hiểm y tế phù hợp với hoàn cảnh của bạn. Công cụ này hỗ trợ tất cả 50 tiểu bang và cung cấp các khuyến nghị cá nhân hóa.",
+    // Household section
+    "quiz.household.title": "Thông tin hộ gia đình",
+    "quiz.household.subtitle": "Cho chúng tôi biết về quy mô và thu nhập hộ gia đình của bạn",
+    "quiz.household.income": "Thu nhập hộ gia đình hàng năm",
+    "quiz.household.income_placeholder": "Ví dụ: 45,000 hoặc 45000",
+    "quiz.household.size": "Quy mô hộ gia đình",
+    "quiz.household.size_placeholder": "Chọn quy mô hộ gia đình",
+    "quiz.household.people_one": "1 người",
+    "quiz.household.people_many": "%d người",
+    "quiz.household.people_eleven_plus": "11+ người",
+    // Location section
+    "quiz.location.title": "Vị trí & Thông tin cá nhân",
+    "quiz.location.state": "Tiểu bang cư trú",
+    "quiz.location.state_placeholder": "Chọn tiểu bang của bạn",
+    "quiz.location.age": "Tuổi của người cần bảo hiểm",
+    "quiz.location.age_placeholder": "Ví dụ: 35",
+    // Additional info section
+    "quiz.additional.title": "Thông tin bổ sung",
+    "quiz.additional.subtitle": "Những câu hỏi này giúp chúng tôi cung cấp các khuyến nghị chính xác hơn (tùy chọn)",
+    "quiz.additional.pregnant": "Hiện đang mang thai",
+    "quiz.additional.pregnant_desc": "Phụ nữ mang thai có thể đủ điều kiện nhận bảo hiểm mở rộng",
+    "quiz.additional.disability": "Có khuyết tật",
+    "quiz.additional.disability_desc": "Có thể đủ điều kiện nhận hỗ trợ và dịch vụ bổ sung",
+    "quiz.additional.undocumented": "Tình trạng cư trú không có giấy tờ",
+    "quiz.additional.undocumented_desc": "Medicaid khẩn cấp và các lựa chọn khác có thể có sẵn",
+    "quiz.additional.lost_insurance": "Gần đây mất bảo hiểm y tế",
+    "quiz.additional.lost_insurance_desc": "Có thể đủ điều kiện nhận các giai đoạn đăng ký đặc biệt",
+    // Submit button
+    "quiz.submit.calculating": "Đang tính toán...",
+    "quiz.submit.get_results": "Xem kết quả của tôi",
+    // Info notice
+    "quiz.info.title": "Công cụ này hoạt động như thế nào",
+    "quiz.info.body": "Máy tính điều kiện này sử dụng hướng dẫn Mức nghèo liên bang 2025 và các quy tắc Medicaid/CHIP cụ thể theo tiểu bang để cung cấp các khuyến nghị cá nhân hóa. Kết quả chỉ là ước tính và điều kiện cuối cùng được xác định bởi hệ thống đăng ký của tiểu bang bạn.",
+    // Results header
+    "quiz.results.title": "Kết quả bảo hiểm y tế của bạn",
+    "quiz.results.subtitle": "Dựa trên thông tin của bạn, đây là những gì chúng tôi tìm thấy cho bạn:",
+    // Results sections
+    "quiz.results.programs": "Các chương trình có sẵn",
+    "quiz.results.benefits": "Quyền lợi bảo hiểm",
+    "quiz.results.next_steps": "Bước tiếp theo",
+    "quiz.results.notes": "Lưu ý quan trọng",
+    "quiz.results.privacy.title": "Quyền riêng tư & Bảo mật",
+    "quiz.results.privacy.body": "Thông tin của bạn không bao giờ được lưu hay lưu trữ. Công cụ này chạy cục bộ và không thu thập dữ liệu cá nhân.",
+    "quiz.results.enroll": "Truy cập trang đăng ký",
+    "quiz.results.reset": "Làm lại câu hỏi",
+    // Medicaid result
+    "quiz.result.medicaid.message": "Bạn có thể đủ điều kiện nhận Medicaid!",
+    "quiz.result.medicaid.explanation": "Dựa trên thu nhập $%1@ của bạn, bạn có vẻ đủ điều kiện nhận bảo hiểm Medicaid tại %2@.",
+    "quiz.result.medicaid.benefit1": "Bảo hiểm y tế miễn phí hoặc chi phí rất thấp",
+    "quiz.result.medicaid.benefit2": "Thăm khám bác sĩ và nhập viện",
+    "quiz.result.medicaid.benefit3": "Thuốc theo đơn",
+    "quiz.result.medicaid.benefit4": "Chăm sóc phòng ngừa",
+    "quiz.result.medicaid.benefit5": "Dịch vụ sức khỏe tâm thần",
+    "quiz.result.medicaid.step1": "Truy cập trang web Medicaid của tiểu bang để đăng ký",
+    "quiz.result.medicaid.step2": "Chuẩn bị tài liệu cần thiết (CMND, chứng minh thu nhập, nơi cư trú)",
+    "quiz.result.medicaid.step3": "Nộp đơn trực tuyến, qua điện thoại hoặc trực tiếp",
+    "quiz.result.medicaid.step4": "Chờ xác định điều kiện (thường là 45 ngày)",
+    // Marketplace result
+    "quiz.result.marketplace.message": "Bạn có thể đủ điều kiện nhận trợ cấp Marketplace!",
+    "quiz.result.marketplace.explanation": "Dựa trên thu nhập của bạn, bạn có thể đủ điều kiện nhận tín dụng thuế phí bảo hiểm và giảm chia sẻ chi phí thông qua Chợ Bảo hiểm Y tế.",
+    "quiz.result.marketplace.benefit1": "Phí bảo hiểm hàng tháng thấp hơn",
+    "quiz.result.marketplace.benefit2": "Giảm chi phí tự chi trả",
+    "quiz.result.marketplace.benefit3": "Lựa chọn kế hoạch bảo hiểm",
+    "quiz.result.marketplace.benefit4": "Tất cả các quyền lợi sức khỏe thiết yếu được bao gồm",
+    "quiz.result.marketplace.step1": "Truy cập Healthcare.gov để so sánh các kế hoạch",
+    "quiz.result.marketplace.step2": "Tạo tài khoản và hoàn thành đơn đăng ký",
+    "quiz.result.marketplace.step3": "Xem lại số tiền trợ cấp của bạn",
+    "quiz.result.marketplace.step4": "Chọn kế hoạch phù hợp với nhu cầu và ngân sách của bạn",
+    // Private result
+    "quiz.result.private.message": "Các kế hoạch Marketplace có sẵn",
+    "quiz.result.private.explanation": "Mặc dù bạn có thể không đủ điều kiện nhận trợ cấp, bạn vẫn có thể mua bảo hiểm y tế qua Marketplace hoặc trực tiếp từ các công ty bảo hiểm.",
+    "quiz.result.private.benefit1": "Bảo hiểm y tế toàn diện",
+    "quiz.result.private.benefit2": "Bảo vệ khỏi chi phí y tế cao",
+    "quiz.result.private.benefit3": "Quyền tiếp cận chăm sóc phòng ngừa",
+    "quiz.result.private.benefit4": "Yên tâm",
+    "quiz.result.private.step1": "So sánh các kế hoạch tại Healthcare.gov",
+    "quiz.result.private.step2": "Xem xét bảo hiểm do người sử dụng lao động tài trợ nếu có",
+    "quiz.result.private.step3": "Khám phá các kế hoạch khấu trừ cao với HSA",
+    // Special notes
+    "quiz.note.pregnant": "Phụ nữ mang thai thường đủ điều kiện nhận bảo hiểm Medicaid mở rộng ngay cả ở mức thu nhập cao hơn.",
+    "quiz.note.disability": "Bạn có thể đủ điều kiện nhận Medicare hoặc các quyền lợi Medicaid bổ sung do khuyết tật.",
+    "quiz.note.undocumented": "Medicaid khẩn cấp có sẵn bất kể tình trạng cư trú. Một số tiểu bang cung cấp các lựa chọn bảo hiểm bổ sung.",
+    "quiz.note.lost_insurance": "Bạn đủ điều kiện nhận Giai đoạn đăng ký đặc biệt! Bạn có 60 ngày kể từ khi mất bảo hiểm để đăng ký.",
+    "quiz.note.medicare": "Ở độ tuổi 65 hoặc hơn, bạn có thể đủ điều kiện nhận Medicare. Truy cập medicare.gov để biết thêm thông tin.",
+]

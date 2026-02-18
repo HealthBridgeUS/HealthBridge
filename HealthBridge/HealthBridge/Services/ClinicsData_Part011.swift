@@ -466,7 +466,7 @@ let clinicsPart011: [Clinic] = [
       name: "Southern Ute Health Center",
       type: "Tribal Health Center",
       services: [Service(service: "Primary Care", fee: 0)],
-      location: Location(lat: 39.4183490, lng: -105.0015396, address: "355 Mouache Circle, Ignacio, CO 81137"),
+      location: Location(lat: 37.1150037, lng: -107.6331130, address: "355 Mouache Circle, Ignacio, CO 81137"),
       contact: "(970) 563-4581",
       specialties: ["Primary Care", "Dental", "Behavioral Health"],
       acceptedInsurance: ["IHS", "Medicaid", "Medicare"],

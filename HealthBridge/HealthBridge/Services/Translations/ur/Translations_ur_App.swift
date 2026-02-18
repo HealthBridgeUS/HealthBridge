@@ -1,0 +1,75 @@
+import Foundation
+
+let translations_ur_app: [String: String] = [
+    // Tab labels
+    "app.tab.home": "ہوم",
+    "app.tab.clinics": "کلینکس",
+    "app.tab.quiz": "کوئز",
+    "app.tab.resources": "وسائل",
+    "app.tab.menu": "مینو",
+    // Menu view header
+    "menu.title": "HealthBridge",
+    "menu.subtitle": "صحت کی دیکھ بھال کو سب کے لیے قابل رسائی بنانا",
+    // Menu section titles
+    "menu.section.explore": "دریافت کریں",
+    "menu.section.support": "مدد",
+    "menu.section.app": "ایپ",
+    // Menu row titles
+    "menu.row.about": "ہمارے بارے میں",
+    "menu.row.about.subtitle": "ہمارے مشن کے بارے میں جانیں",
+    "menu.row.events": "تقریبات",
+    "menu.row.events.subtitle": "کمیونٹی صحت کی تقریبات",
+    "menu.row.insurance": "انشورنس فراہم کنندگان",
+    "menu.row.insurance.subtitle": "50+ فراہم کنندگان براؤز کریں",
+    "menu.row.newsletter": "نیوزلیٹر",
+    "menu.row.newsletter.subtitle": "اپڈیٹس کے لیے سبسکرائب کریں",
+    "menu.row.contact": "ہم سے رابطہ کریں",
+    "menu.row.contact.subtitle": "ہم سے رابطہ کریں",
+    "menu.row.donate": "عطیہ دیں",
+    "menu.row.donate.subtitle": "ہمارے مشن کی حمایت کریں",
+    "menu.row.settings": "ترتیبات",
+    "menu.row.settings.subtitle": "ایپ کی ترجیحات",
+    // Social section
+    "menu.social.title": "ہم سے جڑیں",
+    "menu.social.instagram": "انسٹاگرام",
+    "menu.social.reddit": "ریڈٹ",
+    "menu.social.website": "ویب سائٹ",
+    // Congressional banner
+    "menu.congressional.title": "کانگریشنل ایپ چیلنج",
+    "menu.congressional.subtitle": "پہلی جگہ فاتح - NY ڈسٹرکٹ 3",
+    // Version
+    "app.version": "HealthBridge v1.0 © 2025",
+    // Navigation titles
+    "nav.menu": "مینو",
+    "nav.clinics": "کلینکس",
+    "nav.quiz": "کوریج کوئز",
+    "nav.resources": "وسائل",
+    "nav.settings": "ترتیبات",
+    "nav.about": "ہمارے بارے میں",
+    "nav.events": "تقریبات",
+    "nav.insurance": "انشورنس فراہم کنندگان",
+    "nav.newsletter": "نیوزلیٹر",
+    "nav.contact": "رابطہ",
+    "nav.donate": "عطیہ",
+    "nav.privacy": "رازداری کی پالیسی",
+    "nav.terms": "خدمت کی شرائط",
+    "nav.clinic_detail": "کلینک کی تفصیلات",
+    "nav.add_clinic": "نیا کلینک شامل کریں",
+    "nav.select_state": "ریاست منتخب کریں",
+    // Common actions
+    "action.done": "ہو گیا",
+    "action.cancel": "منسوخ کریں",
+    "action.ok": "ٹھیک ہے",
+    "action.retry": "دوبارہ کوشش کریں",
+    "action.close": "بند کریں",
+    "action.learn_more": "مزید جانیں",
+    "action.get_help": "مدد حاصل کریں",
+    "action.send_message": "پیغام بھیجیں",
+    "action.sending": "بھیجا جا رہا ہے...",
+    // Common labels
+    "common.loading": "لوڈ ہو رہا ہے...",
+    "common.error": "خرابی",
+    "common.success": "کامیابی",
+    "common.search": "تلاش کریں",
+    "common.by": "از",
+]

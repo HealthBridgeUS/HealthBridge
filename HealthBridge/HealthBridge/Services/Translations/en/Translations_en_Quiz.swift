@@ -1,0 +1,93 @@
+import Foundation
+
+let translations_en_quiz: [String: String] = [
+    // Navigation
+    "quiz.nav.title": "Coverage Quiz",
+    // Form header
+    "quiz.header.title": "Health Coverage Eligibility Quiz",
+    "quiz.header.subtitle": "Answer a few questions to discover which health insurance options match your situation. This tool supports all 50 states and provides personalized recommendations.",
+    // Household section
+    "quiz.household.title": "Household Information",
+    "quiz.household.subtitle": "Tell us about your household size and income",
+    "quiz.household.income": "Annual Household Income",
+    "quiz.household.income_placeholder": "e.g., 45,000 or 45000",
+    "quiz.household.size": "Household Size",
+    "quiz.household.size_placeholder": "Select household size",
+    "quiz.household.people_one": "1 person",
+    "quiz.household.people_many": "%d people",
+    "quiz.household.people_eleven_plus": "11+ people",
+    // Location section
+    "quiz.location.title": "Location & Personal Information",
+    "quiz.location.state": "State of Residence",
+    "quiz.location.state_placeholder": "Select your state",
+    "quiz.location.age": "Age of Person Needing Coverage",
+    "quiz.location.age_placeholder": "e.g., 35",
+    // Additional info section
+    "quiz.additional.title": "Additional Information",
+    "quiz.additional.subtitle": "These questions help us provide more accurate recommendations (optional)",
+    "quiz.additional.pregnant": "Currently pregnant",
+    "quiz.additional.pregnant_desc": "Pregnant individuals may qualify for expanded coverage",
+    "quiz.additional.disability": "Have a disability",
+    "quiz.additional.disability_desc": "May qualify for additional support and services",
+    "quiz.additional.undocumented": "Undocumented immigration status",
+    "quiz.additional.undocumented_desc": "Emergency Medicaid and other options may be available",
+    "quiz.additional.lost_insurance": "Recently lost health insurance",
+    "quiz.additional.lost_insurance_desc": "May qualify for special enrollment periods",
+    // Submit button
+    "quiz.submit.calculating": "Calculating...",
+    "quiz.submit.get_results": "Get My Results",
+    // Info notice
+    "quiz.info.title": "How This Tool Works",
+    "quiz.info.body": "This eligibility calculator uses 2025 Federal Poverty Level guidelines and state-specific Medicaid/CHIP rules to provide personalized recommendations. Results are estimates and final eligibility is determined by your state's enrollment system.",
+    // Results header
+    "quiz.results.title": "Your Health Coverage Results",
+    "quiz.results.subtitle": "Based on your information, here's what we found for you:",
+    // Results sections
+    "quiz.results.programs": "Available Programs",
+    "quiz.results.benefits": "Coverage Benefits",
+    "quiz.results.next_steps": "What to Do Next",
+    "quiz.results.notes": "Important Notes",
+    "quiz.results.privacy.title": "Privacy & Security",
+    "quiz.results.privacy.body": "Your information is never saved or stored. This tool runs locally and does not collect personal data.",
+    "quiz.results.enroll": "Visit Enrollment Site",
+    "quiz.results.reset": "Take Quiz Again",
+    // Medicaid result
+    "quiz.result.medicaid.message": "You May Qualify for Medicaid!",
+    "quiz.result.medicaid.explanation": "Based on your income of $%1@, you appear to be eligible for Medicaid coverage in %2@.",
+    "quiz.result.medicaid.benefit1": "Free or very low-cost health coverage",
+    "quiz.result.medicaid.benefit2": "Doctor visits and hospital stays",
+    "quiz.result.medicaid.benefit3": "Prescription drugs",
+    "quiz.result.medicaid.benefit4": "Preventive care",
+    "quiz.result.medicaid.benefit5": "Mental health services",
+    "quiz.result.medicaid.step1": "Visit your state's Medicaid website to apply",
+    "quiz.result.medicaid.step2": "Gather required documents (ID, proof of income, residency)",
+    "quiz.result.medicaid.step3": "Submit your application online, by phone, or in person",
+    "quiz.result.medicaid.step4": "Wait for eligibility determination (usually 45 days)",
+    // Marketplace result
+    "quiz.result.marketplace.message": "You May Qualify for Marketplace Subsidies!",
+    "quiz.result.marketplace.explanation": "Based on your income, you may be eligible for premium tax credits and cost-sharing reductions through the Health Insurance Marketplace.",
+    "quiz.result.marketplace.benefit1": "Lower monthly premiums",
+    "quiz.result.marketplace.benefit2": "Reduced out-of-pocket costs",
+    "quiz.result.marketplace.benefit3": "Choice of health plans",
+    "quiz.result.marketplace.benefit4": "All essential health benefits covered",
+    "quiz.result.marketplace.step1": "Visit Healthcare.gov to compare plans",
+    "quiz.result.marketplace.step2": "Create an account and complete your application",
+    "quiz.result.marketplace.step3": "Review your subsidy amount",
+    "quiz.result.marketplace.step4": "Choose a plan that fits your needs and budget",
+    // Private result
+    "quiz.result.private.message": "Marketplace Plans Available",
+    "quiz.result.private.explanation": "While you may not qualify for subsidies, you can still purchase health insurance through the Marketplace or directly from insurance companies.",
+    "quiz.result.private.benefit1": "Comprehensive health coverage",
+    "quiz.result.private.benefit2": "Protection from high medical costs",
+    "quiz.result.private.benefit3": "Access to preventive care",
+    "quiz.result.private.benefit4": "Peace of mind",
+    "quiz.result.private.step1": "Compare plans at Healthcare.gov",
+    "quiz.result.private.step2": "Consider employer-sponsored insurance if available",
+    "quiz.result.private.step3": "Explore high-deductible health plans with HSAs",
+    // Special notes
+    "quiz.note.pregnant": "Pregnant women often qualify for expanded Medicaid coverage even at higher income levels.",
+    "quiz.note.disability": "You may qualify for Medicare or additional Medicaid benefits due to disability.",
+    "quiz.note.undocumented": "Emergency Medicaid is available regardless of immigration status. Some states offer additional coverage options.",
+    "quiz.note.lost_insurance": "You qualify for a Special Enrollment Period! You have 60 days from losing coverage to enroll.",
+    "quiz.note.medicare": "At 65 or older, you may be eligible for Medicare. Visit medicare.gov for more information.",
+]

@@ -1,0 +1,93 @@
+import Foundation
+
+let translations_ja_quiz: [String: String] = [
+    // Navigation
+    "quiz.nav.title": "保険クイズ",
+    // Form header
+    "quiz.header.title": "医療保険適格性クイズ",
+    "quiz.header.subtitle": "いくつかの質問に答えて、あなたの状況に合った医療保険の選択肢を見つけましょう。このツールは全50州に対応し、個別のおすすめを提供します。",
+    // Household section
+    "quiz.household.title": "世帯情報",
+    "quiz.household.subtitle": "世帯人数と収入について教えてください",
+    "quiz.household.income": "年間世帯収入",
+    "quiz.household.income_placeholder": "例：45,000または45000",
+    "quiz.household.size": "世帯人数",
+    "quiz.household.size_placeholder": "世帯人数を選択",
+    "quiz.household.people_one": "1人",
+    "quiz.household.people_many": "%d人",
+    "quiz.household.people_eleven_plus": "11人以上",
+    // Location section
+    "quiz.location.title": "所在地と個人情報",
+    "quiz.location.state": "居住州",
+    "quiz.location.state_placeholder": "州を選択してください",
+    "quiz.location.age": "保険が必要な方の年齢",
+    "quiz.location.age_placeholder": "例：35",
+    // Additional info section
+    "quiz.additional.title": "追加情報",
+    "quiz.additional.subtitle": "これらの質問はより正確なおすすめのためのものです（任意）",
+    "quiz.additional.pregnant": "現在妊娠中",
+    "quiz.additional.pregnant_desc": "妊娠中の方はより広い保険適用が受けられる場合があります",
+    "quiz.additional.disability": "障がいがある",
+    "quiz.additional.disability_desc": "追加のサポートやサービスを受けられる場合があります",
+    "quiz.additional.undocumented": "未登録の在留資格",
+    "quiz.additional.undocumented_desc": "緊急メディケイドなど他の選択肢が利用できる場合があります",
+    "quiz.additional.lost_insurance": "最近医療保険を失った",
+    "quiz.additional.lost_insurance_desc": "特別加入期間の資格がある場合があります",
+    // Submit button
+    "quiz.submit.calculating": "計算中...",
+    "quiz.submit.get_results": "結果を見る",
+    // Info notice
+    "quiz.info.title": "このツールの使い方",
+    "quiz.info.body": "この適格性計算機は2025年の連邦貧困レベルガイドラインと州ごとのメディケイド/CHIPルールを使用して個別のおすすめを提供します。結果は推定であり、最終的な資格はお住まいの州の登録システムによって決定されます。",
+    // Results header
+    "quiz.results.title": "医療保険の結果",
+    "quiz.results.subtitle": "ご入力の情報に基づき、以下の結果が見つかりました：",
+    // Results sections
+    "quiz.results.programs": "利用可能なプログラム",
+    "quiz.results.benefits": "保険の給付内容",
+    "quiz.results.next_steps": "次のステップ",
+    "quiz.results.notes": "重要なお知らせ",
+    "quiz.results.privacy.title": "プライバシーとセキュリティ",
+    "quiz.results.privacy.body": "お客様の情報は保存または記録されることはありません。このツールはローカルで動作し、個人データを収集しません。",
+    "quiz.results.enroll": "登録サイトへ",
+    "quiz.results.reset": "クイズをやり直す",
+    // Medicaid result
+    "quiz.result.medicaid.message": "メディケイドの資格があるかもしれません！",
+    "quiz.result.medicaid.explanation": "%1@の収入に基づき、%2@でメディケイドの対象となる可能性があります。",
+    "quiz.result.medicaid.benefit1": "無料または非常に低コストの医療保険",
+    "quiz.result.medicaid.benefit2": "医師の診察と入院",
+    "quiz.result.medicaid.benefit3": "処方薬",
+    "quiz.result.medicaid.benefit4": "予防医療",
+    "quiz.result.medicaid.benefit5": "メンタルヘルスサービス",
+    "quiz.result.medicaid.step1": "お住まいの州のメディケイドウェブサイトで申請してください",
+    "quiz.result.medicaid.step2": "必要書類を用意してください（身分証明書、収入証明、居住証明）",
+    "quiz.result.medicaid.step3": "オンライン、電話、または対面で申請書を提出してください",
+    "quiz.result.medicaid.step4": "資格判定を待ってください（通常45日）",
+    // Marketplace result
+    "quiz.result.marketplace.message": "マーケットプレイスの補助金資格があるかもしれません！",
+    "quiz.result.marketplace.explanation": "収入に基づき、医療保険マーケットプレイスを通じた保険料税額控除とコスト共有削減の資格がある可能性があります。",
+    "quiz.result.marketplace.benefit1": "月額保険料の引き下げ",
+    "quiz.result.marketplace.benefit2": "自己負担費用の削減",
+    "quiz.result.marketplace.benefit3": "医療プランの選択",
+    "quiz.result.marketplace.benefit4": "すべての必須医療給付の補償",
+    "quiz.result.marketplace.step1": "Healthcare.govでプランを比較してください",
+    "quiz.result.marketplace.step2": "アカウントを作成して申請を完了してください",
+    "quiz.result.marketplace.step3": "補助金額を確認してください",
+    "quiz.result.marketplace.step4": "ニーズと予算に合ったプランを選んでください",
+    // Private result
+    "quiz.result.private.message": "マーケットプレイスのプランが利用可能です",
+    "quiz.result.private.explanation": "補助金の資格がない場合でも、マーケットプレイスまたは保険会社から直接医療保険を購入できます。",
+    "quiz.result.private.benefit1": "包括的な医療保険",
+    "quiz.result.private.benefit2": "高額な医療費からの保護",
+    "quiz.result.private.benefit3": "予防医療へのアクセス",
+    "quiz.result.private.benefit4": "安心感",
+    "quiz.result.private.step1": "Healthcare.govでプランを比較してください",
+    "quiz.result.private.step2": "利用可能であれば雇用主提供の保険を検討してください",
+    "quiz.result.private.step3": "HSA付き高額免責額プランを検討してください",
+    // Special notes
+    "quiz.note.pregnant": "妊娠中の女性は、収入が高くても拡大メディケイド適用の資格を得られる場合が多いです。",
+    "quiz.note.disability": "障がいにより、メディケアまたは追加のメディケイド給付の資格がある場合があります。",
+    "quiz.note.undocumented": "緊急メディケイドは在留資格に関わらず利用できます。州によっては追加の保険の選択肢があります。",
+    "quiz.note.lost_insurance": "特別加入期間の資格があります！保険を失ってから60日以内に加入できます。",
+    "quiz.note.medicare": "65歳以上の場合、メディケアの資格がある可能性があります。詳細はmedicare.govをご覧ください。",
+]

@@ -1,0 +1,93 @@
+import Foundation
+
+let translations_es_quiz: [String: String] = [
+    // Navigation
+    "quiz.nav.title": "Cuestionario de Cobertura",
+    // Form header
+    "quiz.header.title": "Cuestionario de Elegibilidad para Cobertura de Salud",
+    "quiz.header.subtitle": "Responde unas preguntas para descubrir qué opciones de seguro médico se adaptan a tu situación. Esta herramienta cubre los 50 estados y ofrece recomendaciones personalizadas.",
+    // Household section
+    "quiz.household.title": "Información del Hogar",
+    "quiz.household.subtitle": "Cuéntanos sobre el tamaño de tu hogar y tus ingresos",
+    "quiz.household.income": "Ingresos Anuales del Hogar",
+    "quiz.household.income_placeholder": "p. ej., 45,000 o 45000",
+    "quiz.household.size": "Tamaño del Hogar",
+    "quiz.household.size_placeholder": "Selecciona el tamaño del hogar",
+    "quiz.household.people_one": "1 persona",
+    "quiz.household.people_many": "%d personas",
+    "quiz.household.people_eleven_plus": "11+ personas",
+    // Location section
+    "quiz.location.title": "Ubicación e Información Personal",
+    "quiz.location.state": "Estado de Residencia",
+    "quiz.location.state_placeholder": "Selecciona tu estado",
+    "quiz.location.age": "Edad de la Persona que Necesita Cobertura",
+    "quiz.location.age_placeholder": "p. ej., 35",
+    // Additional info section
+    "quiz.additional.title": "Información Adicional",
+    "quiz.additional.subtitle": "Estas preguntas nos ayudan a darte recomendaciones más precisas (opcional)",
+    "quiz.additional.pregnant": "Actualmente embarazada",
+    "quiz.additional.pregnant_desc": "Las personas embarazadas pueden calificar para cobertura ampliada",
+    "quiz.additional.disability": "Tiene una discapacidad",
+    "quiz.additional.disability_desc": "Puede calificar para apoyo y servicios adicionales",
+    "quiz.additional.undocumented": "Estatus migratorio no documentado",
+    "quiz.additional.undocumented_desc": "Medicaid de emergencia y otras opciones pueden estar disponibles",
+    "quiz.additional.lost_insurance": "Perdió el seguro médico recientemente",
+    "quiz.additional.lost_insurance_desc": "Puede calificar para períodos especiales de inscripción",
+    // Submit button
+    "quiz.submit.calculating": "Calculando...",
+    "quiz.submit.get_results": "Ver Mis Resultados",
+    // Info notice
+    "quiz.info.title": "Cómo Funciona Esta Herramienta",
+    "quiz.info.body": "Esta calculadora de elegibilidad usa las pautas del Nivel Federal de Pobreza 2025 y las reglas específicas de Medicaid/CHIP de cada estado para ofrecer recomendaciones personalizadas. Los resultados son estimaciones y la elegibilidad final la determina el sistema de inscripción de tu estado.",
+    // Results header
+    "quiz.results.title": "Tus Resultados de Cobertura de Salud",
+    "quiz.results.subtitle": "Según tu información, esto es lo que encontramos para ti:",
+    // Results sections
+    "quiz.results.programs": "Programas Disponibles",
+    "quiz.results.benefits": "Beneficios de Cobertura",
+    "quiz.results.next_steps": "Qué Hacer Ahora",
+    "quiz.results.notes": "Notas Importantes",
+    "quiz.results.privacy.title": "Privacidad y Seguridad",
+    "quiz.results.privacy.body": "Tu información nunca se guarda ni almacena. Esta herramienta funciona localmente y no recopila datos personales.",
+    "quiz.results.enroll": "Visitar el Sitio de Inscripción",
+    "quiz.results.reset": "Hacer el Cuestionario de Nuevo",
+    // Medicaid result
+    "quiz.result.medicaid.message": "¡Puedes Calificar para Medicaid!",
+    "quiz.result.medicaid.explanation": "Según tus ingresos de $%1@, parece que eres elegible para cobertura de Medicaid en %2@.",
+    "quiz.result.medicaid.benefit1": "Cobertura médica gratuita o de muy bajo costo",
+    "quiz.result.medicaid.benefit2": "Visitas al médico y hospitalizaciones",
+    "quiz.result.medicaid.benefit3": "Medicamentos recetados",
+    "quiz.result.medicaid.benefit4": "Atención preventiva",
+    "quiz.result.medicaid.benefit5": "Servicios de salud mental",
+    "quiz.result.medicaid.step1": "Visita el sitio web de Medicaid de tu estado para solicitar",
+    "quiz.result.medicaid.step2": "Reúne los documentos requeridos (identificación, comprobante de ingresos, residencia)",
+    "quiz.result.medicaid.step3": "Envía tu solicitud en línea, por teléfono o en persona",
+    "quiz.result.medicaid.step4": "Espera la determinación de elegibilidad (generalmente 45 días)",
+    // Marketplace result
+    "quiz.result.marketplace.message": "¡Puedes Calificar para Subsidios del Mercado!",
+    "quiz.result.marketplace.explanation": "Según tus ingresos, puedes ser elegible para créditos fiscales de primas y reducciones en costos compartidos a través del Mercado de Seguros de Salud.",
+    "quiz.result.marketplace.benefit1": "Primas mensuales más bajas",
+    "quiz.result.marketplace.benefit2": "Menores costos de bolsillo",
+    "quiz.result.marketplace.benefit3": "Opción de elegir planes de salud",
+    "quiz.result.marketplace.benefit4": "Todos los beneficios esenciales de salud cubiertos",
+    "quiz.result.marketplace.step1": "Visita Healthcare.gov para comparar planes",
+    "quiz.result.marketplace.step2": "Crea una cuenta y completa tu solicitud",
+    "quiz.result.marketplace.step3": "Revisa el monto de tu subsidio",
+    "quiz.result.marketplace.step4": "Elige un plan que se ajuste a tus necesidades y presupuesto",
+    // Private result
+    "quiz.result.private.message": "Planes del Mercado Disponibles",
+    "quiz.result.private.explanation": "Aunque puede que no califiques para subsidios, aún puedes comprar seguro médico a través del Mercado o directamente con compañías de seguros.",
+    "quiz.result.private.benefit1": "Cobertura médica completa",
+    "quiz.result.private.benefit2": "Protección contra costos médicos altos",
+    "quiz.result.private.benefit3": "Acceso a atención preventiva",
+    "quiz.result.private.benefit4": "Tranquilidad",
+    "quiz.result.private.step1": "Compara planes en Healthcare.gov",
+    "quiz.result.private.step2": "Considera el seguro patrocinado por tu empleador si está disponible",
+    "quiz.result.private.step3": "Explora planes de deducible alto con cuentas HSA",
+    // Special notes
+    "quiz.note.pregnant": "Las mujeres embarazadas frecuentemente califican para cobertura ampliada de Medicaid incluso con ingresos más altos.",
+    "quiz.note.disability": "Puedes calificar para Medicare o beneficios adicionales de Medicaid por discapacidad.",
+    "quiz.note.undocumented": "Medicaid de emergencia está disponible sin importar el estatus migratorio. Algunos estados ofrecen opciones de cobertura adicionales.",
+    "quiz.note.lost_insurance": "¡Calificas para un Período Especial de Inscripción! Tienes 60 días desde que perdiste tu cobertura para inscribirte.",
+    "quiz.note.medicare": "A los 65 años o más, puedes ser elegible para Medicare. Visita medicare.gov para más información.",
+]

@@ -115,7 +115,7 @@ let clinicsPart013: [Clinic] = [
       name: "Stamford Health",
       type: "General Hospital",
       services: [Service(service: "Emergency Care", fee: 0)],
-      location: Location(lat: 41.3333629, lng: -73.1934051, address: "1 Hospital Plaza, Stamford, CT 06902"),
+      location: Location(lat: 41.0534302, lng: -73.5387341, address: "1 Hospital Plaza, Stamford, CT 06902"),
       contact: "(203) 276-1000",
       specialties: ["Emergency", "Cardiology", "Oncology"],
       acceptedInsurance: ["Medicare", "Medicaid", "Most Insurance"],

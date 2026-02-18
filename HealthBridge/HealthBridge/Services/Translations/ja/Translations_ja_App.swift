@@ -1,0 +1,75 @@
+import Foundation
+
+let translations_ja_app: [String: String] = [
+    // Tab labels
+    "app.tab.home": "ホーム",
+    "app.tab.clinics": "クリニック",
+    "app.tab.quiz": "クイズ",
+    "app.tab.resources": "リソース",
+    "app.tab.menu": "メニュー",
+    // Menu view header
+    "menu.title": "HealthBridge",
+    "menu.subtitle": "医療へのアクセスを簡単に",
+    // Menu section titles
+    "menu.section.explore": "探す",
+    "menu.section.support": "サポート",
+    "menu.section.app": "アプリ",
+    // Menu row titles
+    "menu.row.about": "私たちについて",
+    "menu.row.about.subtitle": "私たちのミッションについて",
+    "menu.row.events": "イベント",
+    "menu.row.events.subtitle": "地域の健康イベント",
+    "menu.row.insurance": "保険プロバイダー",
+    "menu.row.insurance.subtitle": "50以上のプロバイダーを閲覧",
+    "menu.row.newsletter": "ニュースレター",
+    "menu.row.newsletter.subtitle": "最新情報を購読する",
+    "menu.row.contact": "お問い合わせ",
+    "menu.row.contact.subtitle": "ご連絡ください",
+    "menu.row.donate": "寄付する",
+    "menu.row.donate.subtitle": "私たちのミッションを支援する",
+    "menu.row.settings": "設定",
+    "menu.row.settings.subtitle": "アプリの設定",
+    // Social section
+    "menu.social.title": "フォローする",
+    "menu.social.instagram": "Instagram",
+    "menu.social.reddit": "Reddit",
+    "menu.social.website": "ウェブサイト",
+    // Congressional banner
+    "menu.congressional.title": "Congressional App Challenge",
+    "menu.congressional.subtitle": "第1位受賞 - ニューヨーク第3選挙区",
+    // Version
+    "app.version": "HealthBridge v1.0 © 2025",
+    // Navigation titles
+    "nav.menu": "メニュー",
+    "nav.clinics": "クリニック",
+    "nav.quiz": "保険クイズ",
+    "nav.resources": "リソース",
+    "nav.settings": "設定",
+    "nav.about": "私たちについて",
+    "nav.events": "イベント",
+    "nav.insurance": "保険プロバイダー",
+    "nav.newsletter": "ニュースレター",
+    "nav.contact": "お問い合わせ",
+    "nav.donate": "寄付する",
+    "nav.privacy": "プライバシーポリシー",
+    "nav.terms": "利用規約",
+    "nav.clinic_detail": "クリニック詳細",
+    "nav.add_clinic": "新しいクリニックを追加",
+    "nav.select_state": "州を選択",
+    // Common actions
+    "action.done": "完了",
+    "action.cancel": "キャンセル",
+    "action.ok": "OK",
+    "action.retry": "もう一度試す",
+    "action.close": "閉じる",
+    "action.learn_more": "詳細を見る",
+    "action.get_help": "ヘルプを見る",
+    "action.send_message": "メッセージを送る",
+    "action.sending": "送信中...",
+    // Common labels
+    "common.loading": "読み込み中...",
+    "common.error": "エラー",
+    "common.success": "成功",
+    "common.search": "検索",
+    "common.by": "作成者",
+]

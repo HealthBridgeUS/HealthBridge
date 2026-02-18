@@ -223,7 +223,7 @@ let clinicsPart005: [Clinic] = [
       name: "Seaview Community Services",
       type: "Mental Health Clinic",
       services: [Service(service: "Counseling", fee: 40)],
-      location: Location(lat: 64.1132824, lng: -153.0959596, address: "302 Baranof St, Seward, AK 99664"),
+      location: Location(lat: 60.1013952, lng: -149.4404281, address: "302 Baranof St, Seward, AK 99664"),
       contact: "(907) 224-5257",
       specialties: ["Mental Health", "Substance Abuse", "Crisis Services"],
       acceptedInsurance: ["Medicaid", "Medicare", "Sliding Scale"],

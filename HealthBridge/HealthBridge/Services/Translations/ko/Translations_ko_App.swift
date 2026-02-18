@@ -1,0 +1,75 @@
+import Foundation
+
+let translations_ko_app: [String: String] = [
+    // Tab labels
+    "app.tab.home": "홈",
+    "app.tab.clinics": "클리닉",
+    "app.tab.quiz": "퀴즈",
+    "app.tab.resources": "리소스",
+    "app.tab.menu": "메뉴",
+    // Menu view header
+    "menu.title": "HealthBridge",
+    "menu.subtitle": "의료 서비스를 쉽게 이용하세요",
+    // Menu section titles
+    "menu.section.explore": "탐색",
+    "menu.section.support": "지원",
+    "menu.section.app": "앱",
+    // Menu row titles
+    "menu.row.about": "소개",
+    "menu.row.about.subtitle": "우리의 미션에 대해 알아보세요",
+    "menu.row.events": "이벤트",
+    "menu.row.events.subtitle": "지역 사회 건강 이벤트",
+    "menu.row.insurance": "보험 제공업체",
+    "menu.row.insurance.subtitle": "50개 이상의 제공업체 탐색",
+    "menu.row.newsletter": "뉴스레터",
+    "menu.row.newsletter.subtitle": "업데이트 구독하기",
+    "menu.row.contact": "문의하기",
+    "menu.row.contact.subtitle": "연락하세요",
+    "menu.row.donate": "기부하기",
+    "menu.row.donate.subtitle": "우리의 미션을 지원하세요",
+    "menu.row.settings": "설정",
+    "menu.row.settings.subtitle": "앱 환경설정",
+    // Social section
+    "menu.social.title": "팔로우하세요",
+    "menu.social.instagram": "Instagram",
+    "menu.social.reddit": "Reddit",
+    "menu.social.website": "웹사이트",
+    // Congressional banner
+    "menu.congressional.title": "Congressional App Challenge",
+    "menu.congressional.subtitle": "1위 수상 - 뉴욕 3선거구",
+    // Version
+    "app.version": "HealthBridge v1.0 © 2025",
+    // Navigation titles
+    "nav.menu": "메뉴",
+    "nav.clinics": "클리닉",
+    "nav.quiz": "보험 퀴즈",
+    "nav.resources": "리소스",
+    "nav.settings": "설정",
+    "nav.about": "소개",
+    "nav.events": "이벤트",
+    "nav.insurance": "보험 제공업체",
+    "nav.newsletter": "뉴스레터",
+    "nav.contact": "문의하기",
+    "nav.donate": "기부하기",
+    "nav.privacy": "개인정보처리방침",
+    "nav.terms": "이용약관",
+    "nav.clinic_detail": "클리닉 상세정보",
+    "nav.add_clinic": "새 클리닉 추가",
+    "nav.select_state": "주 선택",
+    // Common actions
+    "action.done": "완료",
+    "action.cancel": "취소",
+    "action.ok": "확인",
+    "action.retry": "다시 시도",
+    "action.close": "닫기",
+    "action.learn_more": "더 알아보기",
+    "action.get_help": "도움받기",
+    "action.send_message": "메시지 보내기",
+    "action.sending": "전송 중...",
+    // Common labels
+    "common.loading": "로딩 중...",
+    "common.error": "오류",
+    "common.success": "성공",
+    "common.search": "검색",
+    "common.by": "작성자",
+]

@@ -174,6 +174,225 @@
 		F8855A5A1F15A4D1266A2A9B /* ClinicsData_Part127.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FC53B2E17E4C792359B895A /* ClinicsData_Part127.swift */; };
 		F94F8CAF58AA696C8993E858 /* ClinicsData_Part090.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88A9C4E52956CC4EA33E5263 /* ClinicsData_Part090.swift */; };
 		FA87AC905DB43E8C2AC0C5DA /* ClinicsData_Part018.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1543FDF97DCAAAB24F3C34DB /* ClinicsData_Part018.swift */; };
+		54020CE0CD064E5FBF7F4D9D /* LanguageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B647D07089D846C69E10F239 /* LanguageManager.swift */; };
+		4D34C57BFB4A44F2BA0276F5 /* TranslationLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 656E6B1C56DF431A9B197219 /* TranslationLoader.swift */; };
+		6BDC22E2EAFB4F80BAABA03E /* LanguagePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEF03077512A41549FA6F78C /* LanguagePickerView.swift */; };
+		7C676F76D21345949B1AD17D /* Translations_ar_About.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2585AE40E44F18BD20C237 /* Translations_ar_About.swift */; };
+		96D24DD03C514F4A8D5CEE63 /* Translations_ar_App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E238BFC84374B55AED67828 /* Translations_ar_App.swift */; };
+		243746CF0C174AA8A0C4FBD2 /* Translations_ar_Clinics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AB93F4CD82747E8897C65E6 /* Translations_ar_Clinics.swift */; };
+		0A3409A676454C3BA2574BFA /* Translations_ar_Contact.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E33716A3DF414093A5248C /* Translations_ar_Contact.swift */; };
+		CE72721D435B4F149F9A42BA /* Translations_ar_Donate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62ED08E952EB41B39C97BC26 /* Translations_ar_Donate.swift */; };
+		D3C13C90D1104CAA86EACD6A /* Translations_ar_Events.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB1F2B88B2274EC1AB229912 /* Translations_ar_Events.swift */; };
+		E4376B033D4A496CAD45DF32 /* Translations_ar_Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7DA1A69B3E446A6A47C1D4D /* Translations_ar_Home.swift */; };
+		E3087042946D44AE9F7C84A6 /* Translations_ar_Insurance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33B3F9200CF64D43B2DDE2F4 /* Translations_ar_Insurance.swift */; };
+		9662A6B9BC084B148356D8F0 /* Translations_ar_Newsletter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4294AB48A33C4E93B7FCEBC0 /* Translations_ar_Newsletter.swift */; };
+		CAA385B839F64CB69B82B523 /* Translations_ar_Quiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F3AE2E7655C4A56BB6681A4 /* Translations_ar_Quiz.swift */; };
+		3889FB8C8B19432594F8BE7D /* Translations_ar_Resources.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5989D9804FC4B2AAA519687 /* Translations_ar_Resources.swift */; };
+		7C2C78689AA747D394A03ACF /* Translations_ar_Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CF3A8DC8F224A87B6124526 /* Translations_ar_Settings.swift */; };
+		DCA8A1EBF174453DAC081D28 /* Translations_bn_About.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF7D493750BB46E2A0470F8F /* Translations_bn_About.swift */; };
+		00988E12CD704C55BFB9D313 /* Translations_bn_App.swift in Sources */ = {isa = PBXBuildFile; fileRef = C778C5445EB74D33A77B21C4 /* Translations_bn_App.swift */; };
+		3CD9445753A44FB1B3BEFBDF /* Translations_bn_Clinics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 307FE2CAF1694A24AD8B7204 /* Translations_bn_Clinics.swift */; };
+		123BDD6D41734AB6B896400B /* Translations_bn_Contact.swift in Sources */ = {isa = PBXBuildFile; fileRef = C73265DAE5A34AE2A431974A /* Translations_bn_Contact.swift */; };
+		D829FD95E34C46F781458BA4 /* Translations_bn_Donate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 388451BF8A5343ECB6DFDC92 /* Translations_bn_Donate.swift */; };
+		E87F6F50EEF242BF8FB1546D /* Translations_bn_Events.swift in Sources */ = {isa = PBXBuildFile; fileRef = E700D62C1D9E4BC885E56234 /* Translations_bn_Events.swift */; };
+		8BCDA584849B42BCB8BB76BD /* Translations_bn_Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01D6344BC0E947A4B7E52B47 /* Translations_bn_Home.swift */; };
+		CE3BCCDE228F4E798529CB18 /* Translations_bn_Insurance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24FB97384F25480CB6554170 /* Translations_bn_Insurance.swift */; };
+		FC196ACD7A5E478791CEED0E /* Translations_bn_Newsletter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C40B8C807FE4CE4A01066F4 /* Translations_bn_Newsletter.swift */; };
+		A9FB31A5E10B4E0F99F35155 /* Translations_bn_Quiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = 235B6446A0FD4827B04B44F9 /* Translations_bn_Quiz.swift */; };
+		2013DDE70F2047238FCE7E26 /* Translations_bn_Resources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CD6E621D78C4E93860466A7 /* Translations_bn_Resources.swift */; };
+		5BB36F1AA1574B0C8731EE13 /* Translations_bn_Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BC373BDD06843A697E58C30 /* Translations_bn_Settings.swift */; };
+		DCB53B9196904D038404FB9C /* Translations_de_About.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F1275C3AEA34AD39A3A2A5B /* Translations_de_About.swift */; };
+		C18DFB5CB8084D208D0136D9 /* Translations_de_App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 139A78DAB0414DB48150EABA /* Translations_de_App.swift */; };
+		937AA69D5D6A459598EDA398 /* Translations_de_Clinics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56275922D00C4BA78C2395C1 /* Translations_de_Clinics.swift */; };
+		4ECE284F7B7B4953B3D7B5CA /* Translations_de_Contact.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1986B9F374847FAB2AB1E3C /* Translations_de_Contact.swift */; };
+		99377BFCE9544AC6B95D2E26 /* Translations_de_Donate.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFC1890962404D9F809C3C02 /* Translations_de_Donate.swift */; };
+		CED605C3FA494F7FB582760B /* Translations_de_Events.swift in Sources */ = {isa = PBXBuildFile; fileRef = C92ADFF2A5E84237B2613AB4 /* Translations_de_Events.swift */; };
+		0DE869710B7B4830B0BC6DAE /* Translations_de_Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F55CCE7874946F4915C5F6D /* Translations_de_Home.swift */; };
+		3EC79B60BEEB467299794DC9 /* Translations_de_Insurance.swift in Sources */ = {isa = PBXBuildFile; fileRef = E810890B1B27462195C9AE10 /* Translations_de_Insurance.swift */; };
+		D8399ECCB93146C581A75BCE /* Translations_de_Newsletter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D768AC08AA84337BE962B2A /* Translations_de_Newsletter.swift */; };
+		DE14BEC7F98F467296742705 /* Translations_de_Quiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE699AD7ADDB4789B8E32A43 /* Translations_de_Quiz.swift */; };
+		94FE8171DC3E44AC82CA5EBA /* Translations_de_Resources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11A917BC52E041A3AF5B692B /* Translations_de_Resources.swift */; };
+		E3805A27135A4FC5846EBFCE /* Translations_de_Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8608288D26DF4753A8686013 /* Translations_de_Settings.swift */; };
+		8FBFEF0FB98E436C8BC1C7F1 /* Translations_en_About.swift in Sources */ = {isa = PBXBuildFile; fileRef = 381E837EC2B14BA28F73D18F /* Translations_en_About.swift */; };
+		704C4086754F489F83630B7F /* Translations_en_App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E1C007EF47A4C3DAA63EAB9 /* Translations_en_App.swift */; };
+		F12475F767FA485D8AE60F45 /* Translations_en_Clinics.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6DE6A57E42A4B4CB0AB0C46 /* Translations_en_Clinics.swift */; };
+		640CE7774B4D4441BE873652 /* Translations_en_Contact.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E225B14ECB745C09A11698B /* Translations_en_Contact.swift */; };
+		81B3C48448DF4F63A808E80C /* Translations_en_Donate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A659B614A6DC48DFAE032DED /* Translations_en_Donate.swift */; };
+		43CE883FF75D4693AB634806 /* Translations_en_Events.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A3D98E152D4871962A980D /* Translations_en_Events.swift */; };
+		96E8A9120D714E8098244E4F /* Translations_en_Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2849B6C413D64AC88D174126 /* Translations_en_Home.swift */; };
+		8AAD111C469845349D1F47F8 /* Translations_en_Insurance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A8B5AD48EC34189801540F0 /* Translations_en_Insurance.swift */; };
+		B96511E04FED4A31B7B8B341 /* Translations_en_Newsletter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5BD0A73C6C240C4BADF19CD /* Translations_en_Newsletter.swift */; };
+		0D8FFE9B471543A59B0576B0 /* Translations_en_Quiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2984A23800174386884B221C /* Translations_en_Quiz.swift */; };
+		E8B2ADE255C54C4C93A2512A /* Translations_en_Resources.swift in Sources */ = {isa = PBXBuildFile; fileRef = A629B61235E944A28866EA57 /* Translations_en_Resources.swift */; };
+		4E484BDA430341FBAEEC986A /* Translations_en_Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF549923AA90405CB66E5C9B /* Translations_en_Settings.swift */; };
+		518D5FAF4E9B47B6A6F94E43 /* Translations_es_About.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F102025690B4373BE55E5B1 /* Translations_es_About.swift */; };
+		E51FF65A54E7454992E0E5D2 /* Translations_es_App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5033E9FBBE2A4462AE68E947 /* Translations_es_App.swift */; };
+		B3DAE79E06C249E28FA12692 /* Translations_es_Clinics.swift in Sources */ = {isa = PBXBuildFile; fileRef = F29E7C9648B94C7389B40EDF /* Translations_es_Clinics.swift */; };
+		389A4F388FBA49B49CD42840 /* Translations_es_Contact.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF5FF7C181CD4597A10EE061 /* Translations_es_Contact.swift */; };
+		9F00154FD45F420996CF751C /* Translations_es_Donate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 868B895756F147998D4D5BDE /* Translations_es_Donate.swift */; };
+		5CB4E1E795684D658FC615C2 /* Translations_es_Events.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CD1098C37914AC59E038A32 /* Translations_es_Events.swift */; };
+		D3538880A3744C6789D7D390 /* Translations_es_Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE5126D42541447F8B0160B3 /* Translations_es_Home.swift */; };
+		6EFA7CBBA21844C7B5CBECB1 /* Translations_es_Insurance.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7109B0BE5DE4FA3B9D77129 /* Translations_es_Insurance.swift */; };
+		38B2C2294E144874B7322BE0 /* Translations_es_Newsletter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A1C9BC8156040869973D3CD /* Translations_es_Newsletter.swift */; };
+		176E0B3941724075B5DDC2BB /* Translations_es_Quiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7473E9911CE4449C9971D2DF /* Translations_es_Quiz.swift */; };
+		FD099A30B0D543E3A3E2C2C9 /* Translations_es_Resources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EAEBD243FBE4457A2F5111B /* Translations_es_Resources.swift */; };
+		9CB1FD39C90140A9AC1CC5A7 /* Translations_es_Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 762E4BB901324F009A4B5FEB /* Translations_es_Settings.swift */; };
+		37F6FCAC700B4C088AD3CD1E /* Translations_fr_About.swift in Sources */ = {isa = PBXBuildFile; fileRef = 554C2BA627104D839953A83E /* Translations_fr_About.swift */; };
+		51D5CF1B617248B490B56134 /* Translations_fr_App.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3E60ECE5FF34C17A363FEB1 /* Translations_fr_App.swift */; };
+		7FEC95775D50488EB1EB85E7 /* Translations_fr_Clinics.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8E4F93063D54A9292255762 /* Translations_fr_Clinics.swift */; };
+		F95C52FDAA2249539405355B /* Translations_fr_Contact.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEA8FDA2F0B34AF397E16C67 /* Translations_fr_Contact.swift */; };
+		AD1C05FF71DF4D38A7505834 /* Translations_fr_Donate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DE31D8F6AC14CAC8E4949AC /* Translations_fr_Donate.swift */; };
+		978AFE25C7C640DC8CB42EB3 /* Translations_fr_Events.swift in Sources */ = {isa = PBXBuildFile; fileRef = F33C5AF5B16943C48C2F2C99 /* Translations_fr_Events.swift */; };
+		0FEF0097CC574491B3C1B418 /* Translations_fr_Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D9C9E38953F4D0E8683A815 /* Translations_fr_Home.swift */; };
+		98ACB7FB7AE341A6804C8B28 /* Translations_fr_Insurance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0D60FA8CB945EE818C9503 /* Translations_fr_Insurance.swift */; };
+		F77043C71F08422A8840ACE5 /* Translations_fr_Newsletter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 558AE946684B43CD85DBA737 /* Translations_fr_Newsletter.swift */; };
+		FE29269D6B3645C0815492E0 /* Translations_fr_Quiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8247BDD57EED45B69A9B6CF3 /* Translations_fr_Quiz.swift */; };
+		3EC3C3D204B04812A7EEAD4F /* Translations_fr_Resources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B62DBF3D1144DD185924F6A /* Translations_fr_Resources.swift */; };
+		CA20F597675946C097A55D8F /* Translations_fr_Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61420ABE286A438392C10FF9 /* Translations_fr_Settings.swift */; };
+		6293AF8160294A808C7A2C53 /* Translations_ha_About.swift in Sources */ = {isa = PBXBuildFile; fileRef = 179DF48CAB4E43A38D521655 /* Translations_ha_About.swift */; };
+		FF1330658DD7402495CD026A /* Translations_ha_App.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE09F9D31C0D42ED9FB2E9B9 /* Translations_ha_App.swift */; };
+		81529DBF285A4CDFA75AFC49 /* Translations_ha_Clinics.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5B6852A09FB450DA89D6E11 /* Translations_ha_Clinics.swift */; };
+		0B86EAD6D81F416A9E2D7D00 /* Translations_ha_Contact.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70FBB9AAFFEC482EB47779C9 /* Translations_ha_Contact.swift */; };
+		A7836325DBD0448B9E3E858D /* Translations_ha_Donate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9D66E9AD9884B3CB92B81E5 /* Translations_ha_Donate.swift */; };
+		22F5F293BF9A46F9ACF07416 /* Translations_ha_Events.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCA856E939846E4B418EBFA /* Translations_ha_Events.swift */; };
+		40D5E9FA455B47D1BED6EDB0 /* Translations_ha_Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA9E663A894E4613B24567E6 /* Translations_ha_Home.swift */; };
+		CFFAAF02BC5947B3A4D45519 /* Translations_ha_Insurance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B6B67C619414AB487A7F467 /* Translations_ha_Insurance.swift */; };
+		2C8A9C2AA0274E478C7834D0 /* Translations_ha_Newsletter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4434A94323DA42CBB4E896B7 /* Translations_ha_Newsletter.swift */; };
+		70C544DFE2214B6A988A0213 /* Translations_ha_Quiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF868D171CEE4BBBA70EC7EA /* Translations_ha_Quiz.swift */; };
+		08C305F673B24E48A7F71E7B /* Translations_ha_Resources.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7639EAFFE914587AD21AF22 /* Translations_ha_Resources.swift */; };
+		B3FF28B4E59146F98F342E5D /* Translations_ha_Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8342C191E7D54B0CBB549A39 /* Translations_ha_Settings.swift */; };
+		F00746EA93F149BB820B54C4 /* Translations_hi_About.swift in Sources */ = {isa = PBXBuildFile; fileRef = E01C0CAD92BD406493EFA92D /* Translations_hi_About.swift */; };
+		31A1DEEA67914C83ACE78E6D /* Translations_hi_App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C2996915618426497FBE3CD /* Translations_hi_App.swift */; };
+		5FDAE906DC334A52BD99A815 /* Translations_hi_Clinics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D435B7CDD0E478788EC11E3 /* Translations_hi_Clinics.swift */; };
+		202567AC0DA642B2AD3B6127 /* Translations_hi_Contact.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4516B189BAE49BB9EE95E2C /* Translations_hi_Contact.swift */; };
+		2BE61DED9F454616B8DBBC85 /* Translations_hi_Donate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE11B42AFA3748C6B5F0D5E6 /* Translations_hi_Donate.swift */; };
+		E32AE436334640A2900B011C /* Translations_hi_Events.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6F83D81805441FAAE5A94B3 /* Translations_hi_Events.swift */; };
+		9FEAE510C63342CE955705C2 /* Translations_hi_Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35841380B1544785B3020163 /* Translations_hi_Home.swift */; };
+		BE2E05A3FC1C4ADAA238E13A /* Translations_hi_Insurance.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5DA9D6B99284247900178FC /* Translations_hi_Insurance.swift */; };
+		435F133C0BFF4AD791EC4EFB /* Translations_hi_Newsletter.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4FD701D2ACF40F280A862CB /* Translations_hi_Newsletter.swift */; };
+		3CEEAA35CB6C4B918017479E /* Translations_hi_Quiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBC7FA1E0BF84A59A83FF819 /* Translations_hi_Quiz.swift */; };
+		9108DACD1DA7404AB954DBCC /* Translations_hi_Resources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81FC9B013F3940A69D4E9FEC /* Translations_hi_Resources.swift */; };
+		1AADE6501665423FBC6499F8 /* Translations_hi_Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05E4437769084C7495588E04 /* Translations_hi_Settings.swift */; };
+		9C8F54352B85469B8CB2D707 /* Translations_it_About.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E6697BB03A6412DA73AE0CB /* Translations_it_About.swift */; };
+		0067E985FB9B4105A2E96CA4 /* Translations_it_App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16B2118DD6E6413BBE41E367 /* Translations_it_App.swift */; };
+		BDABF29A5FAB4478800754B0 /* Translations_it_Clinics.swift in Sources */ = {isa = PBXBuildFile; fileRef = B39000784A4940BBB611D9B5 /* Translations_it_Clinics.swift */; };
+		A18CEE3FE94E46C09E9D6500 /* Translations_it_Contact.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5364994FB6349829B6339B5 /* Translations_it_Contact.swift */; };
+		DE57D39C968942708A7D06BC /* Translations_it_Donate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96B67F5A689C4FCF9C5CF229 /* Translations_it_Donate.swift */; };
+		620C2EB7B26B4D5C94A2C35C /* Translations_it_Events.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB0416DEB3AF4DE1A3866746 /* Translations_it_Events.swift */; };
+		8066AA94469B47ACB0E11EC7 /* Translations_it_Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC1C246638F4437F86C255BA /* Translations_it_Home.swift */; };
+		445D17BB7D394CF6819420C0 /* Translations_it_Insurance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28F20F8AAF43445B98901D65 /* Translations_it_Insurance.swift */; };
+		E838AC0219534721A81F76FA /* Translations_it_Newsletter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56D3BA1A0016411A94D7A590 /* Translations_it_Newsletter.swift */; };
+		44A52873E27D4310A3C23DCE /* Translations_it_Quiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB575B071F948C4A539F870 /* Translations_it_Quiz.swift */; };
+		236ADDC8C83C4F848D8CDE6C /* Translations_it_Resources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA29D9A91F747869F4CC094 /* Translations_it_Resources.swift */; };
+		56851ACA09734AE1BCE53966 /* Translations_it_Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = D14EA2CA7837439EA8284941 /* Translations_it_Settings.swift */; };
+		DBD1B7376A164CBEB6AEEA1D /* Translations_ja_About.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C8C336B46964F26B2953D10 /* Translations_ja_About.swift */; };
+		39B526068F7C466DB1F33418 /* Translations_ja_App.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7D4A75991344E429A85A2F2 /* Translations_ja_App.swift */; };
+		F271EAA80FB34B1EAB4E6F04 /* Translations_ja_Clinics.swift in Sources */ = {isa = PBXBuildFile; fileRef = D51CB5D999ED413D90F6DF60 /* Translations_ja_Clinics.swift */; };
+		6EFBC3E85889499B83DE8066 /* Translations_ja_Contact.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20A4A221193248DEB65B1282 /* Translations_ja_Contact.swift */; };
+		F3C6EDDCCD5B4E87BD53B4B3 /* Translations_ja_Donate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7DC064F3DF24138A2DDDB3F /* Translations_ja_Donate.swift */; };
+		DB43C5FA1F514E5A9B734DEF /* Translations_ja_Events.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78B81DBB610F48FAB98AAB05 /* Translations_ja_Events.swift */; };
+		43692577C7FD4A83A6BD2789 /* Translations_ja_Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D526297EFD44EA994EB4F78 /* Translations_ja_Home.swift */; };
+		77ACDA6C59D844C4B7CB1F28 /* Translations_ja_Insurance.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB87D5C1EA614ED2AB41E456 /* Translations_ja_Insurance.swift */; };
+		9601DDB671C84360B7E2F4A6 /* Translations_ja_Newsletter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 312D53F92D394A729E3F0E37 /* Translations_ja_Newsletter.swift */; };
+		06206586813F4C849552F4D2 /* Translations_ja_Quiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86295E6863AB4A6FAC49F920 /* Translations_ja_Quiz.swift */; };
+		25CFA45268F44580B9D3037E /* Translations_ja_Resources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EABD67342F348408CD54CC6 /* Translations_ja_Resources.swift */; };
+		85B99F85992B4D8E9A44C8AF /* Translations_ja_Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF721E62CF4840788A27E236 /* Translations_ja_Settings.swift */; };
+		C1CF31B6C1AE42FD8C157169 /* Translations_ko_About.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5FCE10194A54B84BADF6B55 /* Translations_ko_About.swift */; };
+		CCCB4E9C327648CEAFADCA89 /* Translations_ko_App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A4DA547589D4F2EA293FF97 /* Translations_ko_App.swift */; };
+		7B42B9554E054E0AB1D507C5 /* Translations_ko_Clinics.swift in Sources */ = {isa = PBXBuildFile; fileRef = E13BBC61471248BA9D284DFB /* Translations_ko_Clinics.swift */; };
+		2EAC921ADC294D0B991ADDDF /* Translations_ko_Contact.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC8A1C43B89A40B99EE3135C /* Translations_ko_Contact.swift */; };
+		DD4B2EB7EE994E1886406BEE /* Translations_ko_Donate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BBD7CD14F6A4F05BE8D5C11 /* Translations_ko_Donate.swift */; };
+		CDA29CDE51544C11ADF32780 /* Translations_ko_Events.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC770EC5C0C4314821DD509 /* Translations_ko_Events.swift */; };
+		E2E54EFCE3364AC085491713 /* Translations_ko_Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = 862CCB608907449BB9C3E6DC /* Translations_ko_Home.swift */; };
+		84716B8114524F2DAC268647 /* Translations_ko_Insurance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CBD1DBD37BC46BF8B5E8E01 /* Translations_ko_Insurance.swift */; };
+		93C391E8778D4F6C890AB21C /* Translations_ko_Newsletter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9734441D119B4F27864EA599 /* Translations_ko_Newsletter.swift */; };
+		DC699707D51645F1BC3FAC87 /* Translations_ko_Quiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32C1A8580CA94E07A07C5412 /* Translations_ko_Quiz.swift */; };
+		F2A533F217144E3287C2F714 /* Translations_ko_Resources.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD02E51B0ACA408DA5FC27FA /* Translations_ko_Resources.swift */; };
+		299CC6FF02AA48269631132A /* Translations_ko_Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = C106237319BD4FFCBEA3E09E /* Translations_ko_Settings.swift */; };
+		B90296ED1F0F42689070588A /* Translations_pl_About.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3319A27CDD3C4E3CB55EE1DF /* Translations_pl_About.swift */; };
+		2E1DAB1530304A28849F2537 /* Translations_pl_App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B95223725A54EE18E12A55A /* Translations_pl_App.swift */; };
+		28FB61891AED4444BEE6A793 /* Translations_pl_Clinics.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB5FDC2116AB4FCE8E5C7967 /* Translations_pl_Clinics.swift */; };
+		5191463F9C8F4213A2B50DA1 /* Translations_pl_Contact.swift in Sources */ = {isa = PBXBuildFile; fileRef = C53396D0EE8548C99EAE4DE9 /* Translations_pl_Contact.swift */; };
+		01074BF843F74F7E87CF4EF9 /* Translations_pl_Donate.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0D76FF0AA2F46999885CF81 /* Translations_pl_Donate.swift */; };
+		3E0DB42B2C2B4B96BEE3F0DD /* Translations_pl_Events.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8B6E1D0B1D444899CA1BDD4 /* Translations_pl_Events.swift */; };
+		201E09E970B54DC098031489 /* Translations_pl_Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56DC49B8F496423D8A862EF3 /* Translations_pl_Home.swift */; };
+		6D3BEC75DA104203A44C8C3F /* Translations_pl_Insurance.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4D536AE3C10479CAFDF0020 /* Translations_pl_Insurance.swift */; };
+		74F368962C73417D87802553 /* Translations_pl_Newsletter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FCEC5C6C15E4BF5A5F9A116 /* Translations_pl_Newsletter.swift */; };
+		37733D2BFEEF439090D3BDA6 /* Translations_pl_Quiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AD9B0315B084BA7932A4C13 /* Translations_pl_Quiz.swift */; };
+		8965C53DBBC94CB1A650B8B7 /* Translations_pl_Resources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BFA0A804371465B8ACE89EA /* Translations_pl_Resources.swift */; };
+		39D6346F658949C69D408D67 /* Translations_pl_Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50A427BC2129469D9A98316B /* Translations_pl_Settings.swift */; };
+		14956B20037046AD871C302A /* Translations_pt_About.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA57D86473674C42BAD8E2BA /* Translations_pt_About.swift */; };
+		06904E12E6414B1088AAB38B /* Translations_pt_App.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0F0D418616D426FBE7560BB /* Translations_pt_App.swift */; };
+		99876603207F47698740D4D3 /* Translations_pt_Clinics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963277FE3FDF4ED8BD39FE8E /* Translations_pt_Clinics.swift */; };
+		733E1438FA534F1EA25319B7 /* Translations_pt_Contact.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE633171202A4BC5B708761B /* Translations_pt_Contact.swift */; };
+		92E305A883214A61A94A372C /* Translations_pt_Donate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D04FE989D8414FFF806894AE /* Translations_pt_Donate.swift */; };
+		7CF62805DA8C434DA119390B /* Translations_pt_Events.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FFA8271D3934FA2B3859D64 /* Translations_pt_Events.swift */; };
+		765FC213EE524D73BD8C705A /* Translations_pt_Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E2ADE3B146049D3A34E3F0F /* Translations_pt_Home.swift */; };
+		1F8B0451F1C145CE9B11793F /* Translations_pt_Insurance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99DA1B36EDB1428283E45899 /* Translations_pt_Insurance.swift */; };
+		D2F643ED621147C4ABE3C618 /* Translations_pt_Newsletter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55557B5B6B41409F830D3A85 /* Translations_pt_Newsletter.swift */; };
+		82AAB4793D2C4C4D94D33D75 /* Translations_pt_Quiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = E44DA54947D24AEC991A5188 /* Translations_pt_Quiz.swift */; };
+		BBEFD4CE7F744302A2485546 /* Translations_pt_Resources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 029A57F5479D4A02A09628E6 /* Translations_pt_Resources.swift */; };
+		EC8BFA971294483AA39BAB5C /* Translations_pt_Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E56FFC6A3044EE09243E722 /* Translations_pt_Settings.swift */; };
+		6A888B7E84DB43E5879E9A77 /* Translations_ru_About.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71FAAF07F2A04C75BB20425F /* Translations_ru_About.swift */; };
+		56A2F100D555472DA71ECB4B /* Translations_ru_App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 508C8CE961C54BD2B5201445 /* Translations_ru_App.swift */; };
+		85C7CADCCBE0464C86D14E70 /* Translations_ru_Clinics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62C148E5F7BC44B0A003377D /* Translations_ru_Clinics.swift */; };
+		9EADA048F96542C8A09B5437 /* Translations_ru_Contact.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9054CF397084A3E84A4DEFA /* Translations_ru_Contact.swift */; };
+		ADFB56A1E11C4E7B84D74215 /* Translations_ru_Donate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50E91DB83CAC4F6CA5E8A750 /* Translations_ru_Donate.swift */; };
+		7C0AE7850D8C4DC3B1E2C3B4 /* Translations_ru_Events.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25AAD3FCFF19443D8CFD03E0 /* Translations_ru_Events.swift */; };
+		26935D8579BC480CA9690D23 /* Translations_ru_Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB367BA4186946A79AB94EEB /* Translations_ru_Home.swift */; };
+		7EF6D75840364934AEBEF209 /* Translations_ru_Insurance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FA5CEAF2D374DF889ECFD9A /* Translations_ru_Insurance.swift */; };
+		76A8E3CE97C64ABCB5858925 /* Translations_ru_Newsletter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBC04BEB237647D6895F66F2 /* Translations_ru_Newsletter.swift */; };
+		3D32EF72ABCE4AD6AF705DBE /* Translations_ru_Quiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43538CAE76604096BA8A667B /* Translations_ru_Quiz.swift */; };
+		F0F047E56B6548CFAA5363C9 /* Translations_ru_Resources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 905786A8AA1B46C1903B7A74 /* Translations_ru_Resources.swift */; };
+		4DEB7F6365E64A2ABE47FFF1 /* Translations_ru_Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAFE28EE4B714BC29B2D1047 /* Translations_ru_Settings.swift */; };
+		EF039586871047F2BF775553 /* Translations_tl_About.swift in Sources */ = {isa = PBXBuildFile; fileRef = 656F14987E6F4D1EB2C2ED92 /* Translations_tl_About.swift */; };
+		6FAA4CC0DCB14DD9A3A0EB56 /* Translations_tl_App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0622A09F277349759FFF5E71 /* Translations_tl_App.swift */; };
+		F8BD9D71BDB74C709B2E49E1 /* Translations_tl_Clinics.swift in Sources */ = {isa = PBXBuildFile; fileRef = E06E95EEBAC144CE9BCDCBF6 /* Translations_tl_Clinics.swift */; };
+		43C35150EB23458EBA99E8F5 /* Translations_tl_Contact.swift in Sources */ = {isa = PBXBuildFile; fileRef = C130A3B2C16740DA863D1037 /* Translations_tl_Contact.swift */; };
+		A5A617A90DB34BD0A2D0B2EA /* Translations_tl_Donate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6A211B68A0A450AB3A957FA /* Translations_tl_Donate.swift */; };
+		AA7C10E32F9A4437A30A7383 /* Translations_tl_Events.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05EE9C3CD14B4863A9BC5EC3 /* Translations_tl_Events.swift */; };
+		6C9E54035E9248929F355027 /* Translations_tl_Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82BCC2AB9158432EA7F4006F /* Translations_tl_Home.swift */; };
+		327089E3246E4C13BC499AF9 /* Translations_tl_Insurance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7892CE3B57C148F5996C61A1 /* Translations_tl_Insurance.swift */; };
+		AF922A22F9ED4C07A36FF649 /* Translations_tl_Newsletter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01384663D66944D381CDBBC8 /* Translations_tl_Newsletter.swift */; };
+		9EEE364BD6FE481C99D957C6 /* Translations_tl_Quiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A348DA7E42A4C1AADDE3165 /* Translations_tl_Quiz.swift */; };
+		E63028CC79D344F7825B04DF /* Translations_tl_Resources.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB5E4CF2C64E411AB231F3D5 /* Translations_tl_Resources.swift */; };
+		4D1A72E619CC4A4ABC0B483C /* Translations_tl_Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 556DDA27CA4645888C8EF95D /* Translations_tl_Settings.swift */; };
+		51D45DD8BD5E4B199BD61276 /* Translations_ur_About.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60BA779353024698AA61B66E /* Translations_ur_About.swift */; };
+		903D564112D64018BBDDAA0C /* Translations_ur_App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4234D9BBA2214264841A8AD1 /* Translations_ur_App.swift */; };
+		CB1A1932A82C466A9EC6CF1F /* Translations_ur_Clinics.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA264B35947E45B8BE02863B /* Translations_ur_Clinics.swift */; };
+		D4535A02DB3B469AB5D17633 /* Translations_ur_Contact.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFEDD9BDFB2745B0B9E074E0 /* Translations_ur_Contact.swift */; };
+		F6B2A2F2B92547A0B314D0D4 /* Translations_ur_Donate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E0D009C5B66485B91E9CCD2 /* Translations_ur_Donate.swift */; };
+		ED872EBF8C2D4403824DC7F2 /* Translations_ur_Events.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45929C099F5A464285F005C1 /* Translations_ur_Events.swift */; };
+		2E57D80744A3466990AD5C90 /* Translations_ur_Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = B153A3259DCE488CAF38CFFE /* Translations_ur_Home.swift */; };
+		AB54D3FE78184932B113487A /* Translations_ur_Insurance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92612BA74FC74EBF81967102 /* Translations_ur_Insurance.swift */; };
+		1D4D59D327674E92B809C491 /* Translations_ur_Newsletter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6D536C1E4AA4119B02CE0E0 /* Translations_ur_Newsletter.swift */; };
+		875F12639AE24B6881333454 /* Translations_ur_Quiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = 879F8018C4684065A6A79FB9 /* Translations_ur_Quiz.swift */; };
+		E26F0A7651FB4607857C138F /* Translations_ur_Resources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D27242F222B4DCE9BC58380 /* Translations_ur_Resources.swift */; };
+		6D791257B935430299884802 /* Translations_ur_Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF3F416EFD6B446EBA552CA5 /* Translations_ur_Settings.swift */; };
+		369C265812EA40F5B39A8B17 /* Translations_vi_About.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8304021212EC4014B967E0EE /* Translations_vi_About.swift */; };
+		F244DC8ACD914BE6856A560D /* Translations_vi_App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69607A55A97E4A5284DFC8D1 /* Translations_vi_App.swift */; };
+		ADDF56D509EE4BAEA0CEBD79 /* Translations_vi_Clinics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84D5751EAFAF41749957F82E /* Translations_vi_Clinics.swift */; };
+		0E71F2EA378D4C358023AE5C /* Translations_vi_Contact.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C5089E8BCD94AB781C49AA5 /* Translations_vi_Contact.swift */; };
+		F68B7CB5E6A34143BF1E17F8 /* Translations_vi_Donate.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDE3387A1909408AA761DCC8 /* Translations_vi_Donate.swift */; };
+		497B14EE603048C1AD05895C /* Translations_vi_Events.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54D21DCA213E49CA90E0EBA9 /* Translations_vi_Events.swift */; };
+		19A2F33D2090465A8948EF8A /* Translations_vi_Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE3C550AB4B6411C85DA9562 /* Translations_vi_Home.swift */; };
+		D49466DE17B147CB9AF974DD /* Translations_vi_Insurance.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAD4D660ABD14FFAA443A1E5 /* Translations_vi_Insurance.swift */; };
+		844AE6B7AC534A52BDF167DE /* Translations_vi_Newsletter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FF8768DF5434C83A33F7ECC /* Translations_vi_Newsletter.swift */; };
+		7C9732B44BEF46748AA8C549 /* Translations_vi_Quiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC91F7376FED43CFAB58AABF /* Translations_vi_Quiz.swift */; };
+		2A265480CCD149F4A69CE936 /* Translations_vi_Resources.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC09CCC4F6E14B819F2D016A /* Translations_vi_Resources.swift */; };
+		B00968842FB2470EB00718B8 /* Translations_vi_Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23EB8EA4D3D44866A47B3B77 /* Translations_vi_Settings.swift */; };
+		F5660C652C1C490393483EFC /* Translations_zh_About.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDB306E3521A4A5197343B22 /* Translations_zh_About.swift */; };
+		6AAC468F23D246279718EC50 /* Translations_zh_App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B5669B3B1324EECBDE11E75 /* Translations_zh_App.swift */; };
+		B8B9A765BCE544A784DF3ABD /* Translations_zh_Clinics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F3240C6A6E64685874972A7 /* Translations_zh_Clinics.swift */; };
+		1BA6F80B635F47039DFB207C /* Translations_zh_Contact.swift in Sources */ = {isa = PBXBuildFile; fileRef = 918504B5D7C2427BA134AB40 /* Translations_zh_Contact.swift */; };
+		B05EEEA1B4DC474FBB621C56 /* Translations_zh_Donate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D7BBE4A5BDD4B87978492A2 /* Translations_zh_Donate.swift */; };
+		1CDDAD1C7087470A8B83EFEA /* Translations_zh_Events.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBBC38D23DBE497CACDA2693 /* Translations_zh_Events.swift */; };
+		6FC779A3A3364E8398E3A649 /* Translations_zh_Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40A7DA899E674EFAA067919A /* Translations_zh_Home.swift */; };
+		0607095AA674492A8E41BCEE /* Translations_zh_Insurance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 055AF3011E5B4AEC9207D663 /* Translations_zh_Insurance.swift */; };
+		CA4F7A179C864B51927F7117 /* Translations_zh_Newsletter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0098CE8860224DB894422FFE /* Translations_zh_Newsletter.swift */; };
+		75488BE79A664C19B3492602 /* Translations_zh_Quiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAF1DD003B9F41C3B379B974 /* Translations_zh_Quiz.swift */; };
+		F3269B7AADD840E6AF987AE2 /* Translations_zh_Resources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2270D721B2F444E4B6AD6DBA /* Translations_zh_Resources.swift */; };
+		2A073949700E445A851F1BEA /* Translations_zh_Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0758727FA93A4CFA93AD84FA /* Translations_zh_Settings.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -346,6 +565,225 @@
 		FCB97D822FF9F53BAF5B8025 /* ClinicsData_Part024.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClinicsData_Part024.swift; sourceTree = "<group>"; };
 		FE432D1EF2EBE7465F61FB4C /* ClinicsData_Part002.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClinicsData_Part002.swift; sourceTree = "<group>"; };
 		FFEDAA95E5F1DDAEEC8FA1A8 /* ClinicsData_Part023.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClinicsData_Part023.swift; sourceTree = "<group>"; };
+		B647D07089D846C69E10F239 /* LanguageManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LanguageManager.swift; sourceTree = "<group>"; };
+		656E6B1C56DF431A9B197219 /* TranslationLoader.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TranslationLoader.swift; sourceTree = "<group>"; };
+		AEF03077512A41549FA6F78C /* LanguagePickerView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LanguagePickerView.swift; sourceTree = "<group>"; };
+		DE2585AE40E44F18BD20C237 /* Translations_ar_About.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ar_About.swift; sourceTree = "<group>"; };
+		8E238BFC84374B55AED67828 /* Translations_ar_App.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ar_App.swift; sourceTree = "<group>"; };
+		2AB93F4CD82747E8897C65E6 /* Translations_ar_Clinics.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ar_Clinics.swift; sourceTree = "<group>"; };
+		B7E33716A3DF414093A5248C /* Translations_ar_Contact.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ar_Contact.swift; sourceTree = "<group>"; };
+		62ED08E952EB41B39C97BC26 /* Translations_ar_Donate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ar_Donate.swift; sourceTree = "<group>"; };
+		AB1F2B88B2274EC1AB229912 /* Translations_ar_Events.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ar_Events.swift; sourceTree = "<group>"; };
+		D7DA1A69B3E446A6A47C1D4D /* Translations_ar_Home.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ar_Home.swift; sourceTree = "<group>"; };
+		33B3F9200CF64D43B2DDE2F4 /* Translations_ar_Insurance.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ar_Insurance.swift; sourceTree = "<group>"; };
+		4294AB48A33C4E93B7FCEBC0 /* Translations_ar_Newsletter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ar_Newsletter.swift; sourceTree = "<group>"; };
+		0F3AE2E7655C4A56BB6681A4 /* Translations_ar_Quiz.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ar_Quiz.swift; sourceTree = "<group>"; };
+		B5989D9804FC4B2AAA519687 /* Translations_ar_Resources.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ar_Resources.swift; sourceTree = "<group>"; };
+		6CF3A8DC8F224A87B6124526 /* Translations_ar_Settings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ar_Settings.swift; sourceTree = "<group>"; };
+		DF7D493750BB46E2A0470F8F /* Translations_bn_About.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_bn_About.swift; sourceTree = "<group>"; };
+		C778C5445EB74D33A77B21C4 /* Translations_bn_App.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_bn_App.swift; sourceTree = "<group>"; };
+		307FE2CAF1694A24AD8B7204 /* Translations_bn_Clinics.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_bn_Clinics.swift; sourceTree = "<group>"; };
+		C73265DAE5A34AE2A431974A /* Translations_bn_Contact.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_bn_Contact.swift; sourceTree = "<group>"; };
+		388451BF8A5343ECB6DFDC92 /* Translations_bn_Donate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_bn_Donate.swift; sourceTree = "<group>"; };
+		E700D62C1D9E4BC885E56234 /* Translations_bn_Events.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_bn_Events.swift; sourceTree = "<group>"; };
+		01D6344BC0E947A4B7E52B47 /* Translations_bn_Home.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_bn_Home.swift; sourceTree = "<group>"; };
+		24FB97384F25480CB6554170 /* Translations_bn_Insurance.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_bn_Insurance.swift; sourceTree = "<group>"; };
+		2C40B8C807FE4CE4A01066F4 /* Translations_bn_Newsletter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_bn_Newsletter.swift; sourceTree = "<group>"; };
+		235B6446A0FD4827B04B44F9 /* Translations_bn_Quiz.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_bn_Quiz.swift; sourceTree = "<group>"; };
+		8CD6E621D78C4E93860466A7 /* Translations_bn_Resources.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_bn_Resources.swift; sourceTree = "<group>"; };
+		8BC373BDD06843A697E58C30 /* Translations_bn_Settings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_bn_Settings.swift; sourceTree = "<group>"; };
+		1F1275C3AEA34AD39A3A2A5B /* Translations_de_About.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_de_About.swift; sourceTree = "<group>"; };
+		139A78DAB0414DB48150EABA /* Translations_de_App.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_de_App.swift; sourceTree = "<group>"; };
+		56275922D00C4BA78C2395C1 /* Translations_de_Clinics.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_de_Clinics.swift; sourceTree = "<group>"; };
+		C1986B9F374847FAB2AB1E3C /* Translations_de_Contact.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_de_Contact.swift; sourceTree = "<group>"; };
+		CFC1890962404D9F809C3C02 /* Translations_de_Donate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_de_Donate.swift; sourceTree = "<group>"; };
+		C92ADFF2A5E84237B2613AB4 /* Translations_de_Events.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_de_Events.swift; sourceTree = "<group>"; };
+		0F55CCE7874946F4915C5F6D /* Translations_de_Home.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_de_Home.swift; sourceTree = "<group>"; };
+		E810890B1B27462195C9AE10 /* Translations_de_Insurance.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_de_Insurance.swift; sourceTree = "<group>"; };
+		0D768AC08AA84337BE962B2A /* Translations_de_Newsletter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_de_Newsletter.swift; sourceTree = "<group>"; };
+		EE699AD7ADDB4789B8E32A43 /* Translations_de_Quiz.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_de_Quiz.swift; sourceTree = "<group>"; };
+		11A917BC52E041A3AF5B692B /* Translations_de_Resources.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_de_Resources.swift; sourceTree = "<group>"; };
+		8608288D26DF4753A8686013 /* Translations_de_Settings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_de_Settings.swift; sourceTree = "<group>"; };
+		381E837EC2B14BA28F73D18F /* Translations_en_About.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_en_About.swift; sourceTree = "<group>"; };
+		9E1C007EF47A4C3DAA63EAB9 /* Translations_en_App.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_en_App.swift; sourceTree = "<group>"; };
+		D6DE6A57E42A4B4CB0AB0C46 /* Translations_en_Clinics.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_en_Clinics.swift; sourceTree = "<group>"; };
+		7E225B14ECB745C09A11698B /* Translations_en_Contact.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_en_Contact.swift; sourceTree = "<group>"; };
+		A659B614A6DC48DFAE032DED /* Translations_en_Donate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_en_Donate.swift; sourceTree = "<group>"; };
+		23A3D98E152D4871962A980D /* Translations_en_Events.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_en_Events.swift; sourceTree = "<group>"; };
+		2849B6C413D64AC88D174126 /* Translations_en_Home.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_en_Home.swift; sourceTree = "<group>"; };
+		1A8B5AD48EC34189801540F0 /* Translations_en_Insurance.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_en_Insurance.swift; sourceTree = "<group>"; };
+		A5BD0A73C6C240C4BADF19CD /* Translations_en_Newsletter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_en_Newsletter.swift; sourceTree = "<group>"; };
+		2984A23800174386884B221C /* Translations_en_Quiz.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_en_Quiz.swift; sourceTree = "<group>"; };
+		A629B61235E944A28866EA57 /* Translations_en_Resources.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_en_Resources.swift; sourceTree = "<group>"; };
+		EF549923AA90405CB66E5C9B /* Translations_en_Settings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_en_Settings.swift; sourceTree = "<group>"; };
+		2F102025690B4373BE55E5B1 /* Translations_es_About.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_es_About.swift; sourceTree = "<group>"; };
+		5033E9FBBE2A4462AE68E947 /* Translations_es_App.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_es_App.swift; sourceTree = "<group>"; };
+		F29E7C9648B94C7389B40EDF /* Translations_es_Clinics.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_es_Clinics.swift; sourceTree = "<group>"; };
+		FF5FF7C181CD4597A10EE061 /* Translations_es_Contact.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_es_Contact.swift; sourceTree = "<group>"; };
+		868B895756F147998D4D5BDE /* Translations_es_Donate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_es_Donate.swift; sourceTree = "<group>"; };
+		2CD1098C37914AC59E038A32 /* Translations_es_Events.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_es_Events.swift; sourceTree = "<group>"; };
+		DE5126D42541447F8B0160B3 /* Translations_es_Home.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_es_Home.swift; sourceTree = "<group>"; };
+		D7109B0BE5DE4FA3B9D77129 /* Translations_es_Insurance.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_es_Insurance.swift; sourceTree = "<group>"; };
+		6A1C9BC8156040869973D3CD /* Translations_es_Newsletter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_es_Newsletter.swift; sourceTree = "<group>"; };
+		7473E9911CE4449C9971D2DF /* Translations_es_Quiz.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_es_Quiz.swift; sourceTree = "<group>"; };
+		9EAEBD243FBE4457A2F5111B /* Translations_es_Resources.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_es_Resources.swift; sourceTree = "<group>"; };
+		762E4BB901324F009A4B5FEB /* Translations_es_Settings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_es_Settings.swift; sourceTree = "<group>"; };
+		554C2BA627104D839953A83E /* Translations_fr_About.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_fr_About.swift; sourceTree = "<group>"; };
+		F3E60ECE5FF34C17A363FEB1 /* Translations_fr_App.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_fr_App.swift; sourceTree = "<group>"; };
+		D8E4F93063D54A9292255762 /* Translations_fr_Clinics.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_fr_Clinics.swift; sourceTree = "<group>"; };
+		FEA8FDA2F0B34AF397E16C67 /* Translations_fr_Contact.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_fr_Contact.swift; sourceTree = "<group>"; };
+		1DE31D8F6AC14CAC8E4949AC /* Translations_fr_Donate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_fr_Donate.swift; sourceTree = "<group>"; };
+		F33C5AF5B16943C48C2F2C99 /* Translations_fr_Events.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_fr_Events.swift; sourceTree = "<group>"; };
+		8D9C9E38953F4D0E8683A815 /* Translations_fr_Home.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_fr_Home.swift; sourceTree = "<group>"; };
+		8D0D60FA8CB945EE818C9503 /* Translations_fr_Insurance.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_fr_Insurance.swift; sourceTree = "<group>"; };
+		558AE946684B43CD85DBA737 /* Translations_fr_Newsletter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_fr_Newsletter.swift; sourceTree = "<group>"; };
+		8247BDD57EED45B69A9B6CF3 /* Translations_fr_Quiz.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_fr_Quiz.swift; sourceTree = "<group>"; };
+		1B62DBF3D1144DD185924F6A /* Translations_fr_Resources.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_fr_Resources.swift; sourceTree = "<group>"; };
+		61420ABE286A438392C10FF9 /* Translations_fr_Settings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_fr_Settings.swift; sourceTree = "<group>"; };
+		179DF48CAB4E43A38D521655 /* Translations_ha_About.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ha_About.swift; sourceTree = "<group>"; };
+		EE09F9D31C0D42ED9FB2E9B9 /* Translations_ha_App.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ha_App.swift; sourceTree = "<group>"; };
+		F5B6852A09FB450DA89D6E11 /* Translations_ha_Clinics.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ha_Clinics.swift; sourceTree = "<group>"; };
+		70FBB9AAFFEC482EB47779C9 /* Translations_ha_Contact.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ha_Contact.swift; sourceTree = "<group>"; };
+		A9D66E9AD9884B3CB92B81E5 /* Translations_ha_Donate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ha_Donate.swift; sourceTree = "<group>"; };
+		8CCA856E939846E4B418EBFA /* Translations_ha_Events.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ha_Events.swift; sourceTree = "<group>"; };
+		DA9E663A894E4613B24567E6 /* Translations_ha_Home.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ha_Home.swift; sourceTree = "<group>"; };
+		6B6B67C619414AB487A7F467 /* Translations_ha_Insurance.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ha_Insurance.swift; sourceTree = "<group>"; };
+		4434A94323DA42CBB4E896B7 /* Translations_ha_Newsletter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ha_Newsletter.swift; sourceTree = "<group>"; };
+		FF868D171CEE4BBBA70EC7EA /* Translations_ha_Quiz.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ha_Quiz.swift; sourceTree = "<group>"; };
+		C7639EAFFE914587AD21AF22 /* Translations_ha_Resources.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ha_Resources.swift; sourceTree = "<group>"; };
+		8342C191E7D54B0CBB549A39 /* Translations_ha_Settings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ha_Settings.swift; sourceTree = "<group>"; };
+		E01C0CAD92BD406493EFA92D /* Translations_hi_About.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_hi_About.swift; sourceTree = "<group>"; };
+		1C2996915618426497FBE3CD /* Translations_hi_App.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_hi_App.swift; sourceTree = "<group>"; };
+		5D435B7CDD0E478788EC11E3 /* Translations_hi_Clinics.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_hi_Clinics.swift; sourceTree = "<group>"; };
+		D4516B189BAE49BB9EE95E2C /* Translations_hi_Contact.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_hi_Contact.swift; sourceTree = "<group>"; };
+		AE11B42AFA3748C6B5F0D5E6 /* Translations_hi_Donate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_hi_Donate.swift; sourceTree = "<group>"; };
+		E6F83D81805441FAAE5A94B3 /* Translations_hi_Events.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_hi_Events.swift; sourceTree = "<group>"; };
+		35841380B1544785B3020163 /* Translations_hi_Home.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_hi_Home.swift; sourceTree = "<group>"; };
+		E5DA9D6B99284247900178FC /* Translations_hi_Insurance.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_hi_Insurance.swift; sourceTree = "<group>"; };
+		E4FD701D2ACF40F280A862CB /* Translations_hi_Newsletter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_hi_Newsletter.swift; sourceTree = "<group>"; };
+		BBC7FA1E0BF84A59A83FF819 /* Translations_hi_Quiz.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_hi_Quiz.swift; sourceTree = "<group>"; };
+		81FC9B013F3940A69D4E9FEC /* Translations_hi_Resources.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_hi_Resources.swift; sourceTree = "<group>"; };
+		05E4437769084C7495588E04 /* Translations_hi_Settings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_hi_Settings.swift; sourceTree = "<group>"; };
+		6E6697BB03A6412DA73AE0CB /* Translations_it_About.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_it_About.swift; sourceTree = "<group>"; };
+		16B2118DD6E6413BBE41E367 /* Translations_it_App.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_it_App.swift; sourceTree = "<group>"; };
+		B39000784A4940BBB611D9B5 /* Translations_it_Clinics.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_it_Clinics.swift; sourceTree = "<group>"; };
+		B5364994FB6349829B6339B5 /* Translations_it_Contact.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_it_Contact.swift; sourceTree = "<group>"; };
+		96B67F5A689C4FCF9C5CF229 /* Translations_it_Donate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_it_Donate.swift; sourceTree = "<group>"; };
+		CB0416DEB3AF4DE1A3866746 /* Translations_it_Events.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_it_Events.swift; sourceTree = "<group>"; };
+		CC1C246638F4437F86C255BA /* Translations_it_Home.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_it_Home.swift; sourceTree = "<group>"; };
+		28F20F8AAF43445B98901D65 /* Translations_it_Insurance.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_it_Insurance.swift; sourceTree = "<group>"; };
+		56D3BA1A0016411A94D7A590 /* Translations_it_Newsletter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_it_Newsletter.swift; sourceTree = "<group>"; };
+		CEB575B071F948C4A539F870 /* Translations_it_Quiz.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_it_Quiz.swift; sourceTree = "<group>"; };
+		5CA29D9A91F747869F4CC094 /* Translations_it_Resources.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_it_Resources.swift; sourceTree = "<group>"; };
+		D14EA2CA7837439EA8284941 /* Translations_it_Settings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_it_Settings.swift; sourceTree = "<group>"; };
+		7C8C336B46964F26B2953D10 /* Translations_ja_About.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ja_About.swift; sourceTree = "<group>"; };
+		E7D4A75991344E429A85A2F2 /* Translations_ja_App.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ja_App.swift; sourceTree = "<group>"; };
+		D51CB5D999ED413D90F6DF60 /* Translations_ja_Clinics.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ja_Clinics.swift; sourceTree = "<group>"; };
+		20A4A221193248DEB65B1282 /* Translations_ja_Contact.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ja_Contact.swift; sourceTree = "<group>"; };
+		A7DC064F3DF24138A2DDDB3F /* Translations_ja_Donate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ja_Donate.swift; sourceTree = "<group>"; };
+		78B81DBB610F48FAB98AAB05 /* Translations_ja_Events.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ja_Events.swift; sourceTree = "<group>"; };
+		0D526297EFD44EA994EB4F78 /* Translations_ja_Home.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ja_Home.swift; sourceTree = "<group>"; };
+		CB87D5C1EA614ED2AB41E456 /* Translations_ja_Insurance.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ja_Insurance.swift; sourceTree = "<group>"; };
+		312D53F92D394A729E3F0E37 /* Translations_ja_Newsletter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ja_Newsletter.swift; sourceTree = "<group>"; };
+		86295E6863AB4A6FAC49F920 /* Translations_ja_Quiz.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ja_Quiz.swift; sourceTree = "<group>"; };
+		5EABD67342F348408CD54CC6 /* Translations_ja_Resources.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ja_Resources.swift; sourceTree = "<group>"; };
+		FF721E62CF4840788A27E236 /* Translations_ja_Settings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ja_Settings.swift; sourceTree = "<group>"; };
+		C5FCE10194A54B84BADF6B55 /* Translations_ko_About.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ko_About.swift; sourceTree = "<group>"; };
+		8A4DA547589D4F2EA293FF97 /* Translations_ko_App.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ko_App.swift; sourceTree = "<group>"; };
+		E13BBC61471248BA9D284DFB /* Translations_ko_Clinics.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ko_Clinics.swift; sourceTree = "<group>"; };
+		AC8A1C43B89A40B99EE3135C /* Translations_ko_Contact.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ko_Contact.swift; sourceTree = "<group>"; };
+		8BBD7CD14F6A4F05BE8D5C11 /* Translations_ko_Donate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ko_Donate.swift; sourceTree = "<group>"; };
+		7DC770EC5C0C4314821DD509 /* Translations_ko_Events.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ko_Events.swift; sourceTree = "<group>"; };
+		862CCB608907449BB9C3E6DC /* Translations_ko_Home.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ko_Home.swift; sourceTree = "<group>"; };
+		3CBD1DBD37BC46BF8B5E8E01 /* Translations_ko_Insurance.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ko_Insurance.swift; sourceTree = "<group>"; };
+		9734441D119B4F27864EA599 /* Translations_ko_Newsletter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ko_Newsletter.swift; sourceTree = "<group>"; };
+		32C1A8580CA94E07A07C5412 /* Translations_ko_Quiz.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ko_Quiz.swift; sourceTree = "<group>"; };
+		BD02E51B0ACA408DA5FC27FA /* Translations_ko_Resources.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ko_Resources.swift; sourceTree = "<group>"; };
+		C106237319BD4FFCBEA3E09E /* Translations_ko_Settings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ko_Settings.swift; sourceTree = "<group>"; };
+		3319A27CDD3C4E3CB55EE1DF /* Translations_pl_About.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_pl_About.swift; sourceTree = "<group>"; };
+		2B95223725A54EE18E12A55A /* Translations_pl_App.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_pl_App.swift; sourceTree = "<group>"; };
+		EB5FDC2116AB4FCE8E5C7967 /* Translations_pl_Clinics.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_pl_Clinics.swift; sourceTree = "<group>"; };
+		C53396D0EE8548C99EAE4DE9 /* Translations_pl_Contact.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_pl_Contact.swift; sourceTree = "<group>"; };
+		E0D76FF0AA2F46999885CF81 /* Translations_pl_Donate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_pl_Donate.swift; sourceTree = "<group>"; };
+		F8B6E1D0B1D444899CA1BDD4 /* Translations_pl_Events.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_pl_Events.swift; sourceTree = "<group>"; };
+		56DC49B8F496423D8A862EF3 /* Translations_pl_Home.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_pl_Home.swift; sourceTree = "<group>"; };
+		E4D536AE3C10479CAFDF0020 /* Translations_pl_Insurance.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_pl_Insurance.swift; sourceTree = "<group>"; };
+		4FCEC5C6C15E4BF5A5F9A116 /* Translations_pl_Newsletter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_pl_Newsletter.swift; sourceTree = "<group>"; };
+		9AD9B0315B084BA7932A4C13 /* Translations_pl_Quiz.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_pl_Quiz.swift; sourceTree = "<group>"; };
+		9BFA0A804371465B8ACE89EA /* Translations_pl_Resources.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_pl_Resources.swift; sourceTree = "<group>"; };
+		50A427BC2129469D9A98316B /* Translations_pl_Settings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_pl_Settings.swift; sourceTree = "<group>"; };
+		AA57D86473674C42BAD8E2BA /* Translations_pt_About.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_pt_About.swift; sourceTree = "<group>"; };
+		C0F0D418616D426FBE7560BB /* Translations_pt_App.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_pt_App.swift; sourceTree = "<group>"; };
+		963277FE3FDF4ED8BD39FE8E /* Translations_pt_Clinics.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_pt_Clinics.swift; sourceTree = "<group>"; };
+		DE633171202A4BC5B708761B /* Translations_pt_Contact.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_pt_Contact.swift; sourceTree = "<group>"; };
+		D04FE989D8414FFF806894AE /* Translations_pt_Donate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_pt_Donate.swift; sourceTree = "<group>"; };
+		8FFA8271D3934FA2B3859D64 /* Translations_pt_Events.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_pt_Events.swift; sourceTree = "<group>"; };
+		8E2ADE3B146049D3A34E3F0F /* Translations_pt_Home.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_pt_Home.swift; sourceTree = "<group>"; };
+		99DA1B36EDB1428283E45899 /* Translations_pt_Insurance.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_pt_Insurance.swift; sourceTree = "<group>"; };
+		55557B5B6B41409F830D3A85 /* Translations_pt_Newsletter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_pt_Newsletter.swift; sourceTree = "<group>"; };
+		E44DA54947D24AEC991A5188 /* Translations_pt_Quiz.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_pt_Quiz.swift; sourceTree = "<group>"; };
+		029A57F5479D4A02A09628E6 /* Translations_pt_Resources.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_pt_Resources.swift; sourceTree = "<group>"; };
+		6E56FFC6A3044EE09243E722 /* Translations_pt_Settings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_pt_Settings.swift; sourceTree = "<group>"; };
+		71FAAF07F2A04C75BB20425F /* Translations_ru_About.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ru_About.swift; sourceTree = "<group>"; };
+		508C8CE961C54BD2B5201445 /* Translations_ru_App.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ru_App.swift; sourceTree = "<group>"; };
+		62C148E5F7BC44B0A003377D /* Translations_ru_Clinics.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ru_Clinics.swift; sourceTree = "<group>"; };
+		A9054CF397084A3E84A4DEFA /* Translations_ru_Contact.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ru_Contact.swift; sourceTree = "<group>"; };
+		50E91DB83CAC4F6CA5E8A750 /* Translations_ru_Donate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ru_Donate.swift; sourceTree = "<group>"; };
+		25AAD3FCFF19443D8CFD03E0 /* Translations_ru_Events.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ru_Events.swift; sourceTree = "<group>"; };
+		CB367BA4186946A79AB94EEB /* Translations_ru_Home.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ru_Home.swift; sourceTree = "<group>"; };
+		5FA5CEAF2D374DF889ECFD9A /* Translations_ru_Insurance.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ru_Insurance.swift; sourceTree = "<group>"; };
+		FBC04BEB237647D6895F66F2 /* Translations_ru_Newsletter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ru_Newsletter.swift; sourceTree = "<group>"; };
+		43538CAE76604096BA8A667B /* Translations_ru_Quiz.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ru_Quiz.swift; sourceTree = "<group>"; };
+		905786A8AA1B46C1903B7A74 /* Translations_ru_Resources.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ru_Resources.swift; sourceTree = "<group>"; };
+		EAFE28EE4B714BC29B2D1047 /* Translations_ru_Settings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ru_Settings.swift; sourceTree = "<group>"; };
+		656F14987E6F4D1EB2C2ED92 /* Translations_tl_About.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_tl_About.swift; sourceTree = "<group>"; };
+		0622A09F277349759FFF5E71 /* Translations_tl_App.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_tl_App.swift; sourceTree = "<group>"; };
+		E06E95EEBAC144CE9BCDCBF6 /* Translations_tl_Clinics.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_tl_Clinics.swift; sourceTree = "<group>"; };
+		C130A3B2C16740DA863D1037 /* Translations_tl_Contact.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_tl_Contact.swift; sourceTree = "<group>"; };
+		B6A211B68A0A450AB3A957FA /* Translations_tl_Donate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_tl_Donate.swift; sourceTree = "<group>"; };
+		05EE9C3CD14B4863A9BC5EC3 /* Translations_tl_Events.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_tl_Events.swift; sourceTree = "<group>"; };
+		82BCC2AB9158432EA7F4006F /* Translations_tl_Home.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_tl_Home.swift; sourceTree = "<group>"; };
+		7892CE3B57C148F5996C61A1 /* Translations_tl_Insurance.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_tl_Insurance.swift; sourceTree = "<group>"; };
+		01384663D66944D381CDBBC8 /* Translations_tl_Newsletter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_tl_Newsletter.swift; sourceTree = "<group>"; };
+		4A348DA7E42A4C1AADDE3165 /* Translations_tl_Quiz.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_tl_Quiz.swift; sourceTree = "<group>"; };
+		BB5E4CF2C64E411AB231F3D5 /* Translations_tl_Resources.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_tl_Resources.swift; sourceTree = "<group>"; };
+		556DDA27CA4645888C8EF95D /* Translations_tl_Settings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_tl_Settings.swift; sourceTree = "<group>"; };
+		60BA779353024698AA61B66E /* Translations_ur_About.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ur_About.swift; sourceTree = "<group>"; };
+		4234D9BBA2214264841A8AD1 /* Translations_ur_App.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ur_App.swift; sourceTree = "<group>"; };
+		BA264B35947E45B8BE02863B /* Translations_ur_Clinics.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ur_Clinics.swift; sourceTree = "<group>"; };
+		BFEDD9BDFB2745B0B9E074E0 /* Translations_ur_Contact.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ur_Contact.swift; sourceTree = "<group>"; };
+		5E0D009C5B66485B91E9CCD2 /* Translations_ur_Donate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ur_Donate.swift; sourceTree = "<group>"; };
+		45929C099F5A464285F005C1 /* Translations_ur_Events.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ur_Events.swift; sourceTree = "<group>"; };
+		B153A3259DCE488CAF38CFFE /* Translations_ur_Home.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ur_Home.swift; sourceTree = "<group>"; };
+		92612BA74FC74EBF81967102 /* Translations_ur_Insurance.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ur_Insurance.swift; sourceTree = "<group>"; };
+		A6D536C1E4AA4119B02CE0E0 /* Translations_ur_Newsletter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ur_Newsletter.swift; sourceTree = "<group>"; };
+		879F8018C4684065A6A79FB9 /* Translations_ur_Quiz.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ur_Quiz.swift; sourceTree = "<group>"; };
+		6D27242F222B4DCE9BC58380 /* Translations_ur_Resources.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ur_Resources.swift; sourceTree = "<group>"; };
+		EF3F416EFD6B446EBA552CA5 /* Translations_ur_Settings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ur_Settings.swift; sourceTree = "<group>"; };
+		8304021212EC4014B967E0EE /* Translations_vi_About.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_vi_About.swift; sourceTree = "<group>"; };
+		69607A55A97E4A5284DFC8D1 /* Translations_vi_App.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_vi_App.swift; sourceTree = "<group>"; };
+		84D5751EAFAF41749957F82E /* Translations_vi_Clinics.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_vi_Clinics.swift; sourceTree = "<group>"; };
+		6C5089E8BCD94AB781C49AA5 /* Translations_vi_Contact.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_vi_Contact.swift; sourceTree = "<group>"; };
+		EDE3387A1909408AA761DCC8 /* Translations_vi_Donate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_vi_Donate.swift; sourceTree = "<group>"; };
+		54D21DCA213E49CA90E0EBA9 /* Translations_vi_Events.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_vi_Events.swift; sourceTree = "<group>"; };
+		EE3C550AB4B6411C85DA9562 /* Translations_vi_Home.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_vi_Home.swift; sourceTree = "<group>"; };
+		CAD4D660ABD14FFAA443A1E5 /* Translations_vi_Insurance.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_vi_Insurance.swift; sourceTree = "<group>"; };
+		7FF8768DF5434C83A33F7ECC /* Translations_vi_Newsletter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_vi_Newsletter.swift; sourceTree = "<group>"; };
+		EC91F7376FED43CFAB58AABF /* Translations_vi_Quiz.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_vi_Quiz.swift; sourceTree = "<group>"; };
+		AC09CCC4F6E14B819F2D016A /* Translations_vi_Resources.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_vi_Resources.swift; sourceTree = "<group>"; };
+		23EB8EA4D3D44866A47B3B77 /* Translations_vi_Settings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_vi_Settings.swift; sourceTree = "<group>"; };
+		CDB306E3521A4A5197343B22 /* Translations_zh_About.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_zh_About.swift; sourceTree = "<group>"; };
+		8B5669B3B1324EECBDE11E75 /* Translations_zh_App.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_zh_App.swift; sourceTree = "<group>"; };
+		2F3240C6A6E64685874972A7 /* Translations_zh_Clinics.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_zh_Clinics.swift; sourceTree = "<group>"; };
+		918504B5D7C2427BA134AB40 /* Translations_zh_Contact.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_zh_Contact.swift; sourceTree = "<group>"; };
+		2D7BBE4A5BDD4B87978492A2 /* Translations_zh_Donate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_zh_Donate.swift; sourceTree = "<group>"; };
+		DBBC38D23DBE497CACDA2693 /* Translations_zh_Events.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_zh_Events.swift; sourceTree = "<group>"; };
+		40A7DA899E674EFAA067919A /* Translations_zh_Home.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_zh_Home.swift; sourceTree = "<group>"; };
+		055AF3011E5B4AEC9207D663 /* Translations_zh_Insurance.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_zh_Insurance.swift; sourceTree = "<group>"; };
+		0098CE8860224DB894422FFE /* Translations_zh_Newsletter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_zh_Newsletter.swift; sourceTree = "<group>"; };
+		CAF1DD003B9F41C3B379B974 /* Translations_zh_Quiz.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_zh_Quiz.swift; sourceTree = "<group>"; };
+		2270D721B2F444E4B6AD6DBA /* Translations_zh_Resources.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_zh_Resources.swift; sourceTree = "<group>"; };
+		0758727FA93A4CFA93AD84FA /* Translations_zh_Settings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_zh_Settings.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -359,6 +797,373 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		4B73D2727BB6421188F1355A /* Translations */ = {
+			isa = PBXGroup;
+			children = (
+				0E85CC2601334C50B2DB41D1 /* ar */,
+				694091180CBC48E9B3B2A2F1 /* bn */,
+				0D7CDD0CA5A349CF8A25139F /* de */,
+				48AF5C5AB817474FB5D4516B /* en */,
+				DC6F693F4BE04B0BA0D4C6DE /* es */,
+				98FEF0128072486EAA43F680 /* fr */,
+				6D09DE04386F406285D665E6 /* ha */,
+				CF3943C5F6AD49FCAB22A6A9 /* hi */,
+				E2754B78F28B4ECFB3072F6B /* it */,
+				C6CB47A2D73D43FD8C869DE1 /* ja */,
+				6339FB24FCE74628B15CEEAD /* ko */,
+				EC1B7745D11A4FC483C63AC4 /* pl */,
+				CE12C3F87E7445B489E60E87 /* pt */,
+				2D0B7CA4C75E48FFB4F99A87 /* ru */,
+				A27B0E3F22FF4E2B90E19BE4 /* tl */,
+				02227DCE7973401BAD3FCFAA /* ur */,
+				8885B394832B41EC95F69CDF /* vi */,
+				4FFE5354BE854ED491932766 /* zh */,
+			);
+			path = Translations;
+			sourceTree = "<group>";
+		};
+		0E85CC2601334C50B2DB41D1 /* ar */ = {
+			isa = PBXGroup;
+			children = (
+				DE2585AE40E44F18BD20C237 /* Translations_ar_About.swift */,
+				8E238BFC84374B55AED67828 /* Translations_ar_App.swift */,
+				2AB93F4CD82747E8897C65E6 /* Translations_ar_Clinics.swift */,
+				B7E33716A3DF414093A5248C /* Translations_ar_Contact.swift */,
+				62ED08E952EB41B39C97BC26 /* Translations_ar_Donate.swift */,
+				AB1F2B88B2274EC1AB229912 /* Translations_ar_Events.swift */,
+				D7DA1A69B3E446A6A47C1D4D /* Translations_ar_Home.swift */,
+				33B3F9200CF64D43B2DDE2F4 /* Translations_ar_Insurance.swift */,
+				4294AB48A33C4E93B7FCEBC0 /* Translations_ar_Newsletter.swift */,
+				0F3AE2E7655C4A56BB6681A4 /* Translations_ar_Quiz.swift */,
+				B5989D9804FC4B2AAA519687 /* Translations_ar_Resources.swift */,
+				6CF3A8DC8F224A87B6124526 /* Translations_ar_Settings.swift */,
+			);
+			path = ar;
+			sourceTree = "<group>";
+		};
+		694091180CBC48E9B3B2A2F1 /* bn */ = {
+			isa = PBXGroup;
+			children = (
+				DF7D493750BB46E2A0470F8F /* Translations_bn_About.swift */,
+				C778C5445EB74D33A77B21C4 /* Translations_bn_App.swift */,
+				307FE2CAF1694A24AD8B7204 /* Translations_bn_Clinics.swift */,
+				C73265DAE5A34AE2A431974A /* Translations_bn_Contact.swift */,
+				388451BF8A5343ECB6DFDC92 /* Translations_bn_Donate.swift */,
+				E700D62C1D9E4BC885E56234 /* Translations_bn_Events.swift */,
+				01D6344BC0E947A4B7E52B47 /* Translations_bn_Home.swift */,
+				24FB97384F25480CB6554170 /* Translations_bn_Insurance.swift */,
+				2C40B8C807FE4CE4A01066F4 /* Translations_bn_Newsletter.swift */,
+				235B6446A0FD4827B04B44F9 /* Translations_bn_Quiz.swift */,
+				8CD6E621D78C4E93860466A7 /* Translations_bn_Resources.swift */,
+				8BC373BDD06843A697E58C30 /* Translations_bn_Settings.swift */,
+			);
+			path = bn;
+			sourceTree = "<group>";
+		};
+		0D7CDD0CA5A349CF8A25139F /* de */ = {
+			isa = PBXGroup;
+			children = (
+				1F1275C3AEA34AD39A3A2A5B /* Translations_de_About.swift */,
+				139A78DAB0414DB48150EABA /* Translations_de_App.swift */,
+				56275922D00C4BA78C2395C1 /* Translations_de_Clinics.swift */,
+				C1986B9F374847FAB2AB1E3C /* Translations_de_Contact.swift */,
+				CFC1890962404D9F809C3C02 /* Translations_de_Donate.swift */,
+				C92ADFF2A5E84237B2613AB4 /* Translations_de_Events.swift */,
+				0F55CCE7874946F4915C5F6D /* Translations_de_Home.swift */,
+				E810890B1B27462195C9AE10 /* Translations_de_Insurance.swift */,
+				0D768AC08AA84337BE962B2A /* Translations_de_Newsletter.swift */,
+				EE699AD7ADDB4789B8E32A43 /* Translations_de_Quiz.swift */,
+				11A917BC52E041A3AF5B692B /* Translations_de_Resources.swift */,
+				8608288D26DF4753A8686013 /* Translations_de_Settings.swift */,
+			);
+			path = de;
+			sourceTree = "<group>";
+		};
+		48AF5C5AB817474FB5D4516B /* en */ = {
+			isa = PBXGroup;
+			children = (
+				381E837EC2B14BA28F73D18F /* Translations_en_About.swift */,
+				9E1C007EF47A4C3DAA63EAB9 /* Translations_en_App.swift */,
+				D6DE6A57E42A4B4CB0AB0C46 /* Translations_en_Clinics.swift */,
+				7E225B14ECB745C09A11698B /* Translations_en_Contact.swift */,
+				A659B614A6DC48DFAE032DED /* Translations_en_Donate.swift */,
+				23A3D98E152D4871962A980D /* Translations_en_Events.swift */,
+				2849B6C413D64AC88D174126 /* Translations_en_Home.swift */,
+				1A8B5AD48EC34189801540F0 /* Translations_en_Insurance.swift */,
+				A5BD0A73C6C240C4BADF19CD /* Translations_en_Newsletter.swift */,
+				2984A23800174386884B221C /* Translations_en_Quiz.swift */,
+				A629B61235E944A28866EA57 /* Translations_en_Resources.swift */,
+				EF549923AA90405CB66E5C9B /* Translations_en_Settings.swift */,
+			);
+			path = en;
+			sourceTree = "<group>";
+		};
+		DC6F693F4BE04B0BA0D4C6DE /* es */ = {
+			isa = PBXGroup;
+			children = (
+				2F102025690B4373BE55E5B1 /* Translations_es_About.swift */,
+				5033E9FBBE2A4462AE68E947 /* Translations_es_App.swift */,
+				F29E7C9648B94C7389B40EDF /* Translations_es_Clinics.swift */,
+				FF5FF7C181CD4597A10EE061 /* Translations_es_Contact.swift */,
+				868B895756F147998D4D5BDE /* Translations_es_Donate.swift */,
+				2CD1098C37914AC59E038A32 /* Translations_es_Events.swift */,
+				DE5126D42541447F8B0160B3 /* Translations_es_Home.swift */,
+				D7109B0BE5DE4FA3B9D77129 /* Translations_es_Insurance.swift */,
+				6A1C9BC8156040869973D3CD /* Translations_es_Newsletter.swift */,
+				7473E9911CE4449C9971D2DF /* Translations_es_Quiz.swift */,
+				9EAEBD243FBE4457A2F5111B /* Translations_es_Resources.swift */,
+				762E4BB901324F009A4B5FEB /* Translations_es_Settings.swift */,
+			);
+			path = es;
+			sourceTree = "<group>";
+		};
+		98FEF0128072486EAA43F680 /* fr */ = {
+			isa = PBXGroup;
+			children = (
+				554C2BA627104D839953A83E /* Translations_fr_About.swift */,
+				F3E60ECE5FF34C17A363FEB1 /* Translations_fr_App.swift */,
+				D8E4F93063D54A9292255762 /* Translations_fr_Clinics.swift */,
+				FEA8FDA2F0B34AF397E16C67 /* Translations_fr_Contact.swift */,
+				1DE31D8F6AC14CAC8E4949AC /* Translations_fr_Donate.swift */,
+				F33C5AF5B16943C48C2F2C99 /* Translations_fr_Events.swift */,
+				8D9C9E38953F4D0E8683A815 /* Translations_fr_Home.swift */,
+				8D0D60FA8CB945EE818C9503 /* Translations_fr_Insurance.swift */,
+				558AE946684B43CD85DBA737 /* Translations_fr_Newsletter.swift */,
+				8247BDD57EED45B69A9B6CF3 /* Translations_fr_Quiz.swift */,
+				1B62DBF3D1144DD185924F6A /* Translations_fr_Resources.swift */,
+				61420ABE286A438392C10FF9 /* Translations_fr_Settings.swift */,
+			);
+			path = fr;
+			sourceTree = "<group>";
+		};
+		6D09DE04386F406285D665E6 /* ha */ = {
+			isa = PBXGroup;
+			children = (
+				179DF48CAB4E43A38D521655 /* Translations_ha_About.swift */,
+				EE09F9D31C0D42ED9FB2E9B9 /* Translations_ha_App.swift */,
+				F5B6852A09FB450DA89D6E11 /* Translations_ha_Clinics.swift */,
+				70FBB9AAFFEC482EB47779C9 /* Translations_ha_Contact.swift */,
+				A9D66E9AD9884B3CB92B81E5 /* Translations_ha_Donate.swift */,
+				8CCA856E939846E4B418EBFA /* Translations_ha_Events.swift */,
+				DA9E663A894E4613B24567E6 /* Translations_ha_Home.swift */,
+				6B6B67C619414AB487A7F467 /* Translations_ha_Insurance.swift */,
+				4434A94323DA42CBB4E896B7 /* Translations_ha_Newsletter.swift */,
+				FF868D171CEE4BBBA70EC7EA /* Translations_ha_Quiz.swift */,
+				C7639EAFFE914587AD21AF22 /* Translations_ha_Resources.swift */,
+				8342C191E7D54B0CBB549A39 /* Translations_ha_Settings.swift */,
+			);
+			path = ha;
+			sourceTree = "<group>";
+		};
+		CF3943C5F6AD49FCAB22A6A9 /* hi */ = {
+			isa = PBXGroup;
+			children = (
+				E01C0CAD92BD406493EFA92D /* Translations_hi_About.swift */,
+				1C2996915618426497FBE3CD /* Translations_hi_App.swift */,
+				5D435B7CDD0E478788EC11E3 /* Translations_hi_Clinics.swift */,
+				D4516B189BAE49BB9EE95E2C /* Translations_hi_Contact.swift */,
+				AE11B42AFA3748C6B5F0D5E6 /* Translations_hi_Donate.swift */,
+				E6F83D81805441FAAE5A94B3 /* Translations_hi_Events.swift */,
+				35841380B1544785B3020163 /* Translations_hi_Home.swift */,
+				E5DA9D6B99284247900178FC /* Translations_hi_Insurance.swift */,
+				E4FD701D2ACF40F280A862CB /* Translations_hi_Newsletter.swift */,
+				BBC7FA1E0BF84A59A83FF819 /* Translations_hi_Quiz.swift */,
+				81FC9B013F3940A69D4E9FEC /* Translations_hi_Resources.swift */,
+				05E4437769084C7495588E04 /* Translations_hi_Settings.swift */,
+			);
+			path = hi;
+			sourceTree = "<group>";
+		};
+		E2754B78F28B4ECFB3072F6B /* it */ = {
+			isa = PBXGroup;
+			children = (
+				6E6697BB03A6412DA73AE0CB /* Translations_it_About.swift */,
+				16B2118DD6E6413BBE41E367 /* Translations_it_App.swift */,
+				B39000784A4940BBB611D9B5 /* Translations_it_Clinics.swift */,
+				B5364994FB6349829B6339B5 /* Translations_it_Contact.swift */,
+				96B67F5A689C4FCF9C5CF229 /* Translations_it_Donate.swift */,
+				CB0416DEB3AF4DE1A3866746 /* Translations_it_Events.swift */,
+				CC1C246638F4437F86C255BA /* Translations_it_Home.swift */,
+				28F20F8AAF43445B98901D65 /* Translations_it_Insurance.swift */,
+				56D3BA1A0016411A94D7A590 /* Translations_it_Newsletter.swift */,
+				CEB575B071F948C4A539F870 /* Translations_it_Quiz.swift */,
+				5CA29D9A91F747869F4CC094 /* Translations_it_Resources.swift */,
+				D14EA2CA7837439EA8284941 /* Translations_it_Settings.swift */,
+			);
+			path = it;
+			sourceTree = "<group>";
+		};
+		C6CB47A2D73D43FD8C869DE1 /* ja */ = {
+			isa = PBXGroup;
+			children = (
+				7C8C336B46964F26B2953D10 /* Translations_ja_About.swift */,
+				E7D4A75991344E429A85A2F2 /* Translations_ja_App.swift */,
+				D51CB5D999ED413D90F6DF60 /* Translations_ja_Clinics.swift */,
+				20A4A221193248DEB65B1282 /* Translations_ja_Contact.swift */,
+				A7DC064F3DF24138A2DDDB3F /* Translations_ja_Donate.swift */,
+				78B81DBB610F48FAB98AAB05 /* Translations_ja_Events.swift */,
+				0D526297EFD44EA994EB4F78 /* Translations_ja_Home.swift */,
+				CB87D5C1EA614ED2AB41E456 /* Translations_ja_Insurance.swift */,
+				312D53F92D394A729E3F0E37 /* Translations_ja_Newsletter.swift */,
+				86295E6863AB4A6FAC49F920 /* Translations_ja_Quiz.swift */,
+				5EABD67342F348408CD54CC6 /* Translations_ja_Resources.swift */,
+				FF721E62CF4840788A27E236 /* Translations_ja_Settings.swift */,
+			);
+			path = ja;
+			sourceTree = "<group>";
+		};
+		6339FB24FCE74628B15CEEAD /* ko */ = {
+			isa = PBXGroup;
+			children = (
+				C5FCE10194A54B84BADF6B55 /* Translations_ko_About.swift */,
+				8A4DA547589D4F2EA293FF97 /* Translations_ko_App.swift */,
+				E13BBC61471248BA9D284DFB /* Translations_ko_Clinics.swift */,
+				AC8A1C43B89A40B99EE3135C /* Translations_ko_Contact.swift */,
+				8BBD7CD14F6A4F05BE8D5C11 /* Translations_ko_Donate.swift */,
+				7DC770EC5C0C4314821DD509 /* Translations_ko_Events.swift */,
+				862CCB608907449BB9C3E6DC /* Translations_ko_Home.swift */,
+				3CBD1DBD37BC46BF8B5E8E01 /* Translations_ko_Insurance.swift */,
+				9734441D119B4F27864EA599 /* Translations_ko_Newsletter.swift */,
+				32C1A8580CA94E07A07C5412 /* Translations_ko_Quiz.swift */,
+				BD02E51B0ACA408DA5FC27FA /* Translations_ko_Resources.swift */,
+				C106237319BD4FFCBEA3E09E /* Translations_ko_Settings.swift */,
+			);
+			path = ko;
+			sourceTree = "<group>";
+		};
+		EC1B7745D11A4FC483C63AC4 /* pl */ = {
+			isa = PBXGroup;
+			children = (
+				3319A27CDD3C4E3CB55EE1DF /* Translations_pl_About.swift */,
+				2B95223725A54EE18E12A55A /* Translations_pl_App.swift */,
+				EB5FDC2116AB4FCE8E5C7967 /* Translations_pl_Clinics.swift */,
+				C53396D0EE8548C99EAE4DE9 /* Translations_pl_Contact.swift */,
+				E0D76FF0AA2F46999885CF81 /* Translations_pl_Donate.swift */,
+				F8B6E1D0B1D444899CA1BDD4 /* Translations_pl_Events.swift */,
+				56DC49B8F496423D8A862EF3 /* Translations_pl_Home.swift */,
+				E4D536AE3C10479CAFDF0020 /* Translations_pl_Insurance.swift */,
+				4FCEC5C6C15E4BF5A5F9A116 /* Translations_pl_Newsletter.swift */,
+				9AD9B0315B084BA7932A4C13 /* Translations_pl_Quiz.swift */,
+				9BFA0A804371465B8ACE89EA /* Translations_pl_Resources.swift */,
+				50A427BC2129469D9A98316B /* Translations_pl_Settings.swift */,
+			);
+			path = pl;
+			sourceTree = "<group>";
+		};
+		CE12C3F87E7445B489E60E87 /* pt */ = {
+			isa = PBXGroup;
+			children = (
+				AA57D86473674C42BAD8E2BA /* Translations_pt_About.swift */,
+				C0F0D418616D426FBE7560BB /* Translations_pt_App.swift */,
+				963277FE3FDF4ED8BD39FE8E /* Translations_pt_Clinics.swift */,
+				DE633171202A4BC5B708761B /* Translations_pt_Contact.swift */,
+				D04FE989D8414FFF806894AE /* Translations_pt_Donate.swift */,
+				8FFA8271D3934FA2B3859D64 /* Translations_pt_Events.swift */,
+				8E2ADE3B146049D3A34E3F0F /* Translations_pt_Home.swift */,
+				99DA1B36EDB1428283E45899 /* Translations_pt_Insurance.swift */,
+				55557B5B6B41409F830D3A85 /* Translations_pt_Newsletter.swift */,
+				E44DA54947D24AEC991A5188 /* Translations_pt_Quiz.swift */,
+				029A57F5479D4A02A09628E6 /* Translations_pt_Resources.swift */,
+				6E56FFC6A3044EE09243E722 /* Translations_pt_Settings.swift */,
+			);
+			path = pt;
+			sourceTree = "<group>";
+		};
+		2D0B7CA4C75E48FFB4F99A87 /* ru */ = {
+			isa = PBXGroup;
+			children = (
+				71FAAF07F2A04C75BB20425F /* Translations_ru_About.swift */,
+				508C8CE961C54BD2B5201445 /* Translations_ru_App.swift */,
+				62C148E5F7BC44B0A003377D /* Translations_ru_Clinics.swift */,
+				A9054CF397084A3E84A4DEFA /* Translations_ru_Contact.swift */,
+				50E91DB83CAC4F6CA5E8A750 /* Translations_ru_Donate.swift */,
+				25AAD3FCFF19443D8CFD03E0 /* Translations_ru_Events.swift */,
+				CB367BA4186946A79AB94EEB /* Translations_ru_Home.swift */,
+				5FA5CEAF2D374DF889ECFD9A /* Translations_ru_Insurance.swift */,
+				FBC04BEB237647D6895F66F2 /* Translations_ru_Newsletter.swift */,
+				43538CAE76604096BA8A667B /* Translations_ru_Quiz.swift */,
+				905786A8AA1B46C1903B7A74 /* Translations_ru_Resources.swift */,
+				EAFE28EE4B714BC29B2D1047 /* Translations_ru_Settings.swift */,
+			);
+			path = ru;
+			sourceTree = "<group>";
+		};
+		A27B0E3F22FF4E2B90E19BE4 /* tl */ = {
+			isa = PBXGroup;
+			children = (
+				656F14987E6F4D1EB2C2ED92 /* Translations_tl_About.swift */,
+				0622A09F277349759FFF5E71 /* Translations_tl_App.swift */,
+				E06E95EEBAC144CE9BCDCBF6 /* Translations_tl_Clinics.swift */,
+				C130A3B2C16740DA863D1037 /* Translations_tl_Contact.swift */,
+				B6A211B68A0A450AB3A957FA /* Translations_tl_Donate.swift */,
+				05EE9C3CD14B4863A9BC5EC3 /* Translations_tl_Events.swift */,
+				82BCC2AB9158432EA7F4006F /* Translations_tl_Home.swift */,
+				7892CE3B57C148F5996C61A1 /* Translations_tl_Insurance.swift */,
+				01384663D66944D381CDBBC8 /* Translations_tl_Newsletter.swift */,
+				4A348DA7E42A4C1AADDE3165 /* Translations_tl_Quiz.swift */,
+				BB5E4CF2C64E411AB231F3D5 /* Translations_tl_Resources.swift */,
+				556DDA27CA4645888C8EF95D /* Translations_tl_Settings.swift */,
+			);
+			path = tl;
+			sourceTree = "<group>";
+		};
+		02227DCE7973401BAD3FCFAA /* ur */ = {
+			isa = PBXGroup;
+			children = (
+				60BA779353024698AA61B66E /* Translations_ur_About.swift */,
+				4234D9BBA2214264841A8AD1 /* Translations_ur_App.swift */,
+				BA264B35947E45B8BE02863B /* Translations_ur_Clinics.swift */,
+				BFEDD9BDFB2745B0B9E074E0 /* Translations_ur_Contact.swift */,
+				5E0D009C5B66485B91E9CCD2 /* Translations_ur_Donate.swift */,
+				45929C099F5A464285F005C1 /* Translations_ur_Events.swift */,
+				B153A3259DCE488CAF38CFFE /* Translations_ur_Home.swift */,
+				92612BA74FC74EBF81967102 /* Translations_ur_Insurance.swift */,
+				A6D536C1E4AA4119B02CE0E0 /* Translations_ur_Newsletter.swift */,
+				879F8018C4684065A6A79FB9 /* Translations_ur_Quiz.swift */,
+				6D27242F222B4DCE9BC58380 /* Translations_ur_Resources.swift */,
+				EF3F416EFD6B446EBA552CA5 /* Translations_ur_Settings.swift */,
+			);
+			path = ur;
+			sourceTree = "<group>";
+		};
+		8885B394832B41EC95F69CDF /* vi */ = {
+			isa = PBXGroup;
+			children = (
+				8304021212EC4014B967E0EE /* Translations_vi_About.swift */,
+				69607A55A97E4A5284DFC8D1 /* Translations_vi_App.swift */,
+				84D5751EAFAF41749957F82E /* Translations_vi_Clinics.swift */,
+				6C5089E8BCD94AB781C49AA5 /* Translations_vi_Contact.swift */,
+				EDE3387A1909408AA761DCC8 /* Translations_vi_Donate.swift */,
+				54D21DCA213E49CA90E0EBA9 /* Translations_vi_Events.swift */,
+				EE3C550AB4B6411C85DA9562 /* Translations_vi_Home.swift */,
+				CAD4D660ABD14FFAA443A1E5 /* Translations_vi_Insurance.swift */,
+				7FF8768DF5434C83A33F7ECC /* Translations_vi_Newsletter.swift */,
+				EC91F7376FED43CFAB58AABF /* Translations_vi_Quiz.swift */,
+				AC09CCC4F6E14B819F2D016A /* Translations_vi_Resources.swift */,
+				23EB8EA4D3D44866A47B3B77 /* Translations_vi_Settings.swift */,
+			);
+			path = vi;
+			sourceTree = "<group>";
+		};
+		4FFE5354BE854ED491932766 /* zh */ = {
+			isa = PBXGroup;
+			children = (
+				CDB306E3521A4A5197343B22 /* Translations_zh_About.swift */,
+				8B5669B3B1324EECBDE11E75 /* Translations_zh_App.swift */,
+				2F3240C6A6E64685874972A7 /* Translations_zh_Clinics.swift */,
+				918504B5D7C2427BA134AB40 /* Translations_zh_Contact.swift */,
+				2D7BBE4A5BDD4B87978492A2 /* Translations_zh_Donate.swift */,
+				DBBC38D23DBE497CACDA2693 /* Translations_zh_Events.swift */,
+				40A7DA899E674EFAA067919A /* Translations_zh_Home.swift */,
+				055AF3011E5B4AEC9207D663 /* Translations_zh_Insurance.swift */,
+				0098CE8860224DB894422FFE /* Translations_zh_Newsletter.swift */,
+				CAF1DD003B9F41C3B379B974 /* Translations_zh_Quiz.swift */,
+				2270D721B2F444E4B6AD6DBA /* Translations_zh_Resources.swift */,
+				0758727FA93A4CFA93AD84FA /* Translations_zh_Settings.swift */,
+			);
+			path = zh;
+			sourceTree = "<group>";
+		};
 		E53000002B0000000000000 = {
 			isa = PBXGroup;
 			children = (
@@ -404,6 +1209,7 @@
 				E51000002B0000000000014 /* InsuranceProvidersView.swift */,
 				E51000002B0000000000017 /* EventsView.swift */,
 				E51000002B0000000000018 /* NewsletterView.swift */,
+				AEF03077512A41549FA6F78C /* LanguagePickerView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -569,6 +1375,9 @@
 				ECAB64D78F4A26F8ADE3B718 /* ClinicsData_Part146.swift */,
 				768E3ED4B60A67A3402FA193 /* ClinicsData_Part147.swift */,
 				D2C180667A214E44C94B23DD /* ClinicsData_Part148.swift */,
+				B647D07089D846C69E10F239 /* LanguageManager.swift */,
+				656E6B1C56DF431A9B197219 /* TranslationLoader.swift */,
+				4B73D2727BB6421188F1355A /* Translations */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -833,6 +1642,225 @@
 				7371E17EF4A5FA8B13687750 /* ClinicsData_Part146.swift in Sources */,
 				A77E1AAA72F01471F0DC9B05 /* ClinicsData_Part147.swift in Sources */,
 				1578C68591A85F36A763F08B /* ClinicsData_Part148.swift in Sources */,
+				54020CE0CD064E5FBF7F4D9D /* LanguageManager.swift in Sources */,
+				4D34C57BFB4A44F2BA0276F5 /* TranslationLoader.swift in Sources */,
+				6BDC22E2EAFB4F80BAABA03E /* LanguagePickerView.swift in Sources */,
+				7C676F76D21345949B1AD17D /* Translations_ar_About.swift in Sources */,
+				96D24DD03C514F4A8D5CEE63 /* Translations_ar_App.swift in Sources */,
+				243746CF0C174AA8A0C4FBD2 /* Translations_ar_Clinics.swift in Sources */,
+				0A3409A676454C3BA2574BFA /* Translations_ar_Contact.swift in Sources */,
+				CE72721D435B4F149F9A42BA /* Translations_ar_Donate.swift in Sources */,
+				D3C13C90D1104CAA86EACD6A /* Translations_ar_Events.swift in Sources */,
+				E4376B033D4A496CAD45DF32 /* Translations_ar_Home.swift in Sources */,
+				E3087042946D44AE9F7C84A6 /* Translations_ar_Insurance.swift in Sources */,
+				9662A6B9BC084B148356D8F0 /* Translations_ar_Newsletter.swift in Sources */,
+				CAA385B839F64CB69B82B523 /* Translations_ar_Quiz.swift in Sources */,
+				3889FB8C8B19432594F8BE7D /* Translations_ar_Resources.swift in Sources */,
+				7C2C78689AA747D394A03ACF /* Translations_ar_Settings.swift in Sources */,
+				DCA8A1EBF174453DAC081D28 /* Translations_bn_About.swift in Sources */,
+				00988E12CD704C55BFB9D313 /* Translations_bn_App.swift in Sources */,
+				3CD9445753A44FB1B3BEFBDF /* Translations_bn_Clinics.swift in Sources */,
+				123BDD6D41734AB6B896400B /* Translations_bn_Contact.swift in Sources */,
+				D829FD95E34C46F781458BA4 /* Translations_bn_Donate.swift in Sources */,
+				E87F6F50EEF242BF8FB1546D /* Translations_bn_Events.swift in Sources */,
+				8BCDA584849B42BCB8BB76BD /* Translations_bn_Home.swift in Sources */,
+				CE3BCCDE228F4E798529CB18 /* Translations_bn_Insurance.swift in Sources */,
+				FC196ACD7A5E478791CEED0E /* Translations_bn_Newsletter.swift in Sources */,
+				A9FB31A5E10B4E0F99F35155 /* Translations_bn_Quiz.swift in Sources */,
+				2013DDE70F2047238FCE7E26 /* Translations_bn_Resources.swift in Sources */,
+				5BB36F1AA1574B0C8731EE13 /* Translations_bn_Settings.swift in Sources */,
+				DCB53B9196904D038404FB9C /* Translations_de_About.swift in Sources */,
+				C18DFB5CB8084D208D0136D9 /* Translations_de_App.swift in Sources */,
+				937AA69D5D6A459598EDA398 /* Translations_de_Clinics.swift in Sources */,
+				4ECE284F7B7B4953B3D7B5CA /* Translations_de_Contact.swift in Sources */,
+				99377BFCE9544AC6B95D2E26 /* Translations_de_Donate.swift in Sources */,
+				CED605C3FA494F7FB582760B /* Translations_de_Events.swift in Sources */,
+				0DE869710B7B4830B0BC6DAE /* Translations_de_Home.swift in Sources */,
+				3EC79B60BEEB467299794DC9 /* Translations_de_Insurance.swift in Sources */,
+				D8399ECCB93146C581A75BCE /* Translations_de_Newsletter.swift in Sources */,
+				DE14BEC7F98F467296742705 /* Translations_de_Quiz.swift in Sources */,
+				94FE8171DC3E44AC82CA5EBA /* Translations_de_Resources.swift in Sources */,
+				E3805A27135A4FC5846EBFCE /* Translations_de_Settings.swift in Sources */,
+				8FBFEF0FB98E436C8BC1C7F1 /* Translations_en_About.swift in Sources */,
+				704C4086754F489F83630B7F /* Translations_en_App.swift in Sources */,
+				F12475F767FA485D8AE60F45 /* Translations_en_Clinics.swift in Sources */,
+				640CE7774B4D4441BE873652 /* Translations_en_Contact.swift in Sources */,
+				81B3C48448DF4F63A808E80C /* Translations_en_Donate.swift in Sources */,
+				43CE883FF75D4693AB634806 /* Translations_en_Events.swift in Sources */,
+				96E8A9120D714E8098244E4F /* Translations_en_Home.swift in Sources */,
+				8AAD111C469845349D1F47F8 /* Translations_en_Insurance.swift in Sources */,
+				B96511E04FED4A31B7B8B341 /* Translations_en_Newsletter.swift in Sources */,
+				0D8FFE9B471543A59B0576B0 /* Translations_en_Quiz.swift in Sources */,
+				E8B2ADE255C54C4C93A2512A /* Translations_en_Resources.swift in Sources */,
+				4E484BDA430341FBAEEC986A /* Translations_en_Settings.swift in Sources */,
+				518D5FAF4E9B47B6A6F94E43 /* Translations_es_About.swift in Sources */,
+				E51FF65A54E7454992E0E5D2 /* Translations_es_App.swift in Sources */,
+				B3DAE79E06C249E28FA12692 /* Translations_es_Clinics.swift in Sources */,
+				389A4F388FBA49B49CD42840 /* Translations_es_Contact.swift in Sources */,
+				9F00154FD45F420996CF751C /* Translations_es_Donate.swift in Sources */,
+				5CB4E1E795684D658FC615C2 /* Translations_es_Events.swift in Sources */,
+				D3538880A3744C6789D7D390 /* Translations_es_Home.swift in Sources */,
+				6EFA7CBBA21844C7B5CBECB1 /* Translations_es_Insurance.swift in Sources */,
+				38B2C2294E144874B7322BE0 /* Translations_es_Newsletter.swift in Sources */,
+				176E0B3941724075B5DDC2BB /* Translations_es_Quiz.swift in Sources */,
+				FD099A30B0D543E3A3E2C2C9 /* Translations_es_Resources.swift in Sources */,
+				9CB1FD39C90140A9AC1CC5A7 /* Translations_es_Settings.swift in Sources */,
+				37F6FCAC700B4C088AD3CD1E /* Translations_fr_About.swift in Sources */,
+				51D5CF1B617248B490B56134 /* Translations_fr_App.swift in Sources */,
+				7FEC95775D50488EB1EB85E7 /* Translations_fr_Clinics.swift in Sources */,
+				F95C52FDAA2249539405355B /* Translations_fr_Contact.swift in Sources */,
+				AD1C05FF71DF4D38A7505834 /* Translations_fr_Donate.swift in Sources */,
+				978AFE25C7C640DC8CB42EB3 /* Translations_fr_Events.swift in Sources */,
+				0FEF0097CC574491B3C1B418 /* Translations_fr_Home.swift in Sources */,
+				98ACB7FB7AE341A6804C8B28 /* Translations_fr_Insurance.swift in Sources */,
+				F77043C71F08422A8840ACE5 /* Translations_fr_Newsletter.swift in Sources */,
+				FE29269D6B3645C0815492E0 /* Translations_fr_Quiz.swift in Sources */,
+				3EC3C3D204B04812A7EEAD4F /* Translations_fr_Resources.swift in Sources */,
+				CA20F597675946C097A55D8F /* Translations_fr_Settings.swift in Sources */,
+				6293AF8160294A808C7A2C53 /* Translations_ha_About.swift in Sources */,
+				FF1330658DD7402495CD026A /* Translations_ha_App.swift in Sources */,
+				81529DBF285A4CDFA75AFC49 /* Translations_ha_Clinics.swift in Sources */,
+				0B86EAD6D81F416A9E2D7D00 /* Translations_ha_Contact.swift in Sources */,
+				A7836325DBD0448B9E3E858D /* Translations_ha_Donate.swift in Sources */,
+				22F5F293BF9A46F9ACF07416 /* Translations_ha_Events.swift in Sources */,
+				40D5E9FA455B47D1BED6EDB0 /* Translations_ha_Home.swift in Sources */,
+				CFFAAF02BC5947B3A4D45519 /* Translations_ha_Insurance.swift in Sources */,
+				2C8A9C2AA0274E478C7834D0 /* Translations_ha_Newsletter.swift in Sources */,
+				70C544DFE2214B6A988A0213 /* Translations_ha_Quiz.swift in Sources */,
+				08C305F673B24E48A7F71E7B /* Translations_ha_Resources.swift in Sources */,
+				B3FF28B4E59146F98F342E5D /* Translations_ha_Settings.swift in Sources */,
+				F00746EA93F149BB820B54C4 /* Translations_hi_About.swift in Sources */,
+				31A1DEEA67914C83ACE78E6D /* Translations_hi_App.swift in Sources */,
+				5FDAE906DC334A52BD99A815 /* Translations_hi_Clinics.swift in Sources */,
+				202567AC0DA642B2AD3B6127 /* Translations_hi_Contact.swift in Sources */,
+				2BE61DED9F454616B8DBBC85 /* Translations_hi_Donate.swift in Sources */,
+				E32AE436334640A2900B011C /* Translations_hi_Events.swift in Sources */,
+				9FEAE510C63342CE955705C2 /* Translations_hi_Home.swift in Sources */,
+				BE2E05A3FC1C4ADAA238E13A /* Translations_hi_Insurance.swift in Sources */,
+				435F133C0BFF4AD791EC4EFB /* Translations_hi_Newsletter.swift in Sources */,
+				3CEEAA35CB6C4B918017479E /* Translations_hi_Quiz.swift in Sources */,
+				9108DACD1DA7404AB954DBCC /* Translations_hi_Resources.swift in Sources */,
+				1AADE6501665423FBC6499F8 /* Translations_hi_Settings.swift in Sources */,
+				9C8F54352B85469B8CB2D707 /* Translations_it_About.swift in Sources */,
+				0067E985FB9B4105A2E96CA4 /* Translations_it_App.swift in Sources */,
+				BDABF29A5FAB4478800754B0 /* Translations_it_Clinics.swift in Sources */,
+				A18CEE3FE94E46C09E9D6500 /* Translations_it_Contact.swift in Sources */,
+				DE57D39C968942708A7D06BC /* Translations_it_Donate.swift in Sources */,
+				620C2EB7B26B4D5C94A2C35C /* Translations_it_Events.swift in Sources */,
+				8066AA94469B47ACB0E11EC7 /* Translations_it_Home.swift in Sources */,
+				445D17BB7D394CF6819420C0 /* Translations_it_Insurance.swift in Sources */,
+				E838AC0219534721A81F76FA /* Translations_it_Newsletter.swift in Sources */,
+				44A52873E27D4310A3C23DCE /* Translations_it_Quiz.swift in Sources */,
+				236ADDC8C83C4F848D8CDE6C /* Translations_it_Resources.swift in Sources */,
+				56851ACA09734AE1BCE53966 /* Translations_it_Settings.swift in Sources */,
+				DBD1B7376A164CBEB6AEEA1D /* Translations_ja_About.swift in Sources */,
+				39B526068F7C466DB1F33418 /* Translations_ja_App.swift in Sources */,
+				F271EAA80FB34B1EAB4E6F04 /* Translations_ja_Clinics.swift in Sources */,
+				6EFBC3E85889499B83DE8066 /* Translations_ja_Contact.swift in Sources */,
+				F3C6EDDCCD5B4E87BD53B4B3 /* Translations_ja_Donate.swift in Sources */,
+				DB43C5FA1F514E5A9B734DEF /* Translations_ja_Events.swift in Sources */,
+				43692577C7FD4A83A6BD2789 /* Translations_ja_Home.swift in Sources */,
+				77ACDA6C59D844C4B7CB1F28 /* Translations_ja_Insurance.swift in Sources */,
+				9601DDB671C84360B7E2F4A6 /* Translations_ja_Newsletter.swift in Sources */,
+				06206586813F4C849552F4D2 /* Translations_ja_Quiz.swift in Sources */,
+				25CFA45268F44580B9D3037E /* Translations_ja_Resources.swift in Sources */,
+				85B99F85992B4D8E9A44C8AF /* Translations_ja_Settings.swift in Sources */,
+				C1CF31B6C1AE42FD8C157169 /* Translations_ko_About.swift in Sources */,
+				CCCB4E9C327648CEAFADCA89 /* Translations_ko_App.swift in Sources */,
+				7B42B9554E054E0AB1D507C5 /* Translations_ko_Clinics.swift in Sources */,
+				2EAC921ADC294D0B991ADDDF /* Translations_ko_Contact.swift in Sources */,
+				DD4B2EB7EE994E1886406BEE /* Translations_ko_Donate.swift in Sources */,
+				CDA29CDE51544C11ADF32780 /* Translations_ko_Events.swift in Sources */,
+				E2E54EFCE3364AC085491713 /* Translations_ko_Home.swift in Sources */,
+				84716B8114524F2DAC268647 /* Translations_ko_Insurance.swift in Sources */,
+				93C391E8778D4F6C890AB21C /* Translations_ko_Newsletter.swift in Sources */,
+				DC699707D51645F1BC3FAC87 /* Translations_ko_Quiz.swift in Sources */,
+				F2A533F217144E3287C2F714 /* Translations_ko_Resources.swift in Sources */,
+				299CC6FF02AA48269631132A /* Translations_ko_Settings.swift in Sources */,
+				B90296ED1F0F42689070588A /* Translations_pl_About.swift in Sources */,
+				2E1DAB1530304A28849F2537 /* Translations_pl_App.swift in Sources */,
+				28FB61891AED4444BEE6A793 /* Translations_pl_Clinics.swift in Sources */,
+				5191463F9C8F4213A2B50DA1 /* Translations_pl_Contact.swift in Sources */,
+				01074BF843F74F7E87CF4EF9 /* Translations_pl_Donate.swift in Sources */,
+				3E0DB42B2C2B4B96BEE3F0DD /* Translations_pl_Events.swift in Sources */,
+				201E09E970B54DC098031489 /* Translations_pl_Home.swift in Sources */,
+				6D3BEC75DA104203A44C8C3F /* Translations_pl_Insurance.swift in Sources */,
+				74F368962C73417D87802553 /* Translations_pl_Newsletter.swift in Sources */,
+				37733D2BFEEF439090D3BDA6 /* Translations_pl_Quiz.swift in Sources */,
+				8965C53DBBC94CB1A650B8B7 /* Translations_pl_Resources.swift in Sources */,
+				39D6346F658949C69D408D67 /* Translations_pl_Settings.swift in Sources */,
+				14956B20037046AD871C302A /* Translations_pt_About.swift in Sources */,
+				06904E12E6414B1088AAB38B /* Translations_pt_App.swift in Sources */,
+				99876603207F47698740D4D3 /* Translations_pt_Clinics.swift in Sources */,
+				733E1438FA534F1EA25319B7 /* Translations_pt_Contact.swift in Sources */,
+				92E305A883214A61A94A372C /* Translations_pt_Donate.swift in Sources */,
+				7CF62805DA8C434DA119390B /* Translations_pt_Events.swift in Sources */,
+				765FC213EE524D73BD8C705A /* Translations_pt_Home.swift in Sources */,
+				1F8B0451F1C145CE9B11793F /* Translations_pt_Insurance.swift in Sources */,
+				D2F643ED621147C4ABE3C618 /* Translations_pt_Newsletter.swift in Sources */,
+				82AAB4793D2C4C4D94D33D75 /* Translations_pt_Quiz.swift in Sources */,
+				BBEFD4CE7F744302A2485546 /* Translations_pt_Resources.swift in Sources */,
+				EC8BFA971294483AA39BAB5C /* Translations_pt_Settings.swift in Sources */,
+				6A888B7E84DB43E5879E9A77 /* Translations_ru_About.swift in Sources */,
+				56A2F100D555472DA71ECB4B /* Translations_ru_App.swift in Sources */,
+				85C7CADCCBE0464C86D14E70 /* Translations_ru_Clinics.swift in Sources */,
+				9EADA048F96542C8A09B5437 /* Translations_ru_Contact.swift in Sources */,
+				ADFB56A1E11C4E7B84D74215 /* Translations_ru_Donate.swift in Sources */,
+				7C0AE7850D8C4DC3B1E2C3B4 /* Translations_ru_Events.swift in Sources */,
+				26935D8579BC480CA9690D23 /* Translations_ru_Home.swift in Sources */,
+				7EF6D75840364934AEBEF209 /* Translations_ru_Insurance.swift in Sources */,
+				76A8E3CE97C64ABCB5858925 /* Translations_ru_Newsletter.swift in Sources */,
+				3D32EF72ABCE4AD6AF705DBE /* Translations_ru_Quiz.swift in Sources */,
+				F0F047E56B6548CFAA5363C9 /* Translations_ru_Resources.swift in Sources */,
+				4DEB7F6365E64A2ABE47FFF1 /* Translations_ru_Settings.swift in Sources */,
+				EF039586871047F2BF775553 /* Translations_tl_About.swift in Sources */,
+				6FAA4CC0DCB14DD9A3A0EB56 /* Translations_tl_App.swift in Sources */,
+				F8BD9D71BDB74C709B2E49E1 /* Translations_tl_Clinics.swift in Sources */,
+				43C35150EB23458EBA99E8F5 /* Translations_tl_Contact.swift in Sources */,
+				A5A617A90DB34BD0A2D0B2EA /* Translations_tl_Donate.swift in Sources */,
+				AA7C10E32F9A4437A30A7383 /* Translations_tl_Events.swift in Sources */,
+				6C9E54035E9248929F355027 /* Translations_tl_Home.swift in Sources */,
+				327089E3246E4C13BC499AF9 /* Translations_tl_Insurance.swift in Sources */,
+				AF922A22F9ED4C07A36FF649 /* Translations_tl_Newsletter.swift in Sources */,
+				9EEE364BD6FE481C99D957C6 /* Translations_tl_Quiz.swift in Sources */,
+				E63028CC79D344F7825B04DF /* Translations_tl_Resources.swift in Sources */,
+				4D1A72E619CC4A4ABC0B483C /* Translations_tl_Settings.swift in Sources */,
+				51D45DD8BD5E4B199BD61276 /* Translations_ur_About.swift in Sources */,
+				903D564112D64018BBDDAA0C /* Translations_ur_App.swift in Sources */,
+				CB1A1932A82C466A9EC6CF1F /* Translations_ur_Clinics.swift in Sources */,
+				D4535A02DB3B469AB5D17633 /* Translations_ur_Contact.swift in Sources */,
+				F6B2A2F2B92547A0B314D0D4 /* Translations_ur_Donate.swift in Sources */,
+				ED872EBF8C2D4403824DC7F2 /* Translations_ur_Events.swift in Sources */,
+				2E57D80744A3466990AD5C90 /* Translations_ur_Home.swift in Sources */,
+				AB54D3FE78184932B113487A /* Translations_ur_Insurance.swift in Sources */,
+				1D4D59D327674E92B809C491 /* Translations_ur_Newsletter.swift in Sources */,
+				875F12639AE24B6881333454 /* Translations_ur_Quiz.swift in Sources */,
+				E26F0A7651FB4607857C138F /* Translations_ur_Resources.swift in Sources */,
+				6D791257B935430299884802 /* Translations_ur_Settings.swift in Sources */,
+				369C265812EA40F5B39A8B17 /* Translations_vi_About.swift in Sources */,
+				F244DC8ACD914BE6856A560D /* Translations_vi_App.swift in Sources */,
+				ADDF56D509EE4BAEA0CEBD79 /* Translations_vi_Clinics.swift in Sources */,
+				0E71F2EA378D4C358023AE5C /* Translations_vi_Contact.swift in Sources */,
+				F68B7CB5E6A34143BF1E17F8 /* Translations_vi_Donate.swift in Sources */,
+				497B14EE603048C1AD05895C /* Translations_vi_Events.swift in Sources */,
+				19A2F33D2090465A8948EF8A /* Translations_vi_Home.swift in Sources */,
+				D49466DE17B147CB9AF974DD /* Translations_vi_Insurance.swift in Sources */,
+				844AE6B7AC534A52BDF167DE /* Translations_vi_Newsletter.swift in Sources */,
+				7C9732B44BEF46748AA8C549 /* Translations_vi_Quiz.swift in Sources */,
+				2A265480CCD149F4A69CE936 /* Translations_vi_Resources.swift in Sources */,
+				B00968842FB2470EB00718B8 /* Translations_vi_Settings.swift in Sources */,
+				F5660C652C1C490393483EFC /* Translations_zh_About.swift in Sources */,
+				6AAC468F23D246279718EC50 /* Translations_zh_App.swift in Sources */,
+				B8B9A765BCE544A784DF3ABD /* Translations_zh_Clinics.swift in Sources */,
+				1BA6F80B635F47039DFB207C /* Translations_zh_Contact.swift in Sources */,
+				B05EEEA1B4DC474FBB621C56 /* Translations_zh_Donate.swift in Sources */,
+				1CDDAD1C7087470A8B83EFEA /* Translations_zh_Events.swift in Sources */,
+				6FC779A3A3364E8398E3A649 /* Translations_zh_Home.swift in Sources */,
+				0607095AA674492A8E41BCEE /* Translations_zh_Insurance.swift in Sources */,
+				CA4F7A179C864B51927F7117 /* Translations_zh_Newsletter.swift in Sources */,
+				75488BE79A664C19B3492602 /* Translations_zh_Quiz.swift in Sources */,
+				F3269B7AADD840E6AF987AE2 /* Translations_zh_Resources.swift in Sources */,
+				2A073949700E445A851F1BEA /* Translations_zh_Settings.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

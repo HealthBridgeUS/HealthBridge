@@ -1,0 +1,93 @@
+import Foundation
+
+let translations_de_quiz: [String: String] = [
+    // Navigation
+    "quiz.nav.title": "Versicherungsquiz",
+    // Form header
+    "quiz.header.title": "Krankenversicherungs-Eignungsquiz",
+    "quiz.header.subtitle": "Beantworten Sie ein paar Fragen, um herauszufinden, welche Krankenversicherungsoptionen zu Ihrer Situation passen. Dieses Tool unterstützt alle 50 Bundesstaaten und bietet personalisierte Empfehlungen.",
+    // Household section
+    "quiz.household.title": "Haushaltsinformationen",
+    "quiz.household.subtitle": "Erzählen Sie uns von der Größe und dem Einkommen Ihres Haushalts",
+    "quiz.household.income": "Jährliches Haushaltseinkommen",
+    "quiz.household.income_placeholder": "z.B. 45.000 oder 45000",
+    "quiz.household.size": "Haushaltsgröße",
+    "quiz.household.size_placeholder": "Haushaltsgröße auswählen",
+    "quiz.household.people_one": "1 Person",
+    "quiz.household.people_many": "%d Personen",
+    "quiz.household.people_eleven_plus": "11+ Personen",
+    // Location section
+    "quiz.location.title": "Standort & persönliche Informationen",
+    "quiz.location.state": "Wohnbundesstaat",
+    "quiz.location.state_placeholder": "Ihren Bundesstaat auswählen",
+    "quiz.location.age": "Alter der versicherungsbedürftigen Person",
+    "quiz.location.age_placeholder": "z.B. 35",
+    // Additional info section
+    "quiz.additional.title": "Zusätzliche Informationen",
+    "quiz.additional.subtitle": "Diese Fragen helfen uns, genauere Empfehlungen zu geben (optional)",
+    "quiz.additional.pregnant": "Derzeit schwanger",
+    "quiz.additional.pregnant_desc": "Schwangere können möglicherweise erweiterten Versicherungsschutz erhalten",
+    "quiz.additional.disability": "Behinderung vorhanden",
+    "quiz.additional.disability_desc": "Möglicherweise Anspruch auf zusätzliche Unterstützung und Leistungen",
+    "quiz.additional.undocumented": "Undokumentierter Einwanderungsstatus",
+    "quiz.additional.undocumented_desc": "Notfall-Medicaid und andere Optionen könnten verfügbar sein",
+    "quiz.additional.lost_insurance": "Kürzlich Krankenversicherung verloren",
+    "quiz.additional.lost_insurance_desc": "Möglicherweise Anspruch auf besondere Einschreibezeiträume",
+    // Submit button
+    "quiz.submit.calculating": "Wird berechnet...",
+    "quiz.submit.get_results": "Meine Ergebnisse erhalten",
+    // Info notice
+    "quiz.info.title": "Wie dieses Tool funktioniert",
+    "quiz.info.body": "Dieser Eignungsrechner verwendet die Richtlinien der Bundesarmutsgrenze 2025 und bundesstaatsspezifische Medicaid/CHIP-Regeln, um personalisierte Empfehlungen zu geben. Ergebnisse sind Schätzungen; die endgültige Eignung wird durch das Einschreibesystem Ihres Bundesstaates bestimmt.",
+    // Results header
+    "quiz.results.title": "Ihre Krankenversicherungsergebnisse",
+    "quiz.results.subtitle": "Basierend auf Ihren Angaben haben wir Folgendes gefunden:",
+    // Results sections
+    "quiz.results.programs": "Verfügbare Programme",
+    "quiz.results.benefits": "Versicherungsleistungen",
+    "quiz.results.next_steps": "Was als Nächstes zu tun ist",
+    "quiz.results.notes": "Wichtige Hinweise",
+    "quiz.results.privacy.title": "Datenschutz & Sicherheit",
+    "quiz.results.privacy.body": "Ihre Informationen werden niemals gespeichert oder aufgezeichnet. Dieses Tool läuft lokal und erfasst keine persönlichen Daten.",
+    "quiz.results.enroll": "Einschreibeseite besuchen",
+    "quiz.results.reset": "Quiz wiederholen",
+    // Medicaid result
+    "quiz.result.medicaid.message": "Sie könnten für Medicaid in Frage kommen!",
+    "quiz.result.medicaid.explanation": "Basierend auf Ihrem Einkommen von $%1@ scheinen Sie für Medicaid-Versicherung in %2@ berechtigt zu sein.",
+    "quiz.result.medicaid.benefit1": "Kostenlose oder sehr günstige Krankenversicherung",
+    "quiz.result.medicaid.benefit2": "Arztbesuche und Krankenhausaufenthalte",
+    "quiz.result.medicaid.benefit3": "Verschreibungspflichtige Medikamente",
+    "quiz.result.medicaid.benefit4": "Vorsorgeuntersuchungen",
+    "quiz.result.medicaid.benefit5": "Psychische Gesundheitsdienste",
+    "quiz.result.medicaid.step1": "Besuchen Sie die Medicaid-Webseite Ihres Bundesstaates, um sich zu bewerben",
+    "quiz.result.medicaid.step2": "Erforderliche Dokumente zusammenstellen (Ausweis, Einkommensnachweis, Wohnsitznachweis)",
+    "quiz.result.medicaid.step3": "Antrag online, telefonisch oder persönlich einreichen",
+    "quiz.result.medicaid.step4": "Auf Eignungsentscheidung warten (in der Regel 45 Tage)",
+    // Marketplace result
+    "quiz.result.marketplace.message": "Sie könnten für Marktplatz-Subventionen in Frage kommen!",
+    "quiz.result.marketplace.explanation": "Basierend auf Ihrem Einkommen könnten Sie Anspruch auf Prämiensteuererstattungen und Kostenteilungsreduzierungen über den Krankenversicherungsmarktplatz haben.",
+    "quiz.result.marketplace.benefit1": "Niedrigere monatliche Prämien",
+    "quiz.result.marketplace.benefit2": "Reduzierte Selbstbeteiligungskosten",
+    "quiz.result.marketplace.benefit3": "Wahl der Gesundheitstarife",
+    "quiz.result.marketplace.benefit4": "Alle wesentlichen Gesundheitsleistungen abgedeckt",
+    "quiz.result.marketplace.step1": "Besuchen Sie Healthcare.gov, um Tarife zu vergleichen",
+    "quiz.result.marketplace.step2": "Konto erstellen und Antrag ausfüllen",
+    "quiz.result.marketplace.step3": "Ihren Subventionsbetrag überprüfen",
+    "quiz.result.marketplace.step4": "Einen Tarif auswählen, der Ihren Bedürfnissen und Ihrem Budget entspricht",
+    // Private result
+    "quiz.result.private.message": "Marktplatztarife verfügbar",
+    "quiz.result.private.explanation": "Auch wenn Sie möglicherweise nicht für Subventionen in Frage kommen, können Sie Krankenversicherung über den Marktplatz oder direkt von Versicherungsunternehmen kaufen.",
+    "quiz.result.private.benefit1": "Umfassender Krankenversicherungsschutz",
+    "quiz.result.private.benefit2": "Schutz vor hohen Arztkosten",
+    "quiz.result.private.benefit3": "Zugang zu Vorsorgeuntersuchungen",
+    "quiz.result.private.benefit4": "Sicherheit und Seelenfrieden",
+    "quiz.result.private.step1": "Tarife bei Healthcare.gov vergleichen",
+    "quiz.result.private.step2": "Arbeitgeberfinanzierte Versicherung in Betracht ziehen, falls verfügbar",
+    "quiz.result.private.step3": "Hochfranchise-Gesundheitspläne mit HSAs erkunden",
+    // Special notes
+    "quiz.note.pregnant": "Schwangere Frauen kommen oft auch bei höherem Einkommen für einen erweiterten Medicaid-Schutz in Frage.",
+    "quiz.note.disability": "Aufgrund einer Behinderung könnten Sie für Medicare oder zusätzliche Medicaid-Leistungen in Frage kommen.",
+    "quiz.note.undocumented": "Notfall-Medicaid ist unabhängig vom Einwanderungsstatus verfügbar. Einige Bundesstaaten bieten zusätzliche Versicherungsoptionen an.",
+    "quiz.note.lost_insurance": "Sie haben Anspruch auf einen Sondereinschreibezeitraum! Sie haben 60 Tage nach dem Verlust der Versicherung, um sich einzuschreiben.",
+    "quiz.note.medicare": "Mit 65 Jahren oder älter könnten Sie für Medicare berechtigt sein. Weitere Informationen finden Sie unter medicare.gov.",
+]

@@ -1,0 +1,75 @@
+import Foundation
+
+let translations_de_app: [String: String] = [
+    // Tab labels
+    "app.tab.home": "Startseite",
+    "app.tab.clinics": "Kliniken",
+    "app.tab.quiz": "Quiz",
+    "app.tab.resources": "Ressourcen",
+    "app.tab.menu": "Menü",
+    // Menu view header
+    "menu.title": "HealthBridge",
+    "menu.subtitle": "Gesundheitsversorgung zugänglich machen",
+    // Menu section titles
+    "menu.section.explore": "Entdecken",
+    "menu.section.support": "Unterstützung",
+    "menu.section.app": "App",
+    // Menu row titles
+    "menu.row.about": "Über uns",
+    "menu.row.about.subtitle": "Erfahren Sie mehr über unsere Mission",
+    "menu.row.events": "Veranstaltungen",
+    "menu.row.events.subtitle": "Gesundheitsveranstaltungen in der Gemeinde",
+    "menu.row.insurance": "Versicherungsanbieter",
+    "menu.row.insurance.subtitle": "Über 50 Anbieter durchsuchen",
+    "menu.row.newsletter": "Newsletter",
+    "menu.row.newsletter.subtitle": "Updates abonnieren",
+    "menu.row.contact": "Kontakt",
+    "menu.row.contact.subtitle": "Nehmen Sie Kontakt auf",
+    "menu.row.donate": "Spenden",
+    "menu.row.donate.subtitle": "Unsere Mission unterstützen",
+    "menu.row.settings": "Einstellungen",
+    "menu.row.settings.subtitle": "App-Einstellungen",
+    // Social section
+    "menu.social.title": "Folgen Sie uns",
+    "menu.social.instagram": "Instagram",
+    "menu.social.reddit": "Reddit",
+    "menu.social.website": "Webseite",
+    // Congressional banner
+    "menu.congressional.title": "Congressional App Challenge",
+    "menu.congressional.subtitle": "1. Platz – New York Distrikt 3",
+    // Version
+    "app.version": "HealthBridge v1.0 © 2025",
+    // Navigation titles
+    "nav.menu": "Menü",
+    "nav.clinics": "Kliniken",
+    "nav.quiz": "Versicherungsquiz",
+    "nav.resources": "Ressourcen",
+    "nav.settings": "Einstellungen",
+    "nav.about": "Über uns",
+    "nav.events": "Veranstaltungen",
+    "nav.insurance": "Versicherungsanbieter",
+    "nav.newsletter": "Newsletter",
+    "nav.contact": "Kontakt",
+    "nav.donate": "Spenden",
+    "nav.privacy": "Datenschutzerklärung",
+    "nav.terms": "Nutzungsbedingungen",
+    "nav.clinic_detail": "Klinikdetails",
+    "nav.add_clinic": "Neue Klinik hinzufügen",
+    "nav.select_state": "Bundesstaat auswählen",
+    // Common actions
+    "action.done": "Fertig",
+    "action.cancel": "Abbrechen",
+    "action.ok": "OK",
+    "action.retry": "Erneut versuchen",
+    "action.close": "Schließen",
+    "action.learn_more": "Mehr erfahren",
+    "action.get_help": "Hilfe erhalten",
+    "action.send_message": "Nachricht senden",
+    "action.sending": "Wird gesendet...",
+    // Common labels
+    "common.loading": "Wird geladen...",
+    "common.error": "Fehler",
+    "common.success": "Erfolg",
+    "common.search": "Suchen",
+    "common.by": "Von",
+]

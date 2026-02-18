@@ -1,0 +1,93 @@
+import Foundation
+
+let translations_ha_quiz: [String: String] = [
+    // Navigation
+    "quiz.nav.title": "Gwajin Inshora",
+    // Form header
+    "quiz.header.title": "Gwajin Cancanta na Inshorar Lafiya",
+    "quiz.header.subtitle": "Amsa 'yan tambayoyi don gano waɗanne zaɓuɓɓukan inshorar lafiya da suka dace da yanayin ku. Wannan kayan aiki yana goyan bayan dukan jihohi 50 kuma yana ba da shawarwari na mutum-mutumi.",
+    // Household section
+    "quiz.household.title": "Bayanan Gida",
+    "quiz.household.subtitle": "Faɗa mana game da girman gidanku da kuɗin shiga",
+    "quiz.household.income": "Kuɗin Shiga na Gida na Shekara",
+    "quiz.household.income_placeholder": "misali, 45,000 ko 45000",
+    "quiz.household.size": "Girman Gida",
+    "quiz.household.size_placeholder": "Zaɓi girman gida",
+    "quiz.household.people_one": "Mutum 1",
+    "quiz.household.people_many": "Mutane %d",
+    "quiz.household.people_eleven_plus": "Mutane 11+",
+    // Location section
+    "quiz.location.title": "Wuri da Bayanan Mutum",
+    "quiz.location.state": "Jihar Zama",
+    "quiz.location.state_placeholder": "Zaɓi jiharku",
+    "quiz.location.age": "Shekarun Mutumin da ke Buƙatar Inshora",
+    "quiz.location.age_placeholder": "misali, 35",
+    // Additional info section
+    "quiz.additional.title": "Ƙarin Bayani",
+    "quiz.additional.subtitle": "Wadannan tambayoyi suna taimakon mu samar da shawarwari mafi daidaito (zaɓi)",
+    "quiz.additional.pregnant": "A yanzu tana da juna biyu",
+    "quiz.additional.pregnant_desc": "Matan da suke da juna biyu na iya cancanta don samun inshora mai faɗi",
+    "quiz.additional.disability": "Ina da nakasa",
+    "quiz.additional.disability_desc": "Na iya cancanta don samun ƙarin taimako da ayyuka",
+    "quiz.additional.undocumented": "Matsayin bakin haure ba tare da takardun izini",
+    "quiz.additional.undocumented_desc": "Medicaid na gaggawa da sauran zaɓuɓɓuka na iya samuwa",
+    "quiz.additional.lost_insurance": "Kwanan nan ya rasa inshorar lafiya",
+    "quiz.additional.lost_insurance_desc": "Na iya cancanta don lokutan rajista na musamman",
+    // Submit button
+    "quiz.submit.calculating": "Ana ƙidaya...",
+    "quiz.submit.get_results": "Sami Sakamakon Nawa",
+    // Info notice
+    "quiz.info.title": "Yadda Wannan Kayan Aiki ke Aiki",
+    "quiz.info.body": "Wannan mai ƙidayar cancanta yana amfani da jagororin Mataki na Talauci na Tarayya na 2025 da ƙa'idodin Medicaid/CHIP na jihohi don samar da shawarwari na musamman. Sakamakon ƙiyasi ne kuma ƙa'idodin cancanta na ƙarshe ana ƙayyade su ta tsarin rajista na jiharku.",
+    // Results header
+    "quiz.results.title": "Sakamakon Inshorar Lafiyarku",
+    "quiz.results.subtitle": "Bisa bayananku, ga abin da muka gano dominku:",
+    // Results sections
+    "quiz.results.programs": "Shirye-shirye Masu Samuwa",
+    "quiz.results.benefits": "Fa'idodin Inshora",
+    "quiz.results.next_steps": "Abin da za a Yi Gaba",
+    "quiz.results.notes": "Muhimman Bayanai",
+    "quiz.results.privacy.title": "Sirri da Tsaro",
+    "quiz.results.privacy.body": "Bayananka ba a taɓa ajiye su ko adana su ba. Wannan kayan aiki yana gudana a gida ba ya tattara bayanan sirri.",
+    "quiz.results.enroll": "Ziyarci Shafin Rajista",
+    "quiz.results.reset": "Sake Yin Gwajin",
+    // Medicaid result
+    "quiz.result.medicaid.message": "Kuna iya Cancanta don Medicaid!",
+    "quiz.result.medicaid.explanation": "Bisa kuɗin shiga naku na $%1@, kuna alama da cancanta don inshora ta Medicaid a %2@.",
+    "quiz.result.medicaid.benefit1": "Inshorar lafiya kyauta ko mai ƙarancin farashi",
+    "quiz.result.medicaid.benefit2": "Ziyarar likita da kwanciya a asibiti",
+    "quiz.result.medicaid.benefit3": "Magunguna ta umurni",
+    "quiz.result.medicaid.benefit4": "Kulawa ta rigakafi",
+    "quiz.result.medicaid.benefit5": "Ayyukan kiwon lafiyar hankali",
+    "quiz.result.medicaid.step1": "Ziyarci shafin Medicaid na jiharku don neman",
+    "quiz.result.medicaid.step2": "Tattara takardu masu buƙata (shaidar shaida, shaidar kuɗin shiga, zama)",
+    "quiz.result.medicaid.step3": "Gabatar da aikacenku akan layi, ta waya, ko da kai",
+    "quiz.result.medicaid.step4": "Jira ƙayyade cancanta (yawanci kwanaki 45)",
+    // Marketplace result
+    "quiz.result.marketplace.message": "Kuna iya Cancanta don Tallafi na Marketplace!",
+    "quiz.result.marketplace.explanation": "Bisa kuɗin shiga naku, kuna iya cancanta don kuɗin haraji na premium da rage raban kashe-kashe ta hanyar Kasuwannin Inshorar Lafiya.",
+    "quiz.result.marketplace.benefit1": "Ƙarancin premium na wata-wata",
+    "quiz.result.marketplace.benefit2": "Rage kashe-kashe daga aljihu",
+    "quiz.result.marketplace.benefit3": "Zaɓin shirye-shiryen lafiya",
+    "quiz.result.marketplace.benefit4": "Duk fa'idodin lafiya masu mahimmanci sun shafi",
+    "quiz.result.marketplace.step1": "Ziyarci Healthcare.gov don kwatanta shirye-shirye",
+    "quiz.result.marketplace.step2": "Ƙirƙiri asusu kuma kammala aikacenku",
+    "quiz.result.marketplace.step3": "Duba yawan tallafin ku",
+    "quiz.result.marketplace.step4": "Zaɓi shiri da ya dace da buƙatun ku da kasafin ku",
+    // Private result
+    "quiz.result.private.message": "Shirye-shiryen Marketplace Sun Samuwa",
+    "quiz.result.private.explanation": "Ko da yake kuna iya ba ku cancanta don tallafi, har yanzu zaku iya siyan inshorar lafiya ta Marketplace ko kai tsaye daga kamfanonin inshora.",
+    "quiz.result.private.benefit1": "Inshorar lafiya cikakke",
+    "quiz.result.private.benefit2": "Kariya daga ƙimar magani mai tsada",
+    "quiz.result.private.benefit3": "Samun kulawa ta rigakafi",
+    "quiz.result.private.benefit4": "Kwanciyar hankali",
+    "quiz.result.private.step1": "Kwatanta shirye-shirye a Healthcare.gov",
+    "quiz.result.private.step2": "Yi la'akari da inshora da mai aiki ya dauki nauyin idan akwai",
+    "quiz.result.private.step3": "Bincika shirye-shiryen yanke mafi yawa tare da HSAs",
+    // Special notes
+    "quiz.note.pregnant": "Matan da suke da juna biyu sau da yawa suna cancanta don samun Medicaid mai faɗi ko da a matakin kuɗin shiga mafi girma.",
+    "quiz.note.disability": "Kuna iya cancanta don Medicare ko fa'idodin Medicaid ƙari saboda nakasa.",
+    "quiz.note.undocumented": "Medicaid na gaggawa yana samuwa ba tare da la'akari da matsayin bakin haure ba. Wasu jihohi suna ba da zaɓuɓɓukan inshora ƙari.",
+    "quiz.note.lost_insurance": "Kuna cancanta don Lokacin Rajista na Musamman! Kuna da kwanaki 60 daga rasa inshora don yin rajista.",
+    "quiz.note.medicare": "Yana da shekaru 65 ko sama da haka, kuna iya cancanta don Medicare. Ziyarci medicare.gov don ƙarin bayani.",
+]
