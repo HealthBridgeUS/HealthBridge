@@ -460,7 +460,7 @@ export const haTranslations: Record<string, string> = {
   "Clear Data": "Share Bayanai",
   "Health Bridge App v1.0": "Health Bridge App v1.0",
   "A comprehensive healthcare resource platform providing extensive multilingual digital solutions for health information and service navigation.": "Cikakken dandamali na albarkatun kula da lafiya mai samar da mafita na dijital na harsuna da yawa don bayanin lafiya da tafiyar sabis.",
-  "© 2025 Health Bridge": "© 2025 Health Bridge",
+  "© 2026 Health Bridge": "© 2026 Health Bridge",
   "Offline mode enabled": "An kunna yanayin ba tare da yanar gizo ba",
   "Offline mode disabled": "An kashe yanayin ba tare da yanar gizo ba",
   "Content will be cached for offline use": "Za a adana abubuwa don amfani ba tare da yanar gizo ba",

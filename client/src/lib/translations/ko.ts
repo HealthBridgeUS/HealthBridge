@@ -438,7 +438,7 @@ export const koTranslations: Record<string, string> = {
   "Clear Data": "데이터 삭제",
   "Health Bridge App v1.0": "Health Bridge 앱 v1.0",
   "A comprehensive healthcare resource platform providing extensive multilingual digital solutions for health information and service navigation.": "건강 정보 및 서비스 탐색을 위한 광범위한 다국어 디지털 솔루션을 제공하는 종합 의료 리소스 플랫폼.",
-  "© 2025 Health Bridge": "© 2025 Health Bridge",
+  "© 2026 Health Bridge": "© 2026 Health Bridge",
   "Offline mode enabled": "오프라인 모드 활성화됨",
   "Offline mode disabled": "오프라인 모드 비활성화됨",
   "Content will be cached for offline use": "콘텐츠가 오프라인 사용을 위해 캐시됩니다",

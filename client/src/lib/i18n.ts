@@ -479,7 +479,7 @@ const enTranslations = {
   "Clear Data": "Clear Data",
   "Health Bridge App v1.0": "Health Bridge App v1.0",
   "A comprehensive healthcare resource platform providing extensive multilingual digital solutions for health information and service navigation.": "A comprehensive healthcare resource platform providing extensive multilingual digital solutions for health information and service navigation.",
-  "© 2025 Health Bridge": "© 2025 Health Bridge",
+  "© 2026 Health Bridge": "© 2026 Health Bridge",
   "Offline mode enabled": "Offline mode enabled",
   "Offline mode disabled": "Offline mode disabled",
   "Content will be cached for offline use": "Content will be cached for offline use",

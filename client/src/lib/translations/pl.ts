@@ -438,7 +438,7 @@ export const plTranslations: Record<string, string> = {
   "Clear Data": "Wyczyść dane",
   "Health Bridge App v1.0": "Health Bridge App v1.0",
   "A comprehensive healthcare resource platform providing extensive multilingual digital solutions for health information and service navigation.": "Kompleksowa platforma zasobów opieki zdrowotnej zapewniająca rozbudowane wielojęzyczne rozwiązania cyfrowe do informacji zdrowotnych i nawigacji po usługach.",
-  "© 2025 Health Bridge": "© 2025 Health Bridge",
+  "© 2026 Health Bridge": "© 2026 Health Bridge",
   "Offline mode enabled": "Tryb offline włączony",
   "Offline mode disabled": "Tryb offline wyłączony",
   "Content will be cached for offline use": "Treść zostanie zapisana do użytku offline",

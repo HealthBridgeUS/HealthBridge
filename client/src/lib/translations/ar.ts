@@ -460,7 +460,7 @@ export const arTranslations: Record<string, string> = {
   "Clear Data": "مسح البيانات",
   "Health Bridge App v1.0": "تطبيق Health Bridge الإصدار 1.0",
   "A comprehensive healthcare resource platform providing extensive multilingual digital solutions for health information and service navigation.": "منصة شاملة لموارد الرعاية الصحية توفر حلولًا رقمية متعددة اللغات للمعلومات الصحية والتنقل بين الخدمات.",
-  "© 2025 Health Bridge": "© 2025 Health Bridge",
+  "© 2026 Health Bridge": "© 2026 Health Bridge",
   "Offline mode enabled": "تم تفعيل وضع عدم الاتصال",
   "Offline mode disabled": "تم تعطيل وضع عدم الاتصال",
   "Content will be cached for offline use": "سيتم تخزين المحتوى مؤقتًا للاستخدام بدون اتصال",

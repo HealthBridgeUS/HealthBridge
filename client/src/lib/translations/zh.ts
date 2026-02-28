@@ -472,7 +472,7 @@ export const zhTranslations: Record<string, string> = {
   "Clear Data": "清除数据",
   "Health Bridge App v1.0": "Health Bridge 应用 v1.0",
   "A comprehensive healthcare resource platform providing extensive multilingual digital solutions for health information and service navigation.": "一个全面的医疗保健资源平台，提供广泛的多语言数字解决方案，用于健康信息和服务导航。",
-  "© 2025 Health Bridge": "© 2025 Health Bridge",
+  "© 2026 Health Bridge": "© 2026 Health Bridge",
   "Offline mode enabled": "离线模式已启用",
   "Offline mode disabled": "离线模式已禁用",
   "Content will be cached for offline use": "内容将被缓存以供离线使用",

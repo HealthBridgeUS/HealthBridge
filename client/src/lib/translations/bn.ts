@@ -459,7 +459,7 @@ export const bnTranslations: Record<string, string> = {
   "Clear Data": "ডেটা মুছুন",
   "Health Bridge App v1.0": "Health Bridge App v1.0",
   "A comprehensive healthcare resource platform providing extensive multilingual digital solutions for health information and service navigation.": "স্বাস্থ্য তথ্য এবং সেবা নেভিগেশনের জন্য ব্যাপক বহুভাষিক ডিজিটাল সমাধান প্রদানকারী একটি বিস্তৃত স্বাস্থ্যসেবা সম্পদ প্ল্যাটফর্ম।",
-  "© 2025 Health Bridge": "© ২০২৫ Health Bridge",
+  "© 2026 Health Bridge": "© ২০২৬ Health Bridge",
   "Offline mode enabled": "অফলাইন মোড সক্রিয়",
   "Offline mode disabled": "অফলাইন মোড নিষ্ক্রিয়",
   "Content will be cached for offline use": "অফলাইন ব্যবহারের জন্য কন্টেন্ট ক্যাশ করা হবে",

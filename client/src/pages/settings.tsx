@@ -172,7 +172,7 @@ export default function SettingsPage() {
             {t("A comprehensive healthcare resource platform providing extensive multilingual digital solutions for health information and service navigation.")}
           </p>
           <p className="text-sm text-muted-foreground mt-2">
-            {t("© 2025 Health Bridge")}
+            {t("© 2026 Health Bridge")}
           </p>
         </CardContent>
       </Card>

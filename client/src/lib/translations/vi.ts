@@ -472,7 +472,7 @@ export const viTranslations: Record<string, string> = {
   "Clear Data": "Xóa dữ liệu",
   "Health Bridge App v1.0": "Health Bridge App v1.0",
   "A comprehensive healthcare resource platform providing extensive multilingual digital solutions for health information and service navigation.": "Một nền tảng tài nguyên y tế toàn diện cung cấp các giải pháp số đa ngôn ngữ phong phú cho thông tin sức khỏe và điều hướng dịch vụ.",
-  "© 2025 Health Bridge": "© 2025 Health Bridge",
+  "© 2026 Health Bridge": "© 2026 Health Bridge",
   "Offline mode enabled": "Đã bật chế độ ngoại tuyến",
   "Offline mode disabled": "Đã tắt chế độ ngoại tuyến",
   "Content will be cached for offline use": "Nội dung sẽ được lưu trữ để sử dụng ngoại tuyến",

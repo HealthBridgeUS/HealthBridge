@@ -459,7 +459,7 @@ export const ruTranslations: Record<string, string> = {
   "Clear Data": "Очистить данные",
   "Health Bridge App v1.0": "Health Bridge App v1.0",
   "A comprehensive healthcare resource platform providing extensive multilingual digital solutions for health information and service navigation.": "Комплексная платформа медицинских ресурсов, предоставляющая обширные многоязычные цифровые решения для навигации по медицинской информации и услугам.",
-  "© 2025 Health Bridge": "© 2025 Health Bridge",
+  "© 2026 Health Bridge": "© 2026 Health Bridge",
   "Offline mode enabled": "Офлайн-режим включён",
   "Offline mode disabled": "Офлайн-режим отключён",
   "Content will be cached for offline use": "Контент будет кэширован для офлайн-использования",

@@ -475,7 +475,7 @@ export const jaTranslations: Record<string, string> = {
   "Clear Data": "データを消去",
   "Health Bridge App v1.0": "Health Bridge App v1.0",
   "A comprehensive healthcare resource platform providing extensive multilingual digital solutions for health information and service navigation.": "健康情報とサービスナビゲーションのための広範な多言語デジタルソリューションを提供する包括的な医療リソースプラットフォーム。",
-  "© 2025 Health Bridge": "© 2025 Health Bridge",
+  "© 2026 Health Bridge": "© 2026 Health Bridge",
   "Offline mode enabled": "オフラインモード有効",
   "Offline mode disabled": "オフラインモード無効",
   "Content will be cached for offline use": "コンテンツはオフライン使用のためにキャッシュされます",

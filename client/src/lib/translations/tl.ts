@@ -472,7 +472,7 @@ export const tlTranslations: Record<string, string> = {
   "Clear Data": "I-clear ang Datos",
   "Health Bridge App v1.0": "Health Bridge App v1.0",
   "A comprehensive healthcare resource platform providing extensive multilingual digital solutions for health information and service navigation.": "Isang komprehensibong plataporma ng mapagkukunan sa kalusugan na nagbibigay ng malawak na multilingual na digital na solusyon para sa impormasyon sa kalusugan at pag-navigate sa mga serbisyo.",
-  "© 2025 Health Bridge": "© 2025 Health Bridge",
+  "© 2026 Health Bridge": "© 2026 Health Bridge",
   "Offline mode enabled": "Na-enable ang offline mode",
   "Offline mode disabled": "Na-disable ang offline mode",
   "Content will be cached for offline use": "Ang nilalaman ay ica-cache para sa offline na paggamit",
