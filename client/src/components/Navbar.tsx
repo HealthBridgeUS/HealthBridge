@@ -112,8 +112,9 @@ export default function Navbar() {
             
             {/* Right side: Visitor counter and hamburger menu */}
             <div className="flex items-center gap-4">
-              <div className="hidden sm:block">
+              <div className="hidden sm:flex items-center gap-1">
                 <VisitCounter />
+                <span className="text-sm text-gray-600 lowercase">{t('Visitors')}</span>
               </div>
               {/* Hamburger Menu Button - Always visible */}
               <Button
