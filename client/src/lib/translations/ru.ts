@@ -396,6 +396,11 @@ export const ruTranslations: Record<string, string> = {
   "You'll be redirected to PayPal to complete your donation.": "Вы будете перенаправлены на PayPal для завершения пожертвования.",
   "There was a problem processing your donation. Please try again.": "При обработке вашего пожертвования возникла проблема. Пожалуйста, попробуйте снова.",
 
+  "New Feature": "Новая функция",
+  "Find the Right Health Coverage for You": "Найдите подходящее медицинское страхование",
+  "Answer a few quick questions to discover which health insurance options match your situation.": "Ответьте на несколько коротких вопросов, чтобы узнать, какие варианты медицинского страхования подходят для вашей ситуации.",
+  "Start Coverage Quiz": "Начать тест по страхованию",
+
   "Health Coverage Eligibility Quiz": "Тест на право на медицинское покрытие",
   "Answer a few questions to discover which health insurance options match your situation. This tool supports all 50 states and provides personalized recommendations.": "Ответьте на несколько вопросов, чтобы узнать, какие варианты медицинского страхования подходят для вашей ситуации. Этот инструмент поддерживает все 50 штатов и предоставляет персонализированные рекомендации.",
   "Household Information": "Информация о домохозяйстве",

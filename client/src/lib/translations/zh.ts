@@ -409,6 +409,11 @@ export const zhTranslations: Record<string, string> = {
   "You'll be redirected to PayPal to complete your donation.": "您将被重定向到PayPal以完成您的捐赠。",
   "There was a problem processing your donation. Please try again.": "处理您的捐赠时出现问题。请重试。",
 
+  "New Feature": "新功能",
+  "Find the Right Health Coverage for You": "为您找到合适的健康保险",
+  "Answer a few quick questions to discover which health insurance options match your situation.": "回答几个简单问题，发现哪些健康保险选项适合您的情况。",
+  "Start Coverage Quiz": "开始保险覆盖测验",
+
   "Health Coverage Eligibility Quiz": "医疗保险资格测验",
   "Answer a few questions to discover which health insurance options match your situation. This tool supports all 50 states and provides personalized recommendations.": "回答几个问题，了解哪些医疗保险选项适合您的情况。此工具支持所有50个州，并提供个性化推荐。",
   "Household Information": "家庭信息",

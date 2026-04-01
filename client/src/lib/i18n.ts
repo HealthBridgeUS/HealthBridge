@@ -414,6 +414,12 @@ const enTranslations = {
   "You'll be redirected to PayPal to complete your donation.": "You'll be redirected to PayPal to complete your donation.",
   "There was a problem processing your donation. Please try again.": "There was a problem processing your donation. Please try again.",
 
+  // Coverage Quiz Promo (Home Page)
+  "New Feature": "New Feature",
+  "Find the Right Health Coverage for You": "Find the Right Health Coverage for You",
+  "Answer a few quick questions to discover which health insurance options match your situation.": "Answer a few quick questions to discover which health insurance options match your situation.",
+  "Start Coverage Quiz": "Start Coverage Quiz",
+
   // Coverage Quiz Page
   "Health Coverage Eligibility Quiz": "Health Coverage Eligibility Quiz",
   "Answer a few questions to discover which health insurance options match your situation. This tool supports all 50 states and provides personalized recommendations.": "Answer a few questions to discover which health insurance options match your situation. This tool supports all 50 states and provides personalized recommendations.",

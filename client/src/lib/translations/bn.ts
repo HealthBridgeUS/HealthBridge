@@ -396,6 +396,11 @@ export const bnTranslations: Record<string, string> = {
   "You'll be redirected to PayPal to complete your donation.": "আপনার দান সম্পূর্ণ করতে আপনাকে PayPal-এ পুনঃনির্দেশিত করা হবে।",
   "There was a problem processing your donation. Please try again.": "আপনার দান প্রক্রিয়া করতে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।",
 
+  "New Feature": "নতুন বৈশিষ্ট্য",
+  "Find the Right Health Coverage for You": "আপনার জন্য সঠিক স্বাস্থ্য কভারেজ খুঁজুন",
+  "Answer a few quick questions to discover which health insurance options match your situation.": "আপনার পরিস্থিতির সাথে কোন স্বাস্থ্য বীমার বিকল্পগুলি মেলে তা আবিষ্কার করতে কয়েকটি দ্রুত প্রশ্নের উত্তর দিন।",
+  "Start Coverage Quiz": "কভারেজ কুইজ শুরু করুন",
+
   "Health Coverage Eligibility Quiz": "স্বাস্থ্য কভারেজ যোগ্যতা কুইজ",
   "Answer a few questions to discover which health insurance options match your situation. This tool supports all 50 states and provides personalized recommendations.": "আপনার পরিস্থিতির সাথে কোন স্বাস্থ্য বীমা বিকল্পগুলি মিলে তা জানতে কয়েকটি প্রশ্নের উত্তর দিন। এই টুলটি সকল ৫০টি রাজ্য সমর্থন করে এবং ব্যক্তিগতকৃত সুপারিশ প্রদান করে।",
   "Household Information": "পারিবারিক তথ্য",

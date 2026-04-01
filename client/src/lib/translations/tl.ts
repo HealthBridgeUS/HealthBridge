@@ -409,6 +409,11 @@ export const tlTranslations: Record<string, string> = {
   "You'll be redirected to PayPal to complete your donation.": "Ire-redirect ka sa PayPal upang makumpleto ang iyong donasyon.",
   "There was a problem processing your donation. Please try again.": "May problema sa pagproseso ng iyong donasyon. Pakisubukan muli.",
 
+  "New Feature": "Bagong Tampok",
+  "Find the Right Health Coverage for You": "Hanapin ang Tamang Kalusugang Saklaw para sa Iyo",
+  "Answer a few quick questions to discover which health insurance options match your situation.": "Sagutin ang ilang mabilis na tanong upang matuklasan kung anong mga pagpipilian sa health insurance ang tumutugma sa iyong sitwasyon.",
+  "Start Coverage Quiz": "Simulan ang Coverage Quiz",
+
   "Health Coverage Eligibility Quiz": "Quiz sa Pagiging Karapat-dapat sa Saklaw ng Kalusugan",
   "Answer a few questions to discover which health insurance options match your situation. This tool supports all 50 states and provides personalized recommendations.": "Sagutin ang ilang mga tanong upang matuklasan kung aling mga opsyon sa health insurance ang tumutugma sa iyong sitwasyon. Sinusuportahan ng tool na ito ang lahat ng 50 estado at nagbibigay ng mga personalized na rekomendasyon.",
   "Household Information": "Impormasyon ng Sambahayan",

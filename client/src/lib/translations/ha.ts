@@ -397,6 +397,11 @@ export const haTranslations: Record<string, string> = {
   "You'll be redirected to PayPal to complete your donation.": "Za a tura ku zuwa PayPal don kammala gudummawarku.",
   "There was a problem processing your donation. Please try again.": "Akwai matsala wajen aiwatar da gudummawarku. Da fatan za a sake gwadawa.",
 
+  "New Feature": "Sabon Fasali",
+  "Find the Right Health Coverage for You": "Nemi Inshorar Lafiya Mai Dacewa Gare ku",
+  "Answer a few quick questions to discover which health insurance options match your situation.": "Amsa ƴan tambayoyin gaggawa don gano waɗanne zaɓuɓɓukan inshorar lafiya da suka dace da halinku.",
+  "Start Coverage Quiz": "Fara Gwajin Inshorar",
+
   "Health Coverage Eligibility Quiz": "Tambayoyin Cancanta na Rufewa ta Lafiya",
   "Answer a few questions to discover which health insurance options match your situation. This tool supports all 50 states and provides personalized recommendations.": "Amsa ƴan tambayoyi don gano waɗanne zaɓuɓɓukan inshorar lafiya suka dace da yanayin ku. Wannan kayan aiki yana tallafawa duk jihohi 50 kuma yana ba da shawarwarin da suka dace da ku.",
   "Household Information": "Bayanan Gida",

@@ -412,6 +412,11 @@ export const jaTranslations: Record<string, string> = {
   "You'll be redirected to PayPal to complete your donation.": "寄付を完了するためにPayPalにリダイレクトされます。",
   "There was a problem processing your donation. Please try again.": "寄付の処理に問題がありました。もう一度お試しください。",
 
+  "New Feature": "新機能",
+  "Find the Right Health Coverage for You": "あなたに適した医療保険を見つけましょう",
+  "Answer a few quick questions to discover which health insurance options match your situation.": "いくつかの簡単な質問に答えて、あなたの状況に合った健康保険の選択肢を見つけましょう。",
+  "Start Coverage Quiz": "カバレッジクイズを開始",
+
   "Health Coverage Eligibility Quiz": "医療保障適格性クイズ",
   "Answer a few questions to discover which health insurance options match your situation. This tool supports all 50 states and provides personalized recommendations.": "いくつかの質問に答えて、あなたの状況に合った健康保険オプションを見つけましょう。このツールは全50州に対応し、パーソナライズされた推奨を提供します。",
   "Household Information": "世帯情報",

@@ -397,6 +397,11 @@ export const hiTranslations: Record<string, string> = {
   "You'll be redirected to PayPal to complete your donation.": "आपका दान पूरा करने के लिए आपको PayPal पर रीडायरेक्ट किया जाएगा।",
   "There was a problem processing your donation. Please try again.": "आपका दान प्रक्रिया करने में समस्या हुई। कृपया पुनः प्रयास करें।",
 
+  "New Feature": "नई सुविधा",
+  "Find the Right Health Coverage for You": "आपके लिए सही स्वास्थ्य कवरेज खोजें",
+  "Answer a few quick questions to discover which health insurance options match your situation.": "यह पता लगाने के लिए कुछ त्वरित प्रश्नों का उत्तर दें कि कौन से स्वास्थ्य बीमा विकल्प आपकी स्थिति से मेल खाते हैं।",
+  "Start Coverage Quiz": "कवरेज क्विज़ शुरू करें",
+
   "Health Coverage Eligibility Quiz": "स्वास्थ्य कवरेज पात्रता क्विज़",
   "Answer a few questions to discover which health insurance options match your situation. This tool supports all 50 states and provides personalized recommendations.": "यह जानने के लिए कुछ सवालों के जवाब दें कि कौन से स्वास्थ्य बीमा विकल्प आपकी स्थिति से मेल खाते हैं। यह टूल सभी 50 राज्यों का समर्थन करता है और व्यक्तिगत सिफारिशें प्रदान करता है।",
   "Household Information": "घरेलू जानकारी",

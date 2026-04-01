@@ -397,6 +397,11 @@ export const arTranslations: Record<string, string> = {
   "You'll be redirected to PayPal to complete your donation.": "سيتم إعادة توجيهك إلى PayPal لإتمام تبرعك.",
   "There was a problem processing your donation. Please try again.": "حدثت مشكلة في معالجة تبرعك. يرجى المحاولة مرة أخرى.",
 
+  "New Feature": "ميزة جديدة",
+  "Find the Right Health Coverage for You": "اعثر على التغطية الصحية المناسبة لك",
+  "Answer a few quick questions to discover which health insurance options match your situation.": "أجب على بعض الأسئلة السريعة لاكتشاف خيارات التأمين الصحي التي تناسب وضعك.",
+  "Start Coverage Quiz": "ابدأ اختبار التغطية",
+
   "Health Coverage Eligibility Quiz": "اختبار أهلية التغطية الصحية",
   "Answer a few questions to discover which health insurance options match your situation. This tool supports all 50 states and provides personalized recommendations.": "أجب عن بعض الأسئلة لاكتشاف خيارات التأمين الصحي التي تناسب وضعك. تدعم هذه الأداة جميع الولايات الخمسين وتقدم توصيات مخصصة.",
   "Household Information": "معلومات الأسرة",

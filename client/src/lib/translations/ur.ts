@@ -397,6 +397,11 @@ export const urTranslations: Record<string, string> = {
   "You'll be redirected to PayPal to complete your donation.": "آپ کا عطیہ مکمل کرنے کے لیے آپ کو PayPal پر بھیجا جائے گا۔",
   "There was a problem processing your donation. Please try again.": "آپ کا عطیہ عمل میں لانے میں مسئلہ ہوا۔ براہ کرم دوبارہ کوشش کریں۔",
 
+  "New Feature": "نئی خصوصیت",
+  "Find the Right Health Coverage for You": "آپ کے لیے صحیح صحت کی کوریج تلاش کریں",
+  "Answer a few quick questions to discover which health insurance options match your situation.": "یہ جاننے کے لیے چند فوری سوالات کے جوابات دیں کہ کون سے صحت بیمہ کے اختیارات آپ کی صورتحال سے میل کھاتے ہیں۔",
+  "Start Coverage Quiz": "کوریج کوئز شروع کریں",
+
   "Health Coverage Eligibility Quiz": "صحت کوریج اہلیت کوئز",
   "Answer a few questions to discover which health insurance options match your situation. This tool supports all 50 states and provides personalized recommendations.": "یہ جاننے کے لیے چند سوالات کے جواب دیں کہ کون سے صحت انشورنس کے اختیارات آپ کی صورتحال سے ملتے ہیں۔ یہ ٹول تمام 50 ریاستوں کی حمایت کرتا ہے اور ذاتی سفارشات فراہم کرتا ہے۔",
   "Household Information": "گھریلو معلومات",

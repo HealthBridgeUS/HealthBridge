@@ -397,6 +397,11 @@ export const itTranslations: Record<string, string> = {
   "You'll be redirected to PayPal to complete your donation.": "Sarai reindirizzato a PayPal per completare la donazione.",
   "There was a problem processing your donation. Please try again.": "Si è verificato un problema nell'elaborazione della donazione. Riprova.",
 
+  "New Feature": "Nuova funzione",
+  "Find the Right Health Coverage for You": "Trova la copertura sanitaria giusta per te",
+  "Answer a few quick questions to discover which health insurance options match your situation.": "Rispondi ad alcune domande rapide per scoprire quali opzioni di assicurazione sanitaria corrispondono alla tua situazione.",
+  "Start Coverage Quiz": "Inizia il quiz sulla copertura",
+
   "Health Coverage Eligibility Quiz": "Quiz di idoneità alla copertura sanitaria",
   "Answer a few questions to discover which health insurance options match your situation. This tool supports all 50 states and provides personalized recommendations.": "Rispondi a poche domande per scoprire quali opzioni assicurative corrispondono alla tua situazione. Questo strumento supporta tutti i 50 stati e fornisce raccomandazioni personalizzate.",
   "Household Information": "Informazioni sul nucleo familiare",

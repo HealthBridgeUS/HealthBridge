@@ -409,6 +409,11 @@ export const viTranslations: Record<string, string> = {
   "You'll be redirected to PayPal to complete your donation.": "Bạn sẽ được chuyển hướng đến PayPal để hoàn thành quyên góp.",
   "There was a problem processing your donation. Please try again.": "Đã xảy ra sự cố khi xử lý quyên góp của bạn. Vui lòng thử lại.",
 
+  "New Feature": "Tính năng mới",
+  "Find the Right Health Coverage for You": "Tìm bảo hiểm y tế phù hợp với bạn",
+  "Answer a few quick questions to discover which health insurance options match your situation.": "Trả lời một vài câu hỏi nhanh để khám phá các lựa chọn bảo hiểm y tế phù hợp với tình huống của bạn.",
+  "Start Coverage Quiz": "Bắt đầu câu đố về bảo hiểm",
+
   "Health Coverage Eligibility Quiz": "Bài trắc nghiệm điều kiện bảo hiểm y tế",
   "Answer a few questions to discover which health insurance options match your situation. This tool supports all 50 states and provides personalized recommendations.": "Trả lời một vài câu hỏi để khám phá các lựa chọn bảo hiểm y tế phù hợp với tình huống của bạn. Công cụ này hỗ trợ tất cả 50 tiểu bang và cung cấp đề xuất cá nhân hóa.",
   "Household Information": "Thông tin hộ gia đình",

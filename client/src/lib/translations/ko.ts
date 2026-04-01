@@ -375,6 +375,11 @@ export const koTranslations: Record<string, string> = {
   "You'll be redirected to PayPal to complete your donation.": "기부를 완료하기 위해 PayPal로 리디렉션됩니다.",
   "There was a problem processing your donation. Please try again.": "기부 처리에 문제가 발생했습니다. 다시 시도해 주세요.",
 
+  "New Feature": "새 기능",
+  "Find the Right Health Coverage for You": "나에게 맞는 건강 보험 찾기",
+  "Answer a few quick questions to discover which health insurance options match your situation.": "몇 가지 간단한 질문에 답하여 귀하의 상황에 맞는 건강 보험 옵션을 알아보세요.",
+  "Start Coverage Quiz": "보험 퀴즈 시작",
+
   "Health Coverage Eligibility Quiz": "건강 보장 자격 퀴즈",
   "Answer a few questions to discover which health insurance options match your situation. This tool supports all 50 states and provides personalized recommendations.": "몇 가지 질문에 답하여 귀하의 상황에 맞는 건강 보험 옵션을 알아보세요. 이 도구는 50개 주를 모두 지원하며 맞춤형 추천을 제공합니다.",
   "Household Information": "가구 정보",
