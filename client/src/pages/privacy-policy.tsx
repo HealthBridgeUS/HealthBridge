@@ -13,7 +13,7 @@ export default function PrivacyPolicy() {
         </div>
         <h1 className="text-4xl font-bold">{t("Privacy Policy")}</h1>
         <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-          {t("Your privacy matters to us. HealthBridge is committed to transparency about how we handle your information.")}
+          {t("Your privacy matters to us. {{HealthBridge}} is committed to transparency about how we handle your information.")}
         </p>
         <p className="text-sm text-muted-foreground">{t("Last updated: February 6, 2026")}</p>
       </section>
@@ -25,7 +25,7 @@ export default function PrivacyPolicy() {
             <div>
               <h2 className="text-xl font-semibold mb-2">{t("Our Commitment")}</h2>
               <p className="text-muted-foreground">
-                {t("HealthBridge is designed to help people find healthcare resources. We believe in minimal data collection — we only gather what is strictly necessary to provide our services. We do not sell, share, or monetize your personal data in any way.")}
+                {t("{{HealthBridge}} is designed to help people find healthcare resources. We believe in minimal data collection — we only gather what is strictly necessary to provide our services. We do not sell, share, or monetize your personal data in any way.")}
               </p>
             </div>
           </div>
@@ -38,7 +38,7 @@ export default function PrivacyPolicy() {
           {t("Website (healthbridgeus.com)")}
         </h2>
         <p className="text-muted-foreground mb-4">
-          {t("The following outlines what information is and is not collected when you use the HealthBridge website.")}
+          {t("The following outlines what information is and is not collected when you use the {{HealthBridge}} website.")}
         </p>
       </div>
 
@@ -92,7 +92,7 @@ export default function PrivacyPolicy() {
               <div>
                 <h3 className="font-semibold mb-1">{t("Newsletter")}</h3>
                 <p className="text-sm text-muted-foreground">
-                  {t("If you subscribe to our newsletter, your email address is stored to send you updates about HealthBridge news and healthcare resources. You can unsubscribe at any time. We do not share your email with any third parties.")}
+                  {t("If you subscribe to our newsletter, your email address is stored to send you updates about {{HealthBridge}} news and healthcare resources. You can unsubscribe at any time. We do not share your email with any third parties.")}
                 </p>
               </div>
             </div>
@@ -106,7 +106,7 @@ export default function PrivacyPolicy() {
               <div>
                 <h3 className="font-semibold mb-1">{t("Donations")}</h3>
                 <p className="text-sm text-muted-foreground">
-                  {t("Donations are processed entirely through PayPal or Venmo. HealthBridge does not collect, store, or have access to any payment information. All transactions are handled by the respective payment provider's privacy policies.")}
+                  {t("Donations are processed entirely through PayPal or Venmo. {{HealthBridge}} does not collect, store, or have access to any payment information. All transactions are handled by the respective payment provider's privacy policies.")}
                 </p>
               </div>
             </div>
@@ -150,7 +150,7 @@ export default function PrivacyPolicy() {
           {t("iOS App")}
         </h2>
         <p className="text-muted-foreground mb-4">
-          {t("The following outlines what information is and is not collected when you use the HealthBridge iOS app.")}
+          {t("The following outlines what information is and is not collected when you use the {{HealthBridge}} iOS app.")}
         </p>
       </div>
 

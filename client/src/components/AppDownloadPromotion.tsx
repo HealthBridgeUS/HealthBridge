@@ -13,9 +13,9 @@ export default function AppDownloadPromotion() {
     <section className="border-t py-16 mt-8 hidden md:block !bg-[#f5ebe0]" style={{ backgroundColor: '#f5ebe0' }}>
       <div className="container mx-auto px-4">
         <div className="text-center mb-8">
-          <h2 className="text-3xl font-bold text-primary mb-3">{t("Get the HealthBridge App")}</h2>
+          <h2 className="text-3xl font-bold text-primary mb-3">{t("Get the {{HealthBridge}} App")}</h2>
           <p className="max-w-3xl mx-auto" style={{ color: 'var(--text-secondary)' }}>
-            {t("Install HealthBridge as an app on your device for faster access, offline capability, and a better mobile experience.")}
+            {t("Install {{HealthBridge}} as an app on your device for faster access, offline capability, and a better mobile experience.")}
           </p>
         </div>
 
@@ -43,7 +43,7 @@ export default function AppDownloadPromotion() {
                     <h3 className="text-xl font-semibold mb-4">{t("Install on Chrome")}</h3>
                     <ol className="list-decimal pl-5 space-y-3">
                       <li>{t("Click on the three dots menu in the top-right corner of Chrome")}</li>
-                      <li>{t("Select 'Install HealthBridge...' from the dropdown menu")}</li>
+                      <li>{t("Select 'Install {{HealthBridge}}...' from the dropdown menu")}</li>
                       <li>{t("Click 'Install' on the confirmation dialog that appears")}</li>
                       <li>{t("The app will be installed on your desktop and added to your Start menu or applications folder")}</li>
                     </ol>
@@ -71,7 +71,7 @@ export default function AppDownloadPromotion() {
                     <ol className="list-decimal pl-5 space-y-3">
                       <li>{t("Tap the Share button at the bottom of the screen")}</li>
                       <li>{t("Scroll down and tap 'Add to Home Screen'")}</li>
-                      <li>{t("Name the app 'HealthBridge' and tap 'Add'")}</li>
+                      <li>{t("Name the app '{{HealthBridge}}' and tap 'Add'")}</li>
                       <li>{t("The app icon will appear on your home screen")}</li>
                     </ol>
                     <Alert className="mt-4">
@@ -97,7 +97,7 @@ export default function AppDownloadPromotion() {
                     <h3 className="text-xl font-semibold mb-4">{t("Install on Other Browsers")}</h3>
                     <p className="mb-4">{t("Most modern browsers support installing Progressive Web Apps:")}</p>
                     <ul className="list-disc pl-5 space-y-3">
-                      <li><strong>Edge:</strong> {t("Click the three dots menu → Apps → Install HealthBridge")}</li>
+                      <li><strong>Edge:</strong> {t("Click the three dots menu → Apps → Install {{HealthBridge}}")}</li>
                       <li><strong>Firefox:</strong> {t("Look for a + icon in the address bar or visit Settings → Install app")}</li>
                       <li><strong>Samsung Internet:</strong> {t("Tap menu → Add page to → Home screen")}</li>
                       <li><strong>Opera:</strong> {t("Click the + icon in the address bar → Install App")}</li>
@@ -143,7 +143,7 @@ export default function AppDownloadPromotion() {
             <div className="flex justify-center mt-8">
               <Button size="lg" className="flex items-center gap-2">
                 <Download size={18} />
-                <span>{t("Install HealthBridge App")}</span>
+                <span>{t("Install {{HealthBridge}} App")}</span>
               </Button>
             </div>
           </CardContent>

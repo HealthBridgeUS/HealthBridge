@@ -14,7 +14,7 @@ export default function Home() {
   return (
     <div className="w-full max-w-6xl mx-auto space-y-12 overflow-x-hidden">
       <section className="text-center w-full py-12 px-4">
-        <h1 className="text-4xl font-bold mb-6 liquid-float">{t('Welcome to HealthBridge')}</h1>
+        <h1 className="text-4xl font-bold mb-6 liquid-float">{t('Welcome to {{HealthBridge}}')}</h1>
         <div className="mb-8">
           <SlidingText />
         </div>
@@ -111,7 +111,7 @@ export default function Home() {
               {t('Congressional App Challenge Winner')}
             </h2>
             <p className="text-lg text-blue-100">
-              {t('HealthBridge is proud to announce that we have won 1st place in the Congressional App Challenge for New York\'s 3rd Congressional District, represented by Congressman Tom Suozzi.')}
+              {t('{{HealthBridge}} is proud to announce that we have won 1st place in the Congressional App Challenge for New York\'s 3rd Congressional District, represented by Congressman Tom Suozzi.')}
             </p>
             <p className="text-blue-200 text-sm">
               {t('Thank you to everyone who supported us on this journey to make healthcare more accessible!')}

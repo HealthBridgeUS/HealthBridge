@@ -249,7 +249,7 @@ export default function CoverageQuizPage() {
               <Button variant="outline" asChild className="flex-1">
                 <a href="/contact">
                   <Phone className="h-4 w-4 mr-2" />
-                  {t("Get Help from HealthBridge")}
+                  {t("Get Help from {{HealthBridge}}")}
                 </a>
               </Button>
             </div>
@@ -613,7 +613,7 @@ export default function CoverageQuizPage() {
             <div>
               <h3 className="font-semibold text-blue-800 mb-2">{t("How This Tool Works")}</h3>
               <p className="text-blue-700 text-sm leading-relaxed">
-                {t("This eligibility calculator uses 2025 Federal Poverty Level guidelines and state-specific Medicaid/CHIP rules to provide personalized recommendations. Results are estimates and final eligibility is determined by your state's enrollment system. HealthBridge can help you through the application process at no cost.")}
+                {t("This eligibility calculator uses 2025 Federal Poverty Level guidelines and state-specific Medicaid/CHIP rules to provide personalized recommendations. Results are estimates and final eligibility is determined by your state's enrollment system. {{HealthBridge}} can help you through the application process at no cost.")}
               </p>
             </div>
           </div>

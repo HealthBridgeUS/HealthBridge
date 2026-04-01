@@ -7,7 +7,7 @@ export default function About() {
   return (
     <div className="max-w-4xl mx-auto space-y-8">
       <section>
-        <h1 className="text-4xl font-bold mb-6">{t('About HealthBridge')}</h1>
+        <h1 className="text-4xl font-bold mb-6">{t('About {{HealthBridge}}')}</h1>
         <div className="prose prose-blue max-w-none">
           <p className="text-lg text-muted-foreground">
             {t('Our mission is to make healthcare accessible')}
