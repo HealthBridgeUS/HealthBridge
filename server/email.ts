@@ -15,24 +15,36 @@ const EMAIL_LOGO_URL = 'https://healthbridgeus.com/healthbridge-logo.png';
 const INSTAGRAM_URL = 'https://www.instagram.com/health_bridge_us/';
 const WEBSITE_URL = 'https://healthbridgeus.com';
 
+// Warm cream & earthy brown palette
+// --cream-bg:   #fdf6ee   page background
+// --card-bg:    #fffaf4   card surface
+// --brown-dark: #5c3d2e   header / headings
+// --brown-mid:  #8b5e3c   accents / borders
+// --brown-soft: #c49a6c   subtle highlights
+// --text-main:  #3d2b1f   body text
+// --text-muted: #7a5c47   muted text
+
 function emailHeader(): string {
   return `
-    <div style="background: linear-gradient(135deg, #1a75ff 0%, #0056b3 100%); padding: 30px 20px; text-align: center; border-radius: 12px 12px 0 0;">
-      <img src="${EMAIL_LOGO_URL}" alt="HealthBridge" style="width: 60px; height: 60px; border-radius: 12px; margin-bottom: 12px; display: block; margin-left: auto; margin-right: auto;" />
-      <h1 style="color: white; margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.5px;">HealthBridge</h1>
-      <p style="color: rgba(255,255,255,0.9); margin: 6px 0 0 0; font-size: 14px;">Healthcare Resources for Everyone</p>
+    <div style="background: linear-gradient(135deg, #5c3d2e 0%, #8b5e3c 100%); padding: 32px 20px 28px; text-align: center; border-radius: 16px 16px 0 0; position: relative; overflow: hidden;">
+      <!-- decorative leaf dots -->
+      <div style="position: absolute; top: -18px; left: -18px; width: 80px; height: 80px; border-radius: 50%; background: rgba(196,154,108,0.15);"></div>
+      <div style="position: absolute; bottom: -24px; right: -16px; width: 100px; height: 100px; border-radius: 50%; background: rgba(196,154,108,0.12);"></div>
+      <img src="${EMAIL_LOGO_URL}" alt="HealthBridge" style="width: 64px; height: 64px; border-radius: 14px; margin-bottom: 14px; display: block; margin-left: auto; margin-right: auto; border: 2px solid rgba(255,250,244,0.25);" />
+      <h1 style="color: #fdf6ee; margin: 0; font-size: 26px; font-weight: 700; letter-spacing: 0.3px;">HealthBridge</h1>
+      <p style="color: rgba(253,246,238,0.8); margin: 6px 0 0 0; font-size: 13px; letter-spacing: 0.5px;">Healthcare Resources for Everyone</p>
     </div>`;
 }
 
 function emailFooter(extra?: string): string {
   return `
-    <div style="text-align: center; padding: 24px 20px; color: #666; font-size: 12px;">
-      ${extra || ''}
-      <div style="margin: 16px 0;">
-        <a href="${WEBSITE_URL}" style="display: inline-block; margin: 0 8px; padding: 8px 16px; background: rgba(26, 117, 255, 0.08); border: 1px solid rgba(26, 117, 255, 0.15); border-radius: 20px; color: #1a75ff; text-decoration: none; font-size: 13px; font-weight: 500;">&#127760; Website</a>
-        <a href="${INSTAGRAM_URL}" style="display: inline-block; margin: 0 8px; padding: 8px 16px; background: rgba(168, 85, 247, 0.08); border: 1px solid rgba(168, 85, 247, 0.15); border-radius: 20px; color: #a855f7; text-decoration: none; font-size: 13px; font-weight: 500;">&#128247; Instagram</a>
+    <div style="background: #f5ebe0; border-top: 1px solid #e8d5c0; text-align: center; padding: 24px 20px; border-radius: 0 0 16px 16px;">
+      ${extra ? `<p style="color: #7a5c47; font-size: 12px; margin: 0 0 14px 0;">${extra}</p>` : ''}
+      <div style="margin: 0 0 16px 0;">
+        <a href="${WEBSITE_URL}" style="display: inline-block; margin: 0 6px; padding: 8px 18px; background: #8b5e3c; border-radius: 20px; color: #fdf6ee; text-decoration: none; font-size: 13px; font-weight: 500;">Website</a>
+        <a href="${INSTAGRAM_URL}" style="display: inline-block; margin: 0 6px; padding: 8px 18px; background: #c49a6c; border-radius: 20px; color: #fdf6ee; text-decoration: none; font-size: 13px; font-weight: 500;">Instagram</a>
       </div>
-      <p style="margin-top: 12px; color: #999;">HealthBridge &mdash; Connecting Communities with Healthcare</p>
+      <p style="margin: 0; color: #a07850; font-size: 12px;">HealthBridge &mdash; Connecting Communities with Healthcare</p>
     </div>`;
 }
 
@@ -43,8 +55,8 @@ function emailWrapper(body: string): string {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
-<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px 10px; background-color: #f0f2f5;">
-  <div style="background: rgba(255, 255, 255, 0.7); border-radius: 16px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.6); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);">
+<body style="font-family: Georgia, 'Times New Roman', serif; line-height: 1.7; color: #3d2b1f; max-width: 600px; margin: 0 auto; padding: 24px 12px; background-color: #fdf6ee;">
+  <div style="background: #fffaf4; border-radius: 16px; overflow: hidden; border: 1px solid #e8d5c0; box-shadow: 0 4px 24px rgba(92,61,46,0.08);">
     ${body}
   </div>
 </body>
@@ -57,24 +69,23 @@ export async function sendTestEmail(recipientEmail: string): Promise<boolean> {
     subject: 'HealthBridge - Email Template Preview',
     html: emailWrapper(`
       ${emailHeader()}
-      <div style="background: rgba(255, 255, 255, 0.85); padding: 30px;">
-        <h2 style="color: #1a75ff; margin-top: 0; font-size: 22px;">Welcome to the new HealthBridge emails!</h2>
-        <p style="color: #444; line-height: 1.7;">This is a preview of our updated email design. Every email from HealthBridge will now feature our branded header with the logo at the top.</p>
-        <div style="background: rgba(26, 117, 255, 0.06); border: 1px solid rgba(26, 117, 255, 0.12); border-radius: 12px; padding: 20px; margin: 20px 0;">
-          <p style="margin: 0 0 8px 0; font-weight: 600; color: #1a75ff;">What's included in our emails:</p>
-          <ul style="margin: 0; padding-left: 20px; color: #555;">
-            <li style="margin-bottom: 6px;">Newsletter updates and health resources</li>
-            <li style="margin-bottom: 6px;">Clinic and appointment notifications</li>
-            <li style="margin-bottom: 6px;">Contact form responses</li>
-            <li style="margin-bottom: 6px;">Community updates and events</li>
+      <div style="padding: 32px 28px;">
+        <h2 style="color: #5c3d2e; margin-top: 0; font-size: 22px; font-weight: 700;">A warm hello from HealthBridge</h2>
+        <p style="color: #3d2b1f; line-height: 1.8;">This is a preview of our refreshed email design — warm, earthy, and welcoming. Every email from HealthBridge will now feel like a cozy corner of the internet.</p>
+        <div style="background: #f5ebe0; border: 1px solid #e8d5c0; border-left: 4px solid #8b5e3c; border-radius: 10px; padding: 20px; margin: 24px 0;">
+          <p style="margin: 0 0 10px 0; font-weight: 700; color: #5c3d2e;">What you'll receive:</p>
+          <ul style="margin: 0; padding-left: 20px; color: #3d2b1f;">
+            <li style="margin-bottom: 8px;">Newsletter updates and health resources</li>
+            <li style="margin-bottom: 8px;">Clinic and appointment notifications</li>
+            <li style="margin-bottom: 8px;">Responses to your messages</li>
+            <li style="margin-bottom: 8px;">Community updates and events</li>
           </ul>
         </div>
-        <p style="color: #444; line-height: 1.7;">All emails now have a consistent, modern design with easy access to our website and social media.</p>
-        <div style="margin-top: 24px;">
-          <a href="${WEBSITE_URL}" style="display: inline-block; background: linear-gradient(135deg, #1a75ff, #0056b3); color: white; padding: 12px 28px; text-decoration: none; border-radius: 10px; font-weight: 600; font-size: 15px; box-shadow: 0 4px 12px rgba(26, 117, 255, 0.3);">Visit HealthBridge</a>
+        <div style="margin-top: 28px;">
+          <a href="${WEBSITE_URL}" style="display: inline-block; background: #8b5e3c; color: #fdf6ee; padding: 13px 30px; text-decoration: none; border-radius: 10px; font-weight: 600; font-size: 15px;">Visit HealthBridge</a>
         </div>
       </div>
-      ${emailFooter('<p style="color: #888;">This is a test email to preview the new template design.</p>')}
+      ${emailFooter('This is a test email to preview the new template design.')}
     `)
   });
 }
@@ -129,15 +140,17 @@ export async function sendClinicUpdateNotification(
     subject: `${clinicName} has been updated`,
     html: emailWrapper(`
       ${emailHeader()}
-      <div style="background: #ffffff; padding: 30px; border-radius: 0 0 12px 12px;">
-        <p>Hello,</p>
-        <p>The clinic <strong>${clinicName}</strong> has been updated.</p>
-        <p><strong>Update type:</strong> ${updateType}</p>
-        <p><strong>Details:</strong> ${updateDetails}</p>
-        <p>Visit HealthBridge to see the latest information.</p>
-        <a href="https://healthbridgeus.com/clinics" style="display: inline-block; background: #1a75ff; color: white; padding: 12px 24px; text-decoration: none; border-radius: 8px; font-weight: 500; margin-top: 10px;">View Clinic Details</a>
+      <div style="padding: 32px 28px;">
+        <p style="color: #3d2b1f;">Hello,</p>
+        <p style="color: #3d2b1f;">The clinic <strong>${clinicName}</strong> has been updated.</p>
+        <div style="background: #f5ebe0; border: 1px solid #e8d5c0; border-left: 4px solid #8b5e3c; border-radius: 10px; padding: 18px; margin: 20px 0;">
+          <p style="margin: 0 0 8px 0; color: #3d2b1f;"><strong>Update type:</strong> ${updateType}</p>
+          <p style="margin: 0; color: #3d2b1f;"><strong>Details:</strong> ${updateDetails}</p>
+        </div>
+        <p style="color: #3d2b1f;">Visit HealthBridge to see the latest information.</p>
+        <a href="https://healthbridgeus.com/clinics" style="display: inline-block; background: #8b5e3c; color: #fdf6ee; padding: 12px 26px; text-decoration: none; border-radius: 10px; font-weight: 600; margin-top: 8px;">View Clinic Details</a>
       </div>
-      ${emailFooter('<p>You received this email because you subscribed to updates for this clinic.</p><p><a href="https://healthbridgeus.com/unsubscribe" style="color: #1a75ff;">Unsubscribe</a></p>')}
+      ${emailFooter('You received this email because you subscribed to updates for this clinic. <a href="https://healthbridgeus.com/unsubscribe" style="color: #8b5e3c;">Unsubscribe</a>')}
     `)
   });
 }
@@ -154,18 +167,18 @@ export async function sendAppointmentReminder(
     subject: `Appointment Reminder: ${clinicName}`,
     html: emailWrapper(`
       ${emailHeader()}
-      <div style="background: #ffffff; padding: 30px; border-radius: 0 0 12px 12px;">
-        <p>Hello,</p>
-        <p>This is a reminder about your upcoming appointment:</p>
-        <div style="background-color: #f8f8f8; padding: 15px; margin: 15px 0; border-left: 4px solid #1a75ff; border-radius: 4px;">
-          <p><strong>Clinic:</strong> ${clinicName}</p>
-          <p><strong>Date:</strong> ${appointmentDate}</p>
-          <p><strong>Time:</strong> ${appointmentTime}</p>
-          <p><strong>Provider:</strong> ${providerName}</p>
+      <div style="padding: 32px 28px;">
+        <p style="color: #3d2b1f;">Hello,</p>
+        <p style="color: #3d2b1f;">This is a friendly reminder about your upcoming appointment:</p>
+        <div style="background: #f5ebe0; border: 1px solid #e8d5c0; border-left: 4px solid #8b5e3c; border-radius: 10px; padding: 18px; margin: 20px 0;">
+          <p style="margin: 0 0 8px 0; color: #3d2b1f;"><strong>Clinic:</strong> ${clinicName}</p>
+          <p style="margin: 0 0 8px 0; color: #3d2b1f;"><strong>Date:</strong> ${appointmentDate}</p>
+          <p style="margin: 0 0 8px 0; color: #3d2b1f;"><strong>Time:</strong> ${appointmentTime}</p>
+          <p style="margin: 0; color: #3d2b1f;"><strong>Provider:</strong> ${providerName}</p>
         </div>
-        <p>If you need to reschedule, please contact the clinic directly.</p>
+        <p style="color: #3d2b1f;">If you need to reschedule, please contact the clinic directly.</p>
       </div>
-      ${emailFooter('<p>You received this email because you have an upcoming appointment.</p><p><a href="https://healthbridgeus.com/settings/notifications" style="color: #1a75ff;">Manage notification settings</a></p>')}
+      ${emailFooter('You received this email because you have an upcoming appointment. <a href="https://healthbridgeus.com/settings/notifications" style="color: #8b5e3c;">Manage notifications</a>')}
     `)
   });
 }
@@ -176,20 +189,22 @@ export async function sendWelcomeEmail(email: string, firstName: string = ''): P
     subject: `Welcome to HealthBridge`,
     html: emailWrapper(`
       ${emailHeader()}
-      <div style="background: #ffffff; padding: 30px; border-radius: 0 0 12px 12px;">
-        <p>Hello${firstName ? ' ' + firstName : ''},</p>
-        <p>Welcome to HealthBridge! We're excited to have you join our community.</p>
-        <p>HealthBridge is dedicated to connecting low-income individuals and families with accessible healthcare resources.</p>
-        <p>Here's what you can do:</p>
-        <ul>
-          <li>Find affordable clinics near you</li>
-          <li>Check your eligibility for healthcare programs</li>
-          <li>Schedule appointments</li>
-          <li>Receive updates about healthcare resources</li>
-        </ul>
-        <a href="https://healthbridgeus.com" style="display: inline-block; background: #1a75ff; color: white; padding: 12px 24px; text-decoration: none; border-radius: 8px; font-weight: 500; margin-top: 10px;">Get Started</a>
+      <div style="padding: 32px 28px;">
+        <p style="color: #3d2b1f;">Hello${firstName ? ' ' + firstName : ''},</p>
+        <p style="color: #3d2b1f;">Welcome to HealthBridge! We're so glad to have you here.</p>
+        <p style="color: #3d2b1f;">We're dedicated to connecting individuals and families with the healthcare resources they need.</p>
+        <div style="background: #f5ebe0; border: 1px solid #e8d5c0; border-left: 4px solid #8b5e3c; border-radius: 10px; padding: 20px; margin: 24px 0;">
+          <p style="margin: 0 0 10px 0; font-weight: 700; color: #5c3d2e;">Here's what you can do:</p>
+          <ul style="margin: 0; padding-left: 20px; color: #3d2b1f;">
+            <li style="margin-bottom: 8px;">Find affordable clinics near you</li>
+            <li style="margin-bottom: 8px;">Check your eligibility for healthcare programs</li>
+            <li style="margin-bottom: 8px;">Schedule appointments</li>
+            <li style="margin-bottom: 8px;">Receive updates about healthcare resources</li>
+          </ul>
+        </div>
+        <a href="https://healthbridgeus.com" style="display: inline-block; background: #8b5e3c; color: #fdf6ee; padding: 13px 30px; text-decoration: none; border-radius: 10px; font-weight: 600; font-size: 15px;">Get Started</a>
       </div>
-      ${emailFooter('<p>You received this email because you created an account on HealthBridge.</p><p><a href="https://healthbridgeus.com/settings/notifications" style="color: #1a75ff;">Manage notification settings</a></p>')}
+      ${emailFooter('You received this email because you joined HealthBridge. <a href="https://healthbridgeus.com/settings/notifications" style="color: #8b5e3c;">Manage notifications</a>')}
     `)
   });
 }
@@ -208,18 +223,18 @@ export async function sendContactFormNotification(
     subject: `New Contact Form Submission: ${submission.subject}`,
     html: emailWrapper(`
       ${emailHeader()}
-      <div style="background: #ffffff; padding: 30px; border-radius: 0 0 12px 12px;">
-        <p>Hello Admin,</p>
-        <p>A new contact form submission has been received:</p>
-        <div style="background-color: #f8f8f8; padding: 15px; margin: 15px 0; border-left: 4px solid #1a75ff; border-radius: 4px;">
-          <p><strong>Name:</strong> ${submission.name}</p>
-          <p><strong>Email:</strong> ${submission.email}</p>
-          <p><strong>Subject:</strong> ${submission.subject}</p>
-          <p><strong>Message:</strong></p>
-          <p style="white-space: pre-line;">${submission.message}</p>
+      <div style="padding: 32px 28px;">
+        <p style="color: #3d2b1f;">Hello Admin,</p>
+        <p style="color: #3d2b1f;">A new contact form submission has been received:</p>
+        <div style="background: #f5ebe0; border: 1px solid #e8d5c0; border-left: 4px solid #8b5e3c; border-radius: 10px; padding: 18px; margin: 20px 0;">
+          <p style="margin: 0 0 8px 0; color: #3d2b1f;"><strong>Name:</strong> ${submission.name}</p>
+          <p style="margin: 0 0 8px 0; color: #3d2b1f;"><strong>Email:</strong> ${submission.email}</p>
+          <p style="margin: 0 0 12px 0; color: #3d2b1f;"><strong>Subject:</strong> ${submission.subject}</p>
+          <hr style="border: none; border-top: 1px solid #e8d5c0; margin: 12px 0;">
+          <p style="white-space: pre-line; color: #3d2b1f; margin: 0;">${submission.message}</p>
         </div>
-        <p>Please log in to the admin dashboard to respond to this message.</p>
-        <a href="https://healthbridgeus.com/admin" style="display: inline-block; background: #1a75ff; color: white; padding: 12px 24px; text-decoration: none; border-radius: 8px; font-weight: 500; margin-top: 10px;">View in Admin Dashboard</a>
+        <p style="color: #3d2b1f;">Log in to the admin dashboard to respond.</p>
+        <a href="https://healthbridgeus.com/admin" style="display: inline-block; background: #8b5e3c; color: #fdf6ee; padding: 12px 26px; text-decoration: none; border-radius: 10px; font-weight: 600; margin-top: 8px;">View in Admin Dashboard</a>
       </div>
       ${emailFooter()}
     `)
@@ -237,22 +252,22 @@ export async function sendContactFormResponse(
     subject: `Re: ${originalSubject}`,
     html: emailWrapper(`
       ${emailHeader()}
-      <div style="background: #ffffff; padding: 30px; border-radius: 0 0 12px 12px;">
-        <p>Hello,</p>
-        <p>Thank you for contacting HealthBridge. Here is our response to your inquiry:</p>
-        <div style="background-color: #e8f4fd; padding: 15px; margin: 15px 0; border-left: 4px solid #1a75ff; border-radius: 4px;">
-          <p style="white-space: pre-line; margin: 0;">${responseMessage}</p>
+      <div style="padding: 32px 28px;">
+        <p style="color: #3d2b1f;">Hello,</p>
+        <p style="color: #3d2b1f;">Thank you for reaching out to HealthBridge. Here is our response:</p>
+        <div style="background: #f5ebe0; border: 1px solid #e8d5c0; border-left: 4px solid #8b5e3c; border-radius: 10px; padding: 18px; margin: 20px 0;">
+          <p style="white-space: pre-line; color: #3d2b1f; margin: 0;">${responseMessage}</p>
         </div>
-        <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 20px 0;">
-        <p style="color: #666; font-size: 14px;"><strong>Your original message:</strong></p>
-        <div style="background-color: #f8f8f8; padding: 15px; margin: 10px 0; border-left: 4px solid #ccc; border-radius: 4px;">
-          <p style="color: #666; font-size: 14px; margin: 0 0 5px 0;"><strong>Subject:</strong> ${originalSubject}</p>
-          <p style="white-space: pre-line; color: #666; font-size: 14px; margin: 0;">${originalMessage}</p>
+        <hr style="border: none; border-top: 1px solid #e8d5c0; margin: 24px 0;">
+        <p style="color: #7a5c47; font-size: 13px; font-weight: 600;">Your original message:</p>
+        <div style="background: #fdf6ee; border: 1px solid #e8d5c0; border-radius: 10px; padding: 16px; margin-top: 8px;">
+          <p style="color: #7a5c47; font-size: 13px; margin: 0 0 6px 0;"><strong>Subject:</strong> ${originalSubject}</p>
+          <p style="white-space: pre-line; color: #7a5c47; font-size: 13px; margin: 0;">${originalMessage}</p>
         </div>
-        <p style="margin-top: 20px;">If you have any further questions, please don't hesitate to reach out.</p>
-        <p>Best regards,<br>The HealthBridge Team</p>
+        <p style="color: #3d2b1f; margin-top: 24px;">If you have any further questions, don't hesitate to reach out.</p>
+        <p style="color: #3d2b1f;">Warm regards,<br>The HealthBridge Team</p>
       </div>
-      ${emailFooter('<p><a href="https://healthbridgeus.com/contact" style="color: #1a75ff;">Contact Us</a></p>')}
+      ${emailFooter('<a href="https://healthbridgeus.com/contact" style="color: #8b5e3c;">Contact Us</a>')}
     `)
   });
 }
@@ -277,17 +292,17 @@ export async function sendNewsletterEmail(
     subject: `HealthBridge Newsletter: ${title}`,
     html: emailWrapper(`
       ${emailHeader()}
-      <div style="background: #ffffff; padding: 30px; border-radius: 0 0 12px 12px;">
-        <h2 style="color: #1a75ff; margin-top: 0;">${title}</h2>
+      <div style="padding: 32px 28px;">
+        <h2 style="color: #5c3d2e; margin-top: 0; font-size: 22px; font-weight: 700;">${title}</h2>
         ${imageHtml}
-        <div style="color: #333; line-height: 1.8;">
+        <div style="color: #3d2b1f; line-height: 1.8;">
           ${content}
         </div>
-        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee;">
-          <a href="https://healthbridgeus.com" style="display: inline-block; background: #1a75ff; color: white; padding: 12px 24px; text-decoration: none; border-radius: 8px; font-weight: 500;">Visit HealthBridge</a>
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e8d5c0;">
+          <a href="https://healthbridgeus.com" style="display: inline-block; background: #8b5e3c; color: #fdf6ee; padding: 12px 26px; text-decoration: none; border-radius: 10px; font-weight: 600;">Visit HealthBridge</a>
         </div>
       </div>
-      ${emailFooter(`<p>You received this email because you subscribed to the HealthBridge newsletter.</p><p><a href="${unsubscribeUrl}" style="color: #1a75ff;">Unsubscribe</a></p>`)}
+      ${emailFooter(`You received this email because you subscribed to the HealthBridge newsletter. <a href="${unsubscribeUrl}" style="color: #8b5e3c;">Unsubscribe</a>`)}
     `)
   });
 }
