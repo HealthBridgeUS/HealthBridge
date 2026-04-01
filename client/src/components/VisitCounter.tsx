@@ -43,7 +43,6 @@ export default function VisitCounter() {
       <span className="font-bold text-gray-900">
         {metricData.metricValue.toLocaleString()}
       </span>
-      <span className="font-bold text-gray-900">visitors</span>
     </div>
   );
 }
