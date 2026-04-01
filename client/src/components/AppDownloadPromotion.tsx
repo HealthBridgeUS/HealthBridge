@@ -4,21 +4,11 @@ import { ChevronRight, Smartphone, Download, Chrome, Globe, Apple, AlertCircle }
 import { Link } from "wouter";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import i18n from "../lib/i18n";
-
-// Safe translation function that doesn't rely on hooks
-const t = (key: string): string => {
-  try {
-    return i18n.t(key);
-  } catch (e) {
-    console.warn("Translation error:", e);
-    return key;
-  }
-};
+import { useTranslation } from "react-i18next";
 
 export default function AppDownloadPromotion() {
-  // Using the safe translation function instead of hooks
-  
+  const { t } = useTranslation();
+
   return (
     <section className="border-t py-16 mt-8 hidden md:block !bg-[#f5ebe0]" style={{ backgroundColor: '#f5ebe0' }}>
       <div className="container mx-auto px-4">

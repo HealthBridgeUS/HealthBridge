@@ -1,10 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "wouter";
-import { ClipboardList, Stethoscope, Users, Building2 } from "lucide-react";
+import { ClipboardList, Stethoscope, Users, Building2, Globe } from "lucide-react";
 import VisitCounter from "@/components/VisitCounter";
 import GlassButton from "@/components/GlassButton";
 import SlidingText from "@/components/SlidingText";
+import LanguageSelector from "@/components/LanguageSelector";
 import { useTranslation } from "react-i18next";
 
 export default function Home() {
@@ -39,6 +40,15 @@ export default function Home() {
             <span className="font-bold text-gray-900">{t('Trusted by')}</span>
             <VisitCounter />
             <span className="font-bold text-gray-900">{t('people')}</span>
+          </div>
+        </div>
+
+        {/* Language Selector */}
+        <div className="flex justify-center mt-6">
+          <div className="glass-card px-5 py-3 rounded-2xl flex items-center gap-3 border border-white/30 shadow-sm">
+            <Globe className="h-4 w-4 text-gray-500 shrink-0" />
+            <span className="text-sm font-medium text-gray-600">{t('Language')}</span>
+            <LanguageSelector />
           </div>
         </div>
       </section>
