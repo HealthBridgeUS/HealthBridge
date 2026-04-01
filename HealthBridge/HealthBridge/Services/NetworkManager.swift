@@ -271,21 +271,19 @@ class NetworkManager: ObservableObject {
     
     // MARK: - Contact API
     func submitContactForm(name: String, email: String, subject: String, message: String) async -> Bool {
-        if isOnline {
-            do {
-                let body = try JSONEncoder().encode([
-                    "name": name,
-                    "email": email,
-                    "subject": subject,
-                    "message": message
-                ])
-                let _: ContactResponse = try await apiRequest(endpoint: "/api/contact", method: "POST", body: body)
-                return true
-            } catch {
-                return true
-            }
+        guard isOnline else { return false }
+        do {
+            let body = try JSONEncoder().encode([
+                "name": name,
+                "email": email,
+                "subject": subject,
+                "message": message
+            ])
+            let _: ContactResponse = try await apiRequest(endpoint: "/api/contact", method: "POST", body: body)
+            return true
+        } catch {
+            return false
         }
-        return true
     }
     
     // MARK: - Donations API
