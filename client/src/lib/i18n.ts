@@ -38,7 +38,7 @@ const enTranslations = {
   "people": "people",
 
   // Home Page and Common Actions
-  "Welcome to HealthBridge": "Welcome to HealthBridge",
+  "Welcome to HealthBridge": "Welcome to {{HealthBridge}}",
   "Your Gateway to Healthcare Access": "Your Gateway to Healthcare Access",
   "Partnering with Local Communities": "Partnering with Local Communities",
   "Connecting You to Quality Care": "Connecting You to Quality Care", 
@@ -108,7 +108,7 @@ const enTranslations = {
   // Congressional App Challenge Winner
   "1st Place Winner": "1st Place Winner",
   "Congressional App Challenge Winner": "Congressional App Challenge Winner",
-  "HealthBridge is proud to announce that we have won 1st place in the Congressional App Challenge for New York's 3rd Congressional District, represented by Congressman Tom Suozzi.": "HealthBridge is proud to announce that we have won 1st place in the Congressional App Challenge for New York's 3rd Congressional District, represented by Congressman Tom Suozzi.",
+  "HealthBridge is proud to announce that we have won 1st place in the Congressional App Challenge for New York's 3rd Congressional District, represented by Congressman Tom Suozzi.": "{{HealthBridge}} is proud to announce that we have won 1st place in the Congressional App Challenge for New York's 3rd Congressional District, represented by Congressman Tom Suozzi.",
   "Thank you to everyone who supported us on this journey to make healthcare more accessible!": "Thank you to everyone who supported us on this journey to make healthcare more accessible!",
 
   // Partnership Section
@@ -231,7 +231,7 @@ const enTranslations = {
   "Medicaid and CHIP enrollment is available year-round": "Medicaid and CHIP enrollment is available year-round",
 
   // About Page
-  "About HealthBridge": "About HealthBridge",
+  "About HealthBridge": "About {{HealthBridge}}",
   "Our Mission": "Our Mission",
   "Our Vision": "Our Vision",
   "What We Do": "What We Do",
@@ -447,7 +447,7 @@ const enTranslations = {
   "Coverage Benefits": "Coverage Benefits",
   "What to Do Next": "What to Do Next",
   "Visit Enrollment Site": "Visit Enrollment Site",
-  "Get Help from HealthBridge": "Get Help from HealthBridge",
+  "Get Help from HealthBridge": "Get Help from {{HealthBridge}}",
   "Important Notes": "Important Notes",
   "Save Your Results": "Save Your Results",
   "You can print this page or bookmark it to save your eligibility summary.": "You can print this page or bookmark it to save your eligibility summary.",
@@ -457,7 +457,7 @@ const enTranslations = {
   "View Privacy Policy": "View Privacy Policy",
   "Take Quiz Again": "Take Quiz Again",
   "How This Tool Works": "How This Tool Works",
-  "This eligibility calculator uses 2025 Federal Poverty Level guidelines and state-specific Medicaid/CHIP rules to provide personalized recommendations. Results are estimates and final eligibility is determined by your state's enrollment system. HealthBridge can help you through the application process at no cost.": "This eligibility calculator uses 2025 Federal Poverty Level guidelines and state-specific Medicaid/CHIP rules to provide personalized recommendations. Results are estimates and final eligibility is determined by your state's enrollment system. HealthBridge can help you through the application process at no cost.",
+  "This eligibility calculator uses 2025 Federal Poverty Level guidelines and state-specific Medicaid/CHIP rules to provide personalized recommendations. Results are estimates and final eligibility is determined by your state's enrollment system. HealthBridge can help you through the application process at no cost.": "This eligibility calculator uses 2025 Federal Poverty Level guidelines and state-specific Medicaid/CHIP rules to provide personalized recommendations. Results are estimates and final eligibility is determined by your state's enrollment system. {{HealthBridge}} can help you through the application process at no cost.",
 
   // Settings Page
   "App Preferences": "App Preferences",
@@ -494,12 +494,12 @@ const enTranslations = {
 
   // Privacy Policy Page
   "Privacy Policy": "Privacy Policy",
-  "Your privacy matters to us. HealthBridge is committed to transparency about how we handle your information.": "Your privacy matters to us. HealthBridge is committed to transparency about how we handle your information.",
+  "Your privacy matters to us. HealthBridge is committed to transparency about how we handle your information.": "Your privacy matters to us. {{HealthBridge}} is committed to transparency about how we handle your information.",
   "Last updated: February 6, 2026": "Last updated: February 6, 2026",
   "Our Commitment": "Our Commitment",
-  "HealthBridge is designed to help people find healthcare resources. We believe in minimal data collection — we only gather what is strictly necessary to provide our services. We do not sell, share, or monetize your personal data in any way.": "HealthBridge is designed to help people find healthcare resources. We believe in minimal data collection — we only gather what is strictly necessary to provide our services. We do not sell, share, or monetize your personal data in any way.",
+  "HealthBridge is designed to help people find healthcare resources. We believe in minimal data collection — we only gather what is strictly necessary to provide our services. We do not sell, share, or monetize your personal data in any way.": "{{HealthBridge}} is designed to help people find healthcare resources. We believe in minimal data collection — we only gather what is strictly necessary to provide our services. We do not sell, share, or monetize your personal data in any way.",
   "Website (healthbridgeus.com)": "Website (healthbridgeus.com)",
-  "The following outlines what information is and is not collected when you use the HealthBridge website.": "The following outlines what information is and is not collected when you use the HealthBridge website.",
+  "The following outlines what information is and is not collected when you use the HealthBridge website.": "The following outlines what information is and is not collected when you use the {{HealthBridge}} website.",
   "The Coverage Quiz asks about household size, income, and state of residence to estimate insurance eligibility.": "The Coverage Quiz asks about household size, income, and state of residence to estimate insurance eligibility.",
   "None of your quiz responses are stored, saved, or transmitted to any server.": "None of your quiz responses are stored, saved, or transmitted to any server.",
   "All calculations happen entirely in your browser and are discarded when you leave the page.": "All calculations happen entirely in your browser and are discarded when you leave the page.",
@@ -507,13 +507,13 @@ const enTranslations = {
   "Contact Form": "Contact Form",
   "When you submit the contact form, your name, email, and message are stored so our team can respond to your inquiry. This information is only used for communication purposes and is not shared with third parties.": "When you submit the contact form, your name, email, and message are stored so our team can respond to your inquiry. This information is only used for communication purposes and is not shared with third parties.",
   "Donations": "Donations",
-  "Donations are processed entirely through PayPal or Venmo. HealthBridge does not collect, store, or have access to any payment information. All transactions are handled by the respective payment provider's privacy policies.": "Donations are processed entirely through PayPal or Venmo. HealthBridge does not collect, store, or have access to any payment information. All transactions are handled by the respective payment provider's privacy policies.",
+  "Donations are processed entirely through PayPal or Venmo. HealthBridge does not collect, store, or have access to any payment information. All transactions are handled by the respective payment provider's privacy policies.": "Donations are processed entirely through PayPal or Venmo. {{HealthBridge}} does not collect, store, or have access to any payment information. All transactions are handled by the respective payment provider's privacy policies.",
   "Visitor Analytics": "Visitor Analytics",
   "We track unique visitor counts using a privacy-preserving hashed IP address. Your actual IP address is never stored — only an irreversible hash is used to count unique visits. No browsing behavior, pages visited, or session data is tracked.": "We track unique visitor counts using a privacy-preserving hashed IP address. Your actual IP address is never stored — only an irreversible hash is used to count unique visits. No browsing behavior, pages visited, or session data is tracked.",
   "Language & Settings": "Language & Settings",
   "Your language preference and display settings are stored locally in your browser (localStorage) and are never sent to our servers.": "Your language preference and display settings are stored locally in your browser (localStorage) and are never sent to our servers.",
   "iOS App": "iOS App",
-  "The following outlines what information is and is not collected when you use the HealthBridge iOS app.": "The following outlines what information is and is not collected when you use the HealthBridge iOS app.",
+  "The following outlines what information is and is not collected when you use the HealthBridge iOS app.": "The following outlines what information is and is not collected when you use the {{HealthBridge}} iOS app.",
   "Just like the website, the Coverage Quiz in the iOS app processes all responses locally on your device.": "Just like the website, the Coverage Quiz in the iOS app processes all responses locally on your device.",
   "No quiz data is stored, transmitted, or sent to any server.": "No quiz data is stored, transmitted, or sent to any server.",
   "Results are calculated on-device and discarded when you leave the screen.": "Results are calculated on-device and discarded when you leave the screen.",
@@ -578,7 +578,10 @@ i18n.init({
     fallbackLng: 'en',
     debug: false,
     interpolation: {
-      escapeValue: false
+      escapeValue: false,
+      defaultVariables: {
+        HealthBridge: 'HealthBridge'
+      }
     },
     detection: {
       order: ['localStorage', 'navigator'],
