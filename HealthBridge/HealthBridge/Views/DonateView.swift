@@ -9,6 +9,7 @@ struct DonateView: View {
     @State private var showIAPError = false
     @State private var iapErrorMessage = ""
     @State private var isPurchasing = false
+    @State private var customAmount = ""
 
     var body: some View {
         ScrollView {
@@ -124,7 +125,7 @@ struct DonateView: View {
                 .padding(AppTheme.spacingLG)
                 .glassCard()
 
-                // Option 2 — Donate via Website
+                // Option 2 — Custom amount via Website
                 VStack(alignment: .leading, spacing: AppTheme.spacingMD) {
                     Text(lang.t("donate.web.title"))
                         .font(.headline)
@@ -132,11 +133,32 @@ struct DonateView: View {
                     Text(lang.t("donate.web.subtitle"))
                         .font(.appCaption())
                         .foregroundColor(.textMuted)
-                    Link(destination: URL(string: "https://www.paypal.com/paypalme/HealthBridgeUS")!) {
+
+                    // Custom amount field
+                    HStack {
+                        Text("$")
+                            .font(.appBody())
+                            .foregroundColor(.textMuted)
+                        TextField(lang.t("donate.web.amount_placeholder"), text: $customAmount)
+                            .keyboardType(.decimalPad)
+                            .font(.appBody())
+                    }
+                    .padding(AppTheme.spacingMD)
+                    .background(Color.white.opacity(0.8))
+                    .cornerRadius(AppTheme.cornerRadius)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: AppTheme.cornerRadius)
+                            .stroke(Color.primaryBlue.opacity(0.3), lineWidth: 1)
+                    )
+
+                    Button {
+                        openPayPal()
+                    } label: {
                         HStack {
                             Spacer()
                             Image(systemName: "safari")
                             Text(lang.t("donate.web.button"))
+                            Spacer()
                         }
                         .glassButtonStyle()
                     }
@@ -167,6 +189,16 @@ struct DonateView: View {
         .background(Color.siteBg)
         .navigationTitle(lang.t("nav.donate"))
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func openPayPal() {
+        let amount = customAmount.trimmingCharacters(in: .whitespaces)
+        let urlString = amount.isEmpty
+            ? "https://www.paypal.com/paypalme/HealthBridgeUS"
+            : "https://www.paypal.com/paypalme/HealthBridgeUS/\(amount)"
+        if let url = URL(string: urlString) {
+            UIApplication.shared.open(url)
+        }
     }
 
     private func handlePurchase(_ product: Product) async {

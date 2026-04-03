@@ -25,5 +25,6 @@ let translations_en_donate: [String: String] = [
     // Website / PayPal section
     "donate.web.title": "Donate via Website",
     "donate.web.subtitle": "Prefer to donate through our website? Tap below to open our PayPal page in your browser.",
+    "donate.web.amount_placeholder": "Enter custom amount",
     "donate.web.button": "Open Donation Page",
 ]

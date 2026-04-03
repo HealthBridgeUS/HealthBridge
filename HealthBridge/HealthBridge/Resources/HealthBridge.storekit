@@ -1,0 +1,93 @@
+{
+  "identifier" : "HealthBridgeDonations",
+  "nonConsumableProducts" : [
+
+  ],
+  "consumableProducts" : [
+    {
+      "displayPrice" : "4.99",
+      "familySharable" : false,
+      "internalID" : "com.healthbridge.app.donate.5",
+      "localizations" : [
+        {
+          "description" : "Support HealthBridge with a $5 donation",
+          "displayName" : "$5 Donation",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.healthbridge.app.donate.5",
+      "referenceName" : "$5 Donation",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "9.99",
+      "familySharable" : false,
+      "internalID" : "com.healthbridge.app.donate.10",
+      "localizations" : [
+        {
+          "description" : "Support HealthBridge with a $10 donation",
+          "displayName" : "$10 Donation",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.healthbridge.app.donate.10",
+      "referenceName" : "$10 Donation",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "24.99",
+      "familySharable" : false,
+      "internalID" : "com.healthbridge.app.donate.25",
+      "localizations" : [
+        {
+          "description" : "Support HealthBridge with a $25 donation",
+          "displayName" : "$25 Donation",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.healthbridge.app.donate.25",
+      "referenceName" : "$25 Donation",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "49.99",
+      "familySharable" : false,
+      "internalID" : "com.healthbridge.app.donate.50",
+      "localizations" : [
+        {
+          "description" : "Support HealthBridge with a $50 donation",
+          "displayName" : "$50 Donation",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.healthbridge.app.donate.50",
+      "referenceName" : "$50 Donation",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "99.99",
+      "familySharable" : false,
+      "internalID" : "com.healthbridge.app.donate.100",
+      "localizations" : [
+        {
+          "description" : "Support HealthBridge with a $100 donation",
+          "displayName" : "$100 Donation",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.healthbridge.app.donate.100",
+      "referenceName" : "$100 Donation",
+      "type" : "Consumable"
+    }
+  ],
+  "autoRenewableSubscriptions" : [
+
+  ],
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "version" : {
+    "major" : 2,
+    "minor" : 0
+  }
+}
