@@ -9,7 +9,6 @@ struct DonateView: View {
     @State private var showIAPError = false
     @State private var iapErrorMessage = ""
     @State private var isPurchasing = false
-    @State private var customAmount = ""
 
     var body: some View {
         ScrollView {
@@ -143,23 +142,6 @@ struct DonateView: View {
                             .foregroundColor(.textSecondary)
                     }
 
-                    // Custom amount field
-                    HStack {
-                        Text("$")
-                            .font(.appBody())
-                            .foregroundColor(.textMuted)
-                        TextField(lang.t("donate.web.amount_placeholder"), text: $customAmount)
-                            .keyboardType(.decimalPad)
-                            .font(.appBody())
-                    }
-                    .padding(AppTheme.spacingMD)
-                    .background(Color.white.opacity(0.8))
-                    .cornerRadius(AppTheme.cornerRadius)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: AppTheme.cornerRadius)
-                            .stroke(Color.primaryBlue.opacity(0.3), lineWidth: 1)
-                    )
-
                     Button {
                         openPayPal()
                     } label: {
@@ -201,12 +183,7 @@ struct DonateView: View {
     }
 
     private func openPayPal() {
-        let amount = customAmount.trimmingCharacters(in: .whitespaces)
-        var components = URLComponents(string: "https://healthbridgeus.com/donate")!
-        if !amount.isEmpty {
-            components.queryItems = [URLQueryItem(name: "amount", value: amount)]
-        }
-        if let url = components.url {
+        if let url = URL(string: "https://healthbridgeus.com/donate") {
             UIApplication.shared.open(url)
         }
     }
