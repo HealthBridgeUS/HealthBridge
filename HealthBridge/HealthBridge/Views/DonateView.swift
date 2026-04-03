@@ -134,6 +134,15 @@ struct DonateView: View {
                         .font(.appCaption())
                         .foregroundColor(.textMuted)
 
+                    HStack(spacing: AppTheme.spacingXS) {
+                        Image(systemName: "checkmark.seal.fill")
+                            .foregroundColor(.green)
+                            .font(.appCaption())
+                        Text(lang.t("donate.web.guarantee"))
+                            .font(.appCaption())
+                            .foregroundColor(.textSecondary)
+                    }
+
                     // Custom amount field
                     HStack {
                         Text("$")
