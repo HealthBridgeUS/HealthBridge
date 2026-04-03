@@ -15,19 +15,15 @@ let translations_en_donate: [String: String] = [
     // Social media
     "donate.social.title": "Follow Us on Social Media",
     "donate.social.subtitle": "Join our community and stay updated with the latest resources and information.",
-    // Donation form
-    "donate.form.title": "Make a Donation",
-    "donate.form.subtitle": "Please enter your information below. You will be redirected to PayPal to complete your donation.",
-    "donate.form.name": "Full Name",
-    "donate.form.email": "Email",
-    "donate.form.amount": "Donation Amount",
-    "donate.form.custom": "Enter custom amount",
-    "donate.form.custom_placeholder": "Enter your amount",
-    "donate.form.message": "Message (Optional)",
-    "donate.form.message_placeholder": "Share why you're donating",
-    "donate.form.submit": "Donate with PayPal",
-    "donate.form.processing": "Preparing donation...",
-    // Toast
-    "donate.toast.title": "Thank you for your donation intent!",
-    "donate.toast.message": "You'll be redirected to PayPal to complete your donation.",
+    // In-App Purchase section
+    "donate.iap.title": "Donate via App Store",
+    "donate.iap.subtitle": "Support HealthBridge directly through the App Store. Quick and secure.",
+    "donate.iap.unavailable": "App Store donations are not available right now. Please try the website option below.",
+    "donate.iap.success.title": "Thank you!",
+    "donate.iap.success.message": "Your donation means the world to us and helps connect more communities with healthcare.",
+    "donate.iap.error.title": "Something went wrong",
+    // Website / PayPal section
+    "donate.web.title": "Donate via Website",
+    "donate.web.subtitle": "Prefer to donate through our website? Tap below to open our PayPal page in your browser.",
+    "donate.web.button": "Open Donation Page",
 ]
