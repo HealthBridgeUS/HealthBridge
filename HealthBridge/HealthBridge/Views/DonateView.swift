@@ -202,15 +202,10 @@ struct DonateView: View {
 
     private func openPayPal() {
         let amount = customAmount.trimmingCharacters(in: .whitespaces)
-        var components = URLComponents(string: "https://www.paypal.com/donate")!
-        var items: [URLQueryItem] = [
-            URLQueryItem(name: "business", value: "info@healthbridgeus.com"),
-            URLQueryItem(name: "currency_code", value: "USD")
-        ]
+        var components = URLComponents(string: "https://healthbridgeus.com/donate")!
         if !amount.isEmpty {
-            items.append(URLQueryItem(name: "amount", value: amount))
+            components.queryItems = [URLQueryItem(name: "amount", value: amount)]
         }
-        components.queryItems = items
         if let url = components.url {
             UIApplication.shared.open(url)
         }
