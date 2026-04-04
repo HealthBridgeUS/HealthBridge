@@ -118,7 +118,7 @@ export default function Events() {
   const EventCard = ({ event }: { event: Event }) => (
     <Card className="glass-card rounded-2xl hover:shadow-lg transition-all duration-300 overflow-hidden" data-testid={`event-card-${event.id}`}>
       {event.headerImage && (
-        <div className="flex items-center justify-center p-8 border-b border-border">
+        <div className="flex items-center justify-center p-8 border-b border-[#c4a882]">
           <img
             src={event.headerImage}
             alt={event.title}
