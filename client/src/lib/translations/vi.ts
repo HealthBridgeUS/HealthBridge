@@ -38,6 +38,7 @@ export const viTranslations: Record<string, string> = {
       "Upcoming Events": "Sự Kiện Sắp Tới",
   "Upcoming": "Sắp tới",
   "NYC Tech Week 2026": "NYC Tech Week 2026",
+  "View Event Invite": "Xem lời mời sự kiện",
   "HealthBridge is applying to host an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Stay tuned for June 1–7 in Chinatown, Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.": "HealthBridge đang đăng ký tổ chức sự kiện tại NYC Tech Week 2026. Hãy theo dõi sự kiện ngày 1–7 tháng 6 tại Chinatown, Manhattan.",
   "Previous Events": "Sự Kiện Trước Đây",
 

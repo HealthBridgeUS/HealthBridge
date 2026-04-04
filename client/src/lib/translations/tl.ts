@@ -38,6 +38,7 @@ export const tlTranslations: Record<string, string> = {
       "Upcoming Events": "Mga Paparating na Kaganapan",
   "Upcoming": "Paparating",
   "NYC Tech Week 2026": "NYC Tech Week 2026",
+  "View Event Invite": "Tingnan ang Imbitasyon sa Kaganapan",
   "HealthBridge is applying to host an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Stay tuned for June 1–7 in Chinatown, Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.": "Nag-a-apply ang HealthBridge na mag-host ng kaganapan sa NYC Tech Week 2026. Abangan ang Hunyo 1–7 sa Chinatown, Manhattan.",
   "Previous Events": "Mga Nakaraang Kaganapan",
 

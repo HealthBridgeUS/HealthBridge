@@ -38,6 +38,7 @@ export const koTranslations: Record<string, string> = {
       "Upcoming Events": "다가오는 행사",
   "Upcoming": "예정",
   "NYC Tech Week 2026": "NYC Tech Week 2026",
+  "View Event Invite": "이벤트 초대장 보기",
   "HealthBridge is applying to host an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Stay tuned for June 1–7 in Chinatown, Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.": "HealthBridge는 NYC Tech Week 2026에서 이벤트 개최를 신청 중입니다. 6월 1일~7일, 맨해튼 차이나타운에서의 소식을 기다려 주세요.",
   "Previous Events": "이전 행사",
 

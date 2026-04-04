@@ -38,6 +38,7 @@ export const urTranslations: Record<string, string> = {
       "Upcoming Events": "آنے والی تقریبات",
   "Upcoming": "آنے والا",
   "NYC Tech Week 2026": "NYC Tech Week 2026",
+  "View Event Invite": "تقریب کی دعوت دیکھیں",
   "HealthBridge is applying to host an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Stay tuned for June 1–7 in Chinatown, Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.": "HealthBridge، NYC Tech Week 2026 میں تقریب منعقد کرنے کے لیے درخواست دے رہا ہے۔ 1 سے 7 جون تک مین ہٹن کے چائنا ٹاؤن میں ہماری خبروں پر نظر رکھیں۔",
   "Previous Events": "گزشتہ تقریبات",
 

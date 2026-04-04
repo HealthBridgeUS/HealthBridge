@@ -14,6 +14,8 @@ interface Event {
   headerImage?: string;
   badge?: string;
   hashtag?: string;
+  link?: string;
+  linkLabel?: string;
 }
 
 export default function Events() {
@@ -30,6 +32,8 @@ export default function Events() {
       headerImage: "/assets/techweek-ny-black.png",
       badge: t('Upcoming'),
       hashtag: "#NYCTechWeek",
+      link: "https://partiful.com/e/0LocuRgix8qV58uAv9EU?c=5KUGz0UV",
+      linkLabel: t('View Event Invite'),
     }
   ];
 
@@ -149,6 +153,17 @@ export default function Events() {
           </div>
         </div>
         <p className="text-gray-700 mb-4">{event.description}</p>
+        {event.link && (
+          <a
+            href={event.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 bg-primary text-white px-5 py-2 rounded-full text-sm font-semibold hover:opacity-90 transition-opacity mb-4"
+          >
+            {event.linkLabel || t('View Event Invite')}
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        )}
         {event.images && event.images.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
             {event.images.map((img, index) => {

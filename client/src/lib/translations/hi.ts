@@ -38,6 +38,7 @@ export const hiTranslations: Record<string, string> = {
       "Upcoming Events": "आगामी कार्यक्रम",
   "Upcoming": "आगामी",
   "NYC Tech Week 2026": "NYC Tech Week 2026",
+  "View Event Invite": "इवेंट आमंत्रण देखें",
   "HealthBridge is applying to host an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Stay tuned for June 1–7 in Chinatown, Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.": "HealthBridge, NYC Tech Week 2026 में एक कार्यक्रम आयोजित करने के लिए आवेदन कर रहा है। 1 से 7 जून तक मैनहट्टन के चाइनाटाउन में हमारे साथ जुड़ने के लिए तैयार रहें।",
   "Previous Events": "पिछले कार्यक्रम",
 
