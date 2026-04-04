@@ -38,7 +38,7 @@ export const zhTranslations: Record<string, string> = {
       "Upcoming Events": "即将举行的活动",
   "Upcoming": "即将举行",
   "NYC Tech Week 2026": "NYC Tech Week 2026",
-  "HealthBridge is hosting an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Join us June 1–7 in Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.": "HealthBridge 将在 NYC Tech Week 2026 上举办活动——纽约最大的科技盛会之一。请于 6 月 1 日至 7 日加入我们，共同探索无障碍医疗的未来。",
+  "HealthBridge is applying to host an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Stay tuned for June 1–7 in Chinatown, Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.": "HealthBridge 正在申请在 NYC Tech Week 2026 举办活动——纽约最大的科技盛会之一。敬请关注，6 月 1 日至 7 日，我们将在曼哈顿唐人街汇聚创始人、技术专家和医疗创新者。",
   "Previous Events": "过往活动",
 
   "Connect With Us": "与我们联系",

@@ -38,7 +38,7 @@ export const plTranslations: Record<string, string> = {
       "Upcoming Events": "Nadchodzące Wydarzenia",
   "Upcoming": "Nadchodzące",
   "NYC Tech Week 2026": "NYC Tech Week 2026",
-  "HealthBridge is hosting an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Join us June 1–7 in Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.": "HealthBridge organizuje wydarzenie podczas NYC Tech Week 2026 — jednego z największych spotkań technologicznych w Nowym Jorku. Dołącz do nas od 1 do 7 czerwca na Manhattanie, aby odkrywać przyszłość dostępnej opieki zdrowotnej.",
+  "HealthBridge is applying to host an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Stay tuned for June 1–7 in Chinatown, Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.": "HealthBridge ubiega się o organizację wydarzenia na NYC Tech Week 2026. Bądźcie czujni na 1–7 czerwca w Chinatown na Manhattanie.",
   "Previous Events": "Poprzednie Wydarzenia",
 
   "Connect With Us": "Połącz się z nami",

@@ -183,9 +183,9 @@ export default function Home() {
       {/* Upcoming Events Section */}
       <section className="w-full max-w-full">
         <h2 className="text-xl font-semibold text-gray-700 mb-4">{t('Upcoming Events')}</h2>
-        <div className="rounded-3xl overflow-hidden shadow-xl bg-black flex flex-col md:flex-row">
+        <div className="glass-card rounded-3xl overflow-hidden flex flex-col md:flex-row">
           {/* Image panel */}
-          <div className="md:w-2/5 bg-black flex items-center justify-center p-8 min-h-[180px]">
+          <div className="md:w-2/5 flex items-center justify-center p-8 min-h-[180px]">
             <img
               src="/assets/techweek-ny-black.png"
               alt="NYC Tech Week 2026"
@@ -193,17 +193,17 @@ export default function Home() {
             />
           </div>
           {/* Content panel */}
-          <div className="flex-1 bg-gradient-to-br from-gray-900 via-gray-800 to-black p-7 flex flex-col justify-center space-y-4">
+          <div className="flex-1 p-7 flex flex-col justify-center space-y-4">
             <div className="flex flex-wrap gap-2">
-              <span className="bg-white text-black px-3 py-1 rounded-full text-xs font-bold">{t('Upcoming')}</span>
-              <span className="bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-semibold">June 1–7, 2026</span>
-              <span className="bg-gray-700 text-gray-200 px-3 py-1 rounded-full text-xs font-medium">Manhattan, NYC</span>
+              <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold">{t('Upcoming')}</span>
+              <span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-semibold">June 1–7, 2026</span>
+              <span className="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-xs font-medium">Chinatown, Manhattan, NYC</span>
             </div>
-            <h3 className="text-2xl md:text-3xl font-bold text-white">{t('NYC Tech Week 2026')}</h3>
-            <p className="text-gray-300 text-sm leading-relaxed">
-              {t('HealthBridge is hosting an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Join us June 1–7 in Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.')}
+            <h3 className="text-2xl md:text-3xl font-bold">{t('NYC Tech Week 2026')}</h3>
+            <p className="text-muted-foreground text-sm leading-relaxed">
+              {t('HealthBridge is applying to host an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Stay tuned for June 1–7 in Chinatown, Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.')}
             </p>
-            <p className="text-gray-400 text-xs font-medium">#NYCTechWeek</p>
+            <p className="text-xs text-gray-400 font-medium">#NYCTechWeek</p>
           </div>
         </div>
       </section>

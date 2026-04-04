@@ -38,7 +38,7 @@ export const deTranslations: Record<string, string> = {
       "Upcoming Events": "Bevorstehende Veranstaltungen",
   "Upcoming": "Bevorstehend",
   "NYC Tech Week 2026": "NYC Tech Week 2026",
-  "HealthBridge is hosting an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Join us June 1–7 in Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.": "HealthBridge veranstaltet ein Event auf der NYC Tech Week 2026 — einem der größten Technologietreffen New Yorks. Begleiten Sie uns vom 1. bis 7. Juni in Manhattan, um die Zukunft der zugänglichen Gesundheitsversorgung zu erkunden.",
+  "HealthBridge is applying to host an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Stay tuned for June 1–7 in Chinatown, Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.": "HealthBridge bewirbt sich als Veranstalter auf der NYC Tech Week 2026. Bleiben Sie gespannt auf den 1.–7. Juni in Chinatown, Manhattan.",
   "Previous Events": "Vergangene Veranstaltungen",
 
   "Connect With Us": "Verbinden Sie sich mit uns",

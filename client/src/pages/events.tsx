@@ -12,7 +12,6 @@ interface Event {
   description: string;
   images?: string[];
   headerImage?: string;
-  headerImageBg?: string;
   badge?: string;
   hashtag?: string;
 }
@@ -26,10 +25,9 @@ export default function Events() {
       title: "NYC Tech Week 2026",
       date: "2026-06-01",
       dateDisplay: "June 1–7, 2026",
-      location: "Manhattan, New York City",
-      description: t('HealthBridge is hosting an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Join us June 1–7 in Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.'),
+      location: "Chinatown, Manhattan, New York City",
+      description: t('HealthBridge is applying to host an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Stay tuned for June 1–7 in Chinatown, Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.'),
       headerImage: "/assets/techweek-ny-black.png",
-      headerImageBg: "#000000",
       badge: t('Upcoming'),
       hashtag: "#NYCTechWeek",
     }
@@ -120,10 +118,7 @@ export default function Events() {
   const EventCard = ({ event }: { event: Event }) => (
     <Card className="glass-card rounded-2xl hover:shadow-lg transition-all duration-300 overflow-hidden" data-testid={`event-card-${event.id}`}>
       {event.headerImage && (
-        <div
-          className="flex items-center justify-center p-8"
-          style={{ backgroundColor: event.headerImageBg || '#000' }}
-        >
+        <div className="flex items-center justify-center p-8 border-b border-border">
           <img
             src={event.headerImage}
             alt={event.title}
