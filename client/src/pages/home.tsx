@@ -180,59 +180,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Upcoming Events Section */}
-      <section className="w-full max-w-full">
-        <h2 className="text-xl font-semibold text-gray-700 mb-4">{t('Upcoming Events')}</h2>
-        <div className="glass-card rounded-3xl overflow-hidden flex flex-col md:flex-row">
-          {/* Image panel */}
-          <div className="md:w-2/5 flex items-center justify-center p-8 min-h-[180px]">
-            <img
-              src="/assets/techweek-ny-black.png"
-              alt="NYC Tech Week 2026"
-              className="w-full max-w-[280px] object-contain"
-            />
-          </div>
-          {/* Content panel */}
-          <div className="flex-1 p-7 flex flex-col justify-center space-y-4">
-            <div className="flex flex-wrap gap-2">
-              <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold">{t('Upcoming')}</span>
-              <span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-semibold">June 1–7, 2026</span>
-              <span className="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-xs font-medium">Chinatown, Manhattan, NYC</span>
-            </div>
-            <h3 className="text-2xl md:text-3xl font-bold">{t('NYC Tech Week 2026')}</h3>
-            <p className="text-muted-foreground text-sm leading-relaxed">
-              {t('HealthBridge is applying to host an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Stay tuned for June 1–7 in Chinatown, Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.')}
-            </p>
-            <p className="text-xs text-gray-400 font-medium">#NYCTechWeek</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Previous Events Section */}
-      <section className="w-full max-w-full">
-        <h2 className="text-xl font-semibold text-gray-500 mb-4">{t('Previous Events')}</h2>
-        <div className="glass-card rounded-2xl p-5 flex flex-col sm:flex-row items-center gap-5 opacity-80">
-          <div className="shrink-0">
-            <div className="rounded-xl p-3 bg-blue-900/10">
-              <img
-                src="/assets/congressional-app-challenge.png"
-                alt="Congressional App Challenge"
-                className="h-20 w-auto object-contain"
-              />
-            </div>
-          </div>
-          <div className="flex-1 text-center sm:text-left space-y-1">
-            <div className="inline-block bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-xs font-bold mb-1">
-              🏆 {t('1st Place Winner')}
-            </div>
-            <h3 className="text-lg font-semibold">{t('Congressional App Challenge Winner')}</h3>
-            <p className="text-sm text-muted-foreground">
-              {t('{{HealthBridge}} is proud to announce that we have won 1st place in the Congressional App Challenge for New York\'s 3rd Congressional District, represented by Congressman Tom Suozzi.')}
-            </p>
-          </div>
-        </div>
-      </section>
-
       {/* Social Media Section */}
       <section className="text-center space-y-6 py-8">
         <h2 className="text-2xl font-semibold">{t('Connect With Us')}</h2>
