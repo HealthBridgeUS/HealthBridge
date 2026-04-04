@@ -35,6 +35,8 @@ export const urTranslations: Record<string, string> = {
   "check.your.eligibility": "اپنی اہلیت چیک کریں",
   "Find out which healthcare programs you may qualify for by completing the form below.": "نیچے دیا گیا فارم بھر کر معلوم کریں کہ آپ کن صحت کے پروگرامز کے اہل ہو سکتے ہیں۔",
 
+    "Previous Events": "گزشتہ تقریبات",
+
   "Connect With Us": "ہم سے جُڑیں",
   "Follow us on social media for health tips, community updates, and latest resources": "صحت کے مشوروں، کمیونٹی اپ ڈیٹس اور تازہ ترین وسائل کے لیے سوشل میڈیا پر ہمیں فالو کریں",
 

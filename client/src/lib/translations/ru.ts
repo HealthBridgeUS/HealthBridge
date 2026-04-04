@@ -35,6 +35,8 @@ export const ruTranslations: Record<string, string> = {
   "check.your.eligibility": "Проверьте своё право на участие",
   "Find out which healthcare programs you may qualify for by completing the form below.": "Узнайте, на какие программы здравоохранения вы можете претендовать, заполнив форму ниже.",
 
+    "Previous Events": "Прошедшие мероприятия",
+
   "Connect With Us": "Свяжитесь с нами",
   "Follow us on social media for health tips, community updates, and latest resources": "Подписывайтесь на нас в социальных сетях для получения советов по здоровью, новостей сообщества и последних ресурсов",
 

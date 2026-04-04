@@ -35,6 +35,8 @@ export const esTranslations: Record<string, string> = {
   "check.your.eligibility": "Verifique su elegibilidad",
   "Find out which healthcare programs you may qualify for by completing the form below.": "Descubra para qué programas de salud puede calificar completando el formulario a continuación.",
 
+    "Previous Events": "Eventos Anteriores",
+
   "Connect With Us": "Conéctese Con Nosotros",
   "Follow us on social media for health tips, community updates, and latest resources": "Síganos en redes sociales para consejos de salud, actualizaciones de la comunidad y los últimos recursos",
 

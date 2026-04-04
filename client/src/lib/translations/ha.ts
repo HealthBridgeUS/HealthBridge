@@ -35,6 +35,8 @@ export const haTranslations: Record<string, string> = {
   "check.your.eligibility": "Duba cancantarku",
   "Find out which healthcare programs you may qualify for by completing the form below.": "Gano shirye-shiryen kula da lafiya da kuke iya cancanta ta hanyar cika wannan fom din da ke ƙasa.",
 
+    "Previous Events": "Abubuwan Da Suka Gabata",
+
   "Connect With Us": "Haɗu da Mu",
   "Follow us on social media for health tips, community updates, and latest resources": "Bi mu a kafofin sada zumunta don shawarwarin lafiya, sabuntawar al'umma, da sabbin albarkatu",
 

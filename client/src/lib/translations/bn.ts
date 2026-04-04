@@ -35,6 +35,8 @@ export const bnTranslations: Record<string, string> = {
   "check.your.eligibility": "আপনার যোগ্যতা যাচাই করুন",
   "Find out which healthcare programs you may qualify for by completing the form below.": "নীচের ফর্মটি পূরণ করে আপনি কোন স্বাস্থ্যসেবা প্রোগ্রামের জন্য যোগ্য তা জানুন।",
 
+    "Previous Events": "আগের ইভেন্ট",
+
   "Connect With Us": "আমাদের সাথে সংযুক্ত হন",
   "Follow us on social media for health tips, community updates, and latest resources": "স্বাস্থ্য টিপস, সম্প্রদায়ের আপডেট এবং সর্বশেষ সম্পদের জন্য সোশ্যাল মিডিয়ায় আমাদের অনুসরণ করুন",
 

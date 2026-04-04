@@ -35,6 +35,8 @@ export const viTranslations: Record<string, string> = {
   "check.your.eligibility": "Kiểm tra điều kiện của bạn",
   "Find out which healthcare programs you may qualify for by completing the form below.": "Tìm hiểu bạn có thể đủ điều kiện tham gia chương trình y tế nào bằng cách điền vào mẫu đơn dưới đây.",
 
+    "Previous Events": "Sự Kiện Trước Đây",
+
   "Connect With Us": "Kết nối với chúng tôi",
   "Follow us on social media for health tips, community updates, and latest resources": "Theo dõi chúng tôi trên mạng xã hội để nhận mẹo sức khỏe, cập nhật cộng đồng và tài nguyên mới nhất",
 

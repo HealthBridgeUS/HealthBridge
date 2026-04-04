@@ -35,6 +35,8 @@ export const deTranslations: Record<string, string> = {
   "check.your.eligibility": "Prüfen Sie Ihre Berechtigung",
   "Find out which healthcare programs you may qualify for by completing the form below.": "Finden Sie heraus, für welche Gesundheitsprogramme Sie in Frage kommen, indem Sie das folgende Formular ausfüllen.",
 
+    "Previous Events": "Vergangene Veranstaltungen",
+
   "Connect With Us": "Verbinden Sie sich mit uns",
   "Follow us on social media for health tips, community updates, and latest resources": "Folgen Sie uns in den sozialen Medien für Gesundheitstipps, Community-Updates und aktuelle Ressourcen",
 

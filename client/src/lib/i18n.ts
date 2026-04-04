@@ -59,6 +59,9 @@ const enTranslations = {
   "check.your.eligibility": "Check your eligibility",
   "Find out which healthcare programs you may qualify for by completing the form below.": "Find out which healthcare programs you may qualify for by completing the form below.",
   
+  // Previous Events Section
+  "Previous Events": "Previous Events",
+
   // Social Media Section
   "Connect With Us": "Connect With Us",
   "Follow us on social media for health tips, community updates, and latest resources": "Follow us on social media for health tips, community updates, and latest resources",

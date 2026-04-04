@@ -35,6 +35,8 @@ export const jaTranslations: Record<string, string> = {
   "check.your.eligibility": "適格性を確認する",
   "Find out which healthcare programs you may qualify for by completing the form below.": "以下のフォームに記入して、どの医療プログラムに適格か確認しましょう。",
 
+    "Previous Events": "過去のイベント",
+
   "Connect With Us": "つながる",
   "Follow us on social media for health tips, community updates, and latest resources": "ソーシャルメディアで健康情報、コミュニティの最新情報、最新リソースをフォローしてください",
 

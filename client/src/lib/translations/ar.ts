@@ -35,6 +35,8 @@ export const arTranslations: Record<string, string> = {
   "check.your.eligibility": "تحقق من أهليتك",
   "Find out which healthcare programs you may qualify for by completing the form below.": "اكتشف البرامج الصحية التي قد تكون مؤهلاً لها من خلال إكمال النموذج أدناه.",
 
+    "Previous Events": "الفعاليات السابقة",
+
   "Connect With Us": "تواصل معنا",
   "Follow us on social media for health tips, community updates, and latest resources": "تابعنا على وسائل التواصل الاجتماعي للحصول على نصائح صحية وتحديثات المجتمع وأحدث الموارد",
 

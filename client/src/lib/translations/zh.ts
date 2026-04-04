@@ -35,6 +35,8 @@ export const zhTranslations: Record<string, string> = {
   "check.your.eligibility": "检查您的资格",
   "Find out which healthcare programs you may qualify for by completing the form below.": "填写以下表格，了解您可能符合哪些医疗保健计划的资格。",
 
+    "Previous Events": "过往活动",
+
   "Connect With Us": "与我们联系",
   "Follow us on social media for health tips, community updates, and latest resources": "关注我们的社交媒体，获取健康提示、社区更新和最新资源",
 

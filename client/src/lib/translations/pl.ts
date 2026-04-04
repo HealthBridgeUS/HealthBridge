@@ -35,6 +35,8 @@ export const plTranslations: Record<string, string> = {
   "check.your.eligibility": "Sprawdź swoje kwalifikacje",
   "Find out which healthcare programs you may qualify for by completing the form below.": "Dowiedz się, do jakich programów opieki zdrowotnej możesz się zakwalifikować, wypełniając poniższy formularz.",
 
+    "Previous Events": "Poprzednie Wydarzenia",
+
   "Connect With Us": "Połącz się z nami",
   "Follow us on social media for health tips, community updates, and latest resources": "Śledź nas w mediach społecznościowych, aby uzyskać porady zdrowotne, aktualności społecznościowe i najnowsze zasoby",
 

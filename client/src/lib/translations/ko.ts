@@ -35,6 +35,8 @@ export const koTranslations: Record<string, string> = {
   "check.your.eligibility": "자격을 확인하세요",
   "Find out which healthcare programs you may qualify for by completing the form below.": "아래 양식을 작성하여 어떤 의료 프로그램에 자격이 되는지 알아보세요.",
 
+    "Previous Events": "이전 행사",
+
   "Connect With Us": "우리와 연결하기",
   "Follow us on social media for health tips, community updates, and latest resources": "건강 팁, 커뮤니티 업데이트 및 최신 리소스를 위해 소셜 미디어에서 팔로우하세요",
 

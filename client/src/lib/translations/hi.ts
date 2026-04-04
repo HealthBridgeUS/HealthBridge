@@ -35,6 +35,8 @@ export const hiTranslations: Record<string, string> = {
   "check.your.eligibility": "अपनी पात्रता जांचें",
   "Find out which healthcare programs you may qualify for by completing the form below.": "नीचे दिया गया फॉर्म भरकर पता करें कि आप किन स्वास्थ्य कार्यक्रमों के लिए योग्य हो सकते हैं।",
 
+    "Previous Events": "पिछले कार्यक्रम",
+
   "Connect With Us": "हमसे जुड़ें",
   "Follow us on social media for health tips, community updates, and latest resources": "स्वास्थ्य सुझावों, सामुदायिक अपडेट और नवीनतम संसाधनों के लिए सोशल मीडिया पर हमें फॉलो करें",
 

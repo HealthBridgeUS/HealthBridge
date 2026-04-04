@@ -35,6 +35,8 @@ export const tlTranslations: Record<string, string> = {
   "check.your.eligibility": "Suriin ang iyong pagiging karapat-dapat",
   "Find out which healthcare programs you may qualify for by completing the form below.": "Alamin kung aling mga programa sa kalusugan ang maaari mong maging kwalipikado sa pamamagitan ng pagkumpleto ng form sa ibaba.",
 
+    "Previous Events": "Mga Nakaraang Kaganapan",
+
   "Connect With Us": "Kumonekta sa Amin",
   "Follow us on social media for health tips, community updates, and latest resources": "Sundan kami sa social media para sa mga tip sa kalusugan, mga update sa komunidad, at pinakabagong mga mapagkukunan",
 
