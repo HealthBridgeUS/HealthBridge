@@ -55,6 +55,7 @@
 		2149E4B9E51950D9324575F0 /* ClinicsData_Part111.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16E68EEE2E3ED3A3D2BF7BAB /* ClinicsData_Part111.swift */; };
 		21D3175ADF00A6640C972D45 /* ClinicsData_Part048.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D98513F5D3432FC6E69707C /* ClinicsData_Part048.swift */; };
 		22F5F293BF9A46F9ACF07416 /* Translations_ha_Events.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCA856E939846E4B418EBFA /* Translations_ha_Events.swift */; };
+		232A8E0B2F7F9200000FC196 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 232A8E0A2F7F9200000FC196 /* StoreKit.framework */; };
 		23602846AFBC8919648F43BD /* ClinicsData_Part036.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8346A3183C9D06C7976C680F /* ClinicsData_Part036.swift */; };
 		236ADDC8C83C4F848D8CDE6C /* Translations_it_Resources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA29D9A91F747869F4CC094 /* Translations_it_Resources.swift */; };
 		243746CF0C174AA8A0C4FBD2 /* Translations_ar_Clinics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AB93F4CD82747E8897C65E6 /* Translations_ar_Clinics.swift */; };
@@ -289,6 +290,7 @@
 		C1CF31B6C1AE42FD8C157169 /* Translations_ko_About.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5FCE10194A54B84BADF6B55 /* Translations_ko_About.swift */; };
 		C2FEB0B2E3838895236B68E2 /* ClinicsData_Part051.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C57AA8ED9CA4E628746F0C8 /* ClinicsData_Part051.swift */; };
 		C4D17F59EC5151ED5D228CDB /* ClinicsData_Part067.swift in Sources */ = {isa = PBXBuildFile; fileRef = F29A4CADE0156169BC27BF72 /* ClinicsData_Part067.swift */; };
+		C5629499908F4BD19333EA61 /* StoreKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0189862AAAC2457D9BE3DFCB /* StoreKitManager.swift */; };
 		C56FE9D01AC88DCBEFD942D9 /* ClinicsData_Part042.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76F02A3BD4A242E3F133B02F /* ClinicsData_Part042.swift */; };
 		CA20F597675946C097A55D8F /* Translations_fr_Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61420ABE286A438392C10FF9 /* Translations_fr_Settings.swift */; };
 		CA4F7A179C864B51927F7117 /* Translations_zh_Newsletter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0098CE8860224DB894422FFE /* Translations_zh_Newsletter.swift */; };
@@ -393,12 +395,12 @@
 		FD099A30B0D543E3A3E2C2C9 /* Translations_es_Resources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EAEBD243FBE4457A2F5111B /* Translations_es_Resources.swift */; };
 		FE29269D6B3645C0815492E0 /* Translations_fr_Quiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8247BDD57EED45B69A9B6CF3 /* Translations_fr_Quiz.swift */; };
 		FF1330658DD7402495CD026A /* Translations_ha_App.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE09F9D31C0D42ED9FB2E9B9 /* Translations_ha_App.swift */; };
-		C5629499908F4BD19333EA61 /* StoreKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0189862AAAC2457D9BE3DFCB /* StoreKitManager.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		0098CE8860224DB894422FFE /* Translations_zh_Newsletter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_zh_Newsletter.swift; sourceTree = "<group>"; };
 		01384663D66944D381CDBBC8 /* Translations_tl_Newsletter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_tl_Newsletter.swift; sourceTree = "<group>"; };
+		0189862AAAC2457D9BE3DFCB /* StoreKitManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreKitManager.swift; sourceTree = "<group>"; };
 		01D6344BC0E947A4B7E52B47 /* Translations_bn_Home.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_bn_Home.swift; sourceTree = "<group>"; };
 		029A57F5479D4A02A09628E6 /* Translations_pt_Resources.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_pt_Resources.swift; sourceTree = "<group>"; };
 		047EB50991C7C7E172E86D20 /* ClinicsData_Part062.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClinicsData_Part062.swift; sourceTree = "<group>"; };
@@ -438,6 +440,8 @@
 		20A4A221193248DEB65B1282 /* Translations_ja_Contact.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ja_Contact.swift; sourceTree = "<group>"; };
 		2270D721B2F444E4B6AD6DBA /* Translations_zh_Resources.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_zh_Resources.swift; sourceTree = "<group>"; };
 		23089E692127EB6A5B7C86E4 /* ClinicsData_Part022.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClinicsData_Part022.swift; sourceTree = "<group>"; };
+		232A8E0A2F7F9200000FC196 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
+		232A8E0C2F7F9255000FC196 /* HealthBridge.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; name = HealthBridge.storekit; path = HealthBridge/Resources/HealthBridge.storekit; sourceTree = "<group>"; };
 		235B6446A0FD4827B04B44F9 /* Translations_bn_Quiz.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_bn_Quiz.swift; sourceTree = "<group>"; };
 		23A3D98E152D4871962A980D /* Translations_en_Events.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_en_Events.swift; sourceTree = "<group>"; };
 		23EB8EA4D3D44866A47B3B77 /* Translations_vi_Settings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_vi_Settings.swift; sourceTree = "<group>"; };
@@ -785,7 +789,6 @@
 		FF721E62CF4840788A27E236 /* Translations_ja_Settings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ja_Settings.swift; sourceTree = "<group>"; };
 		FF868D171CEE4BBBA70EC7EA /* Translations_ha_Quiz.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_ha_Quiz.swift; sourceTree = "<group>"; };
 		FFEDAA95E5F1DDAEEC8FA1A8 /* ClinicsData_Part023.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClinicsData_Part023.swift; sourceTree = "<group>"; };
-		0189862AAAC2457D9BE3DFCB /* StoreKitManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreKitManager.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -793,6 +796,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				232A8E0B2F7F9200000FC196 /* StoreKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -854,6 +858,14 @@
 				6CF3A8DC8F224A87B6124526 /* Translations_ar_Settings.swift */,
 			);
 			path = ar;
+			sourceTree = "<group>";
+		};
+		232A8E092F7F9200000FC196 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				232A8E0A2F7F9200000FC196 /* StoreKit.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 		2D0B7CA4C75E48FFB4F99A87 /* ru */ = {
@@ -1150,7 +1162,9 @@
 		E53000002B0000000000000 = {
 			isa = PBXGroup;
 			children = (
+				232A8E0C2F7F9255000FC196 /* HealthBridge.storekit */,
 				E53000002B0000000000001 /* HealthBridge */,
+				232A8E092F7F9200000FC196 /* Frameworks */,
 				E53000002B0000000000010 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -1438,7 +1452,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1500;
-				LastUpgradeCheck = 1500;
+				LastUpgradeCheck = 2640;
 				TargetAttributes = {
 					E54000002B0000000000000 = {
 						CreatedOnToolsVersion = 15.0;
@@ -1906,6 +1920,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 3FFN6RGKZT;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -1929,6 +1944,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -1969,6 +1985,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 3FFN6RGKZT;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -1985,6 +2002,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
 			};
@@ -1996,9 +2014,8 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_ASSET_PATHS = "";
-				DEVELOPMENT_TEAM = 3FFN6RGKZT;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HealthBridge/Info.plist;
@@ -2028,9 +2045,8 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_ASSET_PATHS = "";
-				DEVELOPMENT_TEAM = 3FFN6RGKZT;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HealthBridge/Info.plist;
