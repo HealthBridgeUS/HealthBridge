@@ -35,7 +35,11 @@ export const bnTranslations: Record<string, string> = {
   "check.your.eligibility": "আপনার যোগ্যতা যাচাই করুন",
   "Find out which healthcare programs you may qualify for by completing the form below.": "নীচের ফর্মটি পূরণ করে আপনি কোন স্বাস্থ্যসেবা প্রোগ্রামের জন্য যোগ্য তা জানুন।",
 
-    "Previous Events": "আগের ইভেন্ট",
+      "Upcoming Events": "আসন্ন ইভেন্ট",
+  "Upcoming": "আসন্ন",
+  "NYC Tech Week 2026": "NYC Tech Week 2026",
+  "HealthBridge is hosting an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Join us June 1–7 in Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.": "HealthBridge NYC Tech Week 2026-এ একটি ইভেন্ট আয়োজন করছে — নিউ ইয়র্কের অন্যতম বৃহত্তম প্রযুক্তি সমাবেশ। ১ থেকে ৭ জুন ম্যানহাটনে আমাদের সাথে যোগ দিন এবং সাশ্রয়ী স্বাস্থ্যসেবার ভবিষ্যৎ অন্বেষণ করুন।",
+  "Previous Events": "আগের ইভেন্ট",
 
   "Connect With Us": "আমাদের সাথে সংযুক্ত হন",
   "Follow us on social media for health tips, community updates, and latest resources": "স্বাস্থ্য টিপস, সম্প্রদায়ের আপডেট এবং সর্বশেষ সম্পদের জন্য সোশ্যাল মিডিয়ায় আমাদের অনুসরণ করুন",

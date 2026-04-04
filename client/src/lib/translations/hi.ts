@@ -35,7 +35,11 @@ export const hiTranslations: Record<string, string> = {
   "check.your.eligibility": "अपनी पात्रता जांचें",
   "Find out which healthcare programs you may qualify for by completing the form below.": "नीचे दिया गया फॉर्म भरकर पता करें कि आप किन स्वास्थ्य कार्यक्रमों के लिए योग्य हो सकते हैं।",
 
-    "Previous Events": "पिछले कार्यक्रम",
+      "Upcoming Events": "आगामी कार्यक्रम",
+  "Upcoming": "आगामी",
+  "NYC Tech Week 2026": "NYC Tech Week 2026",
+  "HealthBridge is hosting an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Join us June 1–7 in Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.": "HealthBridge, NYC Tech Week 2026 में एक कार्यक्रम की मेजबानी कर रहा है — न्यूयॉर्क के सबसे बड़े तकनीकी समागमों में से एक। 1 से 7 जून तक मैनहट्टन में हमारे साथ जुड़ें और सुलभ स्वास्थ्य सेवा के भविष्य को एक्सप्लोर करें।",
+  "Previous Events": "पिछले कार्यक्रम",
 
   "Connect With Us": "हमसे जुड़ें",
   "Follow us on social media for health tips, community updates, and latest resources": "स्वास्थ्य सुझावों, सामुदायिक अपडेट और नवीनतम संसाधनों के लिए सोशल मीडिया पर हमें फॉलो करें",

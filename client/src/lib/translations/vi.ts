@@ -35,7 +35,11 @@ export const viTranslations: Record<string, string> = {
   "check.your.eligibility": "Kiểm tra điều kiện của bạn",
   "Find out which healthcare programs you may qualify for by completing the form below.": "Tìm hiểu bạn có thể đủ điều kiện tham gia chương trình y tế nào bằng cách điền vào mẫu đơn dưới đây.",
 
-    "Previous Events": "Sự Kiện Trước Đây",
+      "Upcoming Events": "Sự Kiện Sắp Tới",
+  "Upcoming": "Sắp tới",
+  "NYC Tech Week 2026": "NYC Tech Week 2026",
+  "HealthBridge is hosting an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Join us June 1–7 in Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.": "HealthBridge đang tổ chức sự kiện tại NYC Tech Week 2026 — một trong những sự kiện công nghệ lớn nhất New York. Tham gia cùng chúng tôi từ ngày 1 đến 7 tháng 6 tại Manhattan để khám phá tương lai của chăm sóc sức khỏe.",
+  "Previous Events": "Sự Kiện Trước Đây",
 
   "Connect With Us": "Kết nối với chúng tôi",
   "Follow us on social media for health tips, community updates, and latest resources": "Theo dõi chúng tôi trên mạng xã hội để nhận mẹo sức khỏe, cập nhật cộng đồng và tài nguyên mới nhất",

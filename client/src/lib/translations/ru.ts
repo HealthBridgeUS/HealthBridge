@@ -35,7 +35,11 @@ export const ruTranslations: Record<string, string> = {
   "check.your.eligibility": "Проверьте своё право на участие",
   "Find out which healthcare programs you may qualify for by completing the form below.": "Узнайте, на какие программы здравоохранения вы можете претендовать, заполнив форму ниже.",
 
-    "Previous Events": "Прошедшие мероприятия",
+      "Upcoming Events": "Предстоящие события",
+  "Upcoming": "Предстоящее",
+  "NYC Tech Week 2026": "NYC Tech Week 2026",
+  "HealthBridge is hosting an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Join us June 1–7 in Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.": "HealthBridge проводит мероприятие на NYC Tech Week 2026 — одном из крупнейших технологических событий Нью-Йорка. Присоединяйтесь к нам с 1 по 7 июня на Манхэттене, чтобы вместе исследовать будущее доступного здравоохранения.",
+  "Previous Events": "Прошедшие мероприятия",
 
   "Connect With Us": "Свяжитесь с нами",
   "Follow us on social media for health tips, community updates, and latest resources": "Подписывайтесь на нас в социальных сетях для получения советов по здоровью, новостей сообщества и последних ресурсов",

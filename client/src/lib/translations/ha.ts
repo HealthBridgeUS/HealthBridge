@@ -35,7 +35,11 @@ export const haTranslations: Record<string, string> = {
   "check.your.eligibility": "Duba cancantarku",
   "Find out which healthcare programs you may qualify for by completing the form below.": "Gano shirye-shiryen kula da lafiya da kuke iya cancanta ta hanyar cika wannan fom din da ke ƙasa.",
 
-    "Previous Events": "Abubuwan Da Suka Gabata",
+      "Upcoming Events": "Abubuwan Da Ke Zuwa",
+  "Upcoming": "Mai Zuwa",
+  "NYC Tech Week 2026": "NYC Tech Week 2026",
+  "HealthBridge is hosting an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Join us June 1–7 in Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.": "HealthBridge tana shirya taron a NYC Tech Week 2026 — ɗaya daga cikin manyan taron fasaha a New York. Ku shiga tare da mu daga Yuni 1 zuwa 7 a Manhattan don bincika makomar kiwon lafiya mai araha.",
+  "Previous Events": "Abubuwan Da Suka Gabata",
 
   "Connect With Us": "Haɗu da Mu",
   "Follow us on social media for health tips, community updates, and latest resources": "Bi mu a kafofin sada zumunta don shawarwarin lafiya, sabuntawar al'umma, da sabbin albarkatu",

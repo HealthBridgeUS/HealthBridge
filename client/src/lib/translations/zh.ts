@@ -35,7 +35,11 @@ export const zhTranslations: Record<string, string> = {
   "check.your.eligibility": "检查您的资格",
   "Find out which healthcare programs you may qualify for by completing the form below.": "填写以下表格，了解您可能符合哪些医疗保健计划的资格。",
 
-    "Previous Events": "过往活动",
+      "Upcoming Events": "即将举行的活动",
+  "Upcoming": "即将举行",
+  "NYC Tech Week 2026": "NYC Tech Week 2026",
+  "HealthBridge is hosting an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Join us June 1–7 in Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.": "HealthBridge 将在 NYC Tech Week 2026 上举办活动——纽约最大的科技盛会之一。请于 6 月 1 日至 7 日加入我们，共同探索无障碍医疗的未来。",
+  "Previous Events": "过往活动",
 
   "Connect With Us": "与我们联系",
   "Follow us on social media for health tips, community updates, and latest resources": "关注我们的社交媒体，获取健康提示、社区更新和最新资源",

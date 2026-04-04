@@ -59,7 +59,11 @@ const enTranslations = {
   "check.your.eligibility": "Check your eligibility",
   "Find out which healthcare programs you may qualify for by completing the form below.": "Find out which healthcare programs you may qualify for by completing the form below.",
   
-  // Previous Events Section
+  // Upcoming & Previous Events Sections
+  "Upcoming Events": "Upcoming Events",
+  "Upcoming": "Upcoming",
+  "NYC Tech Week 2026": "NYC Tech Week 2026",
+  "HealthBridge is hosting an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Join us June 1–7 in Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.": "HealthBridge is hosting an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Join us June 1–7 in Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.",
   "Previous Events": "Previous Events",
 
   // Social Media Section

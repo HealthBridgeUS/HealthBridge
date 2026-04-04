@@ -35,7 +35,11 @@ export const itTranslations: Record<string, string> = {
   "check.your.eligibility": "Verifica la tua idoneità",
   "Find out which healthcare programs you may qualify for by completing the form below.": "Scopri a quali programmi sanitari potresti avere diritto completando il modulo sottostante.",
 
-    "Previous Events": "Eventi Precedenti",
+      "Upcoming Events": "Prossimi Eventi",
+  "Upcoming": "Prossimo",
+  "NYC Tech Week 2026": "NYC Tech Week 2026",
+  "HealthBridge is hosting an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Join us June 1–7 in Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.": "HealthBridge ospita un evento alla NYC Tech Week 2026 — uno dei più grandi raduni tecnologici di New York. Unisciti a noi dal 1° al 7 giugno a Manhattan per esplorare il futuro della sanità accessibile.",
+  "Previous Events": "Eventi Precedenti",
 
   "Connect With Us": "Connettiti con noi",
   "Follow us on social media for health tips, community updates, and latest resources": "Seguici sui social media per consigli sulla salute, aggiornamenti della comunità e le ultime risorse",

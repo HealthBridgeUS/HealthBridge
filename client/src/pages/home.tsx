@@ -180,6 +180,34 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Upcoming Events Section */}
+      <section className="w-full max-w-full">
+        <h2 className="text-xl font-semibold text-gray-700 mb-4">{t('Upcoming Events')}</h2>
+        <div className="rounded-3xl overflow-hidden shadow-xl bg-black flex flex-col md:flex-row">
+          {/* Image panel */}
+          <div className="md:w-2/5 bg-black flex items-center justify-center p-8 min-h-[180px]">
+            <img
+              src="/assets/techweek-ny-black.png"
+              alt="NYC Tech Week 2026"
+              className="w-full max-w-[280px] object-contain"
+            />
+          </div>
+          {/* Content panel */}
+          <div className="flex-1 bg-gradient-to-br from-gray-900 via-gray-800 to-black p-7 flex flex-col justify-center space-y-4">
+            <div className="flex flex-wrap gap-2">
+              <span className="bg-white text-black px-3 py-1 rounded-full text-xs font-bold">{t('Upcoming')}</span>
+              <span className="bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-semibold">June 1–7, 2026</span>
+              <span className="bg-gray-700 text-gray-200 px-3 py-1 rounded-full text-xs font-medium">Manhattan, NYC</span>
+            </div>
+            <h3 className="text-2xl md:text-3xl font-bold text-white">{t('NYC Tech Week 2026')}</h3>
+            <p className="text-gray-300 text-sm leading-relaxed">
+              {t('HealthBridge is hosting an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Join us June 1–7 in Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.')}
+            </p>
+            <p className="text-gray-400 text-xs font-medium">#NYCTechWeek</p>
+          </div>
+        </div>
+      </section>
+
       {/* Previous Events Section */}
       <section className="w-full max-w-full">
         <h2 className="text-xl font-semibold text-gray-500 mb-4">{t('Previous Events')}</h2>
@@ -187,7 +215,7 @@ export default function Home() {
           <div className="shrink-0">
             <div className="rounded-xl p-3 bg-blue-900/10">
               <img
-                src="/attached_assets/image_1769035362668.png"
+                src="/assets/congressional-app-challenge.png"
                 alt="Congressional App Challenge"
                 className="h-20 w-auto object-contain"
               />

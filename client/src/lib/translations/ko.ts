@@ -35,7 +35,11 @@ export const koTranslations: Record<string, string> = {
   "check.your.eligibility": "자격을 확인하세요",
   "Find out which healthcare programs you may qualify for by completing the form below.": "아래 양식을 작성하여 어떤 의료 프로그램에 자격이 되는지 알아보세요.",
 
-    "Previous Events": "이전 행사",
+      "Upcoming Events": "다가오는 행사",
+  "Upcoming": "예정",
+  "NYC Tech Week 2026": "NYC Tech Week 2026",
+  "HealthBridge is hosting an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Join us June 1–7 in Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.": "HealthBridge는 뉴욕 최대 기술 행사 중 하나인 NYC Tech Week 2026에서 이벤트를 개최합니다. 6월 1일부터 7일까지 맨해튼에서 접근 가능한 의료의 미래를 함께 탐구해 보세요.",
+  "Previous Events": "이전 행사",
 
   "Connect With Us": "우리와 연결하기",
   "Follow us on social media for health tips, community updates, and latest resources": "건강 팁, 커뮤니티 업데이트 및 최신 리소스를 위해 소셜 미디어에서 팔로우하세요",

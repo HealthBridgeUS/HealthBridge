@@ -35,7 +35,11 @@ export const tlTranslations: Record<string, string> = {
   "check.your.eligibility": "Suriin ang iyong pagiging karapat-dapat",
   "Find out which healthcare programs you may qualify for by completing the form below.": "Alamin kung aling mga programa sa kalusugan ang maaari mong maging kwalipikado sa pamamagitan ng pagkumpleto ng form sa ibaba.",
 
-    "Previous Events": "Mga Nakaraang Kaganapan",
+      "Upcoming Events": "Mga Paparating na Kaganapan",
+  "Upcoming": "Paparating",
+  "NYC Tech Week 2026": "NYC Tech Week 2026",
+  "HealthBridge is hosting an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Join us June 1–7 in Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.": "Nag-o-organisa ang HealthBridge ng isang kaganapan sa NYC Tech Week 2026 — isa sa pinakamalaking teknolohiyang pagtitipon sa New York. Samahan kami mula Hunyo 1–7 sa Manhattan para tuklasin ang kinabukasan ng abot-kayang pangangalagang pangkalusugan.",
+  "Previous Events": "Mga Nakaraang Kaganapan",
 
   "Connect With Us": "Kumonekta sa Amin",
   "Follow us on social media for health tips, community updates, and latest resources": "Sundan kami sa social media para sa mga tip sa kalusugan, mga update sa komunidad, at pinakabagong mga mapagkukunan",
