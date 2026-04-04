@@ -236,9 +236,6 @@ export const hiTranslations: Record<string, string> = {
 
   "Events": "कार्यक्रम",
   "Join us at our community events to learn about healthcare resources and connect with others.": "स्वास्थ्य देखभाल संसाधनों के बारे में जानने और दूसरों से जुड़ने के लिए हमारे सामुदायिक कार्यक्रमों में शामिल हों।",
-  "Upcoming Events": "आगामी कार्यक्रम",
-  "Previous Events": "पिछले कार्यक्रम",
-  "Upcoming": "आगामी",
   "Past": "पिछला",
   "No upcoming events at this time. Check back soon!": "इस समय कोई आगामी कार्यक्रम नहीं है। जल्द ही वापस जांचें!",
   "No previous events to display.": "प्रदर्शित करने के लिए कोई पिछला कार्यक्रम नहीं।",

@@ -248,9 +248,6 @@ export const tlTranslations: Record<string, string> = {
 
   "Events": "Mga Kaganapan",
   "Join us at our community events to learn about healthcare resources and connect with others.": "Sumali sa amin sa aming mga community events upang matuto tungkol sa mga mapagkukunan sa kalusugan at kumonekta sa iba.",
-  "Upcoming Events": "Mga Paparating na Kaganapan",
-  "Previous Events": "Mga Nakaraang Kaganapan",
-  "Upcoming": "Paparating",
   "Past": "Nakaraan",
   "No upcoming events at this time. Check back soon!": "Walang paparating na kaganapan sa ngayon. Bumalik kaagad!",
   "No previous events to display.": "Walang nakaraang kaganapan na ipapakita.",

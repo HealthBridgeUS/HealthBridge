@@ -6,10 +6,15 @@ interface Event {
   id: number;
   title: string;
   date: string;
+  dateDisplay?: string;
   time?: string;
   location: string;
   description: string;
   images?: string[];
+  headerImage?: string;
+  headerImageBg?: string;
+  badge?: string;
+  hashtag?: string;
 }
 
 export default function Events() {
@@ -17,15 +22,28 @@ export default function Events() {
 
   const upcomingEvents: Event[] = [
     {
+      id: 102,
+      title: "NYC Tech Week 2026",
+      date: "2026-06-01",
+      dateDisplay: "June 1–7, 2026",
+      location: "Manhattan, New York City",
+      description: t('HealthBridge is hosting an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Join us June 1–7 in Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.'),
+      headerImage: "/assets/techweek-ny-black.png",
+      headerImageBg: "#000000",
+      badge: t('Upcoming'),
+      hashtag: "#NYCTechWeek",
+    }
+  ];
+
+  const previousEvents: Event[] = [
+    {
       id: 101,
       title: "Congressional App Challenge Award Ceremony",
       date: "2026-02-07",
       location: "Cold Spring Harbor, NY",
       description: "Join us as we receive our award for winning the Congressional App Challenge! This ceremony celebrates student innovation and the impact of technology in solving real-world problems.",
-    }
-  ];
-
-  const previousEvents: Event[] = [
+      images: ["/assets/congressional-app-challenge.png"],
+    },
     {
       id: 100,
       title: "Event with United Cultural Association",
@@ -101,12 +119,34 @@ export default function Events() {
 
   const EventCard = ({ event }: { event: Event }) => (
     <Card className="glass-card rounded-2xl hover:shadow-lg transition-all duration-300 overflow-hidden" data-testid={`event-card-${event.id}`}>
+      {event.headerImage && (
+        <div
+          className="flex items-center justify-center p-8"
+          style={{ backgroundColor: event.headerImageBg || '#000' }}
+        >
+          <img
+            src={event.headerImage}
+            alt={event.title}
+            className="max-h-32 max-w-xs object-contain"
+          />
+        </div>
+      )}
       <CardContent className="pt-6 p-6">
+        <div className="flex flex-wrap items-center gap-2 mb-3">
+          {event.badge && (
+            <span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-bold">
+              {event.badge}
+            </span>
+          )}
+          {event.hashtag && (
+            <span className="text-xs text-gray-500 font-medium">{event.hashtag}</span>
+          )}
+        </div>
         <h3 className="text-xl font-semibold mb-3">{event.title}</h3>
         <div className="space-y-2 text-muted-foreground mb-4">
           <div className="flex items-center gap-2">
             <Calendar className="h-4 w-4 text-primary" />
-            <span>{formatDate(event.date)}</span>
+            <span>{event.dateDisplay || formatDate(event.date)}</span>
           </div>
           <div className="flex items-center gap-2">
             <MapPin className="h-4 w-4 text-primary" />

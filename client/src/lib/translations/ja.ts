@@ -235,9 +235,6 @@ export const jaTranslations: Record<string, string> = {
 
   "Events": "イベント",
   "Join us at our community events to learn about healthcare resources and connect with others.": "コミュニティイベントに参加して、医療リソースについて学び、他の人々とつながりましょう。",
-  "Upcoming Events": "今後のイベント",
-  "Previous Events": "過去のイベント",
-  "Upcoming": "今後",
   "Past": "過去",
   "No upcoming events at this time. Check back soon!": "現在、今後のイベントはありません。近日中にご確認ください！",
   "No previous events to display.": "表示する過去のイベントはありません。",

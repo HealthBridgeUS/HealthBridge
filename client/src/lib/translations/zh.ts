@@ -248,9 +248,6 @@ export const zhTranslations: Record<string, string> = {
 
   "Events": "活动",
   "Join us at our community events to learn about healthcare resources and connect with others.": "加入我们的社区活动，了解医疗保健资源并与他人建立联系。",
-  "Upcoming Events": "即将举行的活动",
-  "Previous Events": "往期活动",
-  "Upcoming": "即将",
   "Past": "往期",
   "No upcoming events at this time. Check back soon!": "目前没有即将举行的活动。请稍后再来查看！",
   "No previous events to display.": "没有往期活动可显示。",

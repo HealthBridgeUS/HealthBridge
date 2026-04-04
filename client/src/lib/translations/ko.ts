@@ -215,9 +215,6 @@ export const koTranslations: Record<string, string> = {
 
   "Events": "이벤트",
   "Join us at our community events to learn about healthcare resources and connect with others.": "커뮤니티 이벤트에 참여하여 의료 리소스에 대해 배우고 다른 사람들과 연결하세요.",
-  "Upcoming Events": "예정된 이벤트",
-  "Previous Events": "이전 이벤트",
-  "Upcoming": "예정",
   "Past": "지난",
   "No upcoming events at this time. Check back soon!": "현재 예정된 이벤트가 없습니다. 곧 다시 확인해 주세요!",
   "No previous events to display.": "표시할 이전 이벤트가 없습니다.",

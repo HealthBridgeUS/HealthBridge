@@ -236,9 +236,6 @@ export const frTranslations: Record<string, string> = {
 
   "Events": "Événements",
   "Join us at our community events to learn about healthcare resources and connect with others.": "Rejoignez-nous lors de nos événements communautaires pour en savoir plus sur les ressources de santé et vous connecter avec d'autres.",
-  "Upcoming Events": "Événements à venir",
-  "Previous Events": "Événements précédents",
-  "Upcoming": "À venir",
   "Past": "Passé",
   "No upcoming events at this time. Check back soon!": "Aucun événement à venir pour le moment. Revenez bientôt !",
   "No previous events to display.": "Aucun événement précédent à afficher.",

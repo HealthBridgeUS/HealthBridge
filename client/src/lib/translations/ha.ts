@@ -236,9 +236,6 @@ export const haTranslations: Record<string, string> = {
 
   "Events": "Abubuwan da ke faruwa",
   "Join us at our community events to learn about healthcare resources and connect with others.": "Ku shiga tare da mu a abubuwan da ke faruwa a al'umma don koyo game da albarkatun kula da lafiya kuma ku haɗu da wasu.",
-  "Upcoming Events": "Abubuwan da ke zuwa",
-  "Previous Events": "Abubuwan da suka gabata",
-  "Upcoming": "Mai zuwa",
   "Past": "Da ya wuce",
   "No upcoming events at this time. Check back soon!": "Babu abubuwan da ke zuwa a wannan lokacin. Sake duba nan ba da daɗewa ba!",
   "No previous events to display.": "Babu abubuwan da suka gabata don nunawa.",

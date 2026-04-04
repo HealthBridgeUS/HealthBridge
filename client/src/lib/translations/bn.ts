@@ -236,9 +236,6 @@ export const bnTranslations: Record<string, string> = {
 
   "Events": "ইভেন্ট",
   "Join us at our community events to learn about healthcare resources and connect with others.": "স্বাস্থ্যসেবা সম্পদ সম্পর্কে জানতে এবং অন্যদের সাথে সংযুক্ত হতে আমাদের সম্প্রদায়ের ইভেন্টে যোগ দিন।",
-  "Upcoming Events": "আসন্ন ইভেন্ট",
-  "Previous Events": "পূর্ববর্তী ইভেন্ট",
-  "Upcoming": "আসন্ন",
   "Past": "অতীত",
   "No upcoming events at this time. Check back soon!": "এই মুহূর্তে কোনো আসন্ন ইভেন্ট নেই। শীঘ্রই আবার দেখুন!",
   "No previous events to display.": "প্রদর্শনের জন্য কোনো পূর্ববর্তী ইভেন্ট নেই।",

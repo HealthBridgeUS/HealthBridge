@@ -215,9 +215,6 @@ export const deTranslations: Record<string, string> = {
 
   "Events": "Veranstaltungen",
   "Join us at our community events to learn about healthcare resources and connect with others.": "Nehmen Sie an unseren Gemeinschaftsveranstaltungen teil, um mehr über Gesundheitsressourcen zu erfahren und sich mit anderen zu vernetzen.",
-  "Upcoming Events": "Kommende Veranstaltungen",
-  "Previous Events": "Vergangene Veranstaltungen",
-  "Upcoming": "Kommend",
   "Past": "Vergangen",
   "No upcoming events at this time. Check back soon!": "Derzeit keine kommenden Veranstaltungen. Schauen Sie bald wieder vorbei!",
   "No previous events to display.": "Keine vergangenen Veranstaltungen anzuzeigen.",

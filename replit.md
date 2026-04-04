@@ -4,6 +4,7 @@
 HealthBridge is a comprehensive healthcare resource platform providing multilingual digital solutions for health information and service navigation. The platform serves low-income individuals and families by connecting them with healthcare resources, insurance eligibility information, and clinic locations.
 
 ## Recent Changes
+- **April 4, 2026**: Added NYC Tech Week 2026 (June 1–7) as upcoming event on both home page and events page; moved Congressional App Challenge to Previous Events on events page; fixed image paths using client/public/assets/
 - **February 13, 2026**: Added newsletter image upload functionality
   - Added imageUrl column to newsletter_posts schema
   - Created secure image upload endpoint with multer (5MB limit, JPEG/PNG/GIF/WebP)

@@ -248,9 +248,6 @@ export const viTranslations: Record<string, string> = {
 
   "Events": "Sự kiện",
   "Join us at our community events to learn about healthcare resources and connect with others.": "Tham gia cùng chúng tôi tại các sự kiện cộng đồng để tìm hiểu về tài nguyên y tế và kết nối với những người khác.",
-  "Upcoming Events": "Sự kiện sắp tới",
-  "Previous Events": "Sự kiện trước đây",
-  "Upcoming": "Sắp tới",
   "Past": "Đã qua",
   "No upcoming events at this time. Check back soon!": "Không có sự kiện sắp tới vào lúc này. Hãy quay lại sớm!",
   "No previous events to display.": "Không có sự kiện trước đây để hiển thị.",

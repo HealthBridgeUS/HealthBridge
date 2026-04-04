@@ -236,9 +236,6 @@ export const urTranslations: Record<string, string> = {
 
   "Events": "تقریبات",
   "Join us at our community events to learn about healthcare resources and connect with others.": "صحت کی دیکھ بھال کے وسائل کے بارے میں جاننے اور دوسروں سے جُڑنے کے لیے ہماری کمیونٹی تقریبات میں شامل ہوں۔",
-  "Upcoming Events": "آنے والی تقریبات",
-  "Previous Events": "پچھلی تقریبات",
-  "Upcoming": "آنے والی",
   "Past": "ماضی",
   "No upcoming events at this time. Check back soon!": "اس وقت کوئی آنے والی تقریبات نہیں ہیں۔ جلد دوبارہ چیک کریں!",
   "No previous events to display.": "دکھانے کے لیے کوئی پچھلی تقریبات نہیں ہیں۔",

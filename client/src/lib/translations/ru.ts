@@ -236,9 +236,6 @@ export const ruTranslations: Record<string, string> = {
 
   "Events": "Мероприятия",
   "Join us at our community events to learn about healthcare resources and connect with others.": "Присоединяйтесь к нашим общественным мероприятиям, чтобы узнать о медицинских ресурсах и связаться с другими.",
-  "Upcoming Events": "Предстоящие мероприятия",
-  "Previous Events": "Прошедшие мероприятия",
-  "Upcoming": "Предстоящие",
   "Past": "Прошедшие",
   "No upcoming events at this time. Check back soon!": "В настоящее время нет предстоящих мероприятий. Загляните позже!",
   "No previous events to display.": "Нет прошедших мероприятий для отображения.",

@@ -236,9 +236,6 @@ export const arTranslations: Record<string, string> = {
 
   "Events": "الفعاليات",
   "Join us at our community events to learn about healthcare resources and connect with others.": "انضم إلينا في فعالياتنا المجتمعية للتعرف على موارد الرعاية الصحية والتواصل مع الآخرين.",
-  "Upcoming Events": "الفعاليات القادمة",
-  "Previous Events": "الفعاليات السابقة",
-  "Upcoming": "قادم",
   "Past": "سابق",
   "No upcoming events at this time. Check back soon!": "لا توجد فعاليات قادمة في الوقت الحالي. تحقق مرة أخرى قريبًا!",
   "No previous events to display.": "لا توجد فعاليات سابقة لعرضها.",
