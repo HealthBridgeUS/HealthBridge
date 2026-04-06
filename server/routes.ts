@@ -1381,8 +1381,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       let validatedMessages;
       try {
         validatedMessages = validateMessages(req.body.messages);
-      } catch (e: any) {
-        return res.status(400).json({ error: e.message || "Invalid messages" });
+      } catch (e) {
+        const message = e instanceof Error ? e.message : "Invalid messages";
+        return res.status(400).json({ error: message });
       }
 
       if (validatedMessages.length === 0) {
