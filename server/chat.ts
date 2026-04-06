@@ -353,7 +353,7 @@ async function executeTool(name: string, input: ToolInput): Promise<string> {
 }
 
 const MAX_MESSAGE_LENGTH = 2000;
-const MAX_MESSAGES = 20;
+const MAX_MESSAGES = 100;
 const MAX_TOOL_ITERATIONS = 5;
 
 export function validateMessages(messages: unknown[]): { role: "user" | "assistant"; content: string }[] {
