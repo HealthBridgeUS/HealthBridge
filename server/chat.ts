@@ -285,6 +285,25 @@ async function executeTool(name: string, input: any): Promise<string> {
   }
 }
 
+const MAX_MESSAGE_LENGTH = 2000;
+const MAX_MESSAGES = 20;
+const MAX_TOOL_ITERATIONS = 5;
+
+export function validateMessages(messages: any[]): { role: "user" | "assistant"; content: string }[] {
+  if (!Array.isArray(messages)) throw new Error("Messages must be an array");
+  if (messages.length > MAX_MESSAGES) throw new Error(`Too many messages (max ${MAX_MESSAGES})`);
+
+  return messages.map((m, i) => {
+    if (!m || typeof m.content !== "string" || !["user", "assistant"].includes(m.role)) {
+      throw new Error(`Invalid message at index ${i}`);
+    }
+    return {
+      role: m.role as "user" | "assistant",
+      content: m.content.slice(0, MAX_MESSAGE_LENGTH),
+    };
+  });
+}
+
 export async function handleChat(
   messages: { role: "user" | "assistant"; content: string }[]
 ): Promise<string> {
@@ -301,7 +320,9 @@ export async function handleChat(
     messages: currentMessages,
   });
 
-  while (response.stop_reason === "tool_use") {
+  let toolIterations = 0;
+  while (response.stop_reason === "tool_use" && toolIterations < MAX_TOOL_ITERATIONS) {
+    toolIterations++;
     const toolUseBlocks = response.content.filter(
       (block): block is Anthropic.ContentBlockParam & { type: "tool_use"; id: string; name: string; input: any } =>
         block.type === "tool_use"

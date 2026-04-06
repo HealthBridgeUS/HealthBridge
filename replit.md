@@ -4,6 +4,17 @@
 HealthBridge is a comprehensive healthcare resource platform providing multilingual digital solutions for health information and service navigation. The platform serves low-income individuals and families by connecting them with healthcare resources, insurance eligibility information, and clinic locations.
 
 ## Recent Changes
+- **April 6, 2026**: Added AI Healthcare Chat Widget (HealthBridge AI)
+  - Claude Haiku 4.5 via Replit AI Integrations (no API key, billed to credits)
+  - Three Claude tools with tool_use: search_clinics (queries PostgreSQL), search_insurance_providers (filters 55 providers), web_search (Tavily API)
+  - IP-based rate limiting: 20 messages/hour per IP, returns 429 with reset timer
+  - Input validation: max 20 messages, 2000 chars per message, max 5 tool iterations
+  - XSS-safe message rendering (no dangerouslySetInnerHTML)
+  - Glass-styled floating chat widget (bottom-right, z-index 9999)
+  - One-time announcement popup with "Don't show again" toggle (localStorage)
+  - New files: server/chat.ts, server/insuranceData.ts, client/src/components/ChatWidget.tsx, client/src/components/AnnouncementPopup.tsx
+  - Dependencies: @anthropic-ai/sdk, p-limit, p-retry
+  - Secrets: TAVILY_API_KEY (Tavily web search), AI_INTEGRATIONS_ANTHROPIC_BASE_URL/API_KEY (auto-configured)
 - **April 4, 2026**: Added NYC Tech Week 2026 (June 1–7) as upcoming event on both home page and events page; moved Congressional App Challenge to Previous Events on events page; fixed image paths using client/public/assets/
 - **February 13, 2026**: Added newsletter image upload functionality
   - Added imageUrl column to newsletter_posts schema

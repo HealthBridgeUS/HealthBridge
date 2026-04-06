@@ -17,7 +17,7 @@ import { CLINICS_DATA } from "./clinicsData";
 import { sendNewsletterToAllSubscribers, sendTestEmail } from "./email";
 import { sendNewsletterPushNotification } from "./pushNotifications";
 import { insertDeviceTokenSchema } from "@shared/schema";
-import { handleChat, checkRateLimit } from "./chat";
+import { handleChat, checkRateLimit, validateMessages } from "./chat";
 
 const uploadDir = path.join(process.cwd(), "client", "public", "uploads", "newsletter");
 const upload = multer({
@@ -1381,17 +1381,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
-      const { messages } = req.body;
-      if (!messages || !Array.isArray(messages) || messages.length === 0) {
+      let validatedMessages;
+      try {
+        validatedMessages = validateMessages(req.body.messages);
+      } catch (e: any) {
+        return res.status(400).json({ error: e.message || "Invalid messages" });
+      }
+
+      if (validatedMessages.length === 0) {
         return res.status(400).json({ error: "Messages array is required" });
       }
 
-      const lastMessage = messages[messages.length - 1];
-      if (!lastMessage || lastMessage.role !== "user" || !lastMessage.content?.trim()) {
+      const lastMessage = validatedMessages[validatedMessages.length - 1];
+      if (lastMessage.role !== "user" || !lastMessage.content.trim()) {
         return res.status(400).json({ error: "Last message must be a non-empty user message" });
       }
 
-      const response = await handleChat(messages);
+      const response = await handleChat(validatedMessages);
       res.json({ response, remaining: rateCheck.remaining });
     } catch (error) {
       console.error("Chat API error:", error);

@@ -99,11 +99,27 @@ export default function ChatWidget() {
 
   const formatMessage = (text: string) => {
     return text.split('\n').map((line, i) => {
-      const boldFormatted = line.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-      const bulletFormatted = boldFormatted.replace(/^[-•]\s/, '• ');
+      const parts: (string | JSX.Element)[] = [];
+      const boldRegex = /\*\*(.*?)\*\*/g;
+      let lastIndex = 0;
+      let match;
+      const displayLine = line.replace(/^[-•]\s/, '• ');
+
+      while ((match = boldRegex.exec(displayLine)) !== null) {
+        if (match.index > lastIndex) {
+          parts.push(displayLine.slice(lastIndex, match.index));
+        }
+        parts.push(<strong key={`b-${i}-${match.index}`}>{match[1]}</strong>);
+        lastIndex = match.index + match[0].length;
+      }
+      if (lastIndex < displayLine.length) {
+        parts.push(displayLine.slice(lastIndex));
+      }
+      if (parts.length === 0) parts.push(displayLine);
+
       return (
         <span key={i}>
-          <span dangerouslySetInnerHTML={{ __html: bulletFormatted }} />
+          {parts}
           {i < text.split('\n').length - 1 && <br />}
         </span>
       );
