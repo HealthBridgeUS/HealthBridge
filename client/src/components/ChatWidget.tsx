@@ -1,13 +1,35 @@
 import { useState, useRef, useEffect } from "react";
-import { MessageCircle, X, Send, Bot, User, AlertCircle } from "lucide-react";
+import { MessageCircle, X, Send, Bot, User, AlertCircle, Globe } from "lucide-react";
 
 interface ChatMessage {
   role: "user" | "assistant";
   content: string;
 }
 
+const chatLanguages = [
+  { code: "en", name: "English" },
+  { code: "es", name: "Español" },
+  { code: "zh", name: "中文" },
+  { code: "fr", name: "Français" },
+  { code: "ar", name: "العربية" },
+  { code: "hi", name: "हिन्दी" },
+  { code: "bn", name: "বাংলা" },
+  { code: "ru", name: "Русский" },
+  { code: "pt", name: "Português" },
+  { code: "ja", name: "日本語" },
+  { code: "de", name: "Deutsch" },
+  { code: "ko", name: "한국어" },
+  { code: "it", name: "Italiano" },
+  { code: "vi", name: "Tiếng Việt" },
+  { code: "tl", name: "Tagalog" },
+  { code: "ur", name: "اردو" },
+  { code: "pl", name: "Polski" },
+  { code: "ha", name: "Hausa" },
+];
+
 export default function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
+  const [selectedLanguage, setSelectedLanguage] = useState<string | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -54,7 +76,7 @@ export default function ChatWidget() {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: newMessages.slice(-40) }),
+        body: JSON.stringify({ messages: newMessages.slice(-40), language: selectedLanguage }),
       });
 
       if (res.status === 429) {
@@ -169,7 +191,36 @@ export default function ChatWidget() {
             </div>
 
             <div className="flex-1 overflow-y-auto px-4 py-3 space-y-3" style={{ background: '#f5ebe0' }}>
-              {messages.length === 0 && (
+              {!selectedLanguage && (
+                <div className="text-center py-4 space-y-3">
+                  <div className="w-12 h-12 rounded-full flex items-center justify-center mx-auto" style={{ background: 'rgba(139, 90, 43, 0.12)' }}>
+                    <Globe className="w-6 h-6" style={{ color: '#8b5a2b' }} />
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium" style={{ color: '#2d1810' }}>Select your language</p>
+                    <p className="text-xs mt-1" style={{ color: '#8b7355' }}>Choose a language to get started</p>
+                  </div>
+                  <div className="grid grid-cols-2 gap-1.5 max-h-[280px] overflow-y-auto px-1">
+                    {chatLanguages.map(lang => (
+                      <button
+                        key={lang.code}
+                        onClick={() => setSelectedLanguage(lang.code)}
+                        className="text-xs px-3 py-2 rounded-lg transition-colors text-center"
+                        style={{
+                          background: 'rgba(139, 90, 43, 0.07)',
+                          color: '#5c4033',
+                        }}
+                        onMouseEnter={e => (e.currentTarget.style.background = 'rgba(139, 90, 43, 0.15)')}
+                        onMouseLeave={e => (e.currentTarget.style.background = 'rgba(139, 90, 43, 0.07)')}
+                      >
+                        {lang.name}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {selectedLanguage && messages.length === 0 && (
                 <div className="text-center py-8 space-y-3">
                   <div className="w-12 h-12 rounded-full flex items-center justify-center mx-auto" style={{ background: 'rgba(139, 90, 43, 0.12)' }}>
                     <Bot className="w-6 h-6" style={{ color: '#8b5a2b' }} />
@@ -204,6 +255,13 @@ export default function ChatWidget() {
                       </button>
                     ))}
                   </div>
+                  <button
+                    onClick={() => setSelectedLanguage(null)}
+                    className="text-[10px] transition-colors"
+                    style={{ color: '#8b7355' }}
+                  >
+                    Change language ({chatLanguages.find(l => l.code === selectedLanguage)?.name})
+                  </button>
                 </div>
               )}
 
@@ -270,14 +328,14 @@ export default function ChatWidget() {
                   value={input}
                   onChange={e => setInput(e.target.value)}
                   onKeyDown={handleKeyDown}
-                  placeholder={rateLimited ? "Rate limit reached..." : "Ask about clinics, insurance..."}
-                  disabled={rateLimited}
+                  placeholder={!selectedLanguage ? "Select a language first..." : rateLimited ? "Rate limit reached..." : "Ask about clinics, insurance..."}
+                  disabled={rateLimited || !selectedLanguage}
                   className="flex-1 bg-transparent text-sm outline-none disabled:opacity-50"
                   style={{ color: '#2d1810' }}
                 />
                 <button
                   onClick={sendMessage}
-                  disabled={!input.trim() || isLoading || rateLimited}
+                  disabled={!input.trim() || isLoading || rateLimited || !selectedLanguage}
                   className="w-8 h-8 rounded-full flex items-center justify-center disabled:opacity-30 transition-colors flex-shrink-0"
                   style={{ background: '#8b5a2b' }}
                   onMouseEnter={e => { if (!e.currentTarget.disabled) e.currentTarget.style.background = '#6b4423'; }}

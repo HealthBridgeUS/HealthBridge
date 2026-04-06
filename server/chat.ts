@@ -86,6 +86,20 @@ IMPORTANT RULES:
 7. Keep responses concise but informative. Use bullet points for multiple results.
 8. When discussing insurance, mention if plans have low-income options or $0 premiums.`;
 
+const LANGUAGE_NAMES: Record<string, string> = {
+  en: "English", es: "Spanish", zh: "Chinese", fr: "French",
+  ar: "Arabic", hi: "Hindi", bn: "Bengali", ru: "Russian",
+  pt: "Portuguese", ja: "Japanese", de: "German", ko: "Korean",
+  it: "Italian", vi: "Vietnamese", tl: "Tagalog", ur: "Urdu",
+  pl: "Polish", ha: "Hausa",
+};
+
+function getSystemPrompt(language?: string): string {
+  if (!language || language === "en") return SYSTEM_PROMPT;
+  const langName = LANGUAGE_NAMES[language] || "English";
+  return SYSTEM_PROMPT + `\n\n9. LANGUAGE: The user has selected ${langName} as their preferred language. You MUST respond in ${langName}. All your replies should be written entirely in ${langName}, including greetings and follow-up questions. Clinic names, addresses, and phone numbers should remain in their original form, but all surrounding text must be in ${langName}.`;
+}
+
 const tools: Anthropic.Tool[] = [
   {
     name: "search_clinics",
@@ -385,8 +399,10 @@ function isToolUseBlock(block: Anthropic.ContentBlock): block is Anthropic.ToolU
 }
 
 export async function handleChat(
-  messages: { role: "user" | "assistant"; content: string }[]
+  messages: { role: "user" | "assistant"; content: string }[],
+  language?: string
 ): Promise<string> {
+  const systemPrompt = getSystemPrompt(language);
   let currentMessages: Anthropic.MessageParam[] = messages.map(m => ({
     role: m.role,
     content: m.content,
@@ -395,7 +411,7 @@ export async function handleChat(
   let response = await anthropic.messages.create({
     model: "claude-haiku-4-5",
     max_tokens: 8192,
-    system: SYSTEM_PROMPT,
+    system: systemPrompt,
     tools,
     messages: currentMessages,
   });
@@ -424,7 +440,7 @@ export async function handleChat(
     response = await anthropic.messages.create({
       model: "claude-haiku-4-5",
       max_tokens: 8192,
-      system: SYSTEM_PROMPT,
+      system: systemPrompt,
       tools,
       messages: currentMessages,
     });
