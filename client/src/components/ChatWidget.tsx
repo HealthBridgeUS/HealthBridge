@@ -1,5 +1,5 @@
-import { useState, useRef, useEffect } from "react";
-import { MessageCircle, X, Send, Bot, User, AlertCircle, Globe } from "lucide-react";
+import { useState, useRef, useEffect, useCallback } from "react";
+import { MessageCircle, X, Send, Bot, User, AlertCircle, Globe, ArrowLeft, SquarePen } from "lucide-react";
 
 interface ChatMessage {
   role: "user" | "assistant";
@@ -27,6 +27,11 @@ const chatLanguages = [
   { code: "ha", name: "Hausa" },
 ];
 
+const MIN_WIDTH = 320;
+const MIN_HEIGHT = 350;
+const MAX_WIDTH = 600;
+const MAX_HEIGHT = 800;
+
 export default function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedLanguage, setSelectedLanguage] = useState<string | null>(null);
@@ -35,18 +40,21 @@ export default function ChatWidget() {
   const [isLoading, setIsLoading] = useState(false);
   const [rateLimited, setRateLimited] = useState(false);
   const [rateLimitReset, setRateLimitReset] = useState(0);
+  const [panelSize, setPanelSize] = useState({ w: 400, h: 500 });
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const resizingRef = useRef(false);
+  const startPosRef = useRef({ x: 0, y: 0, w: 0, h: 0 });
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, isLoading]);
 
   useEffect(() => {
-    if (isOpen && inputRef.current) {
+    if (isOpen && inputRef.current && selectedLanguage) {
       inputRef.current.focus();
     }
-  }, [isOpen]);
+  }, [isOpen, selectedLanguage]);
 
   useEffect(() => {
     if (!rateLimited || rateLimitReset <= 0) return;
@@ -61,6 +69,55 @@ export default function ChatWidget() {
     }, 1000);
     return () => clearInterval(timer);
   }, [rateLimited, rateLimitReset]);
+
+  const onResizeMove = useCallback((e: MouseEvent | TouchEvent) => {
+    if (!resizingRef.current) return;
+    const clientX = "touches" in e ? e.touches[0].clientX : e.clientX;
+    const clientY = "touches" in e ? e.touches[0].clientY : e.clientY;
+    const dx = startPosRef.current.x - clientX;
+    const dy = startPosRef.current.y - clientY;
+    setPanelSize({
+      w: Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, startPosRef.current.w + dx)),
+      h: Math.min(MAX_HEIGHT, Math.max(MIN_HEIGHT, startPosRef.current.h + dy)),
+    });
+  }, []);
+
+  const onResizeEnd = useCallback(() => {
+    resizingRef.current = false;
+    document.removeEventListener("mousemove", onResizeMove);
+    document.removeEventListener("mouseup", onResizeEnd);
+    document.removeEventListener("touchmove", onResizeMove);
+    document.removeEventListener("touchend", onResizeEnd);
+    document.body.style.userSelect = "";
+    document.body.style.cursor = "";
+  }, [onResizeMove]);
+
+  const onResizeStart = useCallback((e: React.MouseEvent | React.TouchEvent) => {
+    e.preventDefault();
+    resizingRef.current = true;
+    const clientX = "touches" in e ? e.touches[0].clientX : e.clientX;
+    const clientY = "touches" in e ? e.touches[0].clientY : e.clientY;
+    startPosRef.current = { x: clientX, y: clientY, w: panelSize.w, h: panelSize.h };
+    document.addEventListener("mousemove", onResizeMove);
+    document.addEventListener("mouseup", onResizeEnd);
+    document.addEventListener("touchmove", onResizeMove);
+    document.addEventListener("touchend", onResizeEnd);
+    document.body.style.userSelect = "none";
+    document.body.style.cursor = "nwse-resize";
+  }, [panelSize, onResizeMove, onResizeEnd]);
+
+  const handleNewChat = () => {
+    setMessages([]);
+    setInput("");
+    setIsLoading(false);
+  };
+
+  const handleBack = () => {
+    setMessages([]);
+    setSelectedLanguage(null);
+    setInput("");
+    setIsLoading(false);
+  };
 
   const sendMessage = async () => {
     const trimmed = input.trim();
@@ -87,7 +144,7 @@ export default function ChatWidget() {
           ...prev,
           {
             role: "assistant",
-            content: "You've reached the hourly message limit (20 messages per hour). Please try again later. I'll be here when you're ready! 😊",
+            content: "You've reached the hourly message limit (20 messages per hour). Please try again later. I'll be here when you're ready!",
           },
         ]);
         return;
@@ -148,6 +205,8 @@ export default function ChatWidget() {
     });
   };
 
+  const hasConversation = messages.length > 0;
+
   return (
     <>
       {isOpen && (
@@ -159,18 +218,45 @@ export default function ChatWidget() {
 
       <div className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-[9999]" style={{ pointerEvents: 'auto' }}>
         {isOpen && (
-          <div className="absolute bottom-16 right-0 w-[calc(100vw-2rem)] max-w-[400px] h-[min(500px,70vh)] rounded-2xl overflow-hidden flex flex-col"
-               style={{
-                 background: '#faf6f1',
-                 border: '1px solid rgba(67, 20, 7, 0.08)',
-                 boxShadow: '0 8px 32px rgba(67, 20, 7, 0.12), 0 2px 12px rgba(67, 20, 7, 0.06)',
-               }}>
+          <div
+            className="absolute bottom-16 right-0 rounded-2xl overflow-hidden flex flex-col"
+            style={{
+              width: `min(${panelSize.w}px, calc(100vw - 2rem))`,
+              height: `min(${panelSize.h}px, 70vh)`,
+              background: '#faf6f1',
+              border: '1px solid rgba(67, 20, 7, 0.08)',
+              boxShadow: '0 8px 32px rgba(67, 20, 7, 0.12), 0 2px 12px rgba(67, 20, 7, 0.06)',
+            }}
+          >
+            <div
+              className="absolute top-0 left-0 w-6 h-6 z-10 hidden md:block"
+              style={{ cursor: 'nwse-resize' }}
+              onMouseDown={onResizeStart}
+              onTouchStart={onResizeStart}
+            >
+              <svg width="12" height="12" viewBox="0 0 12 12" className="absolute top-1 left-1" style={{ opacity: 0.3 }}>
+                <path d="M0 12L12 0M0 8L8 0M0 4L4 0" stroke="#8b7355" strokeWidth="1.5" fill="none" />
+              </svg>
+            </div>
+
             <div className="flex items-center justify-between px-4 py-3"
                  style={{
                    background: '#f8f3ed',
                    borderBottom: '1px solid rgba(67, 20, 7, 0.08)',
                  }}>
               <div className="flex items-center gap-2">
+                {selectedLanguage && (
+                  <button
+                    onClick={handleBack}
+                    className="w-7 h-7 rounded-full flex items-center justify-center transition-colors"
+                    style={{ color: '#8b7355' }}
+                    onMouseEnter={e => (e.currentTarget.style.background = 'rgba(67, 20, 7, 0.05)')}
+                    onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
+                    title="Back to language selection"
+                  >
+                    <ArrowLeft className="w-4 h-4" />
+                  </button>
+                )}
                 <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: '#8b5a2b' }}>
                   <Bot className="w-4 h-4 text-white" />
                 </div>
@@ -179,15 +265,29 @@ export default function ChatWidget() {
                   <p className="text-[10px]" style={{ color: '#8b7355' }}>Healthcare Assistant</p>
                 </div>
               </div>
-              <button
-                onClick={() => setIsOpen(false)}
-                className="w-7 h-7 rounded-full flex items-center justify-center transition-colors"
-                style={{ color: '#8b7355' }}
-                onMouseEnter={e => (e.currentTarget.style.background = 'rgba(67, 20, 7, 0.05)')}
-                onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
-              >
-                <X className="w-4 h-4" />
-              </button>
+              <div className="flex items-center gap-1">
+                {hasConversation && (
+                  <button
+                    onClick={handleNewChat}
+                    className="w-7 h-7 rounded-full flex items-center justify-center transition-colors"
+                    style={{ color: '#8b7355' }}
+                    onMouseEnter={e => (e.currentTarget.style.background = 'rgba(67, 20, 7, 0.05)')}
+                    onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
+                    title="New chat"
+                  >
+                    <SquarePen className="w-3.5 h-3.5" />
+                  </button>
+                )}
+                <button
+                  onClick={() => setIsOpen(false)}
+                  className="w-7 h-7 rounded-full flex items-center justify-center transition-colors"
+                  style={{ color: '#8b7355' }}
+                  onMouseEnter={e => (e.currentTarget.style.background = 'rgba(67, 20, 7, 0.05)')}
+                  onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
             </div>
 
             <div className="flex-1 overflow-y-auto px-4 py-3 space-y-3" style={{ background: '#f5ebe0' }}>
