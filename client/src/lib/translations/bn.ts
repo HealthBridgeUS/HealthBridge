@@ -235,6 +235,10 @@ export const bnTranslations: Record<string, string> = {
   "We serve individuals and families": "আমরা সেই ব্যক্তি এবং পরিবারদের সেবা করি যারা আর্থিক সীমাবদ্ধতা, বীমার অভাব বা অন্যান্য বাধার কারণে স্বাস্থ্যসেবায় অ্যাক্সেস পেতে সংগ্রাম করতে পারেন।",
   "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options.": "আমরা সম্প্রদায়ের স্বাস্থ্য কেন্দ্র, অলাভজনক সংস্থা এবং সরকারি সংস্থাগুলির সাথে ঘনিষ্ঠভাবে কাজ করি যারা সাশ্রয়ী স্বাস্থ্যসেবা বিকল্প খুঁজছেন তাদের ব্যাপক সহায়তা প্রদান করতে।",
 
+    "Explore": "অন্বেষণ",
+  "Healthcare": "স্বাস্থ্যসেবা",
+  "Connect": "যোগাযোগ",
+  "App & Info": "অ্যাপ ও তথ্য",
   "Events": "ইভেন্ট",
   "Join us at our community events to learn about healthcare resources and connect with others.": "স্বাস্থ্যসেবা সম্পদ সম্পর্কে জানতে এবং অন্যদের সাথে সংযুক্ত হতে আমাদের সম্প্রদায়ের ইভেন্টে যোগ দিন।",
   "Past": "অতীত",

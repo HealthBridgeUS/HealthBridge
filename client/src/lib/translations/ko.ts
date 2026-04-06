@@ -214,6 +214,10 @@ export const koTranslations: Record<string, string> = {
   "partnership_and_hosting_description": "우리는 지역사회 보건 센터, 비영리 단체 및 정부 기관과 긴밀히 협력하여 저렴한 의료 옵션을 찾는 사람들에게 포괄적인 지원을 제공합니다. 우리의 파트너에는 Glow 커뮤니티 센터와 United Cultural Association이 포함됩니다.",
   "Join Our Mission": "우리의 사명에 참여하세요",
 
+    "Explore": "탐색",
+  "Healthcare": "의료",
+  "Connect": "연락처",
+  "App & Info": "앱 및 정보",
   "Events": "이벤트",
   "Join us at our community events to learn about healthcare resources and connect with others.": "커뮤니티 이벤트에 참여하여 의료 리소스에 대해 배우고 다른 사람들과 연결하세요.",
   "Past": "지난",

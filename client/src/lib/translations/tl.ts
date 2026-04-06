@@ -247,6 +247,10 @@ export const tlTranslations: Record<string, string> = {
   "We serve individuals and families": "Pinagsisilbihan namin ang mga indibidwal at pamilya na maaaring nahihirapan sa pag-access ng pangangalagang pangkalusugan dahil sa mga limitasyon sa pinansyal, kakulangan ng insurance, o iba pang mga hadlang.",
   "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options.": "Malapit kaming nakikipagtulungan sa mga community health center, mga nonprofit na organisasyon, at mga ahensya ng gobyerno upang magbigay ng komprehensibong suporta para sa mga naghahanap ng abot-kayang mga opsyon sa pangangalagang pangkalusugan.",
 
+    "Explore": "Tuklasin",
+  "Healthcare": "Pangangalagang Pangkalusugan",
+  "Connect": "Makipag-ugnayan",
+  "App & Info": "App at Impormasyon",
   "Events": "Mga Kaganapan",
   "Join us at our community events to learn about healthcare resources and connect with others.": "Sumali sa amin sa aming mga community events upang matuto tungkol sa mga mapagkukunan sa kalusugan at kumonekta sa iba.",
   "Past": "Nakaraan",

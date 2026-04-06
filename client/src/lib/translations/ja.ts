@@ -234,6 +234,10 @@ export const jaTranslations: Record<string, string> = {
   "Community Programs": "コミュニティプログラム",
   "View More": "もっと見る",
 
+    "Explore": "探索",
+  "Healthcare": "医療",
+  "Connect": "お問い合わせ",
+  "App & Info": "アプリ・情報",
   "Events": "イベント",
   "Join us at our community events to learn about healthcare resources and connect with others.": "コミュニティイベントに参加して、医療リソースについて学び、他の人々とつながりましょう。",
   "Past": "過去",

@@ -235,6 +235,10 @@ export const haTranslations: Record<string, string> = {
   "We serve individuals and families": "Muna yi wa mutane da iyalai hidima waɗanda za su iya fuskantar wahalar samun kula da lafiya saboda ƙarancin kuɗi, rashin inshora, ko wasu cikas.",
   "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options.": "Muna aiki tare da cibiyoyin kula da lafiya na al'umma, ƙungiyoyin sa kai, da hukumomin gwamnati don samar da cikakken tallafi ga waɗanda ke neman zaɓuɓɓukan kula da lafiya masu araha.",
 
+    "Explore": "Bincika",
+  "Healthcare": "Kula da Lafiya",
+  "Connect": "Tuntuɓi",
+  "App & Info": "App da Bayani",
   "Events": "Abubuwan da ke faruwa",
   "Join us at our community events to learn about healthcare resources and connect with others.": "Ku shiga tare da mu a abubuwan da ke faruwa a al'umma don koyo game da albarkatun kula da lafiya kuma ku haɗu da wasu.",
   "Past": "Da ya wuce",

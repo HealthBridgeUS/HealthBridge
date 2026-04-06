@@ -234,6 +234,10 @@ export const ptTranslations: Record<string, string> = {
   "Community Programs": "Programas Comunitários",
   "View More": "Ver Mais",
 
+    "Explore": "Explorar",
+  "Healthcare": "Saúde",
+  "Connect": "Contato",
+  "App & Info": "App e Informações",
   "Events": "Eventos",
   "Join us at our community events to learn about healthcare resources and connect with others.": "Junte-se a nós em nossos eventos comunitários para aprender sobre recursos de saúde e conectar-se com outros.",
   "Past": "Passado",

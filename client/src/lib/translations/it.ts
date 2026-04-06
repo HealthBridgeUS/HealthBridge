@@ -235,6 +235,10 @@ export const itTranslations: Record<string, string> = {
   "We serve individuals and families": "Serviamo individui e famiglie che possono avere difficoltà ad accedere all'assistenza sanitaria a causa di limitazioni finanziarie, mancanza di assicurazione o altre barriere.",
   "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options.": "Lavoriamo a stretto contatto con centri sanitari comunitari, organizzazioni no-profit e agenzie governative per fornire un supporto completo a coloro che cercano opzioni di assistenza sanitaria accessibili.",
 
+    "Explore": "Esplora",
+  "Healthcare": "Salute",
+  "Connect": "Contatti",
+  "App & Info": "App e Info",
   "Events": "Eventi",
   "Join us at our community events to learn about healthcare resources and connect with others.": "Unisciti a noi nei nostri eventi comunitari per conoscere le risorse sanitarie e connetterti con altri.",
   "Past": "Passato",

@@ -235,6 +235,10 @@ export const urTranslations: Record<string, string> = {
   "We serve individuals and families": "ہم ان افراد اور خاندانوں کی خدمت کرتے ہیں جو مالی حدود، انشورنس کی کمی یا دیگر رکاوٹوں کی وجہ سے صحت کی دیکھ بھال تک رسائی میں مشکل کا سامنا کر سکتے ہیں۔",
   "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options.": "ہم کمیونٹی ہیلتھ سینٹرز، غیر منافع بخش تنظیموں اور سرکاری اداروں کے ساتھ مل کر کام کرتے ہیں تاکہ سستی صحت کی دیکھ بھال کے اختیارات تلاش کرنے والوں کو جامع مدد فراہم کی جا سکے۔",
 
+    "Explore": "دریافت کریں",
+  "Healthcare": "صحت کی دیکھ بھال",
+  "Connect": "رابطہ",
+  "App & Info": "ایپ اور معلومات",
   "Events": "تقریبات",
   "Join us at our community events to learn about healthcare resources and connect with others.": "صحت کی دیکھ بھال کے وسائل کے بارے میں جاننے اور دوسروں سے جُڑنے کے لیے ہماری کمیونٹی تقریبات میں شامل ہوں۔",
   "Past": "ماضی",

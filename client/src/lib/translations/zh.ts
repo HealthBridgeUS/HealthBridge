@@ -247,6 +247,10 @@ export const zhTranslations: Record<string, string> = {
   "We serve individuals and families": "我们为那些可能因经济困难、缺乏保险或其他障碍而难以获得医疗保健的个人和家庭提供服务。",
   "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options.": "我们与社区卫生中心、非营利组织和政府机构密切合作，为寻求价格合理的医疗保健选择的人提供全面支持。",
 
+    "Explore": "探索",
+  "Healthcare": "医疗",
+  "Connect": "联系我们",
+  "App & Info": "应用与信息",
   "Events": "活动",
   "Join us at our community events to learn about healthcare resources and connect with others.": "加入我们的社区活动，了解医疗保健资源并与他人建立联系。",
   "Past": "往期",

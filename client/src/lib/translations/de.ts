@@ -214,6 +214,10 @@ export const deTranslations: Record<string, string> = {
   "partnership_and_hosting_description": "Wir arbeiten eng mit kommunalen Gesundheitszentren, gemeinnützigen Organisationen und Regierungsbehörden zusammen, um umfassende Unterstützung für diejenigen zu bieten, die erschwingliche Gesundheitsoptionen suchen. Unsere Partner sind das Glow Community Center und die United Cultural Association.",
   "Join Our Mission": "Machen Sie bei unserer Mission mit",
 
+    "Explore": "Entdecken",
+  "Healthcare": "Gesundheit",
+  "Connect": "Kontakt",
+  "App & Info": "App & Info",
   "Events": "Veranstaltungen",
   "Join us at our community events to learn about healthcare resources and connect with others.": "Nehmen Sie an unseren Gemeinschaftsveranstaltungen teil, um mehr über Gesundheitsressourcen zu erfahren und sich mit anderen zu vernetzen.",
   "Past": "Vergangen",

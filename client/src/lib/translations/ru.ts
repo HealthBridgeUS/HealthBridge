@@ -235,6 +235,10 @@ export const ruTranslations: Record<string, string> = {
   "We serve individuals and families": "Мы помогаем людям и семьям, которые могут испытывать трудности с доступом к медицинской помощи из-за финансовых ограничений, отсутствия страховки или других барьеров.",
   "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options.": "Мы тесно сотрудничаем с общественными центрами здоровья, некоммерческими организациями и государственными учреждениями для предоставления всесторонней поддержки тем, кто ищет доступные варианты медицинского обслуживания.",
 
+    "Explore": "Обзор",
+  "Healthcare": "Здравоохранение",
+  "Connect": "Связь",
+  "App & Info": "Приложение и инфо",
   "Events": "Мероприятия",
   "Join us at our community events to learn about healthcare resources and connect with others.": "Присоединяйтесь к нашим общественным мероприятиям, чтобы узнать о медицинских ресурсах и связаться с другими.",
   "Past": "Прошедшие",

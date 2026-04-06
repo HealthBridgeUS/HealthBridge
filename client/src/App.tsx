@@ -55,6 +55,16 @@ function Router() {
   
   return (
     <div className="min-h-screen liquid-bg w-full overflow-x-hidden">
+      {/* Subtle background decorative orbs */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none" style={{ zIndex: 0 }}>
+        <div className="absolute -top-32 -left-32 w-[500px] h-[500px] bg-blue-400 rounded-full opacity-[0.06] blur-3xl" />
+        <div className="absolute top-[15%] -right-24 w-80 h-80 bg-sky-300 rounded-full opacity-[0.06] blur-3xl" />
+        <div className="absolute top-[45%] left-[30%] w-72 h-72 bg-indigo-400 rounded-full opacity-[0.04] blur-3xl" />
+        <div className="absolute bottom-[10%] -right-16 w-96 h-96 bg-blue-300 rounded-full opacity-[0.05] blur-3xl" />
+        <div className="absolute bottom-[30%] -left-16 w-80 h-80 bg-cyan-300 rounded-full opacity-[0.05] blur-3xl" />
+        <div className="absolute top-[70%] right-[25%] w-48 h-48 bg-violet-300 rounded-full opacity-[0.04] blur-3xl" />
+      </div>
+
       {/* Always show navbar with hamburger menu */}
       <Navbar />
       

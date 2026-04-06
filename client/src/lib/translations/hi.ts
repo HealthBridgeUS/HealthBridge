@@ -235,6 +235,10 @@ export const hiTranslations: Record<string, string> = {
   "We serve individuals and families": "हम उन व्यक्तियों और परिवारों की सेवा करते हैं जो वित्तीय सीमाओं, बीमा की कमी या अन्य बाधाओं के कारण स्वास्थ्य देखभाल तक पहुंचने में कठिनाई का सामना कर सकते हैं।",
   "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options.": "हम सामुदायिक स्वास्थ्य केंद्रों, गैर-लाभकारी संगठनों और सरकारी एजेंसियों के साथ मिलकर काम करते हैं ताकि सस्ती स्वास्थ्य देखभाल विकल्पों की तलाश करने वालों को व्यापक सहायता प्रदान की जा सके।",
 
+    "Explore": "अन्वेषण",
+  "Healthcare": "स्वास्थ्य सेवा",
+  "Connect": "संपर्क",
+  "App & Info": "ऐप और जानकारी",
   "Events": "कार्यक्रम",
   "Join us at our community events to learn about healthcare resources and connect with others.": "स्वास्थ्य देखभाल संसाधनों के बारे में जानने और दूसरों से जुड़ने के लिए हमारे सामुदायिक कार्यक्रमों में शामिल हों।",
   "Past": "पिछला",

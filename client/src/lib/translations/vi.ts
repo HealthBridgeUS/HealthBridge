@@ -247,6 +247,10 @@ export const viTranslations: Record<string, string> = {
   "We serve individuals and families": "Chúng tôi phục vụ các cá nhân và gia đình có thể đang gặp khó khăn trong việc tiếp cận dịch vụ y tế do hạn chế tài chính, thiếu bảo hiểm hoặc các rào cản khác.",
   "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options.": "Chúng tôi hợp tác chặt chẽ với các trung tâm y tế cộng đồng, tổ chức phi lợi nhuận và cơ quan chính phủ để cung cấp hỗ trợ toàn diện cho những người tìm kiếm các lựa chọn chăm sóc sức khỏe giá cả phải chăng.",
 
+    "Explore": "Khám phá",
+  "Healthcare": "Chăm sóc sức khỏe",
+  "Connect": "Liên hệ",
+  "App & Info": "Ứng dụng & Thông tin",
   "Events": "Sự kiện",
   "Join us at our community events to learn about healthcare resources and connect with others.": "Tham gia cùng chúng tôi tại các sự kiện cộng đồng để tìm hiểu về tài nguyên y tế và kết nối với những người khác.",
   "Past": "Đã qua",

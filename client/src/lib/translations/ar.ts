@@ -235,6 +235,10 @@ export const arTranslations: Record<string, string> = {
   "We serve individuals and families": "نخدم الأفراد والعائلات الذين قد يواجهون صعوبة في الوصول إلى الرعاية الصحية بسبب القيود المالية أو عدم وجود تأمين أو عوائق أخرى.",
   "We work closely with community health centers, nonprofit organizations, and government agencies to provide comprehensive support for those seeking affordable healthcare options.": "نعمل بشكل وثيق مع مراكز الصحة المجتمعية والمنظمات غير الربحية والوكالات الحكومية لتقديم دعم شامل لأولئك الذين يبحثون عن خيارات رعاية صحية بأسعار معقولة.",
 
+    "Explore": "استكشف",
+  "Healthcare": "الرعاية الصحية",
+  "Connect": "تواصل",
+  "App & Info": "التطبيق والمعلومات",
   "Events": "الفعاليات",
   "Join us at our community events to learn about healthcare resources and connect with others.": "انضم إلينا في فعالياتنا المجتمعية للتعرف على موارد الرعاية الصحية والتواصل مع الآخرين.",
   "Past": "سابق",
