@@ -182,22 +182,22 @@ export default function Home() {
 
       {/* Congressional App Challenge */}
       <section className="w-full max-w-full">
-        <div className="glass-card rounded-2xl p-5 flex flex-col sm:flex-row items-center gap-5">
+        <div className="glass-card rounded-3xl p-8 flex flex-col sm:flex-row items-center gap-8">
           <div className="shrink-0">
-            <div className="rounded-xl p-3 bg-blue-900/10">
+            <div className="rounded-2xl p-5 bg-blue-900/10">
               <img
                 src="/assets/congressional-app-challenge.png"
                 alt="Congressional App Challenge"
-                className="h-20 w-auto object-contain"
+                className="h-36 w-auto object-contain"
               />
             </div>
           </div>
-          <div className="flex-1 text-center sm:text-left space-y-1">
-            <div className="inline-block bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-xs font-bold mb-1">
+          <div className="flex-1 text-center sm:text-left space-y-3">
+            <div className="inline-block bg-yellow-100 text-yellow-800 px-4 py-1.5 rounded-full text-sm font-bold">
               🏆 {t('1st Place Winner')}
             </div>
-            <h3 className="text-lg font-semibold">{t('Congressional App Challenge Winner')}</h3>
-            <p className="text-sm text-muted-foreground">
+            <h3 className="text-2xl font-bold">{t('Congressional App Challenge Winner')}</h3>
+            <p className="text-base text-muted-foreground leading-relaxed">
               {t('{{HealthBridge}} is proud to announce that we have won 1st place in the Congressional App Challenge for New York\'s 3rd Congressional District, represented by Congressman Tom Suozzi.')}
             </p>
           </div>
