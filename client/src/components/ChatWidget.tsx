@@ -137,40 +137,46 @@ export default function ChatWidget() {
 
       <div className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-[9999]" style={{ pointerEvents: 'auto' }}>
         {isOpen && (
-          <div className="absolute bottom-16 right-0 w-[calc(100vw-2rem)] max-w-[400px] h-[min(500px,70vh)] rounded-2xl shadow-2xl border border-white/30 overflow-hidden flex flex-col"
+          <div className="absolute bottom-16 right-0 w-[calc(100vw-2rem)] max-w-[400px] h-[min(500px,70vh)] rounded-2xl overflow-hidden flex flex-col"
                style={{
-                 background: 'rgba(255, 255, 255, 0.85)',
-                 backdropFilter: 'blur(24px) saturate(180%)',
-                 WebkitBackdropFilter: 'blur(24px) saturate(180%)',
+                 background: '#faf6f1',
+                 border: '1px solid rgba(67, 20, 7, 0.08)',
+                 boxShadow: '0 8px 32px rgba(67, 20, 7, 0.12), 0 2px 12px rgba(67, 20, 7, 0.06)',
                }}>
-            <div className="flex items-center justify-between px-4 py-3 border-b border-white/20"
-                 style={{ background: 'rgba(59, 130, 246, 0.1)' }}>
+            <div className="flex items-center justify-between px-4 py-3"
+                 style={{
+                   background: '#f8f3ed',
+                   borderBottom: '1px solid rgba(67, 20, 7, 0.08)',
+                 }}>
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: '#8b5a2b' }}>
                   <Bot className="w-4 h-4 text-white" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-gray-800">HealthBridge AI</h3>
-                  <p className="text-[10px] text-gray-500">Healthcare Assistant</p>
+                  <h3 className="text-sm font-semibold" style={{ color: '#2d1810' }}>HealthBridge AI</h3>
+                  <p className="text-[10px]" style={{ color: '#8b7355' }}>Healthcare Assistant</p>
                 </div>
               </div>
               <button
                 onClick={() => setIsOpen(false)}
-                className="w-7 h-7 rounded-full flex items-center justify-center hover:bg-black/5 transition-colors"
+                className="w-7 h-7 rounded-full flex items-center justify-center transition-colors"
+                style={{ color: '#8b7355' }}
+                onMouseEnter={e => (e.currentTarget.style.background = 'rgba(67, 20, 7, 0.05)')}
+                onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
               >
-                <X className="w-4 h-4 text-gray-500" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto px-4 py-3 space-y-3">
+            <div className="flex-1 overflow-y-auto px-4 py-3 space-y-3" style={{ background: '#f5ebe0' }}>
               {messages.length === 0 && (
                 <div className="text-center py-8 space-y-3">
-                  <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mx-auto">
-                    <Bot className="w-6 h-6 text-blue-500" />
+                  <div className="w-12 h-12 rounded-full flex items-center justify-center mx-auto" style={{ background: 'rgba(139, 90, 43, 0.12)' }}>
+                    <Bot className="w-6 h-6" style={{ color: '#8b5a2b' }} />
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-gray-700">Welcome to HealthBridge AI!</p>
-                    <p className="text-xs text-gray-500 mt-1 max-w-[280px] mx-auto">
+                    <p className="text-sm font-medium" style={{ color: '#2d1810' }}>Welcome to HealthBridge AI!</p>
+                    <p className="text-xs mt-1 max-w-[280px] mx-auto" style={{ color: '#8b7355' }}>
                       I can help you find clinics, insurance options, and healthcare resources. Try asking:
                     </p>
                   </div>
@@ -186,7 +192,13 @@ export default function ChatWidget() {
                           setInput(suggestion);
                           inputRef.current?.focus();
                         }}
-                        className="block w-full text-left text-xs px-3 py-2 rounded-lg bg-blue-50/60 text-blue-700 hover:bg-blue-100/60 transition-colors"
+                        className="block w-full text-left text-xs px-3 py-2 rounded-lg transition-colors"
+                        style={{
+                          background: 'rgba(139, 90, 43, 0.07)',
+                          color: '#5c4033',
+                        }}
+                        onMouseEnter={e => (e.currentTarget.style.background = 'rgba(139, 90, 43, 0.13)')}
+                        onMouseLeave={e => (e.currentTarget.style.background = 'rgba(139, 90, 43, 0.07)')}
                       >
                         "{suggestion}"
                       </button>
@@ -201,22 +213,23 @@ export default function ChatWidget() {
                   className={`flex gap-2 ${msg.role === "user" ? "justify-end" : "justify-start"}`}
                 >
                   {msg.role === "assistant" && (
-                    <div className="w-6 h-6 rounded-full bg-blue-500 flex items-center justify-center flex-shrink-0 mt-1">
+                    <div className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-1" style={{ background: '#8b5a2b' }}>
                       <Bot className="w-3 h-3 text-white" />
                     </div>
                   )}
                   <div
-                    className={`max-w-[85%] px-3 py-2 rounded-2xl text-sm leading-relaxed ${
+                    className="max-w-[85%] px-3 py-2 rounded-2xl text-sm leading-relaxed"
+                    style={
                       msg.role === "user"
-                        ? "bg-blue-500 text-white rounded-br-md"
-                        : "bg-gray-100/80 text-gray-800 rounded-bl-md"
-                    }`}
+                        ? { background: '#8b5a2b', color: '#fff', borderBottomRightRadius: '6px' }
+                        : { background: '#faf6f1', color: '#2d1810', borderBottomLeftRadius: '6px', border: '1px solid rgba(67, 20, 7, 0.06)' }
+                    }
                   >
                     {msg.role === "assistant" ? formatMessage(msg.content) : msg.content}
                   </div>
                   {msg.role === "user" && (
-                    <div className="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center flex-shrink-0 mt-1">
-                      <User className="w-3 h-3 text-gray-600" />
+                    <div className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-1" style={{ background: 'rgba(139, 90, 43, 0.15)' }}>
+                      <User className="w-3 h-3" style={{ color: '#5c4033' }} />
                     </div>
                   )}
                 </div>
@@ -224,14 +237,14 @@ export default function ChatWidget() {
 
               {isLoading && (
                 <div className="flex gap-2 justify-start">
-                  <div className="w-6 h-6 rounded-full bg-blue-500 flex items-center justify-center flex-shrink-0 mt-1">
+                  <div className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-1" style={{ background: '#8b5a2b' }}>
                     <Bot className="w-3 h-3 text-white" />
                   </div>
-                  <div className="bg-gray-100/80 px-4 py-3 rounded-2xl rounded-bl-md">
+                  <div className="px-4 py-3 rounded-2xl" style={{ background: '#faf6f1', borderBottomLeftRadius: '6px', border: '1px solid rgba(67, 20, 7, 0.06)' }}>
                     <div className="flex gap-1">
-                      <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
-                      <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: "150ms" }} />
-                      <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: "300ms" }} />
+                      <span className="w-2 h-2 rounded-full animate-bounce" style={{ background: '#c4a882', animationDelay: '0ms' }} />
+                      <span className="w-2 h-2 rounded-full animate-bounce" style={{ background: '#c4a882', animationDelay: '150ms' }} />
+                      <span className="w-2 h-2 rounded-full animate-bounce" style={{ background: '#c4a882', animationDelay: '300ms' }} />
                     </div>
                   </div>
                 </div>
@@ -241,16 +254,16 @@ export default function ChatWidget() {
             </div>
 
             {rateLimited && (
-              <div className="px-4 py-2 bg-amber-50 border-t border-amber-200/50 flex items-center gap-2">
-                <AlertCircle className="w-3.5 h-3.5 text-amber-500 flex-shrink-0" />
-                <p className="text-[11px] text-amber-700">
+              <div className="px-4 py-2 flex items-center gap-2" style={{ background: 'rgba(139, 90, 43, 0.08)', borderTop: '1px solid rgba(67, 20, 7, 0.08)' }}>
+                <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" style={{ color: '#8b5a2b' }} />
+                <p className="text-[11px]" style={{ color: '#5c4033' }}>
                   Rate limit reached. Try again in {Math.ceil(rateLimitReset / 60)} min.
                 </p>
               </div>
             )}
 
-            <div className="px-3 py-2 border-t border-white/20">
-              <div className="flex items-center gap-2 bg-gray-100/60 rounded-xl px-3 py-1.5">
+            <div className="px-3 py-2" style={{ borderTop: '1px solid rgba(67, 20, 7, 0.08)', background: '#faf6f1' }}>
+              <div className="flex items-center gap-2 rounded-xl px-3 py-1.5" style={{ background: 'rgba(67, 20, 7, 0.04)' }}>
                 <input
                   ref={inputRef}
                   type="text"
@@ -259,17 +272,21 @@ export default function ChatWidget() {
                   onKeyDown={handleKeyDown}
                   placeholder={rateLimited ? "Rate limit reached..." : "Ask about clinics, insurance..."}
                   disabled={rateLimited}
-                  className="flex-1 bg-transparent text-sm text-gray-800 placeholder-gray-400 outline-none disabled:opacity-50"
+                  className="flex-1 bg-transparent text-sm outline-none disabled:opacity-50"
+                  style={{ color: '#2d1810' }}
                 />
                 <button
                   onClick={sendMessage}
                   disabled={!input.trim() || isLoading || rateLimited}
-                  className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center disabled:opacity-30 hover:bg-blue-600 transition-colors flex-shrink-0"
+                  className="w-8 h-8 rounded-full flex items-center justify-center disabled:opacity-30 transition-colors flex-shrink-0"
+                  style={{ background: '#8b5a2b' }}
+                  onMouseEnter={e => { if (!e.currentTarget.disabled) e.currentTarget.style.background = '#6b4423'; }}
+                  onMouseLeave={e => { if (!e.currentTarget.disabled) e.currentTarget.style.background = '#8b5a2b'; }}
                 >
                   <Send className="w-3.5 h-3.5 text-white" />
                 </button>
               </div>
-              <p className="text-[9px] text-gray-400 text-center mt-1">
+              <p className="text-[9px] text-center mt-1" style={{ color: '#8b7355' }}>
                 AI-powered • Responses may not always be accurate
               </p>
             </div>
@@ -278,16 +295,15 @@ export default function ChatWidget() {
 
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className={`w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition-all duration-300 hover:scale-105 ${
-            isOpen
-              ? "bg-gray-600 hover:bg-gray-700"
-              : "bg-blue-500 hover:bg-blue-600"
-          }`}
+          className="w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition-all duration-300 hover:scale-105"
           style={{
+            background: isOpen ? '#5c4033' : '#8b5a2b',
             boxShadow: isOpen
-              ? "0 4px 20px rgba(0,0,0,0.2)"
-              : "0 4px 20px rgba(59,130,246,0.4)",
+              ? '0 4px 20px rgba(67, 20, 7, 0.25)'
+              : '0 4px 20px rgba(139, 90, 43, 0.35)',
           }}
+          onMouseEnter={e => (e.currentTarget.style.background = isOpen ? '#4a3228' : '#6b4423')}
+          onMouseLeave={e => (e.currentTarget.style.background = isOpen ? '#5c4033' : '#8b5a2b')}
         >
           {isOpen ? (
             <X className="w-6 h-6 text-white" />
