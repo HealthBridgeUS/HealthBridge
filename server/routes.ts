@@ -17,7 +17,7 @@ import { CLINICS_DATA } from "./clinicsData";
 import { sendNewsletterToAllSubscribers, sendTestEmail } from "./email";
 import { sendNewsletterPushNotification } from "./pushNotifications";
 import { insertDeviceTokenSchema } from "@shared/schema";
-import { handleChat, checkRateLimit, validateMessages } from "./chat";
+import { handleChat, checkRateLimit, validateMessages, getClientIP } from "./chat";
 
 const uploadDir = path.join(process.cwd(), "client", "public", "uploads", "newsletter");
 const upload = multer({
@@ -1364,10 +1364,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/chat", async (req, res) => {
     try {
-      const ip = req.headers['x-forwarded-for']?.toString().split(',')[0]?.trim() ||
-                 req.headers['x-real-ip']?.toString() ||
-                 req.socket?.remoteAddress ||
-                 'unknown';
+      const ip = getClientIP(req);
 
       const rateCheck = checkRateLimit(ip);
       res.setHeader('X-RateLimit-Remaining', rateCheck.remaining.toString());

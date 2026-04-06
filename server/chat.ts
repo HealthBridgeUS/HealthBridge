@@ -1,8 +1,38 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { db } from "./db";
-import { clinics } from "@shared/schema";
-import { ilike, and, sql } from "drizzle-orm";
+import type { Clinic } from "@shared/schema";
+import { storage } from "./storage";
 import { insuranceProviders, costComparisons } from "./insuranceData";
+
+interface InsuranceProvider {
+  id: string;
+  name: string;
+  category: string;
+  description: string;
+  members?: string;
+  states: string;
+  website?: string;
+  phone?: string;
+  keyFeatures: string[];
+  plans?: { name: string; tier?: string; premium?: string; deductible?: string }[];
+  specialPrograms?: string[];
+  lowIncomeOptions?: boolean;
+}
+
+interface ClinicService {
+  service: string;
+  fee: number;
+}
+
+interface TavilyResult {
+  title: string;
+  url: string;
+  content?: string;
+}
+
+interface TavilyResponse {
+  answer?: string;
+  results?: TavilyResult[];
+}
 
 const anthropic = new Anthropic({
   apiKey: process.env.AI_INTEGRATIONS_ANTHROPIC_API_KEY,
@@ -12,6 +42,10 @@ const anthropic = new Anthropic({
 const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
 const RATE_LIMIT = 20;
 const RATE_WINDOW_MS = 60 * 60 * 1000;
+
+export function getClientIP(req: { socket?: { remoteAddress?: string } }): string {
+  return req.socket?.remoteAddress || "unknown";
+}
 
 export function checkRateLimit(ip: string): { allowed: boolean; remaining: number; resetIn: number } {
   const now = Date.now();
@@ -77,6 +111,7 @@ const tools: Anthropic.Tool[] = [
       properties: {
         category: { type: "string", description: "Insurance category: 'medicaid', 'marketplace', 'medicare', 'bcbs', 'national', 'regional', or 'dual-eligible'" },
         lowIncomeOnly: { type: "boolean", description: "If true, only return providers with low-income options" },
+        state: { type: "string", description: "Two-letter US state code to filter providers that cover this state (e.g., 'NY', 'CA')" },
         query: { type: "string", description: "Free-text search query to match against provider names, descriptions, or features" },
       },
       required: [],
@@ -95,6 +130,11 @@ const tools: Anthropic.Tool[] = [
   },
 ];
 
+function getServiceName(s: ClinicService | string): string {
+  if (typeof s === "string") return s;
+  return s.service || "";
+}
+
 async function executeSearchClinics(params: {
   state?: string;
   city?: string;
@@ -104,44 +144,41 @@ async function executeSearchClinics(params: {
   type?: string;
 }): Promise<string> {
   try {
-    const conditions = [];
+    const allClinics: Clinic[] = await storage.getClinics();
+
+    let results = allClinics;
 
     if (params.state) {
-      conditions.push(ilike(clinics.state, params.state));
+      const st = params.state.toLowerCase();
+      results = results.filter(c => c.state.toLowerCase() === st);
     }
     if (params.city) {
-      conditions.push(ilike(clinics.city, `%${params.city}%`));
+      const ct = params.city.toLowerCase();
+      results = results.filter(c => c.city.toLowerCase().includes(ct));
     }
     if (params.type) {
-      conditions.push(ilike(clinics.type, `%${params.type}%`));
+      const tp = params.type.toLowerCase();
+      results = results.filter(c => c.type.toLowerCase().includes(tp));
     }
-
-    let query = db.select().from(clinics);
-    if (conditions.length > 0) {
-      query = query.where(and(...conditions)) as any;
-    }
-
-    let results = await (query as any).limit(50);
-
     if (params.insurance) {
       const ins = params.insurance.toLowerCase();
-      results = results.filter((c: any) =>
-        c.acceptedInsurance?.some((i: string) => i.toLowerCase().includes(ins))
+      results = results.filter(c =>
+        c.acceptedInsurance.some(i => i.toLowerCase().includes(ins))
       );
     }
     if (params.language) {
       const lang = params.language.toLowerCase();
-      results = results.filter((c: any) =>
-        c.languages?.some((l: string) => l.toLowerCase().includes(lang))
+      results = results.filter(c =>
+        c.languages.some(l => l.toLowerCase().includes(lang))
       );
     }
     if (params.services) {
       const svc = params.services.toLowerCase();
-      results = results.filter((c: any) => {
-        const services = c.services || [];
-        const specialties = c.specialties || [];
-        return services.some((s: any) => (typeof s === 'string' ? s : s.service || '').toLowerCase().includes(svc)) ||
-               specialties.some((s: string) => s.toLowerCase().includes(svc));
+      results = results.filter(c => {
+        const services: (ClinicService | string)[] = c.services || [];
+        const specialties: string[] = c.specialties || [];
+        return services.some(s => getServiceName(s).toLowerCase().includes(svc)) ||
+               specialties.some(s => s.toLowerCase().includes(svc));
       });
     }
 
@@ -158,20 +195,23 @@ async function executeSearchClinics(params: {
     return JSON.stringify({
       found: limited.length,
       totalMatches: results.length,
-      clinics: limited.map((c: any) => ({
-        name: c.name,
-        type: c.type,
-        address: c.location?.address || 'Address not available',
-        city: c.city,
-        state: c.state,
-        phone: c.phone || c.contact || 'Phone not available',
-        website: c.website || null,
-        services: (c.services || []).map((s: any) => typeof s === 'string' ? s : s.service).filter(Boolean),
-        specialties: c.specialties || [],
-        acceptedInsurance: c.acceptedInsurance || [],
-        languages: c.languages || [],
-        hours: c.hours || 'Hours not available',
-      })),
+      clinics: limited.map(c => {
+        const loc = c.location as { lat: number; lng: number; address: string } | null;
+        return {
+          name: c.name,
+          type: c.type,
+          address: loc?.address || "Address not available",
+          city: c.city,
+          state: c.state,
+          phone: c.phone || c.contact || "Phone not available",
+          website: c.website || null,
+          services: (c.services || []).map(s => getServiceName(s)).filter(Boolean),
+          specialties: c.specialties || [],
+          acceptedInsurance: c.acceptedInsurance || [],
+          languages: c.languages || [],
+          hours: c.hours || "Hours not available",
+        };
+      }),
     });
   } catch (error) {
     console.error("Error searching clinics:", error);
@@ -182,15 +222,26 @@ async function executeSearchClinics(params: {
 function executeSearchInsurance(params: {
   category?: string;
   lowIncomeOnly?: boolean;
+  state?: string;
   query?: string;
 }): string {
-  let results = [...insuranceProviders];
+  let results: InsuranceProvider[] = [...insuranceProviders];
 
   if (params.category) {
     results = results.filter(p => p.category === params.category);
   }
   if (params.lowIncomeOnly) {
     results = results.filter(p => p.lowIncomeOptions === true);
+  }
+  if (params.state) {
+    const stateCode = params.state.toUpperCase();
+    results = results.filter(p => {
+      const statesText = p.states.toUpperCase();
+      return statesText.includes(stateCode) ||
+             statesText.includes("ALL STATES") ||
+             statesText.includes("NATIONWIDE") ||
+             statesText.includes("50 STATES");
+    });
   }
   if (params.query) {
     const q = params.query.toLowerCase();
@@ -203,6 +254,10 @@ function executeSearchInsurance(params: {
   }
 
   const limited = results.slice(0, 10);
+
+  const costRef = costComparisons as Record<string, unknown>;
+  const costKey = params.category ? params.category + "Typical" : "";
+  const costData = costKey && costKey in costRef ? costRef[costKey] : null;
 
   return JSON.stringify({
     found: limited.length,
@@ -224,7 +279,7 @@ function executeSearchInsurance(params: {
       lowIncomeOptions: p.lowIncomeOptions || false,
       specialPrograms: p.specialPrograms || [],
     })),
-    costComparisons: params.category ? (costComparisons as any)[params.category + 'Typical'] || null : null,
+    costComparisons: costData,
   });
 }
 
@@ -254,10 +309,10 @@ async function executeWebSearch(query: string): Promise<string> {
       throw new Error(`Tavily API error: ${response.status}`);
     }
 
-    const data = await response.json();
+    const data: TavilyResponse = await response.json();
     return JSON.stringify({
       answer: data.answer || null,
-      results: (data.results || []).map((r: any) => ({
+      results: (data.results || []).map((r: TavilyResult) => ({
         title: r.title,
         url: r.url,
         snippet: r.content?.substring(0, 300),
@@ -272,14 +327,26 @@ async function executeWebSearch(query: string): Promise<string> {
   }
 }
 
-async function executeTool(name: string, input: any): Promise<string> {
+interface ToolInput {
+  state?: string;
+  city?: string;
+  insurance?: string;
+  language?: string;
+  services?: string;
+  type?: string;
+  category?: string;
+  lowIncomeOnly?: boolean;
+  query?: string;
+}
+
+async function executeTool(name: string, input: ToolInput): Promise<string> {
   switch (name) {
     case "search_clinics":
       return executeSearchClinics(input);
     case "search_insurance_providers":
       return executeSearchInsurance(input);
     case "web_search":
-      return executeWebSearch(input.query);
+      return executeWebSearch(input.query || "");
     default:
       return JSON.stringify({ error: `Unknown tool: ${name}` });
   }
@@ -289,19 +356,32 @@ const MAX_MESSAGE_LENGTH = 2000;
 const MAX_MESSAGES = 20;
 const MAX_TOOL_ITERATIONS = 5;
 
-export function validateMessages(messages: any[]): { role: "user" | "assistant"; content: string }[] {
+export function validateMessages(messages: unknown[]): { role: "user" | "assistant"; content: string }[] {
   if (!Array.isArray(messages)) throw new Error("Messages must be an array");
   if (messages.length > MAX_MESSAGES) throw new Error(`Too many messages (max ${MAX_MESSAGES})`);
 
   return messages.map((m, i) => {
-    if (!m || typeof m.content !== "string" || !["user", "assistant"].includes(m.role)) {
+    if (!m || typeof m !== "object") throw new Error(`Invalid message at index ${i}`);
+    const msg = m as Record<string, unknown>;
+    if (typeof msg.content !== "string" || !["user", "assistant"].includes(msg.role as string)) {
       throw new Error(`Invalid message at index ${i}`);
     }
     return {
-      role: m.role as "user" | "assistant",
-      content: m.content.slice(0, MAX_MESSAGE_LENGTH),
+      role: msg.role as "user" | "assistant",
+      content: (msg.content as string).slice(0, MAX_MESSAGE_LENGTH),
     };
   });
+}
+
+interface ToolUseBlock {
+  type: "tool_use";
+  id: string;
+  name: string;
+  input: ToolInput;
+}
+
+function isToolUseBlock(block: Anthropic.ContentBlock): block is Anthropic.ToolUseBlock {
+  return block.type === "tool_use";
 }
 
 export async function handleChat(
@@ -323,14 +403,11 @@ export async function handleChat(
   let toolIterations = 0;
   while (response.stop_reason === "tool_use" && toolIterations < MAX_TOOL_ITERATIONS) {
     toolIterations++;
-    const toolUseBlocks = response.content.filter(
-      (block): block is Anthropic.ContentBlockParam & { type: "tool_use"; id: string; name: string; input: any } =>
-        block.type === "tool_use"
-    );
+    const toolUseBlocks = response.content.filter(isToolUseBlock);
 
     const toolResults: Anthropic.ToolResultBlockParam[] = [];
     for (const toolBlock of toolUseBlocks) {
-      const result = await executeTool(toolBlock.name, toolBlock.input);
+      const result = await executeTool(toolBlock.name, toolBlock.input as ToolInput);
       toolResults.push({
         type: "tool_result",
         tool_use_id: toolBlock.id,
@@ -354,5 +431,8 @@ export async function handleChat(
   }
 
   const textBlock = response.content.find(block => block.type === "text");
-  return textBlock && textBlock.type === "text" ? textBlock.text : "I'm sorry, I couldn't process your request. Please try again.";
+  if (textBlock && textBlock.type === "text") {
+    return textBlock.text;
+  }
+  return "I'm sorry, I couldn't process your request. Please try again.";
 }
