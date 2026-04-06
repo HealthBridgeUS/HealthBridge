@@ -1,0 +1,337 @@
+import Anthropic from "@anthropic-ai/sdk";
+import { db } from "./db";
+import { clinics } from "@shared/schema";
+import { ilike, and, sql } from "drizzle-orm";
+import { insuranceProviders, costComparisons } from "./insuranceData";
+
+const anthropic = new Anthropic({
+  apiKey: process.env.AI_INTEGRATIONS_ANTHROPIC_API_KEY,
+  baseURL: process.env.AI_INTEGRATIONS_ANTHROPIC_BASE_URL,
+});
+
+const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
+const RATE_LIMIT = 20;
+const RATE_WINDOW_MS = 60 * 60 * 1000;
+
+export function checkRateLimit(ip: string): { allowed: boolean; remaining: number; resetIn: number } {
+  const now = Date.now();
+  const entry = rateLimitMap.get(ip);
+
+  if (!entry || now >= entry.resetTime) {
+    rateLimitMap.set(ip, { count: 1, resetTime: now + RATE_WINDOW_MS });
+    return { allowed: true, remaining: RATE_LIMIT - 1, resetIn: RATE_WINDOW_MS };
+  }
+
+  if (entry.count >= RATE_LIMIT) {
+    return { allowed: false, remaining: 0, resetIn: entry.resetTime - now };
+  }
+
+  entry.count++;
+  return { allowed: true, remaining: RATE_LIMIT - entry.count, resetIn: entry.resetTime - now };
+}
+
+export function resetRateLimitForIP(ip: string): void {
+  rateLimitMap.delete(ip);
+}
+
+const SYSTEM_PROMPT = `You are HealthBridge AI, a helpful healthcare assistant for HealthBridge (healthbridgeus.com), a nonprofit platform connecting low-income individuals and families with healthcare resources, insurance information, and clinic locations across the United States.
+
+Your role:
+- Help users find clinics near them based on location, accepted insurance, languages spoken, and services needed
+- Provide accurate insurance information including Medicaid, Medicare, marketplace plans, and BCBS options
+- Answer general healthcare navigation questions
+- Be compassionate, clear, and culturally sensitive
+
+IMPORTANT RULES:
+1. ALWAYS use your tools to look up real data before answering questions about clinics or insurance. Never guess or make up clinic names, addresses, or phone numbers.
+2. When a user asks about clinics, use the search_clinics tool with relevant filters.
+3. When a user asks about insurance, use the search_insurance_providers tool.
+4. When you don't have enough local data or the user asks about programs, policies, or topics not in the database, use the web_search tool.
+5. Present information clearly with clinic names, addresses, phone numbers, and services when available.
+6. If no results are found, say so honestly and suggest broadening the search or trying a different location.
+7. Keep responses concise but informative. Use bullet points for multiple results.
+8. When discussing insurance, mention if plans have low-income options or $0 premiums.`;
+
+const tools: Anthropic.Tool[] = [
+  {
+    name: "search_clinics",
+    description: "Search the HealthBridge database for healthcare clinics. Use this whenever a user asks about finding clinics, doctors, healthcare providers, or medical facilities. Returns real clinic data including names, addresses, phone numbers, services, accepted insurance, and languages spoken.",
+    input_schema: {
+      type: "object" as const,
+      properties: {
+        state: { type: "string", description: "Two-letter US state code (e.g., 'NY', 'CA', 'FL')" },
+        city: { type: "string", description: "City name to search in" },
+        insurance: { type: "string", description: "Insurance type accepted (e.g., 'Medicaid', 'Medicare', 'Fidelis')" },
+        language: { type: "string", description: "Language spoken at the clinic (e.g., 'Spanish', 'Chinese', 'Arabic')" },
+        services: { type: "string", description: "Type of service needed (e.g., 'dental', 'mental health', 'pediatrics')" },
+        type: { type: "string", description: "Clinic type (e.g., 'Community Health Center', 'Hospital')" },
+      },
+      required: [],
+    },
+  },
+  {
+    name: "search_insurance_providers",
+    description: "Search for insurance providers and plans available through HealthBridge. Use this when users ask about insurance options, coverage, premiums, Medicaid, Medicare, marketplace plans, or any insurance-related questions.",
+    input_schema: {
+      type: "object" as const,
+      properties: {
+        category: { type: "string", description: "Insurance category: 'medicaid', 'marketplace', 'medicare', 'bcbs', 'national', 'regional', or 'dual-eligible'" },
+        lowIncomeOnly: { type: "boolean", description: "If true, only return providers with low-income options" },
+        query: { type: "string", description: "Free-text search query to match against provider names, descriptions, or features" },
+      },
+      required: [],
+    },
+  },
+  {
+    name: "web_search",
+    description: "Search the web for healthcare information not available in the HealthBridge database. Use this for questions about specific healthcare programs, policies, eligibility rules, recent changes to healthcare laws, or when local data doesn't have sufficient information.",
+    input_schema: {
+      type: "object" as const,
+      properties: {
+        query: { type: "string", description: "The search query" },
+      },
+      required: ["query"],
+    },
+  },
+];
+
+async function executeSearchClinics(params: {
+  state?: string;
+  city?: string;
+  insurance?: string;
+  language?: string;
+  services?: string;
+  type?: string;
+}): Promise<string> {
+  try {
+    const conditions = [];
+
+    if (params.state) {
+      conditions.push(ilike(clinics.state, params.state));
+    }
+    if (params.city) {
+      conditions.push(ilike(clinics.city, `%${params.city}%`));
+    }
+    if (params.type) {
+      conditions.push(ilike(clinics.type, `%${params.type}%`));
+    }
+
+    let query = db.select().from(clinics);
+    if (conditions.length > 0) {
+      query = query.where(and(...conditions)) as any;
+    }
+
+    let results = await (query as any).limit(50);
+
+    if (params.insurance) {
+      const ins = params.insurance.toLowerCase();
+      results = results.filter((c: any) =>
+        c.acceptedInsurance?.some((i: string) => i.toLowerCase().includes(ins))
+      );
+    }
+    if (params.language) {
+      const lang = params.language.toLowerCase();
+      results = results.filter((c: any) =>
+        c.languages?.some((l: string) => l.toLowerCase().includes(lang))
+      );
+    }
+    if (params.services) {
+      const svc = params.services.toLowerCase();
+      results = results.filter((c: any) => {
+        const services = c.services || [];
+        const specialties = c.specialties || [];
+        return services.some((s: any) => (typeof s === 'string' ? s : s.service || '').toLowerCase().includes(svc)) ||
+               specialties.some((s: string) => s.toLowerCase().includes(svc));
+      });
+    }
+
+    const limited = results.slice(0, 10);
+
+    if (limited.length === 0) {
+      return JSON.stringify({
+        found: 0,
+        message: "No clinics found matching those criteria. Try broadening your search.",
+        suggestions: ["Try a different city or state", "Remove some filters", "Search by state only"]
+      });
+    }
+
+    return JSON.stringify({
+      found: limited.length,
+      totalMatches: results.length,
+      clinics: limited.map((c: any) => ({
+        name: c.name,
+        type: c.type,
+        address: c.location?.address || 'Address not available',
+        city: c.city,
+        state: c.state,
+        phone: c.phone || c.contact || 'Phone not available',
+        website: c.website || null,
+        services: (c.services || []).map((s: any) => typeof s === 'string' ? s : s.service).filter(Boolean),
+        specialties: c.specialties || [],
+        acceptedInsurance: c.acceptedInsurance || [],
+        languages: c.languages || [],
+        hours: c.hours || 'Hours not available',
+      })),
+    });
+  } catch (error) {
+    console.error("Error searching clinics:", error);
+    return JSON.stringify({ error: "Failed to search clinics database", found: 0 });
+  }
+}
+
+function executeSearchInsurance(params: {
+  category?: string;
+  lowIncomeOnly?: boolean;
+  query?: string;
+}): string {
+  let results = [...insuranceProviders];
+
+  if (params.category) {
+    results = results.filter(p => p.category === params.category);
+  }
+  if (params.lowIncomeOnly) {
+    results = results.filter(p => p.lowIncomeOptions === true);
+  }
+  if (params.query) {
+    const q = params.query.toLowerCase();
+    results = results.filter(p =>
+      p.name.toLowerCase().includes(q) ||
+      p.description.toLowerCase().includes(q) ||
+      p.keyFeatures.some(f => f.toLowerCase().includes(q)) ||
+      (p.specialPrograms || []).some(s => s.toLowerCase().includes(q))
+    );
+  }
+
+  const limited = results.slice(0, 10);
+
+  return JSON.stringify({
+    found: limited.length,
+    totalMatches: results.length,
+    providers: limited.map(p => ({
+      name: p.name,
+      category: p.category,
+      description: p.description,
+      states: p.states,
+      website: p.website || null,
+      phone: p.phone || null,
+      keyFeatures: p.keyFeatures,
+      plans: (p.plans || []).map(plan => ({
+        name: plan.name,
+        tier: plan.tier,
+        premium: plan.premium,
+        deductible: plan.deductible,
+      })),
+      lowIncomeOptions: p.lowIncomeOptions || false,
+      specialPrograms: p.specialPrograms || [],
+    })),
+    costComparisons: params.category ? (costComparisons as any)[params.category + 'Typical'] || null : null,
+  });
+}
+
+async function executeWebSearch(query: string): Promise<string> {
+  const apiKey = process.env.TAVILY_API_KEY;
+  if (!apiKey) {
+    return JSON.stringify({
+      error: "Web search is not configured. Answering based on available knowledge.",
+      results: []
+    });
+  }
+
+  try {
+    const response = await fetch("https://api.tavily.com/search", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        api_key: apiKey,
+        query: query + " healthcare",
+        search_depth: "basic",
+        max_results: 5,
+        include_answer: true,
+      }),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Tavily API error: ${response.status}`);
+    }
+
+    const data = await response.json();
+    return JSON.stringify({
+      answer: data.answer || null,
+      results: (data.results || []).map((r: any) => ({
+        title: r.title,
+        url: r.url,
+        snippet: r.content?.substring(0, 300),
+      })),
+    });
+  } catch (error) {
+    console.error("Web search error:", error);
+    return JSON.stringify({
+      error: "Web search failed. Answering based on available knowledge.",
+      results: []
+    });
+  }
+}
+
+async function executeTool(name: string, input: any): Promise<string> {
+  switch (name) {
+    case "search_clinics":
+      return executeSearchClinics(input);
+    case "search_insurance_providers":
+      return executeSearchInsurance(input);
+    case "web_search":
+      return executeWebSearch(input.query);
+    default:
+      return JSON.stringify({ error: `Unknown tool: ${name}` });
+  }
+}
+
+export async function handleChat(
+  messages: { role: "user" | "assistant"; content: string }[]
+): Promise<string> {
+  let currentMessages: Anthropic.MessageParam[] = messages.map(m => ({
+    role: m.role,
+    content: m.content,
+  }));
+
+  let response = await anthropic.messages.create({
+    model: "claude-haiku-4-5",
+    max_tokens: 8192,
+    system: SYSTEM_PROMPT,
+    tools,
+    messages: currentMessages,
+  });
+
+  while (response.stop_reason === "tool_use") {
+    const toolUseBlocks = response.content.filter(
+      (block): block is Anthropic.ContentBlockParam & { type: "tool_use"; id: string; name: string; input: any } =>
+        block.type === "tool_use"
+    );
+
+    const toolResults: Anthropic.ToolResultBlockParam[] = [];
+    for (const toolBlock of toolUseBlocks) {
+      const result = await executeTool(toolBlock.name, toolBlock.input);
+      toolResults.push({
+        type: "tool_result",
+        tool_use_id: toolBlock.id,
+        content: result,
+      });
+    }
+
+    currentMessages = [
+      ...currentMessages,
+      { role: "assistant", content: response.content },
+      { role: "user", content: toolResults },
+    ];
+
+    response = await anthropic.messages.create({
+      model: "claude-haiku-4-5",
+      max_tokens: 8192,
+      system: SYSTEM_PROMPT,
+      tools,
+      messages: currentMessages,
+    });
+  }
+
+  const textBlock = response.content.find(block => block.type === "text");
+  return textBlock && textBlock.type === "text" ? textBlock.text : "I'm sorry, I couldn't process your request. Please try again.";
+}

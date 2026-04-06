@@ -22,6 +22,8 @@ import InsuranceProviders from "@/pages/insurance-providers";
 import Newsletter from "@/pages/newsletter";
 import PrivacyPolicy from "@/pages/privacy-policy";
 import NotFound from "@/pages/not-found";
+import ChatWidget from "@/components/ChatWidget";
+import AnnouncementPopup from "@/components/AnnouncementPopup";
 
 function Router() {
   const [isPWA, setIsPWA] = useState(false);
@@ -95,12 +97,8 @@ function Router() {
       {/* App Download Promotion for Desktop only */}
       {!isPWA && !isMobile && <AppDownloadPromotion />}
       
-      {/* Preview indicator - only in desktop preview */}
-      {!isPWA && (
-        <div className="fixed bottom-4 right-4 z-40 text-xs opacity-50 pointer-events-none select-none">
-          Desktop Preview
-        </div>
-      )}
+      <ChatWidget />
+      <AnnouncementPopup />
     </div>
   );
 }

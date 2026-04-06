@@ -17,6 +17,7 @@ import { CLINICS_DATA } from "./clinicsData";
 import { sendNewsletterToAllSubscribers, sendTestEmail } from "./email";
 import { sendNewsletterPushNotification } from "./pushNotifications";
 import { insertDeviceTokenSchema } from "@shared/schema";
+import { handleChat, checkRateLimit } from "./chat";
 
 const uploadDir = path.join(process.cwd(), "client", "public", "uploads", "newsletter");
 const upload = multer({
@@ -1358,6 +1359,43 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Error reseeding clinics:', error);
       res.status(500).json({ success: false, message: 'Reseed failed' });
+    }
+  });
+
+  app.post("/api/chat", async (req, res) => {
+    try {
+      const ip = req.headers['x-forwarded-for']?.toString().split(',')[0]?.trim() ||
+                 req.headers['x-real-ip']?.toString() ||
+                 req.socket?.remoteAddress ||
+                 'unknown';
+
+      const rateCheck = checkRateLimit(ip);
+      res.setHeader('X-RateLimit-Remaining', rateCheck.remaining.toString());
+      res.setHeader('X-RateLimit-Reset', Math.ceil(rateCheck.resetIn / 1000).toString());
+
+      if (!rateCheck.allowed) {
+        return res.status(429).json({
+          error: "Rate limit exceeded",
+          message: "You've reached the hourly message limit. Please try again later.",
+          resetIn: Math.ceil(rateCheck.resetIn / 1000),
+        });
+      }
+
+      const { messages } = req.body;
+      if (!messages || !Array.isArray(messages) || messages.length === 0) {
+        return res.status(400).json({ error: "Messages array is required" });
+      }
+
+      const lastMessage = messages[messages.length - 1];
+      if (!lastMessage || lastMessage.role !== "user" || !lastMessage.content?.trim()) {
+        return res.status(400).json({ error: "Last message must be a non-empty user message" });
+      }
+
+      const response = await handleChat(messages);
+      res.json({ response, remaining: rateCheck.remaining });
+    } catch (error) {
+      console.error("Chat API error:", error);
+      res.status(500).json({ error: "Failed to process chat message" });
     }
   });
 
