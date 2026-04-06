@@ -344,5 +344,3 @@ export const insertDeviceTokenSchema = createInsertSchema(deviceTokens).omit({
 
 export type DeviceToken = typeof deviceTokens.$inferSelect;
 export type InsertDeviceToken = z.infer<typeof insertDeviceTokenSchema>;
-
-export * from "./models/chat";

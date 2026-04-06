@@ -4,7 +4,8 @@ import { setupVite, serveStatic, log } from "./vite";
 import path from "path";
 
 const app = express();
-app.use(express.json());
+app.set("trust proxy", 1);
+app.use(express.json({ limit: "50kb" }));
 app.use(express.urlencoded({ extended: false }));
 
 app.use('/attached_assets', express.static(path.join(process.cwd(), 'attached_assets')));

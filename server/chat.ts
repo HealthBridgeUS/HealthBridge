@@ -43,8 +43,8 @@ const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
 const RATE_LIMIT = 20;
 const RATE_WINDOW_MS = 60 * 60 * 1000;
 
-export function getClientIP(req: { socket?: { remoteAddress?: string } }): string {
-  return req.socket?.remoteAddress || "unknown";
+export function getClientIP(req: { ip?: string; socket?: { remoteAddress?: string } }): string {
+  return req.ip || req.socket?.remoteAddress || "unknown";
 }
 
 export function checkRateLimit(ip: string): { allowed: boolean; remaining: number; resetIn: number } {
