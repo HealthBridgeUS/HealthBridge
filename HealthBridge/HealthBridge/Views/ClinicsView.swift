@@ -664,19 +664,47 @@ struct ClinicDetailView: View {
                     Text(lang.t("clinics.detail.contact"))
                         .font(.headline)
                         .foregroundColor(.textPrimary)
-                    
-                    InfoRow(icon: "mappin", text: clinic.location.address)
-                    
-                    if !clinic.phone.isEmpty {
-                        InfoRow(icon: "phone", text: clinic.phone)
-                    } else if !clinic.contact.isEmpty {
-                        InfoRow(icon: "phone", text: clinic.contact)
+
+                    // Address — opens Maps
+                    Button {
+                        let encoded = clinic.location.address.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
+                        if let url = URL(string: "maps://?q=\(encoded)") {
+                            UIApplication.shared.open(url)
+                        }
+                    } label: {
+                        InfoRow(icon: "mappin", text: clinic.location.address)
                     }
-                    
+
+                    // Phone
+                    let phoneNumber = !clinic.phone.isEmpty ? clinic.phone : clinic.contact
+                    if !phoneNumber.isEmpty {
+                        Button {
+                            let digits = phoneNumber.filter { $0.isNumber }
+                            if let url = URL(string: "tel://\(digits)") {
+                                UIApplication.shared.open(url)
+                            }
+                        } label: {
+                            InfoRow(icon: "phone", text: phoneNumber)
+                        }
+                    }
+
+                    // Website
                     if !clinic.website.isEmpty {
-                        InfoRow(icon: "globe", text: clinic.website)
+                        let websiteURL: URL? = {
+                            if clinic.website.hasPrefix("http") {
+                                return URL(string: clinic.website)
+                            }
+                            return URL(string: "https://\(clinic.website)")
+                        }()
+                        if let url = websiteURL {
+                            Link(destination: url) {
+                                InfoRow(icon: "globe", text: clinic.website)
+                            }
+                        } else {
+                            InfoRow(icon: "globe", text: clinic.website)
+                        }
                     }
-                    
+
                     if !clinic.hours.isEmpty {
                         InfoRow(icon: "clock", text: clinic.hours)
                     }
