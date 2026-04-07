@@ -135,34 +135,14 @@ struct AIView: View {
                 .background(Color.red.opacity(0.08))
             }
 
-            // Input bar
-            HStack(spacing: 10) {
-                TextField(lang.t("ai.placeholder"), text: $inputText)
-                    .font(.appBody())
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 10)
-                    .disabled(isLoading || rateLimitSeconds > 0)
-
-                Button(action: sendMessage) {
-                    if isLoading {
-                        ProgressView()
-                            .scaleEffect(0.8)
-                            .frame(width: 32, height: 32)
-                    } else {
-                        Image(systemName: "arrow.up.circle.fill")
-                            .font(.system(size: 30))
-                            .foregroundColor(canSend ? .primaryBlue : .gray.opacity(0.4))
-                    }
-                }
-                .disabled(!canSend)
-                .padding(.trailing, 6)
-            }
-            .background(Color.cardBg)
-            .clipShape(Capsule())
-            .shadow(color: Color.black.opacity(0.08), radius: 8, x: 0, y: 2)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 10)
-            .background(Color.siteBg)
+            // Isolated input bar — only this view rerenders on keystrokes
+            AIInputBar(
+                inputText: $inputText,
+                isLoading: isLoading,
+                rateLimitSeconds: rateLimitSeconds,
+                placeholder: lang.t("ai.placeholder"),
+                onSend: sendMessage
+            )
         }
         .onReceive(Timer.publish(every: 1, on: .main, in: .common).autoconnect()) { _ in
             guard rateLimitSeconds > 0 else { return }
@@ -173,9 +153,6 @@ struct AIView: View {
         }
     }
 
-    private var canSend: Bool {
-        !isLoading && !inputText.trimmingCharacters(in: .whitespaces).isEmpty && rateLimitSeconds == 0
-    }
 
     // MARK: - Welcome Screen
 
@@ -295,6 +272,50 @@ struct AIView: View {
                 }
             }
         }
+    }
+}
+
+// MARK: - Input Bar (isolated to prevent full-view rerender on keystrokes)
+
+struct AIInputBar: View {
+    @Binding var inputText: String
+    let isLoading: Bool
+    let rateLimitSeconds: Int
+    let placeholder: String
+    let onSend: () -> Void
+
+    private var canSend: Bool {
+        !isLoading && !inputText.trimmingCharacters(in: .whitespaces).isEmpty && rateLimitSeconds == 0
+    }
+
+    var body: some View {
+        HStack(spacing: 10) {
+            TextField(placeholder, text: $inputText)
+                .font(.appBody())
+                .padding(.horizontal, 14)
+                .padding(.vertical, 10)
+                .disabled(isLoading || rateLimitSeconds > 0)
+
+            Button(action: onSend) {
+                if isLoading {
+                    ProgressView()
+                        .scaleEffect(0.8)
+                        .frame(width: 32, height: 32)
+                } else {
+                    Image(systemName: "arrow.up.circle.fill")
+                        .font(.system(size: 30))
+                        .foregroundColor(canSend ? .primaryBlue : .gray.opacity(0.4))
+                }
+            }
+            .disabled(!canSend)
+            .padding(.trailing, 6)
+        }
+        .background(Color.cardBg)
+        .clipShape(Capsule())
+        .shadow(color: Color.black.opacity(0.08), radius: 8, x: 0, y: 2)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+        .background(Color.siteBg)
     }
 }
 
