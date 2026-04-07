@@ -88,10 +88,11 @@ struct AIView: View {
                         .font(.caption).foregroundColor(.primaryBlue)
                 }
             }
-            .padding(.horizontal, 16).padding(.vertical, 10)
+            .padding(.horizontal, 16).padding(.vertical, 12)
             .background(Color.cardBg)
-
-            Divider()
+            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .shadow(color: Color.black.opacity(0.07), radius: 8, x: 0, y: 4)
+            .padding(.horizontal, 12).padding(.top, 8).padding(.bottom, 4)
 
             // messages or welcome
             if messages.isEmpty {
