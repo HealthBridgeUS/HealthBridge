@@ -449,6 +449,20 @@ class NetworkManager: ObservableObject {
         }
         return 329
     }
+
+    // MARK: - Events API
+    func fetchEvents() async -> (upcoming: [RemoteEvent], previous: [RemoteEvent])? {
+        if isOnline {
+            do {
+                let response: EventsResponse = try await apiRequest(endpoint: "/api/events")
+                return (upcoming: response.upcoming, previous: response.previous)
+            } catch {
+                print("Failed to fetch events: \(error)")
+                return nil
+            }
+        }
+        return nil
+    }
 }
 
 // MARK: - Request/Response Types

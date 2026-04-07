@@ -109,9 +109,6 @@ struct AboutView: View {
                                 .foregroundColor(.textPrimary)
                                 .multilineTextAlignment(.center)
                         }
-                        .frame(maxWidth: .infinity)
-                        .padding(AppTheme.spacingLG)
-                        .glassCard()
                     }
                 }
 

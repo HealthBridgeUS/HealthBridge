@@ -81,7 +81,12 @@ struct DonateView: View {
                     if store.isLoading {
                         HStack {
                             Spacer()
-                            ProgressView()
+                            VStack(spacing: AppTheme.spacingSM) {
+                                ProgressView()
+                                Text("Loading...")
+                                    .font(.appCaption())
+                                    .foregroundColor(.textMuted)
+                            }
                             Spacer()
                         }
                         .padding(.vertical, AppTheme.spacingMD)

@@ -101,6 +101,16 @@ struct ContentView: View {
             }
             .tag(3)
 
+            // AI Tab
+            NavigationStack {
+                AIView()
+            }
+            .tabItem {
+                Image(systemName: "bubble.left.and.bubble.right.fill")
+                Text(lang.t("app.tab.ai"))
+            }
+            .tag(4)
+
             // Menu Tab (Hamburger menu style)
             NavigationStack {
                 MenuView()
@@ -109,7 +119,7 @@ struct ContentView: View {
                 Image(systemName: "line.3.horizontal")
                 Text(lang.t("app.tab.menu"))
             }
-            .tag(4)
+            .tag(5)
         }
         .tint(.primaryBlue)
         .environment(\.layoutDirection, lang.layoutDirection)
