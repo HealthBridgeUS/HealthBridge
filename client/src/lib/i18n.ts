@@ -62,7 +62,8 @@ const enTranslations = {
   // NYC Tech Week Event
   "NYC Tech Week 2026": "NYC Tech Week 2026",
   "View Event Invite": "View Event Invite",
-  "HealthBridge is applying to host an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Stay tuned for June 1–7 in Chinatown, Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.": "HealthBridge is applying to host an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Stay tuned for June 1–7 in Chinatown, Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.",
+  "nyc_tech_week_description": "HealthBridge is a tech startup with an AI-powered database that addresses a critical gap in American healthcare: millions of low-income and non-English-speaking families struggle to access care, not because it is unavailable, but because they lack guidance on how to reach it. This event in Chinatown, NYC, will host approximately 50 attendees for a live demonstration of the HealthBridge platform, a formal presentation by the founding team, and an open discussion on building health tech for underserved communities. Refreshments will be provided.",
+  "Co-hosted with": "Co-hosted with",
 
   // Social Media Section
   "Connect With Us": "Connect With Us",

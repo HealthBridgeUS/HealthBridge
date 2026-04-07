@@ -14,6 +14,7 @@ interface Event {
   headerImage?: string;
   badge?: string;
   hashtag?: string;
+  coHost?: string;
   link?: string;
   linkLabel?: string;
 }
@@ -28,10 +29,11 @@ export default function Events() {
       date: "2026-06-01",
       dateDisplay: "June 1–7, 2026",
       location: "Chinatown, Manhattan, New York City",
-      description: t('HealthBridge is applying to host an event at NYC Tech Week 2026 — one of the largest tech gatherings in New York. Stay tuned for June 1–7 in Chinatown, Manhattan as we bring together founders, technologists, and healthcare innovators to explore the future of accessible healthcare.'),
+      description: t('nyc_tech_week_description'),
       headerImage: "/assets/techweek-ny-black.png",
       badge: t('Upcoming'),
       hashtag: "#NYCTechWeek",
+      coHost: "Youth Civic Service",
       link: "https://partiful.com/e/0LocuRgix8qV58uAv9EU?c=5KUGz0UV",
       linkLabel: t('View Event Invite'),
     }
@@ -151,6 +153,11 @@ export default function Events() {
             <MapPin className="h-4 w-4 text-primary" />
             <span>{event.location}</span>
           </div>
+          {event.coHost && (
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-semibold bg-purple-100 text-purple-800 px-2 py-0.5 rounded-full">{t('Co-hosted with')} {event.coHost}</span>
+            </div>
+          )}
         </div>
         <p className="text-gray-700 mb-4">{event.description}</p>
         {event.link && (
