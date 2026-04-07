@@ -135,17 +135,27 @@ class AIService {
                     throw AIError.serverError("Server returned \(httpResponse.statusCode)")
                 }
 
-                let decoder = JSONDecoder()
-                let apiResponse = try decoder.decode(AIResponse.self, from: data)
+                // Decode response — fall back to text-only if structured data fails
+                guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+                      let responseText = json["response"] as? String else {
+                    throw AIError.decodingError
+                }
+
+                var clinics: [ClinicCard]? = nil
+                var insurance: [InsuranceProviderCard]? = nil
+                if let clinicData = try? JSONSerialization.data(withJSONObject: json["clinics"] as Any),
+                   let decoded = try? JSONDecoder().decode([ClinicCard].self, from: clinicData) {
+                    clinics = decoded
+                }
+                if let insuranceData = try? JSONSerialization.data(withJSONObject: json["insurance"] as Any),
+                   let decoded = try? JSONDecoder().decode([InsuranceProviderCard].self, from: insuranceData) {
+                    insurance = decoded
+                }
 
                 // Update message count on success
                 UserDefaults.standard.set(messageCount + 1, forKey: "\(messageCountKey)_\(clientIP)")
 
-                return AIResult(
-                    response: apiResponse.response,
-                    clinics: apiResponse.clinics,
-                    insurance: apiResponse.insurance
-                )
+                return AIResult(response: responseText, clinics: clinics, insurance: insurance)
             } catch let error as AIError {
                 throw error
             } catch {

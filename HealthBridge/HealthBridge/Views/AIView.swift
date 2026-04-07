@@ -4,10 +4,10 @@ struct AIView: View {
     @EnvironmentObject var lang: LanguageManager
     @State private var selectedLanguage: String?
     @State private var messages: [AIMessage] = []
-    @State private var inputText: String = ""
     @State private var isLoading = false
     @State private var errorMessage: String?
     @State private var rateLimitSeconds: Int = 0
+    @State private var suggestedText: String = ""
 
     private let aiService = AIService.shared
     private let chatLanguages = [
@@ -99,7 +99,7 @@ struct AIView: View {
                 Button {
                     selectedLanguage = nil
                     messages = []
-                    inputText = ""
+                    suggestedText = ""
                     errorMessage = nil
                     rateLimitSeconds = 0
                 } label: {
@@ -135,13 +135,13 @@ struct AIView: View {
                 .background(Color.red.opacity(0.08))
             }
 
-            // Isolated input bar — only this view rerenders on keystrokes
+            // Isolated input bar — text state lives inside, zero rerender of parent on keystrokes
             AIInputBar(
-                inputText: $inputText,
+                suggestedText: $suggestedText,
                 isLoading: isLoading,
                 rateLimitSeconds: rateLimitSeconds,
                 placeholder: lang.t("ai.placeholder"),
-                onSend: sendMessage
+                onSend: { text in sendMessage(text: text) }
             )
         }
         .onReceive(Timer.publish(every: 1, on: .main, in: .common).autoconnect()) { _ in
@@ -175,11 +175,11 @@ struct AIView: View {
 
                 VStack(alignment: .leading, spacing: AppTheme.spacingSM) {
                     Text(lang.t("ai.suggestion.1"))
-                        .suggestionChip { inputText = lang.t("ai.suggestion.1") }
+                        .suggestionChip { suggestedText = lang.t("ai.suggestion.1") }
                     Text(lang.t("ai.suggestion.2"))
-                        .suggestionChip { inputText = lang.t("ai.suggestion.2") }
+                        .suggestionChip { suggestedText = lang.t("ai.suggestion.2") }
                     Text(lang.t("ai.suggestion.3"))
-                        .suggestionChip { inputText = lang.t("ai.suggestion.3") }
+                        .suggestionChip { suggestedText = lang.t("ai.suggestion.3") }
                 }
                 .padding(.horizontal, AppTheme.spacingMD)
 
@@ -232,12 +232,11 @@ struct AIView: View {
 
     // MARK: - Send
 
-    private func sendMessage() {
-        let text = inputText.trimmingCharacters(in: .whitespaces)
+    private func sendMessage(text: String) {
+        let text = text.trimmingCharacters(in: .whitespaces)
         guard !text.isEmpty, let language = selectedLanguage else { return }
 
         messages.append(AIMessage(role: "user", content: text))
-        inputText = ""
         isLoading = true
         errorMessage = nil
 
@@ -278,25 +277,32 @@ struct AIView: View {
 // MARK: - Input Bar (isolated to prevent full-view rerender on keystrokes)
 
 struct AIInputBar: View {
-    @Binding var inputText: String
+    // Text state lives HERE — typing never rerenders the parent AIView
+    @State private var text = ""
+    @Binding var suggestedText: String
     let isLoading: Bool
     let rateLimitSeconds: Int
     let placeholder: String
-    let onSend: () -> Void
+    let onSend: (String) -> Void
 
     private var canSend: Bool {
-        !isLoading && !inputText.trimmingCharacters(in: .whitespaces).isEmpty && rateLimitSeconds == 0
+        !isLoading && !text.trimmingCharacters(in: .whitespaces).isEmpty && rateLimitSeconds == 0
     }
 
     var body: some View {
         HStack(spacing: 10) {
-            TextField(placeholder, text: $inputText)
+            TextField(placeholder, text: $text)
                 .font(.appBody())
                 .padding(.horizontal, 14)
                 .padding(.vertical, 10)
                 .disabled(isLoading || rateLimitSeconds > 0)
 
-            Button(action: onSend) {
+            Button {
+                let trimmed = text.trimmingCharacters(in: .whitespaces)
+                guard !trimmed.isEmpty else { return }
+                text = ""
+                onSend(trimmed)
+            } label: {
                 if isLoading {
                     ProgressView()
                         .scaleEffect(0.8)
@@ -316,6 +322,11 @@ struct AIInputBar: View {
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
         .background(Color.siteBg)
+        .onChange(of: suggestedText) { _, newVal in
+            guard !newVal.isEmpty else { return }
+            text = newVal
+            suggestedText = ""
+        }
     }
 }
 
