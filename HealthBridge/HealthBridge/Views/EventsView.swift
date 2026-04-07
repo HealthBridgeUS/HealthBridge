@@ -265,10 +265,10 @@ struct RemoteEventCardView: View {
                 .foregroundColor(.textSecondary)
 
             // Images
-            if let images = event.images, !images.isEmpty {
+            if !event.images.isEmpty {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: AppTheme.spacingSM) {
-                        ForEach(images, id: \.self) { imageRef in
+                        ForEach(event.images, id: \.self) { imageRef in
                             remoteEventImage(for: imageRef)
                         }
                     }
