@@ -15,4 +15,5 @@ let translations_fr_ai: [String: String] = [
     "ai.suggestion.3": "Aidez-moi à trouver des cliniques francophones",
     "ai.disclaimer": "HealthBridge IA fournit des informations générales uniquement. Pas des conseils médicaux.",
     "ai.new.chat": "Nouvelle Conversation",
+    "ai.thinking": "En train de réfléchir…",
 ]

@@ -15,4 +15,5 @@ let translations_hi_ai: [String: String] = [
     "ai.suggestion.3": "मुझे हिंदी बोलने वाले क्लीनिक खोजने में मदद करें",
     "ai.disclaimer": "HealthBridge एआई केवल सामान्य जानकारी प्रदान करता है। चिकित्सा सलाह नहीं है।",
     "ai.new.chat": "नई बातचीत",
+    "ai.thinking": "सोच रहा है…",
 ]

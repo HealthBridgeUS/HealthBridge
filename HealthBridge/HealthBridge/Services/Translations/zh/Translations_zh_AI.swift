@@ -15,4 +15,5 @@ let translations_zh_ai: [String: String] = [
     "ai.suggestion.3": "帮助我找到讲中文的诊所",
     "ai.disclaimer": "HealthBridge AI 仅提供一般信息。不是医疗建议。",
     "ai.new.chat": "新对话",
+    "ai.thinking": "思考中…",
 ]

@@ -15,4 +15,5 @@ let translations_ru_ai: [String: String] = [
     "ai.suggestion.3": "Помогите мне найти клиники на русском языке",
     "ai.disclaimer": "HealthBridge ИИ предоставляет только общую информацию. Не медицинский совет.",
     "ai.new.chat": "Новый разговор",
+    "ai.thinking": "Думаю…",
 ]

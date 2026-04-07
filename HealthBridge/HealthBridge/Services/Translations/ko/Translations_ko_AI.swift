@@ -15,4 +15,5 @@ let translations_ko_ai: [String: String] = [
     "ai.suggestion.3": "한국어를 사용하는 의료 센터를 찾도록 도와주세요",
     "ai.disclaimer": "HealthBridge AI는 일반 정보만 제공합니다. 의료 조언이 아닙니다.",
     "ai.new.chat": "새로운 대화",
+    "ai.thinking": "생각 중…",
 ]

@@ -15,4 +15,5 @@ let translations_tl_ai: [String: String] = [
     "ai.suggestion.3": "Tulungan ako na mahanap ang mga clinic na nagsasalita ng Tagalog",
     "ai.disclaimer": "HealthBridge AI ay nagbibigay ng pangkalahatang impormasyon lamang. Hindi ito medikal na payo.",
     "ai.new.chat": "Bagong Pag-uusap",
+    "ai.thinking": "Nag-iisip…",
 ]

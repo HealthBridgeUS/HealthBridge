@@ -15,4 +15,5 @@ let translations_ar_ai: [String: String] = [
     "ai.suggestion.3": "ساعدني في العثور على عيادات تتحدث اللغة العربية",
     "ai.disclaimer": "HealthBridge ذكاء اصطناعي يوفر معلومات عامة فقط. ليس نصيحة طبية.",
     "ai.new.chat": "محادثة جديدة",
+    "ai.thinking": "يفكر…",
 ]

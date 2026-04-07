@@ -15,4 +15,5 @@ let translations_bn_ai: [String: String] = [
     "ai.suggestion.3": "আমাকে বাংলা ভাষী ক্লিনিক খুঁজে পেতে সাহায্য করুন",
     "ai.disclaimer": "HealthBridge এআই শুধুমাত্র সাধারণ তথ্য প্রদান করে। চিকিৎসা পরামর্শ নয়।",
     "ai.new.chat": "নতুন কথোপকথন",
+    "ai.thinking": "ভাবছে…",
 ]

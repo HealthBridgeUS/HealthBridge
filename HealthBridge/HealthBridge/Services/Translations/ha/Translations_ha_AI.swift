@@ -15,4 +15,5 @@ let translations_ha_ai: [String: String] = [
     "ai.suggestion.3": "Taimake ni nemu asybiyoyi masu magana Hausa",
     "ai.disclaimer": "HealthBridge AI tana ba da general information ne kawai. Ba shawara ta likita.",
     "ai.new.chat": "Sabuwar Tattaunawa",
+    "ai.thinking": "Yana tunani…",
 ]

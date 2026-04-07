@@ -44,6 +44,11 @@ struct AIView: View {
             }
             .padding(.vertical, 28)
 
+            Text(lang.t("ai.language.prompt"))
+                .font(.appBody()).fontWeight(.semibold)
+                .foregroundColor(.textPrimary)
+                .padding(.horizontal, 16).padding(.bottom, 12)
+
             ScrollView {
                 VStack(spacing: 6) {
                     ForEach(languages, id: \.0) { code, name in
@@ -176,7 +181,7 @@ struct AIView: View {
                     if isLoading {
                         HStack(spacing: 8) {
                             ProgressView().scaleEffect(0.7)
-                            Text("Thinking…").font(.appCaption()).foregroundColor(.textMuted)
+                            Text(lang.t("ai.thinking")).font(.appCaption()).foregroundColor(.textMuted)
                         }
                         .padding(.horizontal, 16).id("thinking")
                     }

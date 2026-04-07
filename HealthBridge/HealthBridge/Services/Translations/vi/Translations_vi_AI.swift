@@ -15,4 +15,5 @@ let translations_vi_ai: [String: String] = [
     "ai.suggestion.3": "Giúp tôi tìm phòng khám nói tiếng Việt",
     "ai.disclaimer": "HealthBridge AI cung cấp thông tin chung. Không phải là lời khuyên y tế.",
     "ai.new.chat": "Cuộc trò chuyện mới",
+    "ai.thinking": "Đang suy nghĩ…",
 ]
