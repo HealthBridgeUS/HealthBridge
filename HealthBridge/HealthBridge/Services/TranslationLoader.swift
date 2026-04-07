@@ -32,6 +32,7 @@ class TranslationLoader {
                 translations_en_events,
                 translations_en_about,
                 translations_en_contact,
+                translations_en_ai,
             ]
         case "es":
             parts = [
@@ -47,6 +48,7 @@ class TranslationLoader {
                 translations_es_events,
                 translations_es_about,
                 translations_es_contact,
+                translations_es_ai,
             ]
         case "zh":
             parts = [
@@ -62,6 +64,7 @@ class TranslationLoader {
                 translations_zh_events,
                 translations_zh_about,
                 translations_zh_contact,
+                translations_zh_ai,
             ]
         case "fr":
             parts = [
@@ -77,6 +80,7 @@ class TranslationLoader {
                 translations_fr_events,
                 translations_fr_about,
                 translations_fr_contact,
+                translations_fr_ai,
             ]
         case "it":
             parts = [
@@ -92,6 +96,7 @@ class TranslationLoader {
                 translations_it_events,
                 translations_it_about,
                 translations_it_contact,
+                translations_it_ai,
             ]
         case "ar":
             parts = [
@@ -107,6 +112,7 @@ class TranslationLoader {
                 translations_ar_events,
                 translations_ar_about,
                 translations_ar_contact,
+                translations_ar_ai,
             ]
         case "hi":
             parts = [
@@ -122,6 +128,7 @@ class TranslationLoader {
                 translations_hi_events,
                 translations_hi_about,
                 translations_hi_contact,
+                translations_hi_ai,
             ]
         case "bn":
             parts = [
@@ -137,6 +144,7 @@ class TranslationLoader {
                 translations_bn_events,
                 translations_bn_about,
                 translations_bn_contact,
+                translations_bn_ai,
             ]
         case "ru":
             parts = [
@@ -152,6 +160,7 @@ class TranslationLoader {
                 translations_ru_events,
                 translations_ru_about,
                 translations_ru_contact,
+                translations_ru_ai,
             ]
         case "pt":
             parts = [
@@ -167,6 +176,7 @@ class TranslationLoader {
                 translations_pt_events,
                 translations_pt_about,
                 translations_pt_contact,
+                translations_pt_ai,
             ]
         case "ja":
             parts = [
@@ -182,6 +192,7 @@ class TranslationLoader {
                 translations_ja_events,
                 translations_ja_about,
                 translations_ja_contact,
+                translations_ja_ai,
             ]
         case "de":
             parts = [
@@ -197,6 +208,7 @@ class TranslationLoader {
                 translations_de_events,
                 translations_de_about,
                 translations_de_contact,
+                translations_de_ai,
             ]
         case "ko":
             parts = [
@@ -212,6 +224,7 @@ class TranslationLoader {
                 translations_ko_events,
                 translations_ko_about,
                 translations_ko_contact,
+                translations_ko_ai,
             ]
         case "vi":
             parts = [
@@ -227,6 +240,7 @@ class TranslationLoader {
                 translations_vi_events,
                 translations_vi_about,
                 translations_vi_contact,
+                translations_vi_ai,
             ]
         case "tl":
             parts = [
@@ -242,6 +256,7 @@ class TranslationLoader {
                 translations_tl_events,
                 translations_tl_about,
                 translations_tl_contact,
+                translations_tl_ai,
             ]
         case "ur":
             parts = [
@@ -257,6 +272,7 @@ class TranslationLoader {
                 translations_ur_events,
                 translations_ur_about,
                 translations_ur_contact,
+                translations_ur_ai,
             ]
         case "pl":
             parts = [
@@ -272,6 +288,7 @@ class TranslationLoader {
                 translations_pl_events,
                 translations_pl_about,
                 translations_pl_contact,
+                translations_pl_ai,
             ]
         case "ha":
             parts = [
@@ -287,6 +304,7 @@ class TranslationLoader {
                 translations_ha_events,
                 translations_ha_about,
                 translations_ha_contact,
+                translations_ha_ai,
             ]
         default:
             // Unknown code → fall back to English

@@ -436,6 +436,20 @@ class NetworkManager: ObservableObject {
         }
         return 329
     }
+
+    // MARK: - Events API
+    func fetchEvents() async -> (upcoming: [RemoteEvent], previous: [RemoteEvent])? {
+        if isOnline {
+            do {
+                let response: EventsResponse = try await apiRequest(endpoint: "/api/events")
+                return (upcoming: response.upcoming, previous: response.previous)
+            } catch {
+                print("Failed to fetch events: \(error)")
+                return nil
+            }
+        }
+        return nil
+    }
 }
 
 // MARK: - Request/Response Types
@@ -513,3 +527,28 @@ struct ReviewSubmission: Codable {
 }
 
 struct EmptyBody: Encodable {}
+
+struct EventsResponse: Codable {
+    let upcoming: [RemoteEvent]
+    let previous: [RemoteEvent]
+}
+
+struct RemoteEvent: Codable, Identifiable {
+    let id: Int
+    let title: String
+    let date: String
+    let dateDisplay: String?
+    let location: String
+    let description: String
+    let images: [String]?
+    let headerImage: String?
+    let badge: String?
+    let hashtag: String?
+    let coHost: String?
+    let link: String?
+    let linkLabel: String?
+
+    enum CodingKeys: String, CodingKey {
+        case id, title, date, dateDisplay, location, description, images, headerImage, badge, hashtag, coHost, link, linkLabel
+    }
+}

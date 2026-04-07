@@ -21,6 +21,7 @@ let translations_vi_about: [String: String] = [
     "about.partners.body": "HealthBridge tự hào hợp tác với các tổ chức tận tâm cải thiện quyền tiếp cận sức khỏe cộng đồng. Các đối tác của chúng tôi giúp chúng tôi tiếp cận nhiều gia đình cần thiết hơn và cung cấp dịch vụ hỗ trợ toàn diện.",
     "about.partners.glow": "Trung tâm Cộng đồng Glow",
     "about.partners.uca": "Hiệp hội Văn hóa Thống nhất",
+    "about.partners.ycs": "Youth Civic Service",
     // Team
     "about.team.title": "Nhóm của chúng tôi",
     "about.team.body1": "HealthBridge được tạo ra bởi một nhóm sinh viên và người ủng hộ cộng đồng tâm huyết tin rằng mọi người đều xứng đáng được tiếp cận thông tin và dịch vụ y tế chất lượng.",

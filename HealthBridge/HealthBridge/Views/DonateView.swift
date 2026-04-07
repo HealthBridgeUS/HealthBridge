@@ -81,15 +81,33 @@ struct DonateView: View {
                     if store.isLoading {
                         HStack {
                             Spacer()
-                            ProgressView()
+                            VStack(spacing: AppTheme.spacingSM) {
+                                ProgressView()
+                                Text("Loading...")
+                                    .font(.appCaption())
+                                    .foregroundColor(.textMuted)
+                            }
                             Spacer()
                         }
                         .padding(.vertical, AppTheme.spacingMD)
                     } else if store.products.isEmpty {
-                        Text(lang.t("donate.iap.unavailable"))
-                            .font(.appCaption())
-                            .foregroundColor(.textMuted)
-                            .padding(.vertical, AppTheme.spacingSM)
+                        VStack(spacing: AppTheme.spacingMD) {
+                            Text(lang.t("donate.iap.unavailable"))
+                                .font(.appCaption())
+                                .foregroundColor(.textMuted)
+
+                            Button {
+                                Task { await store.retry() }
+                            } label: {
+                                HStack {
+                                    Image(systemName: "arrow.clockwise")
+                                    Text(lang.t("action.retry"))
+                                }
+                                .font(.appCaption())
+                                .secondaryButtonStyle()
+                            }
+                        }
+                        .padding(.vertical, AppTheme.spacingSM)
                     } else {
                         VStack(spacing: AppTheme.spacingSM) {
                             ForEach(store.products, id: \.id) { product in

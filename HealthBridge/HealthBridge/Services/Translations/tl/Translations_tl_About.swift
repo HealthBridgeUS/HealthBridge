@@ -21,6 +21,7 @@ let translations_tl_about: [String: String] = [
     "about.partners.body": "Ipinagmamalaki ng HealthBridge na makipagtulungan sa mga organisasyong nakatuon sa pagpapabuti ng access sa kalusugan ng komunidad. Ang aming mga kasosyo ay tumutulong sa amin na maabot ang mas maraming pamilyang nangangailangan at magbigay ng komprehensibong mga serbisyong suporta.",
     "about.partners.glow": "Glow Community Center",
     "about.partners.uca": "United Cultural Association",
+    "about.partners.ycs": "Youth Civic Service",
     // Team
     "about.team.title": "Ang Aming Koponan",
     "about.team.body1": "Ang HealthBridge ay nilikha ng isang koponan ng mga masigasig na estudyante at mga tagasuporta ng komunidad na naniniwala na ang bawat isa ay karapat-dapat sa access sa kalidad na impormasyon at mga serbisyong pangkalusugan.",

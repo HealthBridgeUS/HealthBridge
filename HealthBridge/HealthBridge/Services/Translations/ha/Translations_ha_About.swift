@@ -21,6 +21,7 @@ let translations_ha_about: [String: String] = [
     "about.partners.body": "HealthBridge tana alfahari da haɗin gwiwa tare da ƙungiyoyin da suke ƙudurin inganta samun kiwon lafiya na al'umma. Abokan tarayya mu suna taimakon mu isar da iyalai mafi yawa da ke buƙata da samar da cikakken ayyukan tallafi.",
     "about.partners.glow": "Glow Community Center",
     "about.partners.uca": "United Cultural Association",
+    "about.partners.ycs": "Youth Civic Service",
     // Team
     "about.team.title": "Ƙungiyarmu",
     "about.team.body1": "An ƙirƙiri HealthBridge ta ƙungiya ɗalibai da masu ba da shawara na al'umma masu sha'awa waɗanda ke yarda cewa kowa ya cancanta samun bayanan lafiya da ayyuka masu inganci.",

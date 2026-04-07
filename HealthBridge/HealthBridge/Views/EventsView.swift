@@ -2,6 +2,10 @@ import SwiftUI
 
 struct EventsView: View {
     @EnvironmentObject var lang: LanguageManager
+    @StateObject private var networkManager = NetworkManager.shared
+    @State private var remoteUpcoming: [RemoteEvent] = []
+    @State private var remotePrevious: [RemoteEvent] = []
+    @State private var isLoading = false
 
     var body: some View {
         ScrollView {
@@ -37,8 +41,14 @@ struct EventsView: View {
                             .foregroundColor(.textPrimary)
                     }
 
-                    ForEach(upcomingEvents) { event in
-                        EventCardView(event: event)
+                    if remoteUpcoming.isEmpty {
+                        ForEach(upcomingEvents) { event in
+                            EventCardView(event: event)
+                        }
+                    } else {
+                        ForEach(remoteUpcoming) { event in
+                            RemoteEventCardView(event: event)
+                        }
                     }
                 }
 
@@ -59,8 +69,14 @@ struct EventsView: View {
                             .foregroundColor(.textPrimary)
                     }
 
-                    ForEach(previousEvents) { event in
-                        EventCardView(event: event)
+                    if remotePrevious.isEmpty {
+                        ForEach(previousEvents) { event in
+                            EventCardView(event: event)
+                        }
+                    } else {
+                        ForEach(remotePrevious) { event in
+                            RemoteEventCardView(event: event)
+                        }
                     }
                 }
             }
@@ -69,6 +85,26 @@ struct EventsView: View {
         .background(Color.siteBg)
         .navigationTitle(lang.t("nav.events"))
         .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            Task {
+                await fetchRemoteEvents()
+            }
+        }
+    }
+
+    private func fetchRemoteEvents() async {
+        isLoading = true
+        if let result = await networkManager.fetchEvents() {
+            await MainActor.run {
+                remoteUpcoming = result.upcoming
+                remotePrevious = result.previous
+                isLoading = false
+            }
+        } else {
+            await MainActor.run {
+                isLoading = false
+            }
+        }
     }
 
     // MARK: - Upcoming Events
@@ -188,6 +224,129 @@ struct EventCardView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .glassCard()
     }
+
+// MARK: - Remote Event Card View (for API-fetched events)
+struct RemoteEventCardView: View {
+    let event: RemoteEvent
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: AppTheme.spacingMD) {
+            // Header Image
+            if let headerImage = event.headerImage {
+                AsyncImage(url: URL(string: headerImage)) { phase in
+                    switch phase {
+                    case .empty:
+                        RoundedRectangle(cornerRadius: AppTheme.cornerRadius)
+                            .fill(Color.cardBg)
+                            .frame(height: 160)
+                            .overlay(ProgressView())
+                    case .success(let image):
+                        image
+                            .resizable()
+                            .aspectRatio(contentMode: .fill)
+                            .frame(height: 160)
+                            .clipped()
+                            .cornerRadius(AppTheme.cornerRadius)
+                    case .failure:
+                        RoundedRectangle(cornerRadius: AppTheme.cornerRadius)
+                            .fill(Color.cardBg)
+                            .frame(height: 160)
+                            .overlay(Image(systemName: "photo").foregroundColor(.textMuted))
+                    @unknown default:
+                        EmptyView()
+                    }
+                }
+            }
+
+            // Title & Date
+            HStack(alignment: .top, spacing: AppTheme.spacingMD) {
+                VStack(alignment: .leading, spacing: AppTheme.spacingXS) {
+                    Text(event.title)
+                        .font(.appSubheadline())
+                        .foregroundColor(.textPrimary)
+
+                    if let badge = event.badge {
+                        Text(badge)
+                            .font(.caption)
+                            .fontWeight(.semibold)
+                            .foregroundColor(Color(hex: "166534"))
+                            .padding(.horizontal, AppTheme.spacingMD)
+                            .padding(.vertical, AppTheme.spacingXS)
+                            .background(Color(hex: "dcfce7"))
+                            .cornerRadius(20)
+                    }
+                }
+                Spacer()
+                VStack(alignment: .trailing, spacing: AppTheme.spacingXS) {
+                    Text(event.dateDisplay ?? event.date)
+                        .font(.appCaption())
+                        .foregroundColor(.textMuted)
+                    if let coHost = event.coHost {
+                        Text(coHost)
+                            .font(.caption)
+                            .foregroundColor(.textMuted)
+                    }
+                }
+            }
+
+            // Location
+            HStack(alignment: .top) {
+                Image(systemName: "mappin")
+                    .foregroundColor(.primaryBlue)
+                    .font(.caption)
+                Text(event.location)
+                    .font(.appCaption())
+                    .foregroundColor(.textMuted)
+            }
+
+            // Description
+            Text(event.description)
+                .font(.appBody())
+                .foregroundColor(.textSecondary)
+
+            // Images
+            if let images = event.images, !images.isEmpty {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: AppTheme.spacingSM) {
+                        ForEach(images, id: \.self) { imageRef in
+                            remoteEventImage(for: imageRef)
+                        }
+                    }
+                }
+            }
+        }
+        .padding(AppTheme.spacingLG)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .glassCard()
+    }
+
+    @ViewBuilder
+    private func remoteEventImage(for imageUrl: String) -> some View {
+        AsyncImage(url: URL(string: imageUrl)) { phase in
+            switch phase {
+            case .empty:
+                RoundedRectangle(cornerRadius: AppTheme.cornerRadius)
+                    .fill(Color.cardBg)
+                    .frame(width: 150, height: 120)
+                    .overlay(ProgressView())
+            case .success(let image):
+                image
+                    .resizable()
+                    .aspectRatio(contentMode: .fill)
+                    .frame(width: 150, height: 120)
+                    .clipped()
+                    .cornerRadius(AppTheme.cornerRadius)
+            case .failure:
+                RoundedRectangle(cornerRadius: AppTheme.cornerRadius)
+                    .fill(Color.cardBg)
+                    .frame(width: 150, height: 120)
+                    .overlay(Image(systemName: "photo").foregroundColor(.textMuted))
+            @unknown default:
+                EmptyView()
+            }
+        }
+    }
+}
 
     // MARK: - Image helpers
 

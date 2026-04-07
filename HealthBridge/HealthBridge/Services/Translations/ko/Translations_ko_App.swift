@@ -6,6 +6,7 @@ let translations_ko_app: [String: String] = [
     "app.tab.clinics": "클리닉",
     "app.tab.quiz": "퀴즈",
     "app.tab.resources": "리소스",
+    "app.tab.ai": "AI",
     "app.tab.menu": "메뉴",
     // Menu view header
     "menu.title": "HealthBridge",

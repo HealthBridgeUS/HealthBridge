@@ -6,6 +6,7 @@ let translations_tl_app: [String: String] = [
     "app.tab.clinics": "Mga Klinika",
     "app.tab.quiz": "Pagsusulit",
     "app.tab.resources": "Mga Mapagkukunan",
+    "app.tab.ai": "AI",
     "app.tab.menu": "Menu",
     // Menu view header
     "menu.title": "HealthBridge",
