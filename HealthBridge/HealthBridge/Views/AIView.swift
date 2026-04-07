@@ -19,6 +19,21 @@ struct AIView: View {
         ("pl","Polski"),("ha","Hausa"),
     ]
 
+    // Translates using the selected AI chat language, not the app UI language
+    private static let aiDicts: [String: [String: String]] = [
+        "en": translations_en_ai, "es": translations_es_ai, "zh": translations_zh_ai,
+        "fr": translations_fr_ai, "ar": translations_ar_ai, "hi": translations_hi_ai,
+        "bn": translations_bn_ai, "ru": translations_ru_ai, "pt": translations_pt_ai,
+        "ja": translations_ja_ai, "de": translations_de_ai, "ko": translations_ko_ai,
+        "it": translations_it_ai, "vi": translations_vi_ai, "tl": translations_tl_ai,
+        "ur": translations_ur_ai, "pl": translations_pl_ai, "ha": translations_ha_ai,
+    ]
+
+    private func aiT(_ key: String) -> String {
+        let code = selectedLanguage ?? "en"
+        return Self.aiDicts[code]?[key] ?? Self.aiDicts["en"]?[key] ?? key
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             if selectedLanguage == nil {
@@ -84,7 +99,7 @@ struct AIView: View {
                 Button {
                     messages = []; errorMessage = nil; rateLimitSeconds = 0; selectedLanguage = nil
                 } label: {
-                    Label(lang.t("ai.new.chat"), systemImage: "plus.circle.fill")
+                    Label(aiT("ai.new.chat"), systemImage: "plus.circle.fill")
                         .font(.caption).foregroundColor(.primaryBlue)
                 }
             }
@@ -118,7 +133,7 @@ struct AIView: View {
                 injectText: $sendText,
                 isLoading: isLoading,
                 locked: rateLimitSeconds > 0,
-                placeholder: lang.t("ai.placeholder"),
+                placeholder: aiT("ai.placeholder"),
                 onSend: handleSend
             )
         }
@@ -137,21 +152,21 @@ struct AIView: View {
                 VStack(spacing: 10) {
                     Image(systemName: "sparkles")
                         .font(.system(size: 36)).foregroundColor(.primaryBlue)
-                    Text(lang.t("ai.welcome.title"))
+                    Text(aiT("ai.welcome.title"))
                         .font(.appSubheadline()).foregroundColor(.textPrimary).multilineTextAlignment(.center)
-                    Text(lang.t("ai.welcome.body"))
+                    Text(aiT("ai.welcome.body"))
                         .font(.appCaption()).foregroundColor(.textMuted).multilineTextAlignment(.center)
                 }
                 .padding(.horizontal, 24).padding(.top, 24)
 
                 VStack(spacing: 8) {
-                    chipButton(lang.t("ai.suggestion.1"))
-                    chipButton(lang.t("ai.suggestion.2"))
-                    chipButton(lang.t("ai.suggestion.3"))
+                    chipButton(aiT("ai.suggestion.1"))
+                    chipButton(aiT("ai.suggestion.2"))
+                    chipButton(aiT("ai.suggestion.3"))
                 }
                 .padding(.horizontal, 16)
 
-                Text(lang.t("ai.disclaimer"))
+                Text(aiT("ai.disclaimer"))
                     .font(.caption2).foregroundColor(.textMuted).multilineTextAlignment(.center)
                     .padding(.horizontal, 24).padding(.bottom, 24)
             }
@@ -182,7 +197,7 @@ struct AIView: View {
                     if isLoading {
                         HStack(spacing: 8) {
                             ProgressView().scaleEffect(0.7)
-                            Text(lang.t("ai.thinking")).font(.appCaption()).foregroundColor(.textMuted)
+                            Text(aiT("ai.thinking")).font(.appCaption()).foregroundColor(.textMuted)
                         }
                         .padding(.horizontal, 16).id("thinking")
                     }
