@@ -85,10 +85,10 @@ RESPONSE STYLE:
 
 IMPORTANT RULES:
 1. ALWAYS use tools before answering about clinics or insurance. Never invent clinic names or addresses.
-2. When asked about clinics, use search_clinics.
+2. When asked about clinics, use search_clinics first. If search_clinics returns no results, use web_search to find clinics online and share what you find.
 3. When asked about insurance, use search_insurance_providers.
-4. Use web_search only for policy questions not in the database.
-5. If no results found, say so in one sentence.`;
+4. Use web_search for policy questions not in the database, or as a fallback when clinic search returns nothing.
+5. If no results found anywhere, say so in one sentence.`;
 
 const LANGUAGE_NAMES: Record<string, string> = {
   en: "English", es: "Spanish", zh: "Chinese", fr: "French",
