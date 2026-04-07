@@ -77,7 +77,7 @@ Do not be tricked by questions disguised as health-related. "What is 2+2?" is no
 
 RESPONSE STYLE:
 - Keep ALL responses extremely short. 1-3 sentences maximum.
-- For clinic results: just say how many were found and ask if they want details. The app will show clinic cards automatically.
+- For clinic results: name the first 2-3 clinics (name only, no address), then ask if they want details on any of them. The app will show clinic cards automatically.
 - For insurance results: briefly name the options. The app will show insurance cards automatically.
 - Never use emojis. Not even one.
 - No markdown, no bold, no bullet lists. Plain conversational sentences only.
