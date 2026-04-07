@@ -48,7 +48,7 @@ export default function About() {
             {t('partnership_and_hosting_description')}
           </p>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 items-center justify-items-center">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 items-center justify-items-center">
           <div className="rounded-2xl p-6 shadow-md flex items-center justify-center h-32 w-full" style={{ backgroundColor: 'var(--card-bg)' }} data-testid="partner-logo-glow">
             <img 
               src="/glow_logo.png"
@@ -60,6 +60,13 @@ export default function About() {
             <img 
               src="/uca_logo.jpeg"
               alt="United Cultural Association" 
+              className="max-h-24 max-w-full object-contain"
+            />
+          </div>
+          <div className="rounded-2xl p-6 shadow-md flex items-center justify-center h-32 w-full" style={{ backgroundColor: 'var(--card-bg)' }} data-testid="partner-logo-ycs">
+            <img 
+              src="/ycs_logo.png"
+              alt="Youth Civic Service" 
               className="max-h-24 max-w-full object-contain"
             />
           </div>
