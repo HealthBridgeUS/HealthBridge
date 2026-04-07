@@ -37,7 +37,7 @@ To geocode additional clinics: `npx tsx scripts/geocode-clinics.ts` (rate-limite
 - `shared/schema.ts` — Single source of truth for all DB tables and Zod insert schemas. All types are inferred here.
 - `server/storage.ts` — `IStorage` interface + `DatabaseStorage` implementation. All DB access goes through this abstraction.
 - `server/routes.ts` — All API routes. Clinic data is seeded from `server/clinicsData.ts` (static TS array), not the DB.
-- `server/chat.ts` — HealthBridge AI chat handler. Uses `claude-haiku-4-5` via Anthropic SDK. Returns `ChatResult { response, clinics?, insurance? }`. Rate-limited to 20 messages/hour per IP. Has `search_clinics`, `search_insurance_providers`, and `web_search` tools.
+- `server/chat.ts` — HealthBridge AI chat handler. Uses `claude-haiku-4-5-20251001` via Anthropic SDK. Returns `ChatResult { response, clinics?, insurance? }`. Rate-limited to 20 messages/hour per IP. Has `search_clinics`, `search_insurance_providers`, and `web_search` tools.
 - `server/email.ts` — SendGrid integration for newsletter emails and contact notifications.
 - `server/pushNotifications.ts` — APNs integration for iOS push notifications.
 - `client/src/lib/i18n.ts` — i18next config; English strings inline, all other 17 languages imported from `client/src/lib/translations/[lang].ts`.
@@ -57,8 +57,12 @@ To geocode additional clinics: `npx tsx scripts/geocode-clinics.ts` (rate-limite
 - POST body: `{ messages: [{role, content}], language: string }`
 - Response: `{ response: string, clinics?: object[], insurance?: object[], remaining: number }`
 - `clinics` and `insurance` are populated when the AI calls `search_clinics` or `search_insurance_providers` tools
+- Each clinic object includes `id` (database ID) so the iOS app can match to a local `Clinic` record
 - System prompt enforces: health-only topics, no emojis, 1-3 sentence responses, no markdown
+- System prompt: if `search_clinics` returns no results, fall back to `web_search` to find clinics online
 - Rate limit: 20 messages/hour per IP (tracked in-memory in `rateLimitMap`)
+- **Model:** `claude-haiku-4-5-20251001` — the short alias `claude-haiku-4-5` is invalid and causes 500 errors on every message
+- **API key:** Uses `AI_INTEGRATIONS_ANTHROPIC_API_KEY` (set automatically by Replit's Anthropic integration) with fallback to `ANTHROPIC_API_KEY`
 
 ### Events API (`/api/events`)
 
