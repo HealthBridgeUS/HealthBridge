@@ -7,218 +7,174 @@ struct AIView: View {
     @State private var inputText: String = ""
     @State private var isLoading = false
     @State private var errorMessage: String?
-    @State private var rateLimitReset: Int?
+    @State private var rateLimitSeconds: Int = 0
 
     private let aiService = AIService.shared
     private let chatLanguages = [
-        ("en", "English"),
-        ("es", "Español"),
-        ("zh", "中文"),
-        ("fr", "Français"),
-        ("ar", "العربية"),
-        ("hi", "हिन्दी"),
-        ("bn", "বাংলা"),
-        ("ru", "Русский"),
-        ("pt", "Português"),
-        ("ja", "日本語"),
-        ("de", "Deutsch"),
-        ("ko", "한국어"),
-        ("it", "Italiano"),
-        ("vi", "Tiếng Việt"),
-        ("tl", "Tagalog"),
-        ("ur", "اردو"),
-        ("pl", "Polski"),
-        ("ha", "Hausa"),
+        ("en", "English"), ("es", "Español"), ("zh", "中文"),
+        ("fr", "Français"), ("ar", "العربية"), ("hi", "हिन्दी"),
+        ("bn", "বাংলা"), ("ru", "Русский"), ("pt", "Português"),
+        ("ja", "日本語"), ("de", "Deutsch"), ("ko", "한국어"),
+        ("it", "Italiano"), ("vi", "Tiếng Việt"), ("tl", "Tagalog"),
+        ("ur", "اردو"), ("pl", "Polski"), ("ha", "Hausa"),
     ]
 
     var body: some View {
-        if selectedLanguage == nil {
-            languageSelector
-        } else {
-            chatScreen
+        Group {
+            if selectedLanguage == nil {
+                languageSelector
+            } else {
+                chatScreen
+            }
         }
+        .background(Color.siteBg)
+        .navigationTitle(lang.t("ai.title"))
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     // MARK: - Language Selector
 
     private var languageSelector: some View {
-        VStack(spacing: AppTheme.spacingLG) {
+        VStack(spacing: 0) {
             VStack(spacing: AppTheme.spacingMD) {
                 Image(systemName: "bubble.left.and.bubble.right.fill")
-                    .font(.system(size: 48))
+                    .font(.system(size: 44))
                     .foregroundColor(.primaryBlue)
-
                 Text(lang.t("ai.title"))
-                    .font(.appTitle())
+                    .font(.appHeadline())
                     .foregroundColor(.textPrimary)
-
                 Text(lang.t("ai.subtitle"))
                     .font(.appBody())
                     .foregroundColor(.textMuted)
             }
-            .padding(AppTheme.spacingLG)
+            .padding(.vertical, AppTheme.spacingLG)
 
             Text(lang.t("ai.language.prompt"))
-                .font(.appSubheadline())
+                .font(.appBody())
+                .fontWeight(.semibold)
                 .foregroundColor(.textPrimary)
                 .padding(.horizontal, AppTheme.spacingLG)
+                .padding(.bottom, AppTheme.spacingMD)
 
             ScrollView {
-                VStack(spacing: AppTheme.spacingMD) {
+                VStack(spacing: AppTheme.spacingSM) {
                     ForEach(chatLanguages, id: \.0) { code, name in
-                        Button(action: {
+                        Button {
                             selectedLanguage = code
-                            messages = []
-                            inputText = ""
-                            errorMessage = nil
-                        }) {
+                        } label: {
                             HStack {
                                 Text(name)
                                     .font(.appBody())
                                     .foregroundColor(.textPrimary)
                                 Spacer()
                                 Image(systemName: "chevron.right")
+                                    .font(.caption)
                                     .foregroundColor(.textMuted)
                             }
-                            .padding(AppTheme.spacingLG)
-                            .frame(maxWidth: .infinity)
+                            .padding(AppTheme.spacingMD)
                             .background(Color.cardBg)
                             .cornerRadius(AppTheme.cornerRadius)
                         }
                     }
                 }
-                .padding(AppTheme.spacingLG)
+                .padding(.horizontal, AppTheme.spacingMD)
+                .padding(.bottom, AppTheme.spacingLG)
             }
         }
-        .background(Color.siteBg)
-        .navigationTitle(lang.t("app.tab.ai"))
-        .navigationBarTitleDisplayMode(.inline)
     }
 
     // MARK: - Chat Screen
 
     private var chatScreen: some View {
-        ZStack {
-            Color.siteBg.ignoresSafeArea()
-
-            VStack(spacing: 0) {
-                // Header
-                HStack {
-                    if let code = selectedLanguage,
-                       let langName = chatLanguages.first(where: { $0.0 == code })?.1 {
-                        Text(langName)
-                            .font(.caption)
-                            .foregroundColor(.textMuted)
-                    }
-                    Spacer()
-                    Button(action: {
-                        selectedLanguage = nil
-                        messages = []
-                        inputText = ""
-                        errorMessage = nil
-                        rateLimitReset = nil
-                    }) {
-                        Image(systemName: "plus.circle.fill")
-                            .foregroundColor(.primaryBlue)
-                            .font(.system(size: 20))
-                    }
+        VStack(spacing: 0) {
+            // Header bar
+            HStack {
+                if let code = selectedLanguage,
+                   let langName = chatLanguages.first(where: { $0.0 == code })?.1 {
+                    Text(langName)
+                        .font(.caption)
+                        .foregroundColor(.textMuted)
                 }
-                .padding(.horizontal, AppTheme.spacingMD)
-                .padding(.vertical, AppTheme.spacingSM)
-                .background(Color.cardBg)
-
-                if messages.isEmpty {
-                    welcomeScreen
-                } else {
-                    messagesList
-                }
-            }
-
-            // Rate limit overlay
-            if let reset = rateLimitReset, reset > 0 {
-                Color.black.opacity(0.3).ignoresSafeArea()
-                VStack(spacing: AppTheme.spacingMD) {
-                    Image(systemName: "clock.fill")
-                        .font(.system(size: 32))
-                        .foregroundColor(.primaryBlue)
-                    Text(lang.t("ai.ratelimit"))
-                        .font(.appSubheadline())
-                        .foregroundColor(.textPrimary)
-                        .multilineTextAlignment(.center)
-                    Text("\(reset)s")
-                        .font(.system(size: 24, weight: .bold))
+                Spacer()
+                Button {
+                    selectedLanguage = nil
+                    messages = []
+                    inputText = ""
+                    errorMessage = nil
+                    rateLimitSeconds = 0
+                } label: {
+                    Label(lang.t("ai.new.chat"), systemImage: "plus.circle.fill")
+                        .font(.caption)
                         .foregroundColor(.primaryBlue)
                 }
-                .padding(AppTheme.spacingXL)
-                .background(Color.cardBg)
-                .cornerRadius(AppTheme.cornerRadius)
-                .padding(AppTheme.spacingLG)
             }
-        }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            pillInputBar
-        }
-        .navigationTitle(lang.t("app.tab.ai"))
-        .navigationBarTitleDisplayMode(.inline)
-        .onReceive(Timer.publish(every: 1, on: .main, in: .common).autoconnect()) { _ in
-            if let reset = rateLimitReset, reset > 0 {
-                rateLimitReset = reset - 1
-            } else if rateLimitReset == 0 {
-                rateLimitReset = nil
-                errorMessage = nil
+            .padding(.horizontal, AppTheme.spacingMD)
+            .padding(.vertical, AppTheme.spacingSM)
+            .background(Color.cardBg)
+
+            // Messages or welcome
+            if messages.isEmpty {
+                welcomeScreen
+            } else {
+                messagesList
             }
-        }
-    }
 
-    // MARK: - Floating Pill Input Bar
-
-    private var pillInputBar: some View {
-        VStack(spacing: 6) {
+            // Error / rate limit banner
             if let error = errorMessage {
                 HStack(spacing: 6) {
                     Image(systemName: "exclamationmark.circle.fill")
                         .foregroundColor(.red)
                         .font(.caption)
-                    Text(error)
+                    Text(rateLimitSeconds > 0 ? "\(error) (\(rateLimitSeconds)s)" : error)
                         .font(.caption)
                         .foregroundColor(.red)
                     Spacer()
                 }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 8)
+                .padding(.horizontal, AppTheme.spacingMD)
+                .padding(.vertical, AppTheme.spacingSM)
                 .background(Color.red.opacity(0.08))
-                .cornerRadius(10)
-                .padding(.horizontal, 16)
             }
 
+            // Input bar
             HStack(spacing: 10) {
                 TextField(lang.t("ai.placeholder"), text: $inputText)
                     .font(.appBody())
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 12)
-                    .disabled(isLoading || rateLimitReset != nil)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 10)
+                    .disabled(isLoading || rateLimitSeconds > 0)
 
                 Button(action: sendMessage) {
                     if isLoading {
                         ProgressView()
-                            .scaleEffect(0.85)
-                            .frame(width: 36, height: 36)
+                            .scaleEffect(0.8)
+                            .frame(width: 32, height: 32)
                     } else {
                         Image(systemName: "arrow.up.circle.fill")
-                            .font(.system(size: 32))
-                            .foregroundColor(inputText.trimmingCharacters(in: .whitespaces).isEmpty ? .gray.opacity(0.4) : .primaryBlue)
+                            .font(.system(size: 30))
+                            .foregroundColor(canSend ? .primaryBlue : .gray.opacity(0.4))
                     }
                 }
-                .disabled(isLoading || inputText.trimmingCharacters(in: .whitespaces).isEmpty || rateLimitReset != nil)
+                .disabled(!canSend)
                 .padding(.trailing, 6)
             }
             .background(Color.cardBg)
             .clipShape(Capsule())
-            .shadow(color: Color.black.opacity(0.1), radius: 10, x: 0, y: 4)
+            .shadow(color: Color.black.opacity(0.08), radius: 8, x: 0, y: 2)
             .padding(.horizontal, 16)
-            .padding(.bottom, 12)
+            .padding(.vertical, 10)
+            .background(Color.siteBg)
         }
-        .background(Color.siteBg.opacity(0.01)) // transparent so tab bar shows through
+        .onReceive(Timer.publish(every: 1, on: .main, in: .common).autoconnect()) { _ in
+            guard rateLimitSeconds > 0 else { return }
+            rateLimitSeconds -= 1
+            if rateLimitSeconds == 0 {
+                errorMessage = nil
+            }
+        }
+    }
+
+    private var canSend: Bool {
+        !isLoading && !inputText.trimmingCharacters(in: .whitespaces).isEmpty && rateLimitSeconds == 0
     }
 
     // MARK: - Welcome Screen
@@ -228,13 +184,11 @@ struct AIView: View {
             VStack(spacing: AppTheme.spacingLG) {
                 VStack(spacing: AppTheme.spacingMD) {
                     Image(systemName: "sparkles")
-                        .font(.system(size: 40))
+                        .font(.system(size: 36))
                         .foregroundColor(.primaryBlue)
-
                     Text(lang.t("ai.welcome.title"))
                         .font(.appSubheadline())
                         .foregroundColor(.textPrimary)
-
                     Text(lang.t("ai.welcome.body"))
                         .font(.appCaption())
                         .foregroundColor(.textMuted)
@@ -242,36 +196,23 @@ struct AIView: View {
                 }
                 .padding(AppTheme.spacingLG)
 
-                VStack(spacing: AppTheme.spacingMD) {
-                    Text("Suggestions:")
-                        .font(.appCaption())
-                        .foregroundColor(.textMuted)
-
-                    ForEach([
-                        lang.t("ai.suggestion.1"),
-                        lang.t("ai.suggestion.2"),
-                        lang.t("ai.suggestion.3")
-                    ], id: \.self) { suggestion in
-                        Button(action: { inputText = suggestion }) {
-                            Text(suggestion)
-                                .font(.appCaption())
-                                .foregroundColor(.primaryBlue)
-                                .padding(AppTheme.spacingMD)
-                                .frame(maxWidth: .infinity)
-                                .background(Color.primaryBlue.opacity(0.1))
-                                .cornerRadius(AppTheme.cornerRadius)
-                        }
-                    }
+                VStack(alignment: .leading, spacing: AppTheme.spacingSM) {
+                    Text(lang.t("ai.suggestion.1"))
+                        .suggestionChip { inputText = lang.t("ai.suggestion.1") }
+                    Text(lang.t("ai.suggestion.2"))
+                        .suggestionChip { inputText = lang.t("ai.suggestion.2") }
+                    Text(lang.t("ai.suggestion.3"))
+                        .suggestionChip { inputText = lang.t("ai.suggestion.3") }
                 }
-                .padding(AppTheme.spacingLG)
+                .padding(.horizontal, AppTheme.spacingMD)
 
                 Text(lang.t("ai.disclaimer"))
                     .font(.caption)
                     .foregroundColor(.textMuted)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, AppTheme.spacingLG)
-                    .padding(.bottom, AppTheme.spacingLG)
             }
+            .padding(.bottom, AppTheme.spacingXL)
         }
     }
 
@@ -280,35 +221,33 @@ struct AIView: View {
     private var messagesList: some View {
         ScrollViewReader { proxy in
             ScrollView {
-                VStack(alignment: .leading, spacing: 12) {
-                    ForEach(messages, id: \.id) { message in
+                LazyVStack(alignment: .leading, spacing: 12) {
+                    ForEach(messages) { message in
                         ChatBubbleView(message: message)
+                            .id(message.id)
                     }
                     if isLoading {
                         HStack(spacing: 8) {
-                            ProgressView().scaleEffect(0.8)
+                            ProgressView().scaleEffect(0.75)
                             Text("Thinking...")
                                 .font(.appCaption())
                                 .foregroundColor(.textMuted)
-                            Spacer()
                         }
                         .padding(.horizontal, 16)
-                        .padding(.vertical, 8)
                         .id("loading")
                     }
                     Color.clear.frame(height: 1).id("bottom")
                 }
-                .padding(.horizontal, 12)
-                .padding(.top, 12)
-                .padding(.bottom, 80)
-                .onAppear {
+                .padding(12)
+            }
+            .onChange(of: messages.count) { _, _ in
+                withAnimation(.easeOut(duration: 0.2)) {
                     proxy.scrollTo("bottom", anchor: .bottom)
                 }
-                .onChange(of: messages.count) { _, _ in
-                    withAnimation { proxy.scrollTo("bottom", anchor: .bottom) }
-                }
-                .onChange(of: isLoading) { _, _ in
-                    withAnimation { proxy.scrollTo("bottom", anchor: .bottom) }
+            }
+            .onChange(of: isLoading) { _, _ in
+                withAnimation(.easeOut(duration: 0.2)) {
+                    proxy.scrollTo("bottom", anchor: .bottom)
                 }
             }
         }
@@ -317,10 +256,10 @@ struct AIView: View {
     // MARK: - Send
 
     private func sendMessage() {
-        let userMessage = inputText.trimmingCharacters(in: .whitespaces)
-        guard !userMessage.isEmpty, let language = selectedLanguage else { return }
+        let text = inputText.trimmingCharacters(in: .whitespaces)
+        guard !text.isEmpty, let language = selectedLanguage else { return }
 
-        messages.append(AIMessage(role: "user", content: userMessage))
+        messages.append(AIMessage(role: "user", content: text))
         inputText = ""
         isLoading = true
         errorMessage = nil
@@ -333,16 +272,16 @@ struct AIView: View {
                     clientIP: UIDevice.current.identifierForVendor?.uuidString ?? "unknown"
                 )
                 await MainActor.run {
-                    var msg = AIMessage(role: "assistant", content: result.response)
-                    msg.clinics = result.clinics
-                    msg.insurance = result.insurance
-                    messages.append(msg)
+                    var reply = AIMessage(role: "assistant", content: result.response)
+                    reply.clinics = result.clinics
+                    reply.insurance = result.insurance
+                    messages.append(reply)
                     isLoading = false
                 }
             } catch let error as AIService.AIError {
                 await MainActor.run {
                     if case .rateLimited(let resetIn) = error {
-                        rateLimitReset = resetIn
+                        rateLimitSeconds = resetIn
                         errorMessage = lang.t("ai.ratelimit")
                     } else {
                         errorMessage = error.localizedDescription
@@ -351,10 +290,27 @@ struct AIView: View {
                 }
             } catch {
                 await MainActor.run {
-                    errorMessage = error.localizedDescription
+                    errorMessage = lang.t("ai.error")
                     isLoading = false
                 }
             }
+        }
+    }
+}
+
+// MARK: - Suggestion Chip Modifier
+
+private extension Text {
+    func suggestionChip(action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            self
+                .font(.appCaption())
+                .foregroundColor(.primaryBlue)
+                .padding(.horizontal, AppTheme.spacingMD)
+                .padding(.vertical, AppTheme.spacingSM)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color.primaryBlue.opacity(0.08))
+                .cornerRadius(AppTheme.cornerRadius)
         }
     }
 }
@@ -396,7 +352,6 @@ struct ChatBubbleView: View {
                         }
                     }
                     .padding(.horizontal, 4)
-                    .padding(.vertical, 2)
                 }
             }
 
@@ -408,21 +363,20 @@ struct ChatBubbleView: View {
                         }
                     }
                     .padding(.horizontal, 4)
-                    .padding(.vertical, 2)
                 }
             }
         }
     }
 
     private func stripMarkdown(_ text: String) -> String {
-        var result = text
-        result = result.replacingOccurrences(of: "**", with: "")
-        result = result.replacingOccurrences(of: "* ", with: "• ")
-        result = result.replacingOccurrences(of: "*", with: "")
-        result = result.replacingOccurrences(of: "### ", with: "")
-        result = result.replacingOccurrences(of: "## ", with: "")
-        result = result.replacingOccurrences(of: "# ", with: "")
-        return result
+        var r = text
+        r = r.replacingOccurrences(of: "**", with: "")
+        r = r.replacingOccurrences(of: "* ", with: "• ")
+        r = r.replacingOccurrences(of: "*", with: "")
+        r = r.replacingOccurrences(of: "### ", with: "")
+        r = r.replacingOccurrences(of: "## ", with: "")
+        r = r.replacingOccurrences(of: "# ", with: "")
+        return r
     }
 }
 
@@ -437,7 +391,6 @@ struct AIClinicsCardView: View {
                 .font(.caption).fontWeight(.semibold)
                 .foregroundColor(.textPrimary)
                 .lineLimit(2)
-                .fixedSize(horizontal: false, vertical: true)
 
             if let city = clinic.city, let state = clinic.state {
                 Label("\(city), \(state)", systemImage: "mappin.circle.fill")
@@ -464,10 +417,7 @@ struct AIClinicsCardView: View {
         .frame(width: 190, alignment: .leading)
         .background(Color.cardBg)
         .cornerRadius(14)
-        .overlay(
-            RoundedRectangle(cornerRadius: 14)
-                .stroke(Color(hex: "431407").opacity(0.1), lineWidth: 1)
-        )
+        .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color(hex: "431407").opacity(0.1), lineWidth: 1))
         .shadow(color: Color.black.opacity(0.06), radius: 6, x: 0, y: 2)
     }
 }
@@ -483,7 +433,6 @@ struct AIInsuranceCardView: View {
                 .font(.caption).fontWeight(.semibold)
                 .foregroundColor(.textPrimary)
                 .lineLimit(2)
-                .fixedSize(horizontal: false, vertical: true)
 
             if let category = provider.category {
                 Text(category.capitalized)
@@ -500,7 +449,6 @@ struct AIInsuranceCardView: View {
                     .font(.caption2)
                     .foregroundColor(.textSecondary)
                     .lineLimit(2)
-                    .fixedSize(horizontal: false, vertical: true)
             }
 
             if let feature = provider.keyFeatures?.first {
@@ -514,10 +462,7 @@ struct AIInsuranceCardView: View {
         .frame(width: 190, alignment: .leading)
         .background(Color.cardBg)
         .cornerRadius(14)
-        .overlay(
-            RoundedRectangle(cornerRadius: 14)
-                .stroke(Color(hex: "431407").opacity(0.1), lineWidth: 1)
-        )
+        .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color(hex: "431407").opacity(0.1), lineWidth: 1))
         .shadow(color: Color.black.opacity(0.06), radius: 6, x: 0, y: 2)
     }
 }
