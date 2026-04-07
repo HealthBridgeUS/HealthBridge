@@ -348,7 +348,7 @@ struct ChatBubbleView: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 10) {
                         ForEach(clinics) { clinic in
-                            NavigationLink(destination: ClinicsView()) {
+                            NavigationLink(destination: AIClinicDetailView(clinic: clinic)) {
                                 AIClinicsCardView(clinic: clinic)
                             }
                             .buttonStyle(PlainButtonStyle())
@@ -470,6 +470,150 @@ struct AIInsuranceCardView: View {
         .cornerRadius(14)
         .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color(hex: "431407").opacity(0.1), lineWidth: 1))
         .shadow(color: Color.black.opacity(0.06), radius: 6, x: 0, y: 2)
+    }
+}
+
+// MARK: - AI Clinic Detail View
+
+struct AIClinicDetailView: View {
+    let clinic: ClinicCard
+    @EnvironmentObject var lang: LanguageManager
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: AppTheme.spacingMD) {
+
+                // Header
+                VStack(alignment: .leading, spacing: AppTheme.spacingSM) {
+                    Text(clinic.name)
+                        .font(.appHeadline())
+                        .foregroundColor(.textPrimary)
+                    if let type = clinic.type {
+                        Text(type)
+                            .font(.appBody())
+                            .foregroundColor(.primaryBlue)
+                    }
+                }
+                .padding(AppTheme.spacingLG)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .glassCard()
+
+                // Location & Contact
+                VStack(alignment: .leading, spacing: AppTheme.spacingMD) {
+                    Text(lang.t("clinics.detail.info"))
+                        .font(.appSubheadline())
+                        .foregroundColor(.textPrimary)
+
+                    if let address = clinic.address {
+                        DetailRow(icon: "mappin.circle.fill", color: .red, text: address)
+                    }
+                    if let city = clinic.city, let state = clinic.state {
+                        DetailRow(icon: "building.2.fill", color: .primaryBlue, text: "\(city), \(state)")
+                    }
+                    if let phone = clinic.phone, phone != "Phone not available" {
+                        Button {
+                            if let url = URL(string: "tel://\(phone.filter { $0.isNumber })") {
+                                UIApplication.shared.open(url)
+                            }
+                        } label: {
+                            DetailRow(icon: "phone.fill", color: .successGreen, text: phone)
+                        }
+                    }
+                    if let hours = clinic.hours, hours != "Hours not available" {
+                        DetailRow(icon: "clock.fill", color: Color(hex: "5c3d2e"), text: hours)
+                    }
+                    if let website = clinic.website {
+                        if let url = URL(string: website) {
+                            Link(destination: url) {
+                                DetailRow(icon: "globe", color: .primaryBlue, text: website)
+                            }
+                        }
+                    }
+                }
+                .padding(AppTheme.spacingLG)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .glassCard()
+
+                // Services
+                if let services = clinic.services, !services.isEmpty {
+                    VStack(alignment: .leading, spacing: AppTheme.spacingMD) {
+                        Text(lang.t("clinics.detail.services"))
+                            .font(.appSubheadline())
+                            .foregroundColor(.textPrimary)
+                        FlowLayout(items: services)
+                    }
+                    .padding(AppTheme.spacingLG)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .glassCard()
+                }
+
+                // Insurance
+                if let insurance = clinic.acceptedInsurance, !insurance.isEmpty {
+                    VStack(alignment: .leading, spacing: AppTheme.spacingMD) {
+                        Text(lang.t("clinics.detail.insurance"))
+                            .font(.appSubheadline())
+                            .foregroundColor(.textPrimary)
+                        FlowLayout(items: insurance)
+                    }
+                    .padding(AppTheme.spacingLG)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .glassCard()
+                }
+
+                // Languages
+                if let languages = clinic.languages, !languages.isEmpty {
+                    VStack(alignment: .leading, spacing: AppTheme.spacingMD) {
+                        Text(lang.t("clinics.detail.languages"))
+                            .font(.appSubheadline())
+                            .foregroundColor(.textPrimary)
+                        FlowLayout(items: languages)
+                    }
+                    .padding(AppTheme.spacingLG)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .glassCard()
+                }
+            }
+            .padding(AppTheme.spacingMD)
+        }
+        .background(Color.siteBg)
+        .navigationTitle(clinic.name)
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+private struct DetailRow: View {
+    let icon: String
+    let color: Color
+    let text: String
+
+    var body: some View {
+        HStack(alignment: .top, spacing: AppTheme.spacingMD) {
+            Image(systemName: icon)
+                .foregroundColor(color)
+                .frame(width: 20)
+            Text(text)
+                .font(.appBody())
+                .foregroundColor(.textSecondary)
+            Spacer()
+        }
+    }
+}
+
+private struct FlowLayout: View {
+    let items: [String]
+
+    var body: some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 100))], alignment: .leading, spacing: AppTheme.spacingSM) {
+            ForEach(items, id: \.self) { item in
+                Text(item)
+                    .font(.appCaption())
+                    .foregroundColor(.textSecondary)
+                    .padding(.horizontal, AppTheme.spacingSM)
+                    .padding(.vertical, AppTheme.spacingXS)
+                    .background(Color.primaryBlueLight)
+                    .cornerRadius(6)
+            }
+        }
     }
 }
 
