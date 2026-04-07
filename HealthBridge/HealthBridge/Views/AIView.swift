@@ -540,7 +540,11 @@ struct AIClinicDetailView: View {
                         Text(lang.t("clinics.detail.services"))
                             .font(.appSubheadline())
                             .foregroundColor(.textPrimary)
-                        FlowLayout(items: services)
+                        FlowLayout(services) { item in
+                            Text(item).font(.appCaption()).foregroundColor(.textSecondary)
+                                .padding(.horizontal, AppTheme.spacingSM).padding(.vertical, AppTheme.spacingXS)
+                                .background(Color.primaryBlueLight).cornerRadius(6)
+                        }
                     }
                     .padding(AppTheme.spacingLG)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -553,7 +557,11 @@ struct AIClinicDetailView: View {
                         Text(lang.t("clinics.detail.insurance"))
                             .font(.appSubheadline())
                             .foregroundColor(.textPrimary)
-                        FlowLayout(items: insurance)
+                        FlowLayout(insurance) { item in
+                            Text(item).font(.appCaption()).foregroundColor(.textSecondary)
+                                .padding(.horizontal, AppTheme.spacingSM).padding(.vertical, AppTheme.spacingXS)
+                                .background(Color.primaryBlueLight).cornerRadius(6)
+                        }
                     }
                     .padding(AppTheme.spacingLG)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -566,7 +574,11 @@ struct AIClinicDetailView: View {
                         Text(lang.t("clinics.detail.languages"))
                             .font(.appSubheadline())
                             .foregroundColor(.textPrimary)
-                        FlowLayout(items: languages)
+                        FlowLayout(languages) { item in
+                            Text(item).font(.appCaption()).foregroundColor(.textSecondary)
+                                .padding(.horizontal, AppTheme.spacingSM).padding(.vertical, AppTheme.spacingXS)
+                                .background(Color.primaryBlueLight).cornerRadius(6)
+                        }
                     }
                     .padding(AppTheme.spacingLG)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -599,23 +611,6 @@ private struct DetailRow: View {
     }
 }
 
-private struct FlowLayout: View {
-    let items: [String]
-
-    var body: some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: 100))], alignment: .leading, spacing: AppTheme.spacingSM) {
-            ForEach(items, id: \.self) { item in
-                Text(item)
-                    .font(.appCaption())
-                    .foregroundColor(.textSecondary)
-                    .padding(.horizontal, AppTheme.spacingSM)
-                    .padding(.vertical, AppTheme.spacingXS)
-                    .background(Color.primaryBlueLight)
-                    .cornerRadius(6)
-            }
-        }
-    }
-}
 
 #Preview {
     NavigationStack {
