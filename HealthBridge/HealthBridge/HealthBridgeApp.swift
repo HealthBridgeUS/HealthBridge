@@ -139,6 +139,8 @@ struct MenuView: View {
                 .padding(.vertical, AppTheme.spacingLG)
                 .frame(maxWidth: .infinity)
                 .background(Color.cardBg)
+                .clipShape(UnevenRoundedRectangle(bottomLeadingRadius: 28, bottomTrailingRadius: 28))
+                .shadow(color: Color.black.opacity(0.07), radius: 10, x: 0, y: 4)
                 
                 // Main Menu Items
                 VStack(spacing: 0) {
