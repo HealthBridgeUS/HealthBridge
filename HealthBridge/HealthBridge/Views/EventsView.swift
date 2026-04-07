@@ -187,7 +187,7 @@ struct EventCardView: View {
 
 // MARK: - Remote Event Card View (for API-fetched events)
 struct RemoteEventCardView: View {
-    let event: RemoteEvent
+    let event: EventItem
 
     var body: some View {
         VStack(alignment: .leading, spacing: AppTheme.spacingMD) {
