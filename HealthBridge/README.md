@@ -1,105 +1,110 @@
 # HealthBridge iOS App
 
-A complete Swift/SwiftUI transposition of the HealthBridge web application. This native iOS app preserves all functionality, design elements, and backend connections from the original web app.
+A SwiftUI iOS app helping uninsured and underinsured people find free or low-cost healthcare — clinics, insurance options, coverage eligibility, and community resources.
 
-## Overview
-
-HealthBridge is a comprehensive healthcare resource platform that helps people find affordable healthcare options, check their insurance eligibility, locate nearby clinics, and access health resources.
+**Congressional App Challenge — 1st Place Winner, NY-3rd District**
 
 ## Features
 
-### Core Functionality
-- **Home**: Welcome screen with sliding taglines, coverage quiz promo, Congressional App Challenge winner banner, feature cards, partnership section, and social links
-- **Clinics**: Search and filter clinics by state, specialty, type, insurance, and price range. Grid and map view toggle
-- **Coverage Quiz**: Health coverage eligibility calculator with support for all 50 states using 2025 Federal Poverty Level guidelines
-- **Resources**: Tabbed interface with Insurance, Providers, Financial Help, and Prescriptions sections
-- **Insurance Providers**: Browse 50+ health insurance providers with filtering
+### Core
+- **Home** — Welcome screen with quiz promo, Congressional award banner, AI announcement, YCS partnership section, and social links
+- **Clinics** — Search and filter 148+ clinics by state, specialty, insurance, language spoken, and price. Grid and map view toggle.
+- **Coverage Quiz** — On-device health coverage eligibility calculator using 2025 Federal Poverty Level guidelines for all 50 states
+- **Resources** — Tabbed interface: Insurance, Providers, Financial Help, Prescriptions
+- **Insurance Providers** — Browse 50+ health insurance providers with category filtering
 
-### Additional Pages
-- **About**: Mission, impact, and partnership information
-- **Contact**: Contact form with validation
-- **Donate**: Donation form with PayPal integration
-- **Settings**: App preferences, offline mode, notifications
-- **Events**: Community health events
+### HealthBridge AI
+- Conversational AI assistant powered by Claude (claude-haiku-4-5)
+- Answers questions about clinics, insurance, and healthcare navigation
+- Responds in 18 languages
+- Scrollable clinic and insurance cards appear automatically when relevant
+- Health-only — off-topic questions are declined
+- Rate limited to 20 messages/hour
+
+### More
+- **About** — Mission, impact, and partner organizations (Glow, UCA, Youth Civic Service)
+- **Contact** — Contact form
+- **Donate** — In-app purchases via StoreKit 2 ($5, $10, $25, $50, $100)
+- **Events** — Live-synced from healthbridgeus.com/api/events
+- **Newsletter** — Latest posts from the HealthBridge newsletter
+- **Settings** — Language, notifications, offline mode
 
 ## Design
 
-The app preserves the exact design from the web application:
-- **Warm Cream Color Scheme**: `#f5ebe0` background, `#faf6f1` cards
-- **Blue Primary Accent**: `#1a75ff`
-- **Glassmorphism Effects**: Subtle shadows and rounded corners
-- **Text Colors**: `#2d1810` primary, `#5c4033` secondary, `#8b7355` muted
+Warm cream color scheme matching the HealthBridge website:
+- Background: `#f5ebe0`
+- Cards: `#faf6f1`
+- Primary button: brown → tan gradient (`#5c3d2e` → `#c8956c`)
+- Accent blue: `#1a75ff`
+- Text: `#2d1810` / `#5c4033` / `#8b7355`
 
 ## Project Structure
 
 ```
 HealthBridge/
-├── HealthBridge.xcodeproj/     # Xcode project configuration
-├── HealthBridge/
-│   ├── HealthBridgeApp.swift   # Main app entry point with TabView
-│   ├── Models/
-│   │   └── Models.swift        # Data models (Clinic, Review, User, etc.)
-│   ├── Views/
-│   │   ├── HomeView.swift
-│   │   ├── AboutView.swift
-│   │   ├── ResourcesView.swift
-│   │   ├── ClinicsView.swift
-│   │   ├── CoverageQuizView.swift
-│   │   ├── ContactView.swift
-│   │   ├── DonateView.swift
-│   │   ├── SettingsView.swift
-│   │   └── InsuranceProvidersView.swift
-│   ├── Components/
-│   │   └── Components.swift    # Reusable UI components
-│   ├── Services/
-│   │   └── NetworkManager.swift # API client
-│   ├── Utils/
-│   │   └── Theme.swift         # Colors and styling
-│   ├── Resources/
-│   │   └── Assets.xcassets/    # App icons and colors
-│   └── Info.plist
-└── README.md
+├── HealthBridge.xcodeproj/
+└── HealthBridge/
+    ├── HealthBridgeApp.swift        # App entry, 5-tab ContentView, MenuView
+    ├── Views/                       # All screen views (AIView, HomeView, ClinicsView, etc.)
+    ├── Components/
+    │   └── Components.swift         # Reusable UI components
+    ├── Services/
+    │   ├── AIService.swift          # AI chat networking
+    │   ├── NetworkManager.swift     # Events API + general networking
+    │   ├── StoreKitManager.swift    # IAP products with retry logic
+    │   ├── LanguageManager.swift    # i18n singleton
+    │   ├── TranslationLoader.swift  # Merges 13 screen groups × 18 languages
+    │   ├── ClinicsData_Part*.swift  # 148 files, 148+ clinics with GPS coords
+    │   └── Translations/            # 234 translation files
+    ├── Utils/
+    │   └── Theme.swift              # Colors, spacing, view modifiers
+    └── Resources/
+        └── Assets.xcassets/         # App icons, logos (ycs_logo, glow_logo, uca_logo)
 ```
 
-## API Connection
+## Navigation
 
-The app connects to the HealthBridge backend at `https://healthbridgeus.com/api` with endpoints for:
-- `/clinics` - Fetch and filter clinics
-- `/reviews` - Clinic reviews
-- `/contact` - Contact form submissions
-- `/donations/track` - Donation tracking
-- `/newsletter` - Newsletter posts and subscriptions
-- `/eligibility-programs` - Eligibility program information
+5-tab structure:
+1. **Home** — Landing page
+2. **Clinics** — Find healthcare providers
+3. **Quiz** — Coverage eligibility
+4. **Resources** — Healthcare information
+5. **More** — AI, About, Contact, Donate, Events, Newsletter, Settings
+
+## API
+
+Connects to `https://healthbridgeus.com/api`:
+- `POST /chat` — AI chat (returns response + optional clinic/insurance cards)
+- `GET /events` — Live events feed
+- `GET /clinics` — Clinic data
+- `POST /contact` — Contact form
+- `GET /newsletter` — Newsletter posts
 
 ## Requirements
 
 - iOS 17.0+
 - Xcode 15.0+
-- Swift 5.0+
+- Swift 5.9+
 
 ## Getting Started
 
-1. Download the `HealthBridge` folder
-2. Open `HealthBridge.xcodeproj` in Xcode
-3. Select your target device/simulator
-4. Build and run (⌘+R)
-
-## Navigation
-
-The app uses a 5-tab navigation structure:
-1. **Home** - Main landing page
-2. **Clinics** - Find healthcare providers
-3. **Quiz** - Coverage eligibility calculator
-4. **Resources** - Healthcare information
-5. **More** - About, Contact, Donate, Settings, etc.
+1. Open `HealthBridge.xcodeproj` in Xcode
+2. Select a simulator or device
+3. Build and run (`⌘R`)
 
 ## Notes
 
-- The Coverage Quiz runs entirely on-device and does not transmit personal health/income information to servers
-- Donation processing redirects to PayPal for secure payment handling
-- All API calls use HTTPS for secure communication
+- The Coverage Quiz runs entirely on-device — no personal health or income data is sent to servers
+- AI chat requires an internet connection; rate limited to 20 messages/hour
+- StoreKit IAP products must be attached to the App Store Connect submission (not in Draft) before Apple review
+- All API calls use HTTPS
 
-## Credits
+## Partners
 
-HealthBridge - Congressional App Challenge 1st Place Winner
-© 2025 HealthBridge
+- **Glow** — Community health partner
+- **UCA** — Healthcare access partner
+- **Youth Civic Service** — Co-hosting NYC Tech Week 2026 in Chinatown, Manhattan
+
+---
+
+© 2026 HealthBridge — healthbridgeus.com

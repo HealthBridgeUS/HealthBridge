@@ -4,93 +4,117 @@
 HealthBridge is a SwiftUI iOS app that helps uninsured/underinsured people find free/low-cost health clinics, understand insurance coverage, and access healthcare resources. This is the App Store build.
 
 ## Paths
-- **Xcode project root:** `/Users/michaelcole/Desktop/Coding/Miscellaneous/HealthBridgeSwift/HealthBridge/`
+- **Xcode project root:** `/Users/michaelcole/Desktop/Coding/Miscellaneous/HealthBridgeAll/HealthBridge/`
 - **Source root:** `HealthBridge/HealthBridge/`
 - **project.pbxproj:** `HealthBridge.xcodeproj/project.pbxproj`
-- **Companion Playground (source of truth for new features):** `/Users/michaelcole/Library/Mobile Documents/iCloud~com~apple~Playgrounds/Documents/Healthbridge.swiftpm/`
 
 ## Project Structure
 ```
 HealthBridge/HealthBridge/
-├── HealthBridgeApp.swift        # App entry, ContentView, MenuView (tabs + LanguageManager injection)
+├── HealthBridgeApp.swift        # App entry, ContentView (5 tabs), MenuView
 ├── Models/
 │   └── Models.swift
 ├── Views/
-│   ├── HomeView.swift
-│   ├── ClinicsView.swift        # Map view + clinic grid, uses lang.t() for i18n
+│   ├── HomeView.swift           # Hero, quiz promo, congressional banner, AI announce, YCS partnership, social
+│   ├── AIView.swift             # HealthBridge AI chat (language selector → chat screen)
+│   ├── ClinicsView.swift        # Map view + clinic grid
 │   ├── CoverageQuizView.swift
 │   ├── ResourcesView.swift
-│   ├── AboutView.swift
+│   ├── AboutView.swift          # Mission, impact, partners (Glow, UCA, YCS), team
 │   ├── ContactView.swift
-│   ├── DonateView.swift
-│   ├── EventsView.swift
+│   ├── DonateView.swift         # StoreKit 2 IAP donations (5 products)
+│   ├── EventsView.swift         # Fetches events from /api/events, AsyncImage for headers
 │   ├── InsuranceProvidersView.swift
 │   ├── NewsletterView.swift
 │   ├── SettingsView.swift
-│   └── LanguagePickerView.swift # LanguagePickerButton + LanguagePickerSheet
+│   └── LanguagePickerView.swift
 ├── Components/
 │   └── Components.swift
 ├── Services/
-│   ├── NetworkManager.swift
+│   ├── AIService.swift          # POST /api/chat, returns AIResult {response, clinics?, insurance?}
+│   ├── NetworkManager.swift     # fetchEvents() → /api/events
+│   ├── StoreKitManager.swift    # Product.products() with 3-attempt retry, isLoading state
 │   ├── LocalDataManager.swift
-│   ├── LanguageManager.swift    # ObservableObject, lang.t() lookup, 18 languages
-│   ├── TranslationLoader.swift  # Merges 12 screen-group dicts per language
-│   ├── ClinicsData_Part001.swift … ClinicsData_Part148.swift  # 148 files, real GPS coords
-│   └── Translations/            # 18 lang folders × 12 screen files = 216 Swift files
+│   ├── LanguageManager.swift
+│   ├── TranslationLoader.swift  # Merges 13 screen-group dicts per language (added AI group)
+│   ├── ClinicsData_Part001.swift … ClinicsData_Part148.swift
+│   └── Translations/            # 18 lang folders × 13 screen files = 234 Swift files
 │       ├── en/ ar/ bn/ de/ es/ fr/ ha/ hi/ it/ ja/ ko/ pl/ pt/ ru/ tl/ ur/ vi/ zh/
-│       └── Each: Translations_[lang]_[Screen].swift
+│       └── Each: Translations_[lang]_[Screen].swift  (screens: AI, About, App, Clinics, Contact,
+│                                                       CoverageQuiz, Donate, Events, Home,
+│                                                       Insurance, Newsletter, Resources, Settings)
 ├── Utils/
-│   └── Theme.swift
+│   └── Theme.swift              # Colors, spacing, button/card modifiers; primary gradient = brown→tan
 └── Resources/
-    ├── Assets.xcassets
+    ├── Assets.xcassets/
+    │   ├── ycs_logo.imageset/   # Youth Civic Service logo (added 2026-04)
+    │   ├── glow_logo.imageset/
+    │   └── uca_logo.imageset/
     └── clinics.json
 ```
 
 ## Key Architecture
 
+### Tab Structure (ContentView)
+0. Home, 1. Clinics, 2. Quiz, 3. Resources, 4. Menu
+
+AI is accessible from the **Menu tab → Explore section → HealthBridge AI** (not a standalone tab).
+
 ### Language System
 - `LanguageManager` is a singleton `ObservableObject` (`LanguageManager.shared`)
-- Injected at root: `@StateObject private var languageManager = LanguageManager.shared` in `HealthBridgeApp`, passed via `.environmentObject(languageManager)`
+- Injected at root in `HealthBridgeApp`, passed via `.environmentObject(languageManager)`
 - All views declare `@EnvironmentObject var lang: LanguageManager`
-- Translate strings with `lang.t("key")`, `lang.t("key", value)`, `lang.t("key", count: n)`
+- Translate strings with `lang.t("key")`
 - RTL support via `.environment(\.layoutDirection, lang.layoutDirection)` on TabView
 - 18 supported languages: en, es, zh, fr, it, ar, hi, bn, ru, pt, ja, de, ko, vi, tl, ur, pl, ha
-- **Full i18n coverage — 383 `lang.t()` calls across all 13 files, nothing hardcoded in English**
+- **Full i18n coverage — nothing hardcoded in English**
 
-| File | Translations |
-|---|---|
-| HealthBridgeApp.swift (tabs + MenuView) | 27 |
-| HomeView | 29 |
-| ClinicsView | 43 |
-| CoverageQuizView | 42 |
-| ResourcesView | 81 |
-| SettingsView | 57 |
-| AboutView | 22 |
-| DonateView | 25 |
-| ContactView | 20 |
-| NewsletterView | 18 |
-| EventsView | 7 |
-| InsuranceProvidersView | 8 |
-| LanguagePickerView | 4 |
+### AI Chat (AIView + AIService)
+- Language selector shown on first open; user picks one of 18 languages
+- POST `https://healthbridgeus.com/api/chat` with `{ messages, language }`
+- Response: `{ response, clinics?, insurance?, remaining }`
+- `AIMessage` stores optional `clinics: [ClinicCard]?` and `insurance: [InsuranceProviderCard]?`
+- `ChatBubbleView` renders scrollable horizontal `AIClinicsCardView` / `AIInsuranceCardView` rows below assistant bubbles when structured data is present
+- Floating pill input bar via `.safeAreaInset(edge: .bottom)`
+- Rate limit: 20 messages/hour. Tracked both server-side (IP) and client-side (vendorID via UserDefaults). Countdown timer shown on lockout.
+- Markdown stripped from responses (`**`, `*`, `##`, `#`)
 
-### Clinic Data
-- 148 `ClinicsData_Part*.swift` files in `Services/`
-- All clinics have real GPS coordinates (lat/lng) — **zero 0,0 entries**
-- 260 coordinates were fixed by geocoding via OpenStreetMap Nominatim (133 unique addresses)
+### Events (EventsView + NetworkManager)
+- Fetches from `GET https://healthbridgeus.com/api/events` on appear
+- `EventItem` is Codable with all optional fields; falls back gracefully on missing data
+- `AsyncImage` used for `headerImage` (absolute URLs from server)
+- No hardcoded fallback events — shows loading spinner if offline
+
+### StoreKit IAP (DonateView + StoreKitManager)
+- 5 donation products: `donate.5`, `donate.10`, `donate.25`, `donate.50`, `donate.100`
+- `StoreKitManager` has `isLoading: Bool` and `retry()` public method
+- `loadProductsWithRetry()` makes up to 3 attempts with 2-second delays
+- `DonateView` shows `ProgressView` while loading, "Try Again" button when products are empty
+- **App Store Connect:** All 5 IAP products must be attached to the version submission (not in Draft) before Apple review
+
+### Theme
+- Background: `#f5ebe0` (warm cream)
+- Cards: `#faf6f1`
+- Primary text: `#2d1810`, secondary: `#5c4033`, muted: `#8b7355`
+- Primary button gradient: `#5c3d2e` → `#c8956c` (brown → tan) — changed from blue in 2026-04
+- Blue accent (`#1a75ff`) still used for links and secondary actions
+
+### Partners (AboutView)
+Three partners displayed:
+1. **Glow** — top-left card (80×80 logo)
+2. **UCA** — top-right card (80×80 logo)
+3. **Youth Civic Service (YCS)** — full-width bottom card (240×240 logo)
 
 ### project.pbxproj
 - **Critical:** All Swift files must be listed in `project.pbxproj` to compile
-- When adding new Swift files, use a Python script to add entries to: `PBXBuildFile`, `PBXFileReference`, `PBXGroup`, and `PBXSourcesBuildPhase`
-- UUID format: 24-character hex (uppercase), e.g. `uuid.uuid4().hex[:24].upper()`
+- Do NOT use automated scripts to edit pbxproj — they have caused corruption in the past
+- Add new Swift files manually via Xcode's "Add Files" dialog (File → Add Files to "HealthBridge")
 
-## Sync with Playground
-The Playground is the source of truth for new features. When syncing:
-1. Copy new/updated files from Playground → Xcode source root
-2. Update `project.pbxproj` to register any new files
-3. Copy fixed data files from Xcode → Playground when data is corrected here
+## Clinic Data
+- 148 `ClinicsData_Part*.swift` files in `Services/`
+- All clinics have real GPS coordinates (lat/lng) — **zero 0,0 entries**
+- 260 coordinates were fixed by geocoding via OpenStreetMap Nominatim
 
-## Tab Structure (ContentView)
-0. Home, 1. Clinics, 2. Quiz, 3. Resources, 4. Menu
+## Future Work
 
-## Language Picker in MenuView
-MenuView has `@State private var showLanguagePicker = false` and presents `LanguagePickerSheet()` as a `.sheet` from the "App" section button.
+- **Web AI clinic/insurance cards:** `client/src/components/ChatWidget.tsx` currently only reads `response.response` from `/api/chat`. The API now returns `clinics` and `insurance` arrays too. Update `ChatWidget.tsx` to render scrollable clinic/insurance cards on the web — matching `AIClinicsCardView` / `AIInsuranceCardView` in `AIView.swift`.
