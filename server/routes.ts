@@ -1404,6 +1404,148 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  const BASE_URL = "https://healthbridgeus.com";
+
+  function prefixImageUrl(path: string): string {
+    return path.startsWith("/") ? BASE_URL + path : path;
+  }
+
+  app.get("/api/events", (_req, res) => {
+    const upcoming = [
+      {
+        id: 102,
+        title: "NYC Tech Week 2026",
+        date: "2026-06-01",
+        dateDisplay: "June 1–7, 2026",
+        location: "Chinatown, Manhattan, New York City",
+        description: "HealthBridge is a tech startup with an AI-powered database that addresses a critical gap in American healthcare: millions of low-income and non-English-speaking families struggle to access care, not because it is unavailable, but because they lack guidance on how to reach it. This event in Chinatown, NYC, will host approximately 50 attendees for a live demonstration of the HealthBridge platform, a formal presentation by the founding team, and an open discussion on building health tech for underserved communities. Refreshments will be provided.",
+        images: [] as string[],
+        headerImage: prefixImageUrl("/assets/techweek-ny-black.png"),
+        badge: "Upcoming",
+        hashtag: "#NYCTechWeek",
+        coHost: "Youth Civic Service",
+        link: "https://partiful.com/e/0LocuRgix8qV58uAv9EU?c=5KUGz0UV",
+        linkLabel: "View Event Invite",
+      },
+    ];
+
+    const previous = [
+      {
+        id: 101,
+        title: "Congressional App Challenge Award Ceremony",
+        date: "2026-02-07",
+        dateDisplay: null,
+        location: "Cold Spring Harbor, NY",
+        description: "Join us as we receive our award for winning the Congressional App Challenge! This ceremony celebrates student innovation and the impact of technology in solving real-world problems.",
+        images: [prefixImageUrl("/assets/congressional-app-challenge.png")],
+        headerImage: null,
+        badge: null,
+        hashtag: null,
+        coHost: null,
+        link: null,
+        linkLabel: null,
+      },
+      {
+        id: 100,
+        title: "Event with United Cultural Association",
+        date: "2026-01-19",
+        dateDisplay: null,
+        location: "United Cultural Association, 829 63 Street Brooklyn, NY | 10:30 AM - 11:30 AM",
+        description: "Thank you for joining us for a Q&A session with free gifts and multilingual resources. We connected with healthcare resources and support for underserved communities.",
+        images: [prefixImageUrl("/attached_assets/HealthBridge_1767390346733.jpeg")],
+        headerImage: null,
+        badge: null,
+        hashtag: null,
+        coHost: null,
+        link: null,
+        linkLabel: null,
+      },
+      {
+        id: 4,
+        title: "Event with United Cultural Association",
+        date: "2025-12-08",
+        dateDisplay: null,
+        location: "United Cultural Association",
+        description: "Thank you to the United Cultural Association for having us again for their Holiday celebrations! We were able to meet many great organization leaders to further our endeavour of becoming something everyone can rely on when wanting to locate low-cost clinics.",
+        images: [
+          prefixImageUrl("/attached_assets/5d4f0dce0d2ba27f39df25a85550bade_1767390808586.jpg"),
+          prefixImageUrl("/attached_assets/bf2f99e013e8eae7c014b864bb7a39e0_1767390808586.JPG"),
+          prefixImageUrl("/attached_assets/7474b7e74513170beaa96539ff507b82_1767390808586.JPG"),
+          prefixImageUrl("/attached_assets/3aba0bc35a344686b22f1146d1b15226_1767390808585.JPG"),
+          prefixImageUrl("/attached_assets/6d8c1793171354f6a60e351b6561d365_1767390808586.JPG"),
+          prefixImageUrl("/attached_assets/3c0139ea4913c4104d555ad715dce054_1767390808586.JPG"),
+          prefixImageUrl("/attached_assets/IMG_2681_1767390808587.jpg"),
+          prefixImageUrl("/attached_assets/IMG_2682_1767390808587.jpg"),
+        ],
+        headerImage: null,
+        badge: null,
+        hashtag: null,
+        coHost: null,
+        link: null,
+        linkLabel: null,
+      },
+      {
+        id: 3,
+        title: "Event with Association of Chinese American Physicians",
+        date: "2025-11-15",
+        dateDisplay: null,
+        location: "Association of Chinese American Physicians; Sheraton LaGuardia East Hotel",
+        description: "It was a great pleasure being allowed to host an event at the Association of Chinese American Physicians as we navigate our way into the professional sphere!",
+        images: [
+          prefixImageUrl("/attached_assets/IMG_1520_1768348155262.png"),
+          prefixImageUrl("/attached_assets/IMG_1524_1768348155262.png"),
+          prefixImageUrl("/attached_assets/dd150cc642b9a2ac7a7f0e5dbb05922e.JPG_1768348155262.png"),
+          prefixImageUrl("/attached_assets/427853ef2299b63411764935cb06dcbe.JPG_1768348155263.png"),
+        ],
+        headerImage: null,
+        badge: null,
+        hashtag: null,
+        coHost: null,
+        link: null,
+        linkLabel: null,
+      },
+      {
+        id: 2,
+        title: "Event with United Cultural Association",
+        date: "2025-10-13",
+        dateDisplay: null,
+        location: "United Cultural Association",
+        description: "HealthBridge hosted an event, which was a huge success! Thank you to the United Cultural Association for welcoming us into their space as we launched the HealthBridge website and shared resources designed to help community members understand insurance options, find affordable clinics, and navigate the healthcare system with confidence! Hope to see you at the next event!",
+        images: [
+          prefixImageUrl("/attached_assets/325aee86a08b4b794d0fbb3686fd245e_1767390458574.JPG"),
+          prefixImageUrl("/attached_assets/752ac39d7cb55b4a562a18eb19204872_1767390458574.JPG"),
+        ],
+        headerImage: null,
+        badge: null,
+        hashtag: null,
+        coHost: null,
+        link: null,
+        linkLabel: null,
+      },
+      {
+        id: 1,
+        title: "Event with Glow Community Center",
+        date: "2025-06-26",
+        dateDisplay: null,
+        location: "Glow Community Center",
+        description: "Our first event with our partners at the Glow Community Center! Thank you to the over 1,000 seniors who attended this event, and allowed us to introduce ourselves as a way for them to navigate healthcare and to find low-cost clinics that suit them. With more upcoming events, we hope our community continues to grow with the mission to make healthcare accessible to everyone, regardless of their financial situation.",
+        images: [
+          prefixImageUrl("/attached_assets/e4dcafb6a3b647b7a196ed14b3c00a85_1767388884206.JPG"),
+          prefixImageUrl("/attached_assets/3eb9275bc97ddda022a1038e581c44cc_1767388884205.JPG"),
+          prefixImageUrl("/attached_assets/aef08eb943b57784c0cf54a0949ba9dc_1767388884206.JPG"),
+        ],
+        headerImage: null,
+        badge: null,
+        hashtag: null,
+        coHost: null,
+        link: null,
+        linkLabel: null,
+      },
+    ];
+
+    res.json({ upcoming, previous });
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
