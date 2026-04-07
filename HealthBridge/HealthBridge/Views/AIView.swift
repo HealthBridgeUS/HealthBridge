@@ -348,7 +348,10 @@ struct ChatBubbleView: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 10) {
                         ForEach(clinics) { clinic in
-                            AIClinicsCardView(clinic: clinic)
+                            NavigationLink(destination: ClinicsView()) {
+                                AIClinicsCardView(clinic: clinic)
+                            }
+                            .buttonStyle(PlainButtonStyle())
                         }
                     }
                     .padding(.horizontal, 4)
@@ -359,7 +362,10 @@ struct ChatBubbleView: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 10) {
                         ForEach(insurance) { provider in
-                            AIInsuranceCardView(provider: provider)
+                            NavigationLink(destination: InsuranceProvidersView()) {
+                                AIInsuranceCardView(provider: provider)
+                            }
+                            .buttonStyle(PlainButtonStyle())
                         }
                     }
                     .padding(.horizontal, 4)
