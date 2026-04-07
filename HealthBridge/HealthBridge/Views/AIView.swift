@@ -315,10 +315,7 @@ struct AIBubble: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 10) {
                         ForEach(clinics) { c in
-                            NavigationLink(destination: AIClinicDetailView(clinic: c)) {
-                                AIClinicCard(clinic: c)
-                            }
-                            .buttonStyle(PlainButtonStyle())
+                            AIClinicCardLink(card: c)
                         }
                     }
                     .padding(.horizontal, 4)
@@ -348,6 +345,31 @@ struct AIBubble: View {
          .replacingOccurrences(of: "### ", with: "")
          .replacingOccurrences(of: "## ", with: "")
          .replacingOccurrences(of: "# ", with: "")
+    }
+}
+
+// MARK: - Clinic Card Link (resolves to real Clinic from cache → ClinicDetailView)
+
+struct AIClinicCardLink: View {
+    let card: ClinicCard
+
+    private var resolvedClinic: Clinic? {
+        guard let id = card.clinicId else { return nil }
+        return NetworkManager.shared.cachedClinic(id: id)
+    }
+
+    var body: some View {
+        if let clinic = resolvedClinic {
+            NavigationLink(destination: ClinicDetailView(clinic: clinic)) {
+                AIClinicCard(clinic: card)
+            }
+            .buttonStyle(PlainButtonStyle())
+        } else {
+            NavigationLink(destination: AIClinicDetailView(clinic: card)) {
+                AIClinicCard(clinic: card)
+            }
+            .buttonStyle(PlainButtonStyle())
+        }
     }
 }
 

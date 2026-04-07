@@ -171,6 +171,10 @@ class NetworkManager: ObservableObject {
         return clinics
     }
     
+    func cachedClinic(id: Int) -> Clinic? {
+        cachedClinics.first { $0.id == id }
+    }
+
     func fetchClinic(id: Int) async -> Clinic? {
         if isOnline {
             do {

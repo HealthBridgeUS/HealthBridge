@@ -1,6 +1,7 @@
 import Foundation
 
 struct ClinicCard: Codable {
+    let clinicId: Int?
     let name: String
     let type: String?
     let address: String?
@@ -12,9 +13,15 @@ struct ClinicCard: Codable {
     let acceptedInsurance: [String]?
     let languages: [String]?
     let hours: String?
+
+    enum CodingKeys: String, CodingKey {
+        case clinicId = "id"
+        case name, type, address, city, state, phone, website
+        case services, acceptedInsurance, languages, hours
+    }
 }
 extension ClinicCard: Identifiable {
-    var id: String { "\(name)-\(city ?? "")-\(state ?? "")" }
+    var id: String { clinicId.map { "\($0)" } ?? "\(name)-\(city ?? "")-\(state ?? "")" }
 }
 
 struct InsuranceProviderCard: Codable {
@@ -143,11 +150,13 @@ class AIService {
 
                 var clinics: [ClinicCard]? = nil
                 var insurance: [InsuranceProviderCard]? = nil
-                if let clinicData = try? JSONSerialization.data(withJSONObject: json["clinics"] as Any),
+                if let clinicsArray = json["clinics"] as? [[String: Any]],
+                   let clinicData = try? JSONSerialization.data(withJSONObject: clinicsArray),
                    let decoded = try? JSONDecoder().decode([ClinicCard].self, from: clinicData) {
                     clinics = decoded
                 }
-                if let insuranceData = try? JSONSerialization.data(withJSONObject: json["insurance"] as Any),
+                if let insuranceArray = json["insurance"] as? [[String: Any]],
+                   let insuranceData = try? JSONSerialization.data(withJSONObject: insuranceArray),
                    let decoded = try? JSONDecoder().decode([InsuranceProviderCard].self, from: insuranceData) {
                     insurance = decoded
                 }

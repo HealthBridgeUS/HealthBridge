@@ -216,6 +216,7 @@ async function executeSearchClinics(params: {
       clinics: limited.map(c => {
         const loc = c.location as { lat: number; lng: number; address: string } | null;
         return {
+          id: c.id,
           name: c.name,
           type: c.type,
           address: loc?.address || "Address not available",
