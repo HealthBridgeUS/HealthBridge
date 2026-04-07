@@ -132,7 +132,6 @@ struct EventCardView: View {
                             .frame(maxWidth: .infinity)
                             .frame(height: 160)
                             .clipped()
-                            .cornerRadius(AppTheme.cornerRadius)
                     case .empty:
                         RoundedRectangle(cornerRadius: AppTheme.cornerRadius)
                             .fill(Color.cardBg)
@@ -206,7 +205,6 @@ struct RemoteEventCardView: View {
                             .aspectRatio(contentMode: .fill)
                             .frame(height: 160)
                             .clipped()
-                            .cornerRadius(AppTheme.cornerRadius)
                     case .failure:
                         RoundedRectangle(cornerRadius: AppTheme.cornerRadius)
                             .fill(Color.cardBg)
@@ -295,7 +293,6 @@ struct RemoteEventCardView: View {
                     .aspectRatio(contentMode: .fill)
                     .frame(width: 150, height: 120)
                     .clipped()
-                    .cornerRadius(AppTheme.cornerRadius)
             case .failure:
                 RoundedRectangle(cornerRadius: AppTheme.cornerRadius)
                     .fill(Color.cardBg)
