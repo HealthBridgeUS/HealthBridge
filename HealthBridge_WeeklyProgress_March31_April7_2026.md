@@ -24,7 +24,7 @@ You type a question — like "Find me a free clinic near me that speaks Spanish"
 
 - **Find clinics** from HealthBridge's database of clinics across the country, filtered by location, language spoken, insurance accepted, and more.
 - **Find insurance options** from a list of 55+ insurance and coverage programs, including low-income and free options.
-- **Search the internet** automatically if it doesn't find anything in the local database — so you always get an answer.
+- **Search the internet** automatically if it doesn't find anything in the local database — so you always get an answer. This internet search is powered by **Tavily**, a live web search service that was connected to HealthBridge this week specifically for this purpose.
 - **Answer general health questions**, staying focused on health topics only.
 
 Responses are always short, plain, and easy to understand — no jargon, no emoji.
@@ -52,7 +52,7 @@ A completely new AI screen was built into the app, accessible from the Home scre
 - **"Thinking..." animation:** While the AI is working on a response, the screen shows a "Thinking..." indicator so you know it's processing.
 - **Clinic cards:** When the AI finds a clinic, it shows a small card with the clinic name, address, and key info right inside the chat. Tap the card to go straight to that clinic's full page in the app.
 - **Insurance cards:** Same idea — when the AI finds an insurance program, a card appears in the chat.
-- **Internet fallback:** If HealthBridge's database doesn't have clinics in the area you're asking about, the AI searches the internet automatically and shares what it finds.
+- **Internet fallback powered by Tavily:** If HealthBridge's database doesn't have clinics in the area you're asking about, the AI automatically uses Tavily — a web search service — to search the internet and share what it finds. Tavily was integrated into HealthBridge this week specifically to power this fallback search.
 - **Where to find it:** After some adjustments, the AI is now accessible from two places — a button on the Home screen and the top of the Explore section in the menu.
 
 ---
