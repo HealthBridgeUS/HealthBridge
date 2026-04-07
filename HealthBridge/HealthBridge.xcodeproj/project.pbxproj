@@ -58,6 +58,26 @@
 		232A8E0B2F7F9200000FC196 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 232A8E0A2F7F9200000FC196 /* StoreKit.framework */; };
 		23602846AFBC8919648F43BD /* ClinicsData_Part036.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8346A3183C9D06C7976C680F /* ClinicsData_Part036.swift */; };
 		236ADDC8C83C4F848D8CDE6C /* Translations_it_Resources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA29D9A91F747869F4CC094 /* Translations_it_Resources.swift */; };
+		239929842F8574DB00C302DB /* AIView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 239929832F8574DB00C302DB /* AIView.swift */; };
+		239929862F8574F600C302DB /* AIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 239929852F8574F600C302DB /* AIService.swift */; };
+		239929882F85753F00C302DB /* Translations_ar_AI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 239929872F85753F00C302DB /* Translations_ar_AI.swift */; };
+		2399298A2F85754900C302DB /* Translations_bn_AI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 239929892F85754900C302DB /* Translations_bn_AI.swift */; };
+		2399298C2F85755300C302DB /* Translations_de_AI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2399298B2F85755300C302DB /* Translations_de_AI.swift */; };
+		2399298E2F85755B00C302DB /* Translations_en_AI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2399298D2F85755B00C302DB /* Translations_en_AI.swift */; };
+		239929902F85756300C302DB /* Translations_es_AI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2399298F2F85756300C302DB /* Translations_es_AI.swift */; };
+		239929922F85756B00C302DB /* Translations_fr_AI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 239929912F85756B00C302DB /* Translations_fr_AI.swift */; };
+		239929942F85757300C302DB /* Translations_ha_AI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 239929932F85757300C302DB /* Translations_ha_AI.swift */; };
+		239929962F85757C00C302DB /* Translations_hi_AI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 239929952F85757C00C302DB /* Translations_hi_AI.swift */; };
+		239929982F85758400C302DB /* Translations_it_AI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 239929972F85758400C302DB /* Translations_it_AI.swift */; };
+		2399299A2F85758C00C302DB /* Translations_ja_AI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 239929992F85758C00C302DB /* Translations_ja_AI.swift */; };
+		2399299C2F85759400C302DB /* Translations_ko_AI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2399299B2F85759400C302DB /* Translations_ko_AI.swift */; };
+		2399299E2F85759E00C302DB /* Translations_pl_AI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2399299D2F85759E00C302DB /* Translations_pl_AI.swift */; };
+		239929A02F8575A900C302DB /* Translations_pt_AI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2399299F2F8575A900C302DB /* Translations_pt_AI.swift */; };
+		239929A22F8575B200C302DB /* Translations_ru_AI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 239929A12F8575B200C302DB /* Translations_ru_AI.swift */; };
+		239929A42F8575BA00C302DB /* Translations_tl_AI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 239929A32F8575BA00C302DB /* Translations_tl_AI.swift */; };
+		239929A62F8575C200C302DB /* Translations_ur_AI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 239929A52F8575C200C302DB /* Translations_ur_AI.swift */; };
+		239929A82F8575CB00C302DB /* Translations_vi_AI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 239929A72F8575CB00C302DB /* Translations_vi_AI.swift */; };
+		239929AA2F8575D300C302DB /* Translations_zh_AI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 239929A92F8575D300C302DB /* Translations_zh_AI.swift */; };
 		243746CF0C174AA8A0C4FBD2 /* Translations_ar_Clinics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AB93F4CD82747E8897C65E6 /* Translations_ar_Clinics.swift */; };
 		25CFA45268F44580B9D3037E /* Translations_ja_Resources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EABD67342F348408CD54CC6 /* Translations_ja_Resources.swift */; };
 		25EAA212064BC43FDBEDA153 /* ClinicsData_Part035.swift in Sources */ = {isa = PBXBuildFile; fileRef = D043FD1E79FB22F69EDDED0E /* ClinicsData_Part035.swift */; };
@@ -443,6 +463,26 @@
 		232A8E0A2F7F9200000FC196 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		232A8E0C2F7F9255000FC196 /* HealthBridge.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; name = HealthBridge.storekit; path = HealthBridge/Resources/HealthBridge.storekit; sourceTree = "<group>"; };
 		235B6446A0FD4827B04B44F9 /* Translations_bn_Quiz.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_bn_Quiz.swift; sourceTree = "<group>"; };
+		239929832F8574DB00C302DB /* AIView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIView.swift; sourceTree = "<group>"; };
+		239929852F8574F600C302DB /* AIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIService.swift; sourceTree = "<group>"; };
+		239929872F85753F00C302DB /* Translations_ar_AI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Translations_ar_AI.swift; sourceTree = "<group>"; };
+		239929892F85754900C302DB /* Translations_bn_AI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Translations_bn_AI.swift; sourceTree = "<group>"; };
+		2399298B2F85755300C302DB /* Translations_de_AI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Translations_de_AI.swift; sourceTree = "<group>"; };
+		2399298D2F85755B00C302DB /* Translations_en_AI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Translations_en_AI.swift; sourceTree = "<group>"; };
+		2399298F2F85756300C302DB /* Translations_es_AI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Translations_es_AI.swift; sourceTree = "<group>"; };
+		239929912F85756B00C302DB /* Translations_fr_AI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Translations_fr_AI.swift; sourceTree = "<group>"; };
+		239929932F85757300C302DB /* Translations_ha_AI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Translations_ha_AI.swift; sourceTree = "<group>"; };
+		239929952F85757C00C302DB /* Translations_hi_AI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Translations_hi_AI.swift; sourceTree = "<group>"; };
+		239929972F85758400C302DB /* Translations_it_AI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Translations_it_AI.swift; sourceTree = "<group>"; };
+		239929992F85758C00C302DB /* Translations_ja_AI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Translations_ja_AI.swift; sourceTree = "<group>"; };
+		2399299B2F85759400C302DB /* Translations_ko_AI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Translations_ko_AI.swift; sourceTree = "<group>"; };
+		2399299D2F85759E00C302DB /* Translations_pl_AI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Translations_pl_AI.swift; sourceTree = "<group>"; };
+		2399299F2F8575A900C302DB /* Translations_pt_AI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Translations_pt_AI.swift; sourceTree = "<group>"; };
+		239929A12F8575B200C302DB /* Translations_ru_AI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Translations_ru_AI.swift; sourceTree = "<group>"; };
+		239929A32F8575BA00C302DB /* Translations_tl_AI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Translations_tl_AI.swift; sourceTree = "<group>"; };
+		239929A52F8575C200C302DB /* Translations_ur_AI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Translations_ur_AI.swift; sourceTree = "<group>"; };
+		239929A72F8575CB00C302DB /* Translations_vi_AI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Translations_vi_AI.swift; sourceTree = "<group>"; };
+		239929A92F8575D300C302DB /* Translations_zh_AI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Translations_zh_AI.swift; sourceTree = "<group>"; };
 		23A3D98E152D4871962A980D /* Translations_en_Events.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_en_Events.swift; sourceTree = "<group>"; };
 		23EB8EA4D3D44866A47B3B77 /* Translations_vi_Settings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Translations_vi_Settings.swift; sourceTree = "<group>"; };
 		247B45B2CCC7C9CFC6CF4FA1 /* ClinicsData_Part033.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClinicsData_Part033.swift; sourceTree = "<group>"; };
@@ -806,6 +846,7 @@
 		02227DCE7973401BAD3FCFAA /* ur */ = {
 			isa = PBXGroup;
 			children = (
+				239929A52F8575C200C302DB /* Translations_ur_AI.swift */,
 				60BA779353024698AA61B66E /* Translations_ur_About.swift */,
 				4234D9BBA2214264841A8AD1 /* Translations_ur_App.swift */,
 				BA264B35947E45B8BE02863B /* Translations_ur_Clinics.swift */,
@@ -825,6 +866,7 @@
 		0D7CDD0CA5A349CF8A25139F /* de */ = {
 			isa = PBXGroup;
 			children = (
+				2399298B2F85755300C302DB /* Translations_de_AI.swift */,
 				1F1275C3AEA34AD39A3A2A5B /* Translations_de_About.swift */,
 				139A78DAB0414DB48150EABA /* Translations_de_App.swift */,
 				56275922D00C4BA78C2395C1 /* Translations_de_Clinics.swift */,
@@ -844,6 +886,7 @@
 		0E85CC2601334C50B2DB41D1 /* ar */ = {
 			isa = PBXGroup;
 			children = (
+				239929872F85753F00C302DB /* Translations_ar_AI.swift */,
 				DE2585AE40E44F18BD20C237 /* Translations_ar_About.swift */,
 				8E238BFC84374B55AED67828 /* Translations_ar_App.swift */,
 				2AB93F4CD82747E8897C65E6 /* Translations_ar_Clinics.swift */,
@@ -871,6 +914,7 @@
 		2D0B7CA4C75E48FFB4F99A87 /* ru */ = {
 			isa = PBXGroup;
 			children = (
+				239929A12F8575B200C302DB /* Translations_ru_AI.swift */,
 				71FAAF07F2A04C75BB20425F /* Translations_ru_About.swift */,
 				508C8CE961C54BD2B5201445 /* Translations_ru_App.swift */,
 				62C148E5F7BC44B0A003377D /* Translations_ru_Clinics.swift */,
@@ -890,6 +934,7 @@
 		48AF5C5AB817474FB5D4516B /* en */ = {
 			isa = PBXGroup;
 			children = (
+				2399298D2F85755B00C302DB /* Translations_en_AI.swift */,
 				381E837EC2B14BA28F73D18F /* Translations_en_About.swift */,
 				9E1C007EF47A4C3DAA63EAB9 /* Translations_en_App.swift */,
 				D6DE6A57E42A4B4CB0AB0C46 /* Translations_en_Clinics.swift */,
@@ -934,6 +979,7 @@
 		4FFE5354BE854ED491932766 /* zh */ = {
 			isa = PBXGroup;
 			children = (
+				239929A92F8575D300C302DB /* Translations_zh_AI.swift */,
 				CDB306E3521A4A5197343B22 /* Translations_zh_About.swift */,
 				8B5669B3B1324EECBDE11E75 /* Translations_zh_App.swift */,
 				2F3240C6A6E64685874972A7 /* Translations_zh_Clinics.swift */,
@@ -953,6 +999,7 @@
 		6339FB24FCE74628B15CEEAD /* ko */ = {
 			isa = PBXGroup;
 			children = (
+				2399299B2F85759400C302DB /* Translations_ko_AI.swift */,
 				C5FCE10194A54B84BADF6B55 /* Translations_ko_About.swift */,
 				8A4DA547589D4F2EA293FF97 /* Translations_ko_App.swift */,
 				E13BBC61471248BA9D284DFB /* Translations_ko_Clinics.swift */,
@@ -972,6 +1019,7 @@
 		694091180CBC48E9B3B2A2F1 /* bn */ = {
 			isa = PBXGroup;
 			children = (
+				239929892F85754900C302DB /* Translations_bn_AI.swift */,
 				DF7D493750BB46E2A0470F8F /* Translations_bn_About.swift */,
 				C778C5445EB74D33A77B21C4 /* Translations_bn_App.swift */,
 				307FE2CAF1694A24AD8B7204 /* Translations_bn_Clinics.swift */,
@@ -991,6 +1039,7 @@
 		6D09DE04386F406285D665E6 /* ha */ = {
 			isa = PBXGroup;
 			children = (
+				239929932F85757300C302DB /* Translations_ha_AI.swift */,
 				179DF48CAB4E43A38D521655 /* Translations_ha_About.swift */,
 				EE09F9D31C0D42ED9FB2E9B9 /* Translations_ha_App.swift */,
 				F5B6852A09FB450DA89D6E11 /* Translations_ha_Clinics.swift */,
@@ -1010,6 +1059,7 @@
 		8885B394832B41EC95F69CDF /* vi */ = {
 			isa = PBXGroup;
 			children = (
+				239929A72F8575CB00C302DB /* Translations_vi_AI.swift */,
 				8304021212EC4014B967E0EE /* Translations_vi_About.swift */,
 				69607A55A97E4A5284DFC8D1 /* Translations_vi_App.swift */,
 				84D5751EAFAF41749957F82E /* Translations_vi_Clinics.swift */,
@@ -1029,6 +1079,7 @@
 		98FEF0128072486EAA43F680 /* fr */ = {
 			isa = PBXGroup;
 			children = (
+				239929912F85756B00C302DB /* Translations_fr_AI.swift */,
 				554C2BA627104D839953A83E /* Translations_fr_About.swift */,
 				F3E60ECE5FF34C17A363FEB1 /* Translations_fr_App.swift */,
 				D8E4F93063D54A9292255762 /* Translations_fr_Clinics.swift */,
@@ -1048,6 +1099,7 @@
 		A27B0E3F22FF4E2B90E19BE4 /* tl */ = {
 			isa = PBXGroup;
 			children = (
+				239929A32F8575BA00C302DB /* Translations_tl_AI.swift */,
 				656F14987E6F4D1EB2C2ED92 /* Translations_tl_About.swift */,
 				0622A09F277349759FFF5E71 /* Translations_tl_App.swift */,
 				E06E95EEBAC144CE9BCDCBF6 /* Translations_tl_Clinics.swift */,
@@ -1067,6 +1119,7 @@
 		C6CB47A2D73D43FD8C869DE1 /* ja */ = {
 			isa = PBXGroup;
 			children = (
+				239929992F85758C00C302DB /* Translations_ja_AI.swift */,
 				7C8C336B46964F26B2953D10 /* Translations_ja_About.swift */,
 				E7D4A75991344E429A85A2F2 /* Translations_ja_App.swift */,
 				D51CB5D999ED413D90F6DF60 /* Translations_ja_Clinics.swift */,
@@ -1086,6 +1139,7 @@
 		CE12C3F87E7445B489E60E87 /* pt */ = {
 			isa = PBXGroup;
 			children = (
+				2399299F2F8575A900C302DB /* Translations_pt_AI.swift */,
 				AA57D86473674C42BAD8E2BA /* Translations_pt_About.swift */,
 				C0F0D418616D426FBE7560BB /* Translations_pt_App.swift */,
 				963277FE3FDF4ED8BD39FE8E /* Translations_pt_Clinics.swift */,
@@ -1105,6 +1159,7 @@
 		CF3943C5F6AD49FCAB22A6A9 /* hi */ = {
 			isa = PBXGroup;
 			children = (
+				239929952F85757C00C302DB /* Translations_hi_AI.swift */,
 				E01C0CAD92BD406493EFA92D /* Translations_hi_About.swift */,
 				1C2996915618426497FBE3CD /* Translations_hi_App.swift */,
 				5D435B7CDD0E478788EC11E3 /* Translations_hi_Clinics.swift */,
@@ -1124,6 +1179,7 @@
 		DC6F693F4BE04B0BA0D4C6DE /* es */ = {
 			isa = PBXGroup;
 			children = (
+				2399298F2F85756300C302DB /* Translations_es_AI.swift */,
 				2F102025690B4373BE55E5B1 /* Translations_es_About.swift */,
 				5033E9FBBE2A4462AE68E947 /* Translations_es_App.swift */,
 				F29E7C9648B94C7389B40EDF /* Translations_es_Clinics.swift */,
@@ -1143,6 +1199,7 @@
 		E2754B78F28B4ECFB3072F6B /* it */ = {
 			isa = PBXGroup;
 			children = (
+				239929972F85758400C302DB /* Translations_it_AI.swift */,
 				6E6697BB03A6412DA73AE0CB /* Translations_it_About.swift */,
 				16B2118DD6E6413BBE41E367 /* Translations_it_App.swift */,
 				B39000784A4940BBB611D9B5 /* Translations_it_Clinics.swift */,
@@ -1195,6 +1252,7 @@
 		E53000002B0000000000003 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				239929832F8574DB00C302DB /* AIView.swift */,
 				E51000002B0000000000006 /* HomeView.swift */,
 				E51000002B0000000000007 /* AboutView.swift */,
 				E51000002B0000000000008 /* ResourcesView.swift */,
@@ -1222,6 +1280,7 @@
 		E53000002B0000000000005 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				239929852F8574F600C302DB /* AIService.swift */,
 				E51000002B0000000000005 /* NetworkManager.swift */,
 				0189862AAAC2457D9BE3DFCB /* StoreKitManager.swift */,
 				E51000002B0000000000019 /* LocalDataManager.swift */,
@@ -1408,6 +1467,7 @@
 		EC1B7745D11A4FC483C63AC4 /* pl */ = {
 			isa = PBXGroup;
 			children = (
+				2399299D2F85759E00C302DB /* Translations_pl_AI.swift */,
 				3319A27CDD3C4E3CB55EE1DF /* Translations_pl_About.swift */,
 				2B95223725A54EE18E12A55A /* Translations_pl_App.swift */,
 				EB5FDC2116AB4FCE8E5C7967 /* Translations_pl_Clinics.swift */,
@@ -1502,6 +1562,7 @@
 				C5629499908F4BD19333EA61 /* StoreKitManager.swift in Sources */,
 				E51000002B0000010000006 /* HomeView.swift in Sources */,
 				E51000002B0000010000007 /* AboutView.swift in Sources */,
+				2399299A2F85758C00C302DB /* Translations_ja_AI.swift in Sources */,
 				E51000002B0000010000008 /* ResourcesView.swift in Sources */,
 				E51000002B0000010000009 /* ClinicsView.swift in Sources */,
 				E51000002B0000010000010 /* CoverageQuizView.swift in Sources */,
@@ -1523,8 +1584,10 @@
 				15181AAD15251D9E3CCF673B /* ClinicsData_Part009.swift in Sources */,
 				969D7C826CF28BBC4B99752E /* ClinicsData_Part010.swift in Sources */,
 				1D25B5E7F379C2E2B9731974 /* ClinicsData_Part011.swift in Sources */,
+				239929902F85756300C302DB /* Translations_es_AI.swift in Sources */,
 				103BA6B5FF6A953992283ACA /* ClinicsData_Part012.swift in Sources */,
 				3C4F7CFD81B3969EBEB3BD1D /* ClinicsData_Part013.swift in Sources */,
+				239929A02F8575A900C302DB /* Translations_pt_AI.swift in Sources */,
 				9BC1919E9F94F6B4A50FDF37 /* ClinicsData_Part014.swift in Sources */,
 				E1B41F3B1504D1D6E2A89379 /* ClinicsData_Part015.swift in Sources */,
 				26BB65D27A3C631CD7D084A7 /* ClinicsData_Part016.swift in Sources */,
@@ -1551,6 +1614,7 @@
 				449F22F48E2FC0B44AC87F1D /* ClinicsData_Part037.swift in Sources */,
 				6B0173187F8FCAABF773570C /* ClinicsData_Part038.swift in Sources */,
 				02C6454779FEF81B23043696 /* ClinicsData_Part039.swift in Sources */,
+				239929A82F8575CB00C302DB /* Translations_vi_AI.swift in Sources */,
 				136653C28CA4EC475B066EFB /* ClinicsData_Part040.swift in Sources */,
 				392F25D90958731206AE3F0A /* ClinicsData_Part041.swift in Sources */,
 				C56FE9D01AC88DCBEFD942D9 /* ClinicsData_Part042.swift in Sources */,
@@ -1572,6 +1636,7 @@
 				9C5684854399B6F8D2B8471B /* ClinicsData_Part058.swift in Sources */,
 				7C10F2B84F9EA32F86686A91 /* ClinicsData_Part059.swift in Sources */,
 				9D0A82EFDD056301E325EC67 /* ClinicsData_Part060.swift in Sources */,
+				239929A42F8575BA00C302DB /* Translations_tl_AI.swift in Sources */,
 				55EC3FC3B6BD3ED8E8D15BB7 /* ClinicsData_Part061.swift in Sources */,
 				5EE39D1E975A713046E17CD6 /* ClinicsData_Part062.swift in Sources */,
 				44552C8A2A2BFFA86EEC7FAE /* ClinicsData_Part063.swift in Sources */,
@@ -1587,6 +1652,7 @@
 				EB1DA7DD17F4F75D6947477F /* ClinicsData_Part073.swift in Sources */,
 				DF22C9528AD11B366FD7BAAB /* ClinicsData_Part074.swift in Sources */,
 				D5A0F5DE328B0BB75F4F1511 /* ClinicsData_Part075.swift in Sources */,
+				2399299C2F85759400C302DB /* Translations_ko_AI.swift in Sources */,
 				1C0188A67BC539DBD73A3919 /* ClinicsData_Part076.swift in Sources */,
 				9FFAF7CB6A83C7D3FC908DDC /* ClinicsData_Part077.swift in Sources */,
 				884DDD74C683B7AD1B57BA53 /* ClinicsData_Part078.swift in Sources */,
@@ -1598,6 +1664,7 @@
 				6985128F6B2E8B85D872D6BC /* ClinicsData_Part084.swift in Sources */,
 				2A84C3977CD108514E764365 /* ClinicsData_Part085.swift in Sources */,
 				E029143F459DDF05B7F7DD9F /* ClinicsData_Part086.swift in Sources */,
+				2399299E2F85759E00C302DB /* Translations_pl_AI.swift in Sources */,
 				1DE82E35BFD6DAB7D440A2D6 /* ClinicsData_Part087.swift in Sources */,
 				39E689CCEDDD5BE0778D9B38 /* ClinicsData_Part088.swift in Sources */,
 				625002E850C89513F9B60CF4 /* ClinicsData_Part089.swift in Sources */,
@@ -1647,8 +1714,10 @@
 				634FCD5B72D13DE3349E0A01 /* ClinicsData_Part133.swift in Sources */,
 				4E61E78EC85481208266BBB8 /* ClinicsData_Part134.swift in Sources */,
 				8E3CC7C3B1CC8E74D69CD3E3 /* ClinicsData_Part135.swift in Sources */,
+				239929A22F8575B200C302DB /* Translations_ru_AI.swift in Sources */,
 				F79A87893BAE6785E62BDC97 /* ClinicsData_Part136.swift in Sources */,
 				C0444DDCD31E254E3978311B /* ClinicsData_Part137.swift in Sources */,
+				239929942F85757300C302DB /* Translations_ha_AI.swift in Sources */,
 				CD2809A6D0E0DC2CD2B44FAC /* ClinicsData_Part138.swift in Sources */,
 				2BBA24A20B419FA0D24AE792 /* ClinicsData_Part139.swift in Sources */,
 				A24040A51C379498E14EFF63 /* ClinicsData_Part140.swift in Sources */,
@@ -1668,6 +1737,7 @@
 				243746CF0C174AA8A0C4FBD2 /* Translations_ar_Clinics.swift in Sources */,
 				0A3409A676454C3BA2574BFA /* Translations_ar_Contact.swift in Sources */,
 				CE72721D435B4F149F9A42BA /* Translations_ar_Donate.swift in Sources */,
+				2399298C2F85755300C302DB /* Translations_de_AI.swift in Sources */,
 				D3C13C90D1104CAA86EACD6A /* Translations_ar_Events.swift in Sources */,
 				E4376B033D4A496CAD45DF32 /* Translations_ar_Home.swift in Sources */,
 				E3087042946D44AE9F7C84A6 /* Translations_ar_Insurance.swift in Sources */,
@@ -1686,6 +1756,8 @@
 				FC196ACD7A5E478791CEED0E /* Translations_bn_Newsletter.swift in Sources */,
 				A9FB31A5E10B4E0F99F35155 /* Translations_bn_Quiz.swift in Sources */,
 				2013DDE70F2047238FCE7E26 /* Translations_bn_Resources.swift in Sources */,
+				2399298A2F85754900C302DB /* Translations_bn_AI.swift in Sources */,
+				239929882F85753F00C302DB /* Translations_ar_AI.swift in Sources */,
 				5BB36F1AA1574B0C8731EE13 /* Translations_bn_Settings.swift in Sources */,
 				DCB53B9196904D038404FB9C /* Translations_de_About.swift in Sources */,
 				C18DFB5CB8084D208D0136D9 /* Translations_de_App.swift in Sources */,
@@ -1720,6 +1792,7 @@
 				D3538880A3744C6789D7D390 /* Translations_es_Home.swift in Sources */,
 				6EFA7CBBA21844C7B5CBECB1 /* Translations_es_Insurance.swift in Sources */,
 				38B2C2294E144874B7322BE0 /* Translations_es_Newsletter.swift in Sources */,
+				239929862F8574F600C302DB /* AIService.swift in Sources */,
 				176E0B3941724075B5DDC2BB /* Translations_es_Quiz.swift in Sources */,
 				FD099A30B0D543E3A3E2C2C9 /* Translations_es_Resources.swift in Sources */,
 				9CB1FD39C90140A9AC1CC5A7 /* Translations_es_Settings.swift in Sources */,
@@ -1741,8 +1814,10 @@
 				0B86EAD6D81F416A9E2D7D00 /* Translations_ha_Contact.swift in Sources */,
 				A7836325DBD0448B9E3E858D /* Translations_ha_Donate.swift in Sources */,
 				22F5F293BF9A46F9ACF07416 /* Translations_ha_Events.swift in Sources */,
+				239929AA2F8575D300C302DB /* Translations_zh_AI.swift in Sources */,
 				40D5E9FA455B47D1BED6EDB0 /* Translations_ha_Home.swift in Sources */,
 				CFFAAF02BC5947B3A4D45519 /* Translations_ha_Insurance.swift in Sources */,
+				2399298E2F85755B00C302DB /* Translations_en_AI.swift in Sources */,
 				2C8A9C2AA0274E478C7834D0 /* Translations_ha_Newsletter.swift in Sources */,
 				70C544DFE2214B6A988A0213 /* Translations_ha_Quiz.swift in Sources */,
 				08C305F673B24E48A7F71E7B /* Translations_ha_Resources.swift in Sources */,
@@ -1782,10 +1857,14 @@
 				9601DDB671C84360B7E2F4A6 /* Translations_ja_Newsletter.swift in Sources */,
 				06206586813F4C849552F4D2 /* Translations_ja_Quiz.swift in Sources */,
 				25CFA45268F44580B9D3037E /* Translations_ja_Resources.swift in Sources */,
+				239929962F85757C00C302DB /* Translations_hi_AI.swift in Sources */,
+				239929842F8574DB00C302DB /* AIView.swift in Sources */,
 				85B99F85992B4D8E9A44C8AF /* Translations_ja_Settings.swift in Sources */,
 				C1CF31B6C1AE42FD8C157169 /* Translations_ko_About.swift in Sources */,
 				CCCB4E9C327648CEAFADCA89 /* Translations_ko_App.swift in Sources */,
 				7B42B9554E054E0AB1D507C5 /* Translations_ko_Clinics.swift in Sources */,
+				239929922F85756B00C302DB /* Translations_fr_AI.swift in Sources */,
+				239929982F85758400C302DB /* Translations_it_AI.swift in Sources */,
 				2EAC921ADC294D0B991ADDDF /* Translations_ko_Contact.swift in Sources */,
 				DD4B2EB7EE994E1886406BEE /* Translations_ko_Donate.swift in Sources */,
 				CDA29CDE51544C11ADF32780 /* Translations_ko_Events.swift in Sources */,
@@ -1822,6 +1901,7 @@
 				6A888B7E84DB43E5879E9A77 /* Translations_ru_About.swift in Sources */,
 				56A2F100D555472DA71ECB4B /* Translations_ru_App.swift in Sources */,
 				85C7CADCCBE0464C86D14E70 /* Translations_ru_Clinics.swift in Sources */,
+				239929A62F8575C200C302DB /* Translations_ur_AI.swift in Sources */,
 				9EADA048F96542C8A09B5437 /* Translations_ru_Contact.swift in Sources */,
 				ADFB56A1E11C4E7B84D74215 /* Translations_ru_Donate.swift in Sources */,
 				7C0AE7850D8C4DC3B1E2C3B4 /* Translations_ru_Events.swift in Sources */,

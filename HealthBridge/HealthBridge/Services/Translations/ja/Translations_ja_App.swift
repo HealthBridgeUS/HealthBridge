@@ -6,6 +6,7 @@ let translations_ja_app: [String: String] = [
     "app.tab.clinics": "クリニック",
     "app.tab.quiz": "クイズ",
     "app.tab.resources": "リソース",
+    "app.tab.ai": "AI",
     "app.tab.menu": "メニュー",
     // Menu view header
     "menu.title": "HealthBridge",
@@ -15,6 +16,8 @@ let translations_ja_app: [String: String] = [
     "menu.section.support": "サポート",
     "menu.section.app": "アプリ",
     // Menu row titles
+    "menu.row.ai": "HealthBridge AI",
+    "menu.row.ai.subtitle": "Chat with your healthcare assistant",
     "menu.row.about": "私たちについて",
     "menu.row.about.subtitle": "私たちのミッションについて",
     "menu.row.events": "イベント",

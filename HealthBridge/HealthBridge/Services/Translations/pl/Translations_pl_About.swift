@@ -21,6 +21,7 @@ let translations_pl_about: [String: String] = [
     "about.partners.body": "HealthBridge z dumą współpracuje z organizacjami zaangażowanymi w poprawę dostępu do zdrowia w społeczności. Nasi partnerzy pomagają nam dotrzeć do większej liczby rodzin potrzebujących pomocy i zapewniać kompleksowe usługi wsparcia.",
     "about.partners.glow": "Glow Community Center",
     "about.partners.uca": "United Cultural Association",
+    "about.partners.ycs": "Youth Civic Service",
     // Team
     "about.team.title": "Nasz zespół",
     "about.team.body1": "HealthBridge został stworzony przez zespół zaangażowanych studentów i rzeczników społeczności, którzy wierzą, że każdy zasługuje na dostęp do wysokiej jakości informacji i usług zdrowotnych.",

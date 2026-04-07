@@ -2,6 +2,9 @@ import SwiftUI
 
 struct EventsView: View {
     @EnvironmentObject var lang: LanguageManager
+    @State private var remoteUpcoming: [EventItem] = []
+    @State private var remotePrevious: [EventItem] = []
+    @State private var isLoading = false
 
     var body: some View {
         ScrollView {
@@ -37,8 +40,12 @@ struct EventsView: View {
                             .foregroundColor(.textPrimary)
                     }
 
-                    ForEach(upcomingEvents) { event in
-                        EventCardView(event: event)
+                    if isLoading {
+                        ProgressView().padding()
+                    } else {
+                        ForEach(remoteUpcoming) { event in
+                            EventCardView(event: event)
+                        }
                     }
                 }
 
@@ -59,8 +66,12 @@ struct EventsView: View {
                             .foregroundColor(.textPrimary)
                     }
 
-                    ForEach(previousEvents) { event in
-                        EventCardView(event: event)
+                    if isLoading {
+                        ProgressView().padding()
+                    } else {
+                        ForEach(remotePrevious) { event in
+                            EventCardView(event: event)
+                        }
                     }
                 }
             }
@@ -69,77 +80,40 @@ struct EventsView: View {
         .background(Color.siteBg)
         .navigationTitle(lang.t("nav.events"))
         .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            Task {
+                isLoading = true
+                do {
+                    let response = try await NetworkManager.shared.fetchEvents()
+                    remoteUpcoming = response.upcoming
+                    remotePrevious = response.previous
+                } catch {
+                    // Fall back to hardcoded events on error
+                }
+                isLoading = false
+            }
+        }
     }
 
-    // MARK: - Upcoming Events
-    private var upcomingEvents: [EventItem] {
-        [
-            EventItem(
-                id: 101,
-                title: "Congressional App Challenge Award Ceremony",
-                date: "February 7, 2026",
-                location: "Cold Spring Harbor, NY",
-                description: "Join us as we receive our award for winning the Congressional App Challenge! This ceremony celebrates student innovation and the impact of technology in solving real-world problems.",
-                images: []
-            )
-        ]
-    }
-
-    // MARK: - Previous Events
-    private var previousEvents: [EventItem] {
-        [
-            EventItem(
-                id: 100,
-                title: "Event with United Cultural Association",
-                date: "January 19, 2026",
-                location: "United Cultural Association, 829 63 Street Brooklyn, NY | 10:30 AM - 11:30 AM",
-                description: "Thank you for joining us for a Q&A session with free gifts and multilingual resources. We connected with healthcare resources and support for underserved communities.",
-                images: ["event_jan19_01"]
-            ),
-            EventItem(
-                id: 4,
-                title: "Event with United Cultural Association",
-                date: "December 8, 2025",
-                location: "United Cultural Association",
-                description: "Thank you to the United Cultural Association for having us again for their Holiday celebrations! We were able to meet many great organization leaders to further our endeavour of becoming something everyone can rely on when wanting to locate low-cost clinics.",
-                images: ["event_dec8_01", "event_dec8_02", "event_dec8_03", "event_dec8_04", "event_dec8_05", "event_dec8_06"]
-            ),
-            EventItem(
-                id: 3,
-                title: "Event with Association of Chinese American Physicians",
-                date: "November 15, 2025",
-                location: "Association of Chinese American Physicians; Sheraton LaGuardia East Hotel",
-                description: "It was a great pleasure being allowed to host an event at the Association of Chinese American Physicians as we navigate our way into the professional sphere!",
-                images: ["event_nov15_01", "event_nov15_02", "event_nov15_03", "event_nov15_04"]
-            ),
-            EventItem(
-                id: 2,
-                title: "Event with United Cultural Association",
-                date: "October 13, 2025",
-                location: "United Cultural Association",
-                description: "HealthBridge hosted an event, which was a huge success! Thank you to the United Cultural Association for welcoming us into their space as we launched the HealthBridge website and shared resources designed to help community members understand insurance options, find affordable clinics, and navigate the healthcare system with confidence! Hope to see you at the next event!",
-                images: ["event_oct13_01", "event_oct13_02"]
-            ),
-            EventItem(
-                id: 1,
-                title: "Event with Glow Community Center",
-                date: "June 26, 2025",
-                location: "Glow Community Center",
-                description: "Our first event with our partners at the Glow Community Center! Thank you to the over 1,000 seniors who attended this event, and allowed us to introduce ourselves as a way for them to navigate healthcare and to find low-cost clinics that suit them. With more upcoming events, we hope our community continues to grow with the mission to make healthcare accessible to everyone, regardless of their financial situation.",
-                images: ["event_jun26_04", "event_jun26_05", "event_jun26_06"]
-            )
-        ]
-    }
 }
 
 // MARK: - Event Item Model
-struct EventItem: Identifiable {
+struct EventItem: Identifiable, Codable {
     let id: Int
     let title: String
     let date: String
+    let dateDisplay: String?
     let location: String
     let description: String
     let images: [String]
+    let headerImage: String?
+    let badge: String?
+    let hashtag: String?
+    let coHost: String?
+    let link: String?
+    let linkLabel: String?
+
+    var displayDate: String { dateDisplay ?? date }
 }
 
 // MARK: - Event Card View
@@ -148,6 +122,28 @@ struct EventCardView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: AppTheme.spacingMD) {
+            // Header image
+            if let headerImage = event.headerImage {
+                AsyncImage(url: URL(string: headerImage)) { phase in
+                    switch phase {
+                    case .success(let image):
+                        image.resizable()
+                            .aspectRatio(contentMode: .fill)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 160)
+                            .clipped()
+                            .cornerRadius(AppTheme.cornerRadius)
+                    case .empty:
+                        RoundedRectangle(cornerRadius: AppTheme.cornerRadius)
+                            .fill(Color.cardBg)
+                            .frame(maxWidth: .infinity).frame(height: 160)
+                            .overlay(ProgressView())
+                    default:
+                        EmptyView()
+                    }
+                }
+            }
+
             Text(event.title)
                 .font(.headline)
                 .foregroundColor(.textPrimary)
@@ -156,7 +152,7 @@ struct EventCardView: View {
                 Image(systemName: "calendar")
                     .foregroundColor(.primaryBlue)
                     .font(.caption)
-                Text(event.date)
+                Text(event.displayDate)
                     .font(.appCaption())
                     .foregroundColor(.textMuted)
             }

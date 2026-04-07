@@ -1396,8 +1396,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const language = typeof req.body.language === "string" ? req.body.language.slice(0, 5) : undefined;
-      const response = await handleChat(validatedMessages, language);
-      res.json({ response, remaining: rateCheck.remaining });
+      const result = await handleChat(validatedMessages, language);
+      res.json({ response: result.response, clinics: result.clinics, insurance: result.insurance, remaining: rateCheck.remaining });
     } catch (error) {
       console.error("Chat API error:", error);
       res.status(500).json({ error: "Failed to process chat message" });

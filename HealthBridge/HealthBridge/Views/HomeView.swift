@@ -19,6 +19,9 @@ struct HomeView: View {
                 // Congressional App Challenge Winner
                 congressionalSection
 
+                // AI Announcement
+                aiAnnouncementSection
+
                 // Feature Cards Grid
                 featureCardsSection
 
@@ -139,6 +142,51 @@ struct HomeView: View {
         .glassCard()
     }
 
+    // MARK: - AI Announcement Section
+    private var aiAnnouncementSection: some View {
+        VStack(alignment: .leading, spacing: AppTheme.spacingMD) {
+            HStack(spacing: AppTheme.spacingSM) {
+                Badge(text: lang.t("home.ai.badge"), color: .white, backgroundColor: Color(hex: "5c3d2e"))
+                Spacer()
+                Image(systemName: "bubble.left.and.bubble.right.fill")
+                    .foregroundColor(Color(hex: "5c3d2e"))
+                    .font(.title2)
+            }
+
+            Text(lang.t("home.ai.title"))
+                .font(.appHeadline())
+                .foregroundColor(.textPrimary)
+
+            Text(lang.t("home.ai.body"))
+                .font(.appBody())
+                .foregroundColor(.textSecondary)
+
+            NavigationLink(destination: AIView()) {
+                HStack {
+                    Image(systemName: "sparkles")
+                    Text(lang.t("home.ai.cta"))
+                }
+                .font(.appBody())
+                .fontWeight(.semibold)
+                .foregroundColor(.white)
+                .padding(.horizontal, AppTheme.spacingLG)
+                .padding(.vertical, AppTheme.spacingMD)
+                .background(
+                    LinearGradient(
+                        gradient: Gradient(colors: [Color(hex: "5c3d2e"), Color(hex: "c8956c")]),
+                        startPoint: .leading,
+                        endPoint: .trailing
+                    )
+                )
+                .cornerRadius(AppTheme.buttonCornerRadius)
+            }
+        }
+        .padding(AppTheme.spacingLG)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(hex: "fdf6ee"))
+        .glassCard()
+    }
+
     // MARK: - Feature Cards Section
     private var featureCardsSection: some View {
         LazyVGrid(columns: [
@@ -185,18 +233,25 @@ struct HomeView: View {
 
     // MARK: - Partnership Section
     private var partnershipSection: some View {
-        VStack(spacing: AppTheme.spacingMD) {
-            Badge(text: lang.t("home.partnership.badge"), color: Color(hex: "166534"), backgroundColor: Color(hex: "dcfce7"))
+        VStack(alignment: .leading, spacing: AppTheme.spacingMD) {
+            HStack(spacing: AppTheme.spacingMD) {
+                Image("ycs_logo")
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 56, height: 56)
+                    .cornerRadius(10)
 
-            Text(lang.t("home.partnership.title"))
-                .font(.appHeadline())
-                .foregroundColor(Color(hex: "166534"))
-                .multilineTextAlignment(.center)
+                VStack(alignment: .leading, spacing: 2) {
+                    Badge(text: lang.t("home.partnership.badge"), color: Color(hex: "5c3d2e"), backgroundColor: Color(hex: "5c3d2e").opacity(0.1))
+                    Text("Youth Civic Service")
+                        .font(.appSubheadline())
+                        .foregroundColor(.textPrimary)
+                }
+            }
 
             Text(lang.t("home.partnership.body"))
                 .font(.appBody())
                 .foregroundColor(.textSecondary)
-                .multilineTextAlignment(.center)
 
             HStack(spacing: AppTheme.spacingMD) {
                 NavigationLink(destination: AboutView()) {
@@ -206,7 +261,7 @@ struct HomeView: View {
                         .foregroundColor(.white)
                         .padding(.horizontal, AppTheme.spacingMD)
                         .padding(.vertical, AppTheme.spacingSM)
-                        .background(Color(hex: "16a34a"))
+                        .background(Color(hex: "5c3d2e"))
                         .cornerRadius(AppTheme.buttonCornerRadius)
                 }
 
@@ -214,24 +269,19 @@ struct HomeView: View {
                     Text(lang.t("home.partnership.cta.involved"))
                         .font(.appCaption())
                         .fontWeight(.semibold)
-                        .foregroundColor(Color(hex: "16a34a"))
+                        .foregroundColor(Color(hex: "5c3d2e"))
                         .padding(.horizontal, AppTheme.spacingMD)
                         .padding(.vertical, AppTheme.spacingSM)
                         .overlay(
                             RoundedRectangle(cornerRadius: AppTheme.buttonCornerRadius)
-                                .stroke(Color(hex: "16a34a"), lineWidth: 1)
+                                .stroke(Color(hex: "5c3d2e"), lineWidth: 1)
                         )
                 }
             }
         }
         .padding(AppTheme.spacingLG)
-        .background(
-            LinearGradient(
-                gradient: Gradient(colors: [Color(hex: "f0fdf4"), Color(hex: "eff6ff")]),
-                startPoint: .leading,
-                endPoint: .trailing
-            )
-        )
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(hex: "fdf6ee"))
         .glassCard()
     }
 

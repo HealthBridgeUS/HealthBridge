@@ -131,13 +131,13 @@ struct PrimaryButtonModifier: ViewModifier {
             .padding(.vertical, AppTheme.spacingMD)
             .background(
                 LinearGradient(
-                    gradient: Gradient(colors: [Color.primaryBlue, Color(hex: "22c55e")]),
+                    gradient: Gradient(colors: [Color(hex: "5c3d2e"), Color(hex: "c8956c")]),
                     startPoint: .leading,
                     endPoint: .trailing
                 )
             )
             .cornerRadius(AppTheme.buttonCornerRadius)
-            .shadow(color: Color.primaryBlue.opacity(0.3), radius: 8, x: 0, y: 4)
+            .shadow(color: Color(hex: "5c3d2e").opacity(0.3), radius: 8, x: 0, y: 4)
     }
 }
 

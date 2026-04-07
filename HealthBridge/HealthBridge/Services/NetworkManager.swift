@@ -424,6 +424,19 @@ class NetworkManager: ObservableObject {
         return false
     }
     
+    // MARK: - Events API
+    func fetchEvents() async throws -> (upcoming: [EventItem], previous: [EventItem]) {
+        if isOnline {
+            do {
+                let response: EventsResponse = try await apiRequest(endpoint: "/api/events")
+                return (response.upcoming, response.previous)
+            } catch {
+                return ([], [])
+            }
+        }
+        return ([], [])
+    }
+
     // MARK: - Visit Count
     func fetchVisitCount() async -> Int? {
         if isOnline {
@@ -513,3 +526,8 @@ struct ReviewSubmission: Codable {
 }
 
 struct EmptyBody: Encodable {}
+
+struct EventsResponse: Codable {
+    let upcoming: [EventItem]
+    let previous: [EventItem]
+}

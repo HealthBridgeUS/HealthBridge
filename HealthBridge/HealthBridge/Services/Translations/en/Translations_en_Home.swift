@@ -31,10 +31,15 @@ let translations_en_home: [String: String] = [
     "home.cards.learn_more": "Learn More",
     // Partnership section
     "home.partnership.badge": "New Partnership",
-    "home.partnership.title": "Partnering with Glow Community Center",
-    "home.partnership.body": "We are excited to announce our new partnership with Glow Community Center to expand healthcare access and wellness programs in our community.",
-    "home.partnership.cta.learn": "Learn More About Our Partnership",
+    "home.partnership.title": "Partnering with Youth Civic Service",
+    "home.partnership.body": "HealthBridge has partnered with Youth Civic Service to co-host NYC Tech Week 2026 in Chinatown, Manhattan. Together we are connecting young innovators with underserved communities to expand healthcare access across New York City.",
+    "home.partnership.cta.learn": "Learn More",
     "home.partnership.cta.involved": "Get Involved",
+    // AI announcement section
+    "home.ai.badge": "New",
+    "home.ai.title": "HealthBridge AI is Now on the App",
+    "home.ai.body": "Ask our AI assistant to find clinics near you, explain insurance options, or answer any healthcare question — in 18 languages.",
+    "home.ai.cta": "Try HealthBridge AI",
     // Social media section
     "home.social.title": "Connect With Us",
     "home.social.description": "Follow us on social media for health tips, community updates, and latest resources",

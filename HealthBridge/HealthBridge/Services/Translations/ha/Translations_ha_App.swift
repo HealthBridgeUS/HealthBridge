@@ -6,6 +6,7 @@ let translations_ha_app: [String: String] = [
     "app.tab.clinics": "Asibitoci",
     "app.tab.quiz": "Gwaji",
     "app.tab.resources": "Albarkatu",
+    "app.tab.ai": "AI",
     "app.tab.menu": "Menu",
     // Menu view header
     "menu.title": "HealthBridge",
@@ -15,6 +16,8 @@ let translations_ha_app: [String: String] = [
     "menu.section.support": "Taimako",
     "menu.section.app": "App",
     // Menu row titles
+    "menu.row.ai": "HealthBridge AI",
+    "menu.row.ai.subtitle": "Chat with your healthcare assistant",
     "menu.row.about": "Game da Mu",
     "menu.row.about.subtitle": "Koyi game da aikinmu",
     "menu.row.events": "Abubuwan da ke faruwa",

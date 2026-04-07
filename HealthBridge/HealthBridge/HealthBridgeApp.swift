@@ -143,6 +143,7 @@ struct MenuView: View {
                 // Main Menu Items
                 VStack(spacing: 0) {
                     MenuSection(title: lang.t("menu.section.explore")) {
+                        MenuRow(icon: "bubble.left.and.bubble.right.fill", title: lang.t("menu.row.ai"), subtitle: lang.t("menu.row.ai.subtitle"), destination: AnyView(AIView()))
                         MenuRow(icon: "info.circle.fill", title: lang.t("menu.row.about"), subtitle: lang.t("menu.row.about.subtitle"), destination: AnyView(AboutView()))
                         MenuRow(icon: "calendar", title: lang.t("menu.row.events"), subtitle: lang.t("menu.row.events.subtitle"), destination: AnyView(EventsView()))
                         MenuRow(icon: "building.2.fill", title: lang.t("menu.row.insurance"), subtitle: lang.t("menu.row.insurance.subtitle"), destination: AnyView(InsuranceProvidersView()))

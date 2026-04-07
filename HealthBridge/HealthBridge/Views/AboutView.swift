@@ -65,29 +65,46 @@ struct AboutView: View {
                         .font(.appBody())
                         .foregroundColor(.textMuted)
 
-                    HStack(spacing: AppTheme.spacingLG) {
-                        VStack(spacing: AppTheme.spacingSM) {
-                            Image("glow_logo")
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
-                                .frame(width: 80, height: 80)
-                                .cornerRadius(8)
-                            Text(lang.t("about.partners.glow"))
-                                .font(.appCaption())
-                                .foregroundColor(.textPrimary)
-                                .multilineTextAlignment(.center)
+                    VStack(spacing: AppTheme.spacingMD) {
+                        HStack(spacing: AppTheme.spacingLG) {
+                            VStack(spacing: AppTheme.spacingSM) {
+                                Image("glow_logo")
+                                    .resizable()
+                                    .aspectRatio(contentMode: .fit)
+                                    .frame(width: 80, height: 80)
+                                    .cornerRadius(8)
+                                Text(lang.t("about.partners.glow"))
+                                    .font(.appCaption())
+                                    .foregroundColor(.textPrimary)
+                                    .multilineTextAlignment(.center)
+                            }
+                            .frame(maxWidth: .infinity)
+                            .padding(AppTheme.spacingLG)
+                            .glassCard()
+
+                            VStack(spacing: AppTheme.spacingSM) {
+                                Image("uca_logo")
+                                    .resizable()
+                                    .aspectRatio(contentMode: .fit)
+                                    .frame(width: 80, height: 80)
+                                    .cornerRadius(8)
+                                Text(lang.t("about.partners.uca"))
+                                    .font(.appCaption())
+                                    .foregroundColor(.textPrimary)
+                                    .multilineTextAlignment(.center)
+                            }
+                            .frame(maxWidth: .infinity)
+                            .padding(AppTheme.spacingLG)
+                            .glassCard()
                         }
-                        .frame(maxWidth: .infinity)
-                        .padding(AppTheme.spacingLG)
-                        .glassCard()
 
                         VStack(spacing: AppTheme.spacingSM) {
-                            Image("uca_logo")
+                            Image("ycs_logo")
                                 .resizable()
                                 .aspectRatio(contentMode: .fit)
-                                .frame(width: 80, height: 80)
-                                .cornerRadius(8)
-                            Text(lang.t("about.partners.uca"))
+                                .frame(width: 240, height: 240)
+                                .cornerRadius(12)
+                            Text(lang.t("about.partners.ycs"))
                                 .font(.appCaption())
                                 .foregroundColor(.textPrimary)
                                 .multilineTextAlignment(.center)

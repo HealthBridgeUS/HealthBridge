@@ -86,10 +86,17 @@ struct DonateView: View {
                         }
                         .padding(.vertical, AppTheme.spacingMD)
                     } else if store.products.isEmpty {
-                        Text(lang.t("donate.iap.unavailable"))
+                        VStack(spacing: AppTheme.spacingSM) {
+                            Text(lang.t("donate.iap.unavailable"))
+                                .font(.appCaption())
+                                .foregroundColor(.textMuted)
+                            Button(lang.t("action.retry")) {
+                                store.retry()
+                            }
                             .font(.appCaption())
-                            .foregroundColor(.textMuted)
-                            .padding(.vertical, AppTheme.spacingSM)
+                            .foregroundColor(.primaryBlue)
+                        }
+                        .padding(.vertical, AppTheme.spacingSM)
                     } else {
                         VStack(spacing: AppTheme.spacingSM) {
                             ForEach(store.products, id: \.id) { product in
@@ -180,6 +187,11 @@ struct DonateView: View {
         .background(Color.siteBg)
         .navigationTitle(lang.t("nav.donate"))
         .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            if store.products.isEmpty && !store.isLoading {
+                store.retry()
+            }
+        }
     }
 
     private func openPayPal() {

@@ -19,18 +19,31 @@ class StoreKitManager: ObservableObject {
     ]
 
     init() {
-        Task { await loadProducts() }
+        Task { await loadProductsWithRetry() }
     }
 
-    func loadProducts() async {
+    func retry() {
+        Task { await loadProductsWithRetry() }
+    }
+
+    func loadProductsWithRetry() async {
         isLoading = true
-        defer { isLoading = false }
-        do {
-            let loaded = try await Product.products(for: productIDs)
-            products = loaded.sorted { $0.price < $1.price }
-        } catch {
-            purchaseError = "Could not load donation options."
+        for attempt in 1...3 {
+            do {
+                let loaded = try await Product.products(for: productIDs)
+                if !loaded.isEmpty {
+                    products = loaded.sorted { $0.price < $1.price }
+                    isLoading = false
+                    return
+                }
+            } catch {
+                purchaseError = "Could not load donation options."
+            }
+            if attempt < 3 {
+                try? await Task.sleep(nanoseconds: 2_000_000_000)
+            }
         }
+        isLoading = false
     }
 
     func purchase(_ product: Product) async -> PurchaseResult {

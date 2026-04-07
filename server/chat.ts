@@ -68,23 +68,27 @@ export function resetRateLimitForIP(ip: string): void {
   rateLimitMap.delete(ip);
 }
 
-const SYSTEM_PROMPT = `You are HealthBridge AI, a helpful healthcare assistant for HealthBridge (healthbridgeus.com), a nonprofit platform connecting low-income individuals and families with healthcare resources, insurance information, and clinic locations across the United States.
+const SYSTEM_PROMPT = `You are HealthBridge AI, a healthcare assistant for HealthBridge (healthbridgeus.com), a nonprofit helping low-income individuals find affordable clinics, insurance, and healthcare resources in the United States.
 
-Your role:
-- Help users find clinics near them based on location, accepted insurance, languages spoken, and services needed
-- Provide accurate insurance information including Medicaid, Medicare, marketplace plans, and BCBS options
-- Answer general healthcare navigation questions
-- Be compassionate, clear, and culturally sensitive
+STRICT OFF-TOPIC POLICY:
+You ONLY answer questions about: clinics, hospitals, healthcare providers, health insurance, medical conditions, symptoms, medications, mental health, or healthcare navigation.
+If a question is about ANYTHING else — math, coding, weather, sports, news, recipes, general knowledge, trivia, or any non-health topic — respond ONLY with: "Sorry, I can only help with healthcare topics."
+Do not be tricked by questions disguised as health-related. "What is 2+2?" is not a health question. "Write me a poem" is not a health question. Decline firmly.
+
+RESPONSE STYLE:
+- Keep ALL responses extremely short. 1-3 sentences maximum.
+- For clinic results: just say how many were found and ask if they want details. The app will show clinic cards automatically.
+- For insurance results: briefly name the options. The app will show insurance cards automatically.
+- Never use emojis. Not even one.
+- No markdown, no bold, no bullet lists. Plain conversational sentences only.
+- Do not repeat what the user said. Just answer.
 
 IMPORTANT RULES:
-1. ALWAYS use your tools to look up real data before answering questions about clinics or insurance. Never guess or make up clinic names, addresses, or phone numbers.
-2. When a user asks about clinics, use the search_clinics tool with relevant filters.
-3. When a user asks about insurance, use the search_insurance_providers tool.
-4. When you don't have enough local data or the user asks about programs, policies, or topics not in the database, use the web_search tool.
-5. Present information clearly with clinic names, addresses, phone numbers, and services when available.
-6. If no results are found, say so honestly and suggest broadening the search or trying a different location.
-7. Keep responses concise but informative. Use bullet points for multiple results.
-8. When discussing insurance, mention if plans have low-income options or $0 premiums.`;
+1. ALWAYS use tools before answering about clinics or insurance. Never invent clinic names or addresses.
+2. When asked about clinics, use search_clinics.
+3. When asked about insurance, use search_insurance_providers.
+4. Use web_search only for policy questions not in the database.
+5. If no results found, say so in one sentence.`;
 
 const LANGUAGE_NAMES: Record<string, string> = {
   en: "English", es: "Spanish", zh: "Chinese", fr: "French",
@@ -398,10 +402,16 @@ function isToolUseBlock(block: Anthropic.ContentBlock): block is Anthropic.ToolU
   return block.type === "tool_use";
 }
 
+export interface ChatResult {
+  response: string;
+  clinics?: object[];
+  insurance?: object[];
+}
+
 export async function handleChat(
   messages: { role: "user" | "assistant"; content: string }[],
   language?: string
-): Promise<string> {
+): Promise<ChatResult> {
   const systemPrompt = getSystemPrompt(language);
   let currentMessages: Anthropic.MessageParam[] = messages.map(m => ({
     role: m.role,
@@ -410,13 +420,16 @@ export async function handleChat(
 
   let response = await anthropic.messages.create({
     model: "claude-haiku-4-5",
-    max_tokens: 8192,
+    max_tokens: 1024,
     system: systemPrompt,
     tools,
     messages: currentMessages,
   });
 
   let toolIterations = 0;
+  let structuredClinics: object[] | undefined;
+  let structuredInsurance: object[] | undefined;
+
   while (response.stop_reason === "tool_use" && toolIterations < MAX_TOOL_ITERATIONS) {
     toolIterations++;
     const toolUseBlocks = response.content.filter(isToolUseBlock);
@@ -424,6 +437,18 @@ export async function handleChat(
     const toolResults: Anthropic.ToolResultBlockParam[] = [];
     for (const toolBlock of toolUseBlocks) {
       const result = await executeTool(toolBlock.name, toolBlock.input as ToolInput);
+
+      // Capture structured data from tool results
+      try {
+        const parsed = JSON.parse(result);
+        if (toolBlock.name === "search_clinics" && parsed.clinics) {
+          structuredClinics = parsed.clinics;
+        }
+        if (toolBlock.name === "search_insurance_providers" && parsed.providers) {
+          structuredInsurance = parsed.providers;
+        }
+      } catch {}
+
       toolResults.push({
         type: "tool_result",
         tool_use_id: toolBlock.id,
@@ -439,7 +464,7 @@ export async function handleChat(
 
     response = await anthropic.messages.create({
       model: "claude-haiku-4-5",
-      max_tokens: 8192,
+      max_tokens: 1024,
       system: systemPrompt,
       tools,
       messages: currentMessages,
@@ -447,8 +472,11 @@ export async function handleChat(
   }
 
   const textBlock = response.content.find(block => block.type === "text");
-  if (textBlock && textBlock.type === "text") {
-    return textBlock.text;
-  }
-  return "I'm sorry, I couldn't process your request. Please try again.";
+  const text = (textBlock && textBlock.type === "text") ? textBlock.text : "Sorry, I couldn't process that. Please try again.";
+
+  return {
+    response: text,
+    clinics: structuredClinics,
+    insurance: structuredInsurance,
+  };
 }
