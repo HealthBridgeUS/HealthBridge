@@ -16,23 +16,23 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useTranslation } from "react-i18next";
 
-// Form schema for donation info before redirecting to PayPal
 const donationFormSchema = z.object({
-  fullName: z.string().min(1, "Full name is required"),
-  email: z.string().email("Invalid email address"),
-  amount: z.string().min(1, "Amount is required"),
+  fullName: z.string().min(1),
+  email: z.string().email(),
+  amount: z.string().min(1),
   message: z.string().optional(),
 });
 
 type DonationFormValues = z.infer<typeof donationFormSchema>;
 
 export default function DonatePage() {
+  const { t } = useTranslation();
   const { toast } = useToast();
   const [isProcessing, setIsProcessing] = useState(false);
   const [selectedAmount, setSelectedAmount] = useState("25");
   
-  // Initialize form with default values
   const form = useForm<DonationFormValues>({
     resolver: zodResolver(donationFormSchema),
     defaultValues: {
@@ -43,12 +43,10 @@ export default function DonatePage() {
     },
   });
   
-  // Process donation submission - record intent and redirect to PayPal
   const onSubmit = async (data: DonationFormValues) => {
     setIsProcessing(true);
     
     try {
-      // Log the donation attempt to our database
       await apiRequest("POST", "/api/donations/track", {
         fullName: data.fullName,
         email: data.email,
@@ -58,15 +56,11 @@ export default function DonatePage() {
       });
       
       toast({
-        title: "Thank you for your donation intent!",
-        description: "You'll be redirected to PayPal to complete your donation.",
+        title: t("Thank you for your donation intent!"),
+        description: t("You'll be redirected to PayPal to complete your donation."),
       });
       
-      // Set a delay before redirecting to PayPal
       setTimeout(() => {
-        // Redirect to PayPal with the donation amount
-        // Note: Replace this with your actual PayPal.me link when you have it
-        // For now this is a placeholder - you will need to update with your actual PayPal address
         const paypalLink = `https://www.paypal.com/paypalme/HealthBridgeUS/${data.amount}`;
         window.open(paypalLink, "_blank");
         setIsProcessing(false);
@@ -74,8 +68,8 @@ export default function DonatePage() {
     } catch (error) {
       console.error("Error logging donation:", error);
       toast({
-        title: "Error",
-        description: "There was a problem processing your donation intent. Please try again.",
+        title: t("Error"),
+        description: t("There was a problem processing your donation intent. Please try again."),
         variant: "destructive",
       });
       setIsProcessing(false);
@@ -88,9 +82,9 @@ export default function DonatePage() {
     <div className="container mx-auto py-12 px-4">
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-10">
-          <h1 className="text-3xl font-bold mb-4">Support Our Mission</h1>
+          <h1 className="text-3xl font-bold mb-4">{t('Support Our Mission')}</h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Your donation helps us provide essential healthcare resources and information to underserved communities.
+            {t('Your donation helps us provide essential healthcare resources and information to underserved communities.')}
           </p>
         </div>
         
@@ -98,18 +92,18 @@ export default function DonatePage() {
           <div className="md:col-span-5">
             <Card className="glass-card">
               <CardHeader>
-                <CardTitle>Why Donate?</CardTitle>
+                <CardTitle>{t('Why Donate?')}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <p>
-                  Your support enables us to:
+                  {t('Your support enables us to:')}
                 </p>
                 <ul className="list-disc pl-5 space-y-2">
-                  <li>Increase access to healthcare information for low-income families</li>
-                  <li>Develop multilingual resources in 18+ languages</li>
-                  <li>Expand our database of affordable clinics and health services</li>
-                  <li>Create educational content about health insurance options</li>
-                  <li>Maintain and enhance our digital platforms</li>
+                  <li>{t('Increase access to healthcare information for low-income families')}</li>
+                  <li>{t('Develop multilingual resources in 18+ languages')}</li>
+                  <li>{t('Expand our database of affordable clinics and health services')}</li>
+                  <li>{t('Create educational content about health insurance options')}</li>
+                  <li>{t('Maintain and enhance our digital platforms')}</li>
                 </ul>
                 
                 <Separator className="my-6" />
@@ -117,10 +111,10 @@ export default function DonatePage() {
                 <div className="bg-primary/5 p-4 rounded-lg">
                   <h3 className="font-medium flex items-center mb-2">
                     <Instagram className="mr-2 h-5 w-5" />
-                    Follow Us on Social Media
+                    {t('Follow Us on Social Media')}
                   </h3>
                   <p className="text-sm mb-3">
-                    Join our community and stay updated with the latest resources and information.
+                    {t('Join our community and stay updated with the latest resources and information.')}
                   </p>
                   <Button variant="outline" size="sm" asChild>
                     <a 
@@ -142,16 +136,16 @@ export default function DonatePage() {
           <div className="md:col-span-7">
             <Card className="glass-card">
               <CardHeader>
-                <CardTitle>Make a Donation</CardTitle>
+                <CardTitle>{t('Make a Donation')}</CardTitle>
                 <CardDescription>
-                  Your contribution makes a difference
+                  {t('Your contribution makes a difference')}
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <Form {...form}>
                   <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                     <div className="space-y-4">
-                      <FormLabel>Select Donation Amount</FormLabel>
+                      <FormLabel>{t('Select Donation Amount')}</FormLabel>
                       <RadioGroup 
                         defaultValue="25" 
                         className="grid grid-cols-2 sm:grid-cols-4 gap-2"
@@ -170,7 +164,7 @@ export default function DonatePage() {
                               className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-3 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary cursor-pointer w-full"
                             >
                               {amount === "custom" ? (
-                                <span>Custom</span>
+                                <span>{t('Custom')}</span>
                               ) : (
                                 <>
                                   <span className="text-sm font-semibold">${amount}</span>
@@ -195,7 +189,7 @@ export default function DonatePage() {
                                   <Input
                                     type="number"
                                     min="1"
-                                    placeholder="Enter amount"
+                                    placeholder={t('Enter amount')}
                                     {...field}
                                     className="pl-10"
                                   />
@@ -218,7 +212,7 @@ export default function DonatePage() {
                           htmlFor="recurring" 
                           className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
                         >
-                          Make this a monthly recurring donation
+                          {t('Make this a monthly recurring donation')}
                         </label>
                       </div>
                     </div>
@@ -231,7 +225,7 @@ export default function DonatePage() {
                         name="fullName"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Full Name</FormLabel>
+                            <FormLabel>{t('Full Name')}</FormLabel>
                             <FormControl>
                               <Input {...field} />
                             </FormControl>
@@ -245,7 +239,7 @@ export default function DonatePage() {
                         name="email"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Email</FormLabel>
+                            <FormLabel>{t('Email')}</FormLabel>
                             <FormControl>
                               <Input type="email" {...field} />
                             </FormControl>
@@ -265,7 +259,7 @@ export default function DonatePage() {
                           htmlFor="anonymous" 
                           className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
                         >
-                          Make this donation anonymous
+                          {t('Make this donation anonymous')}
                         </label>
                       </div>
                     </div>
@@ -277,19 +271,19 @@ export default function DonatePage() {
                       name="paymentMethod"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Payment Method</FormLabel>
+                          <FormLabel>{t('Payment Method')}</FormLabel>
                           <Select 
                             onValueChange={field.onChange} 
                             defaultValue={field.value}
                           >
                             <FormControl>
                               <SelectTrigger>
-                                <SelectValue placeholder="Select payment method" />
+                                <SelectValue placeholder={t('Select payment method')} />
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent>
-                              <SelectItem value="credit">Credit/Debit Card</SelectItem>
-                              <SelectItem value="paypal">PayPal</SelectItem>
+                              <SelectItem value="credit">{t('Credit/Debit Card')}</SelectItem>
+                              <SelectItem value="paypal">{t('PayPal')}</SelectItem>
                             </SelectContent>
                           </Select>
                           <FormMessage />
@@ -302,10 +296,10 @@ export default function DonatePage() {
                       name="message"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Message (Optional)</FormLabel>
+                          <FormLabel>{t('Message (Optional)')}</FormLabel>
                           <FormControl>
                             <Textarea 
-                              placeholder="Share why you're donating or leave a message of support"
+                              placeholder={t("Share why you're donating or leave a message of support")}
                               {...field}
                             />
                           </FormControl>
@@ -325,7 +319,7 @@ export default function DonatePage() {
                         htmlFor="subscribe" 
                         className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
                       >
-                        Subscribe to our newsletter for updates
+                        {t('Subscribe to our newsletter for updates')}
                       </label>
                     </div>
                     
@@ -335,11 +329,11 @@ export default function DonatePage() {
                       disabled={isProcessing}
                     >
                       {isProcessing ? (
-                        <>Processing...</>
+                        <>{t('Processing...')}</>
                       ) : (
                         <>
                           <Heart className="h-4 w-4" />
-                          Complete Donation
+                          {t('Complete Donation')}
                         </>
                       )}
                     </GlassButton>
@@ -347,7 +341,7 @@ export default function DonatePage() {
                 </Form>
               </CardContent>
               <CardFooter className="flex justify-center text-sm text-muted-foreground">
-                <p>Your donation information is secure and encrypted</p>
+                <p>{t('Your donation information is secure and encrypted')}</p>
               </CardFooter>
             </Card>
           </div>

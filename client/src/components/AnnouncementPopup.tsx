@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
 import { X, Bot, MessageCircle, Sparkles } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const STORAGE_KEY = "healthbridge-ai-announcement-dismissed";
 
 export default function AnnouncementPopup() {
+  const { t } = useTranslation();
   const [visible, setVisible] = useState(false);
   const [dontShowAgain, setDontShowAgain] = useState(false);
   const [closing, setClosing] = useState(false);
@@ -66,17 +68,17 @@ export default function AnnouncementPopup() {
           </div>
 
           <h2 className="text-lg font-bold mb-1" style={{ color: '#2d1810' }}>
-            New: AI Health Assistant
+            {t('New: AI Health Assistant')}
           </h2>
           <p className="text-sm mb-4 max-w-[280px] mx-auto leading-relaxed" style={{ color: '#8b7355' }}>
-            Meet HealthBridge AI — your personal healthcare guide. Find clinics, compare insurance plans, and get answers to health coverage questions instantly.
+            {t('Meet HealthBridge AI — your personal healthcare guide. Find clinics, compare insurance plans, and get answers to health coverage questions instantly.')}
           </p>
 
           <div className="space-y-2 mb-5">
             {[
-              { icon: MessageCircle, text: "Ask questions in plain language" },
-              { icon: Bot, text: "Powered by real clinic & insurance data" },
-              { icon: Sparkles, text: "Free to use, no sign-up needed" },
+              { icon: MessageCircle, text: t("Ask questions in plain language") },
+              { icon: Bot, text: t("Powered by real clinic & insurance data") },
+              { icon: Sparkles, text: t("Free to use, no sign-up needed") },
             ].map((item, i) => (
               <div key={i} className="flex items-center gap-2.5 text-left px-3 py-2 rounded-xl" style={{ background: 'rgba(139, 90, 43, 0.07)' }}>
                 <item.icon className="w-4 h-4 flex-shrink-0" style={{ color: '#8b5a2b' }} />
@@ -92,7 +94,7 @@ export default function AnnouncementPopup() {
             onMouseEnter={e => (e.currentTarget.style.background = '#6b4423')}
             onMouseLeave={e => (e.currentTarget.style.background = '#8b5a2b')}
           >
-            Got it, let me try!
+            {t('Got it, let me try!')}
           </button>
 
           <label className="flex items-center justify-center gap-2 mt-3 cursor-pointer">
@@ -103,7 +105,7 @@ export default function AnnouncementPopup() {
               className="w-3.5 h-3.5 rounded"
               style={{ borderColor: '#c4a882', accentColor: '#8b5a2b' }}
             />
-            <span className="text-[11px]" style={{ color: '#8b7355' }}>Don't show this again</span>
+            <span className="text-[11px]" style={{ color: '#8b7355' }}>{t("Don't show this again")}</span>
           </label>
         </div>
       </div>

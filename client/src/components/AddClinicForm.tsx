@@ -9,27 +9,29 @@ import { useToast } from "@/hooks/use-toast";
 import { InsertClinic, insertClinicSchema } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
 import { z } from "zod";
+import { useTranslation } from "react-i18next";
 
 const formSchema = insertClinicSchema.extend({
-  name: z.string().min(1, "Clinic name is required"),
-  type: z.string().min(1, "Clinic type is required"),
+  name: z.string().min(1),
+  type: z.string().min(1),
   location: z.object({
-    address: z.string().min(1, "Address is required"),
+    address: z.string().min(1),
     lat: z.number().optional(),
     lng: z.number().optional(),
   }),
-  contact: z.string().min(1, "Contact information is required"),
+  contact: z.string().min(1),
   specialties: z.array(z.string()),
   acceptedInsurance: z.array(z.string()),
   services: z.array(z.object({
-    service: z.string().min(1, "Service name is required"),
-    fee: z.number().min(0, "Fee must be non-negative")
+    service: z.string().min(1),
+    fee: z.number().min(0)
   }))
 });
 
 type FormValues = z.infer<typeof formSchema>;
 
 export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void }) {
+  const { t } = useTranslation();
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
@@ -58,16 +60,16 @@ export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void })
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/clinics'] });
       toast({
-        title: "Success",
-        description: "Clinic has been added successfully",
+        title: t("Success"),
+        description: t("Clinic has been added successfully"),
       });
       form.reset();
       onSuccess?.();
     },
     onError: (error: Error) => {
       toast({
-        title: "Error",
-        description: error.message || "Failed to add clinic. Please try again.",
+        title: t("Error"),
+        description: error.message || t("Failed to add clinic. Please try again."),
         variant: "destructive",
       });
     },
@@ -81,7 +83,7 @@ export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void })
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Clinic Name <span className="text-red-500">*</span></FormLabel>
+              <FormLabel>{t('Clinic Name')} <span className="text-red-500">*</span></FormLabel>
               <FormControl>
                 <Input {...field} />
               </FormControl>
@@ -95,9 +97,9 @@ export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void })
           name="type"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Type <span className="text-red-500">*</span></FormLabel>
+              <FormLabel>{t('Type')} <span className="text-red-500">*</span></FormLabel>
               <FormControl>
-                <Input {...field} placeholder="e.g., Hospital, Community Health Center" />
+                <Input {...field} placeholder={t('e.g., Hospital, Community Health Center')} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -109,7 +111,7 @@ export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void })
           name="location.address"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Address <span className="text-red-500">*</span></FormLabel>
+              <FormLabel>{t('Address')} <span className="text-red-500">*</span></FormLabel>
               <FormControl>
                 <Textarea {...field} />
               </FormControl>
@@ -123,9 +125,9 @@ export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void })
           name="contact"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Contact Information <span className="text-red-500">*</span></FormLabel>
+              <FormLabel>{t('Contact Information')} <span className="text-red-500">*</span></FormLabel>
               <FormControl>
-                <Input {...field} placeholder="Phone number" />
+                <Input {...field} placeholder={t('Phone number')} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -137,13 +139,13 @@ export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void })
           name="specialties"
           render={({ field: { value = [], onChange, ...field } }) => (
             <FormItem>
-              <FormLabel>Specialties (comma-separated)</FormLabel>
+              <FormLabel>{t('Specialties (comma-separated)')}</FormLabel>
               <FormControl>
                 <Input 
                   {...field}
                   value={value.join(", ")} 
                   onChange={e => onChange(e.target.value.split(",").map(s => s.trim()).filter(Boolean))}
-                  placeholder="e.g., Internal Medicine, Pediatrics"
+                  placeholder={t('e.g., Internal Medicine, Pediatrics')}
                 />
               </FormControl>
               <FormMessage />
@@ -156,13 +158,13 @@ export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void })
           name="acceptedInsurance"
           render={({ field: { value = [], onChange, ...field } }) => (
             <FormItem>
-              <FormLabel>Accepted Insurance (comma-separated)</FormLabel>
+              <FormLabel>{t('Accepted Insurance (comma-separated)')}</FormLabel>
               <FormControl>
                 <Input 
                   {...field}
                   value={value.join(", ")} 
                   onChange={e => onChange(e.target.value.split(",").map(s => s.trim()).filter(Boolean))}
-                  placeholder="e.g., Medicare, Medicaid"
+                  placeholder={t('e.g., Medicare, Medicaid')}
                 />
               </FormControl>
               <FormMessage />
@@ -175,7 +177,7 @@ export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void })
           name="services"
           render={({ field: { value = [], onChange, ...field } }) => (
             <FormItem>
-              <FormLabel>Services (one per line, format: service:fee)</FormLabel>
+              <FormLabel>{t('Services (one per line, format: service:fee)')}</FormLabel>
               <FormControl>
                 <Textarea 
                   {...field}
@@ -190,10 +192,10 @@ export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void })
                           fee: parseInt(fee?.trim() || "0", 10)
                         };
                       })
-                      .filter(service => service.service); // Only include services with non-empty names
+                      .filter(service => service.service);
                     onChange(services);
                   }}
-                  placeholder="Primary Care:15&#10;Emergency Care:0&#10;Mental Health:20"
+                  placeholder={t("Services (one per line, format: service:fee)")}
                   rows={4}
                 />
               </FormControl>
@@ -203,7 +205,7 @@ export default function AddClinicForm({ onSuccess }: { onSuccess?: () => void })
         />
 
         <Button type="submit" disabled={mutation.isPending}>
-          {mutation.isPending ? "Adding..." : "Add Clinic"}
+          {mutation.isPending ? t("Adding...") : t("Add Clinic")}
         </Button>
       </form>
     </Form>

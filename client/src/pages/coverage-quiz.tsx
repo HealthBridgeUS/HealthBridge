@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useTranslation } from "react-i18next";
 import { 
   Card, 
   CardContent, 
@@ -54,29 +55,23 @@ import {
 
 const formSchema = z.object({
   income: z.string()
-    .min(1, "Annual household income is required")
+    .min(1)
     .refine((val) => {
       const parsed = parseIncome(val);
       return !isNaN(parsed) && parsed >= 0;
-    }, {
-      message: "Income must be a valid positive number (commas are allowed)",
     }),
   householdSize: z.string()
-    .min(1, "Household size is required")
+    .min(1)
     .refine((val) => {
       const num = parseInt(val);
       return !isNaN(num) && num >= 1 && num <= 20;
-    }, {
-      message: "Household size must be between 1 and 20",
     }),
-  state: z.string().min(1, "Please select your state"),
+  state: z.string().min(1),
   age: z.string()
-    .min(1, "Age is required")
+    .min(1)
     .refine((val) => {
       const num = parseInt(val);
       return !isNaN(num) && num >= 0 && num <= 120;
-    }, {
-      message: "Age must be between 0 and 120",
     }),
   isPregnant: z.boolean().optional(),
   hasDisability: z.boolean().optional(),
@@ -86,6 +81,8 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>;
 
 function ProgramCard({ program }: { program: ProgramRecommendation }) {
+  const { t } = useTranslation();
+
   const getTypeColor = (type: string) => {
     switch (type) {
       case 'medicaid': return 'bg-green-100 text-green-800 border-green-200';
@@ -101,13 +98,13 @@ function ProgramCard({ program }: { program: ProgramRecommendation }) {
 
   const getTypeLabel = (type: string) => {
     switch (type) {
-      case 'medicaid': return 'Medicaid';
-      case 'chip': return 'CHIP';
-      case 'marketplace': return 'Marketplace';
-      case 'essential_plan': return 'Essential Plan';
-      case 'basic_health': return 'Basic Health';
-      case 'state_program': return 'State Program';
-      case 'emergency': return 'Emergency';
+      case 'medicaid': return t('Medicaid');
+      case 'chip': return t('CHIP');
+      case 'marketplace': return t('Marketplace');
+      case 'essential_plan': return t('Essential Plan');
+      case 'basic_health': return t('Basic Health');
+      case 'state_program': return t('State Program');
+      case 'emergency': return t('Emergency');
       default: return type;
     }
   };
@@ -152,7 +149,7 @@ function ProgramCard({ program }: { program: ProgramRecommendation }) {
         
         {program.benefits.length > 0 && (
           <div className="space-y-1">
-            <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Benefits Include:</p>
+            <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{t('Benefits Include')}:</p>
             <ul className="text-sm space-y-1">
               {program.benefits.slice(0, 4).map((benefit, idx) => (
                 <li key={idx} className="flex items-start gap-2">
@@ -161,7 +158,7 @@ function ProgramCard({ program }: { program: ProgramRecommendation }) {
                 </li>
               ))}
               {program.benefits.length > 4 && (
-                <li className="text-muted-foreground text-xs">+ {program.benefits.length - 4} more benefits</li>
+                <li className="text-muted-foreground text-xs">+ {program.benefits.length - 4} {t('more benefits')}</li>
               )}
             </ul>
           </div>
@@ -172,6 +169,7 @@ function ProgramCard({ program }: { program: ProgramRecommendation }) {
 }
 
 export default function CoverageQuizPage() {
+  const { t } = useTranslation();
   const [showResults, setShowResults] = useState(false);
   const [eligibilityResult, setEligibilityResult] = useState<EligibilityResult | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -238,22 +236,22 @@ export default function CoverageQuizPage() {
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-8">
           <div className="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium mb-3">
-            2025 Eligibility Data for All 50 States
+            {t('2025 Eligibility Data for All 50 States')}
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold mb-3 bg-gradient-to-r from-blue-700 to-green-500 bg-clip-text text-transparent">
-            Find the Right Health Coverage for You
+            {t('Find the Right Health Coverage for You')}
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Answer a few questions to discover which health insurance programs you may qualify for based on your state's specific eligibility rules.
+            {t('Answer a few questions to discover which health insurance programs you may qualify for based on your state\'s specific eligibility rules.')}
           </p>
         </div>
         
         {!showResults ? (
           <Card className="mb-8 shadow-lg border-t-4 border-t-blue-500">
             <CardHeader className="pb-2">
-              <CardTitle className="text-2xl text-blue-700">Coverage Quiz</CardTitle>
+              <CardTitle className="text-2xl text-blue-700">{t('Coverage Quiz')}</CardTitle>
               <CardDescription>
-                Your information is private and not stored. We use official 2025 eligibility data.
+                {t('Your information is private and not stored. We use official 2025 eligibility data.')}
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -266,12 +264,12 @@ export default function CoverageQuizPage() {
                       <FormItem>
                         <FormLabel className="flex items-center gap-2">
                           <MapPin className="h-5 w-5 text-primary" />
-                          What state do you live in?
+                          {t('What state do you live in?')}
                         </FormLabel>
                         <Select onValueChange={field.onChange} value={field.value}>
                           <FormControl>
                             <SelectTrigger>
-                              <SelectValue placeholder="Select your state" />
+                              <SelectValue placeholder={t('Select your state')} />
                             </SelectTrigger>
                           </FormControl>
                           <SelectContent className="max-h-[300px]">
@@ -294,13 +292,13 @@ export default function CoverageQuizPage() {
                       <FormItem>
                         <FormLabel className="flex items-center gap-2">
                           <User className="h-5 w-5 text-primary" />
-                          What is your age?
+                          {t('What is your age?')}
                         </FormLabel>
                         <FormControl>
-                          <Input type="number" min="0" max="120" placeholder="Enter your age" {...field} />
+                          <Input type="number" min="0" max="120" placeholder={t('Enter your age')} {...field} />
                         </FormControl>
                         <FormDescription>
-                          Enter the age of the person who needs coverage
+                          {t('Enter the age of the person who needs coverage')}
                         </FormDescription>
                         <FormMessage />
                       </FormItem>
@@ -314,13 +312,13 @@ export default function CoverageQuizPage() {
                       <FormItem>
                         <FormLabel className="flex items-center gap-2">
                           <Users className="h-5 w-5 text-primary" />
-                          How many people are in your household?
+                          {t('How many people are in your household?')}
                         </FormLabel>
                         <FormControl>
-                          <Input type="number" min="1" max="20" placeholder="Enter household size" {...field} />
+                          <Input type="number" min="1" max="20" placeholder={t('Enter household size')} {...field} />
                         </FormControl>
                         <FormDescription>
-                          Include yourself, spouse/partner, and all dependents
+                          {t('Include yourself, spouse/partner, and all dependents')}
                         </FormDescription>
                         <FormMessage />
                       </FormItem>
@@ -334,7 +332,7 @@ export default function CoverageQuizPage() {
                       <FormItem>
                         <FormLabel className="flex items-center gap-2">
                           <DollarSign className="h-5 w-5 text-primary" />
-                          What is your household's annual income?
+                          {t("What is your household's annual income?")}
                         </FormLabel>
                         <FormControl>
                           <div className="relative">
@@ -348,7 +346,7 @@ export default function CoverageQuizPage() {
                           </div>
                         </FormControl>
                         <FormDescription>
-                          Enter your total household income before taxes (commas allowed)
+                          {t('Enter your total household income before taxes (commas allowed)')}
                         </FormDescription>
                         <FormMessage />
                       </FormItem>
@@ -356,7 +354,7 @@ export default function CoverageQuizPage() {
                   />
 
                   <div className="space-y-4 border rounded-lg p-4 bg-muted/30">
-                    <p className="text-sm font-medium">Special circumstances (check all that apply):</p>
+                    <p className="text-sm font-medium">{t('Special circumstances (check all that apply)')}:</p>
                     
                     <FormField
                       control={form.control}
@@ -372,10 +370,10 @@ export default function CoverageQuizPage() {
                           <div className="space-y-1 leading-none">
                             <FormLabel className="flex items-center gap-2 cursor-pointer">
                               <Baby className="h-4 w-4 text-pink-500" />
-                              Currently pregnant
+                              {t('Currently pregnant')}
                             </FormLabel>
                             <FormDescription>
-                              Pregnant individuals often qualify for expanded coverage
+                              {t('Pregnant individuals often qualify for expanded coverage')}
                             </FormDescription>
                           </div>
                         </FormItem>
@@ -395,10 +393,10 @@ export default function CoverageQuizPage() {
                           </FormControl>
                           <div className="space-y-1 leading-none">
                             <FormLabel className="cursor-pointer">
-                              Have a disability
+                              {t('Have a disability')}
                             </FormLabel>
                             <FormDescription>
-                              May qualify for additional programs like SSI-based Medicaid
+                              {t('May qualify for additional programs like SSI-based Medicaid')}
                             </FormDescription>
                           </div>
                         </FormItem>
@@ -418,10 +416,10 @@ export default function CoverageQuizPage() {
                           </FormControl>
                           <div className="space-y-1 leading-none">
                             <FormLabel className="cursor-pointer">
-                              Undocumented immigration status
+                              {t('Undocumented immigration status')}
                             </FormLabel>
                             <FormDescription>
-                              Some states offer coverage options regardless of status
+                              {t('Some states offer coverage options regardless of status')}
                             </FormDescription>
                           </div>
                         </FormItem>
@@ -438,11 +436,11 @@ export default function CoverageQuizPage() {
                     {submitting ? (
                       <>
                         <RefreshCw className="mr-2 h-4 w-4 animate-spin" />
-                        Analyzing your eligibility...
+                        {t('Analyzing your eligibility...')}
                       </>
                     ) : (
                       <>
-                        Find My Coverage Options
+                        {t('Find My Coverage Options')}
                         <ArrowRight className="ml-2 h-4 w-4" />
                       </>
                     )}
@@ -473,14 +471,14 @@ export default function CoverageQuizPage() {
                 
                 <div className="flex flex-wrap gap-2 mt-4">
                   <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
-                    {eligibilityResult.fplPercentage}% Federal Poverty Level
+                    {eligibilityResult.fplPercentage}% {t('Federal Poverty Level')}
                   </Badge>
                   <Badge variant="outline" className="bg-gray-50">
                     {eligibilityResult.stateConfig.name}
                   </Badge>
                   {eligibilityResult.stateConfig.medicaidExpansion && (
                     <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
-                      Medicaid Expansion State
+                      {t('Medicaid Expansion State')}
                     </Badge>
                   )}
                 </div>
@@ -488,7 +486,7 @@ export default function CoverageQuizPage() {
               <CardContent>
                 {eligiblePrograms.length > 0 ? (
                   <div className="space-y-4">
-                    <h3 className="font-semibold text-lg">Programs You May Qualify For:</h3>
+                    <h3 className="font-semibold text-lg">{t('Programs You May Qualify For')}:</h3>
                     <div className="grid gap-4">
                       {eligiblePrograms.map((program, index) => (
                         <ProgramCard key={index} program={program} />
@@ -498,10 +496,10 @@ export default function CoverageQuizPage() {
                 ) : (
                   <Alert variant="destructive" className="bg-orange-50 border-orange-200 text-orange-800">
                     <AlertTriangle className="h-4 w-4" />
-                    <AlertTitle>Limited Coverage Options</AlertTitle>
+                    <AlertTitle>{t('Limited Coverage Options')}</AlertTitle>
                     <AlertDescription>
-                      Based on your information, you may have limited options in {eligibilityResult.stateConfig.name}. 
-                      Please see the next steps below for alternative resources.
+                      {t('Based on your information, you may have limited options in')} {eligibilityResult.stateConfig.name}. 
+                      {t('Please see the next steps below for alternative resources.')}
                     </AlertDescription>
                   </Alert>
                 )}
@@ -513,7 +511,7 @@ export default function CoverageQuizPage() {
                 <CardHeader>
                   <CardTitle className="text-lg flex items-center gap-2">
                     <ArrowRight className="h-5 w-5 text-blue-600" />
-                    Next Steps
+                    {t('Next Steps')}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -534,14 +532,14 @@ export default function CoverageQuizPage() {
                       className="flex-1"
                     >
                       <ExternalLink className="mr-2 h-4 w-4" />
-                      Apply for Coverage
+                      {t('Apply for Coverage')}
                     </GlassButton>
                     <GlassButton
                       variant="outline"
                       onClick={() => window.location.href = "/contact"}
                       className="flex-1"
                     >
-                      Get Help from HealthBridge
+                      {t('Get Help from HealthBridge')}
                     </GlassButton>
                   </div>
                 </CardContent>
@@ -553,7 +551,7 @@ export default function CoverageQuizPage() {
                 <CardHeader>
                   <CardTitle className="text-lg flex items-center gap-2 text-blue-700">
                     <Info className="h-5 w-5" />
-                    Important Information for {eligibilityResult.stateConfig.name}
+                    {t('Important Information for')} {eligibilityResult.stateConfig.name}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -577,17 +575,15 @@ export default function CoverageQuizPage() {
                 size="lg"
               >
                 <RefreshCw className="mr-2 h-4 w-4" />
-                Start Over
+                {t('Start Over')}
               </GlassButton>
             </div>
             
             <Alert className="bg-amber-50 border-amber-200">
               <AlertCircle className="h-4 w-4 text-amber-600" />
-              <AlertTitle className="text-amber-800">Important Disclaimer</AlertTitle>
+              <AlertTitle className="text-amber-800">{t('Important Disclaimer')}</AlertTitle>
               <AlertDescription className="text-amber-700">
-                This quiz provides general guidance based on 2025 eligibility data and is not a guarantee of eligibility. 
-                Actual eligibility depends on specific program requirements, documentation, and verification by your state's Medicaid agency. 
-                Contact HealthBridge or your state's enrollment office for personalized assistance.
+                {t('coverage_quiz_disclaimer')}
               </AlertDescription>
             </Alert>
           </div>

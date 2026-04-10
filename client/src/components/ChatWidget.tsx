@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { MessageCircle, X, Send, Bot, User, AlertCircle, Globe, ArrowLeft, SquarePen } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 interface ChatMessage {
   role: "user" | "assistant";
@@ -33,6 +34,7 @@ const MAX_WIDTH = 600;
 const MAX_HEIGHT = 800;
 
 export default function ChatWidget() {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [selectedLanguage, setSelectedLanguage] = useState<string | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -144,7 +146,7 @@ export default function ChatWidget() {
           ...prev,
           {
             role: "assistant",
-            content: "You've reached the hourly message limit (20 messages per hour). Please try again later. I'll be here when you're ready!",
+            content: t("You've reached the hourly message limit. Please try again later."),
           },
         ]);
         return;
@@ -161,7 +163,7 @@ export default function ChatWidget() {
         ...prev,
         {
           role: "assistant",
-          content: "I'm sorry, I'm having trouble connecting right now. Please try again in a moment.",
+          content: t("I'm sorry, I'm having trouble connecting right now. Please try again in a moment."),
         },
       ]);
     } finally {
@@ -252,7 +254,7 @@ export default function ChatWidget() {
                     style={{ color: '#8b7355' }}
                     onMouseEnter={e => (e.currentTarget.style.background = 'rgba(67, 20, 7, 0.05)')}
                     onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
-                    title="Back to language selection"
+                    title={t("Back to language selection")}
                   >
                     <ArrowLeft className="w-4 h-4" />
                   </button>
@@ -262,7 +264,7 @@ export default function ChatWidget() {
                 </div>
                 <div>
                   <h3 className="text-sm font-semibold" style={{ color: '#2d1810' }}>HealthBridge AI</h3>
-                  <p className="text-[10px]" style={{ color: '#8b7355' }}>Healthcare Assistant</p>
+                  <p className="text-[10px]" style={{ color: '#8b7355' }}>{t('Healthcare Assistant')}</p>
                 </div>
               </div>
               <div className="flex items-center gap-1">
@@ -273,7 +275,7 @@ export default function ChatWidget() {
                     style={{ color: '#8b7355' }}
                     onMouseEnter={e => (e.currentTarget.style.background = 'rgba(67, 20, 7, 0.05)')}
                     onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
-                    title="New chat"
+                    title={t("New chat")}
                   >
                     <SquarePen className="w-3.5 h-3.5" />
                   </button>
@@ -297,8 +299,8 @@ export default function ChatWidget() {
                     <Globe className="w-6 h-6" style={{ color: '#8b5a2b' }} />
                   </div>
                   <div>
-                    <p className="text-sm font-medium" style={{ color: '#2d1810' }}>Select your language</p>
-                    <p className="text-xs mt-1" style={{ color: '#8b7355' }}>Choose a language to get started</p>
+                    <p className="text-sm font-medium" style={{ color: '#2d1810' }}>{t('Select your language')}</p>
+                    <p className="text-xs mt-1" style={{ color: '#8b7355' }}>{t('Choose a language to get started')}</p>
                   </div>
                   <div className="grid grid-cols-2 gap-1.5 max-h-[280px] overflow-y-auto px-1">
                     {chatLanguages.map(lang => (
@@ -326,16 +328,16 @@ export default function ChatWidget() {
                     <Bot className="w-6 h-6" style={{ color: '#8b5a2b' }} />
                   </div>
                   <div>
-                    <p className="text-sm font-medium" style={{ color: '#2d1810' }}>Welcome to HealthBridge AI!</p>
+                    <p className="text-sm font-medium" style={{ color: '#2d1810' }}>{t('Welcome to HealthBridge AI!')}</p>
                     <p className="text-xs mt-1 max-w-[280px] mx-auto" style={{ color: '#8b7355' }}>
-                      I can help you find clinics, insurance options, and healthcare resources. Try asking:
+                      {t('I can help you find clinics, insurance options, and healthcare resources. Try asking:')}
                     </p>
                   </div>
                   <div className="space-y-1.5">
                     {[
-                      "Find clinics in Brooklyn that accept Medicaid",
-                      "What insurance plans have $0 premiums?",
-                      "Spanish-speaking clinics in California",
+                      t("Find clinics in Brooklyn that accept Medicaid"),
+                      t("What insurance plans have $0 premiums?"),
+                      t("Spanish-speaking clinics in California"),
                     ].map((suggestion, i) => (
                       <button
                         key={i}
@@ -360,7 +362,7 @@ export default function ChatWidget() {
                     className="text-[10px] transition-colors"
                     style={{ color: '#8b7355' }}
                   >
-                    Change language ({chatLanguages.find(l => l.code === selectedLanguage)?.name})
+                    {t('Change language')} ({chatLanguages.find(l => l.code === selectedLanguage)?.name})
                   </button>
                 </div>
               )}
@@ -415,7 +417,7 @@ export default function ChatWidget() {
               <div className="px-4 py-2 flex items-center gap-2" style={{ background: 'rgba(139, 90, 43, 0.08)', borderTop: '1px solid rgba(67, 20, 7, 0.08)' }}>
                 <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" style={{ color: '#8b5a2b' }} />
                 <p className="text-[11px]" style={{ color: '#5c4033' }}>
-                  Rate limit reached. Try again in {Math.ceil(rateLimitReset / 60)} min.
+                  {t('Rate limit reached. Try again in')} {Math.ceil(rateLimitReset / 60)} {t('min')}.
                 </p>
               </div>
             )}
@@ -428,7 +430,7 @@ export default function ChatWidget() {
                   value={input}
                   onChange={e => setInput(e.target.value)}
                   onKeyDown={handleKeyDown}
-                  placeholder={!selectedLanguage ? "Select a language first..." : rateLimited ? "Rate limit reached..." : "Ask about clinics, insurance..."}
+                  placeholder={!selectedLanguage ? t("Select a language first...") : rateLimited ? t("Rate limit reached...") : t("Ask about clinics, insurance...")}
                   disabled={rateLimited || !selectedLanguage}
                   className="flex-1 bg-transparent text-sm outline-none disabled:opacity-50"
                   style={{ color: '#2d1810' }}
@@ -445,7 +447,7 @@ export default function ChatWidget() {
                 </button>
               </div>
               <p className="text-[9px] text-center mt-1" style={{ color: '#8b7355' }}>
-                AI-powered • Responses may not always be accurate
+                {t('AI-powered - Responses may not always be accurate')}
               </p>
             </div>
           </div>

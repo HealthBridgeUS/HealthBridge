@@ -10,7 +10,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { NewsletterPost } from "@shared/schema";
 
 export default function Newsletter() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [email, setEmail] = useState("");
@@ -52,12 +52,12 @@ export default function Newsletter() {
       });
       return;
     }
-    subscribeMutation.mutate({ email: email.trim(), fullName: name.trim() || "Subscriber" });
+    subscribeMutation.mutate({ email: email.trim(), fullName: name.trim() || t("Subscriber") });
   };
 
   const formatDate = (date: string | Date) => {
     const d = typeof date === 'string' ? new Date(date) : date;
-    return d.toLocaleDateString("en-US", {
+    return d.toLocaleDateString(i18n.language || "en", {
       year: "numeric",
       month: "long",
       day: "numeric",

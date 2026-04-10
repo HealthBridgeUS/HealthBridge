@@ -4,6 +4,14 @@
 HealthBridge is a comprehensive healthcare resource platform providing multilingual digital solutions for health information and service navigation. The platform serves low-income individuals and families by connecting them with healthcare resources, insurance eligibility information, and clinic locations.
 
 ## Recent Changes
+- **April 10, 2026**: Comprehensive translation audit - wrapped ALL remaining hardcoded text in t() calls
+  - Fixed 7 files: donate.tsx, coverage-quiz.tsx, not-found.tsx, ChatWidget.tsx, AnnouncementPopup.tsx, AddClinicForm.tsx, SlidingText.tsx
+  - Added ~110 new English translation keys to i18n.ts (donate form, coverage quiz, 404 page, chat widget, announcement popup, add clinic form, newsletter, sliding text)
+  - Added all new keys with proper translations to all 17 non-English language files
+  - Removed hardcoded Zod validation messages (use default browser/framework messages instead)
+  - Fixed date locale formatting in events.tsx and newsletter.tsx to use i18n.language instead of hardcoded 'en-US'
+  - Fixed duplicate "Add Clinic" key in i18n.ts
+  - Every user-visible string across the entire platform is now translatable in all 18 supported languages
 - **April 6, 2026**: Added AI Healthcare Chat Widget (HealthBridge AI)
   - Claude Haiku 4.5 via Replit AI Integrations (no API key, billed to credits)
   - Three Claude tools with tool_use: search_clinics (queries PostgreSQL), search_insurance_providers (filters 55 providers), web_search (Tavily API)

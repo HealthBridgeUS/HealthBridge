@@ -20,7 +20,7 @@ interface Event {
 }
 
 export default function Events() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const upcomingEvents: Event[] = [
     {
@@ -113,7 +113,7 @@ export default function Events() {
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', { 
+    return date.toLocaleDateString(i18n.language || 'en', { 
       weekday: 'long',
       year: 'numeric', 
       month: 'long', 
