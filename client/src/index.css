@@ -217,6 +217,79 @@ html, body {
     box-shadow: var(--card-shadow) !important;
   }
 
+  /* Scroll-triggered fade-up animation */
+  .hb-fade-up {
+    animation: hbFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes hbFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes hb-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.85); }
+  }
+
+  /* CTA Buttons */
+  .hb-cta-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 9999px;
+    font-size: 14px;
+    font-weight: 600;
+    background: linear-gradient(135deg, #5c3d2e, #c8956c);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    box-shadow: 0 4px 16px rgba(92, 61, 46, 0.25);
+  }
+
+  .hb-cta-primary:hover {
+    transform: scale(1.04) translateY(-1px);
+    box-shadow: 0 8px 24px rgba(92, 61, 46, 0.35);
+  }
+
+  .hb-cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 9999px;
+    font-size: 14px;
+    font-weight: 600;
+    background: var(--card-bg);
+    color: var(--text-secondary);
+    border: 1px solid rgba(92, 61, 46, 0.15);
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    box-shadow: var(--card-shadow);
+  }
+
+  .hb-cta-secondary:hover {
+    transform: scale(1.04) translateY(-1px);
+    box-shadow: var(--card-shadow-hover);
+  }
+
+  .hb-link-arrow {
+    transition: color 0.2s ease, letter-spacing 0.2s ease;
+  }
+
+  .hb-link-arrow:hover {
+    color: var(--text-primary) !important;
+    letter-spacing: 0.01em;
+  }
+
   /* Apple-style Animations */
   .apple-spring {
     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
