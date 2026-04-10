@@ -5,12 +5,8 @@
 @tailwind utilities;
 
 /* Fix horizontal scrolling and overflow issues */
-html {
-  width: 100% !important;
-  max-width: 100vw !important;
-}
-body {
-  overflow-x: hidden !important;
+html, body {
+  overflow-x: clip !important;
   width: 100% !important;
   max-width: 100vw !important;
 }
