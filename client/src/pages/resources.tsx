@@ -1,585 +1,442 @@
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Button } from "@/components/ui/button";
-import { ArrowRight, FileText, Heart, PiggyBank, Pill, Calendar, Shield, Phone, Info } from "lucide-react";
-import GlassButton from "@/components/GlassButton";
+import { ArrowRight, FileText, Heart, PiggyBank, Pill, Calendar, Shield, Info } from "lucide-react";
 import { Link } from "wouter";
 import { useTranslation } from "react-i18next";
+import { useInView } from "@/hooks/useInView";
+
+function AnimatedSection({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
+  const { ref, inView } = useInView({ threshold: 0.06 });
+  return (
+    <div
+      ref={ref as React.RefObject<HTMLDivElement>}
+      className={`hb-fade-up ${className}`}
+      style={{ animationDelay: `${delay}ms`, animationFillMode: "both", animationPlayState: inView ? "running" : "paused", opacity: inView ? undefined : 0 }}
+    >
+      {children}
+    </div>
+  );
+}
+
+const accentArrow = { color: "#c8956c", flexShrink: 0, marginTop: 2 };
 
 export default function Resources() {
   const { t } = useTranslation();
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8">
-      <div className="glass-effect rounded-3xl p-8 mb-8 border border-white/20">
-        <h1 className="text-4xl font-bold mb-4 text-gray-900 dark:text-white">{t('Healthcare Resources')}</h1>
-        <p className="text-lg text-gray-700 dark:text-gray-300">
+    <div className="max-w-4xl mx-auto">
+
+      {/* Hero */}
+      <AnimatedSection className="text-center py-10 px-4">
+        <div className="sc-eyebrow mb-3">{t('Information')}</div>
+        <h1 className="sc-hero-title mb-5">{t('Healthcare Resources')}</h1>
+        <p className="sc-body mx-auto" style={{ maxWidth: 540, fontSize: "1.05rem" }}>
           {t('Access comprehensive information about healthcare programs, insurance options, and financial assistance.')}
         </p>
-      </div>
+      </AnimatedSection>
 
-      <Tabs defaultValue="insurance" className="space-y-16">
-        <TabsList className="grid w-full grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 mb-16 bg-primary rounded-full p-1.5 h-auto">
-          <TabsTrigger value="insurance" className="data-[state=active]:bg-white data-[state=active]:text-primary text-white p-3.5 rounded-full">
-            <div className="flex items-center gap-2 justify-center w-full">
-              <Shield className="h-4 w-4" />
-              <span className="font-semibold whitespace-nowrap">{t('Insurance')}</span>
-            </div>
-          </TabsTrigger>
-          <TabsTrigger value="providers" className="data-[state=active]:bg-white data-[state=active]:text-primary text-white p-3.5 rounded-full">
-            <div className="flex items-center gap-2 justify-center w-full">
-              <Heart className="h-4 w-4" />
-              <span className="font-semibold whitespace-nowrap">{t('Providers')}</span>
-            </div>
-          </TabsTrigger>
-          <TabsTrigger value="financial" className="data-[state=active]:bg-white data-[state=active]:text-primary text-white p-3.5 rounded-full">
-            <div className="flex items-center gap-2 justify-center w-full">
-              <PiggyBank className="h-4 w-4" />
-              <span className="font-semibold whitespace-nowrap">{t('Financial Help')}</span>
-            </div>
-          </TabsTrigger>
-          <TabsTrigger value="prescriptions" className="data-[state=active]:bg-white data-[state=active]:text-primary text-white p-3.5 rounded-full">
-            <div className="flex items-center gap-2 justify-center w-full">
-              <Pill className="h-4 w-4" />
-              <span className="font-semibold whitespace-nowrap">{t('Prescriptions')}</span>
-            </div>
-          </TabsTrigger>
-        </TabsList>
+      <Tabs defaultValue="insurance" className="space-y-6">
+        <AnimatedSection delay={60}>
+          <TabsList
+            className="grid w-full grid-cols-2 lg:grid-cols-4 gap-1 h-auto p-1.5 rounded-2xl"
+            style={{ background: "rgba(92,61,46,0.08)", border: "1px solid rgba(92,61,46,0.12)" }}
+          >
+            <TabsTrigger value="insurance" className="rounded-xl p-3 text-sm font-semibold data-[state=active]:shadow-sm" style={{ fontFamily: "'Sora', sans-serif" }}>
+              <div className="flex items-center gap-2 justify-center w-full">
+                <Shield className="h-4 w-4" />
+                <span className="whitespace-nowrap">{t('Insurance')}</span>
+              </div>
+            </TabsTrigger>
+            <TabsTrigger value="providers" className="rounded-xl p-3 text-sm font-semibold data-[state=active]:shadow-sm" style={{ fontFamily: "'Sora', sans-serif" }}>
+              <div className="flex items-center gap-2 justify-center w-full">
+                <Heart className="h-4 w-4" />
+                <span className="whitespace-nowrap">{t('Providers')}</span>
+              </div>
+            </TabsTrigger>
+            <TabsTrigger value="financial" className="rounded-xl p-3 text-sm font-semibold data-[state=active]:shadow-sm" style={{ fontFamily: "'Sora', sans-serif" }}>
+              <div className="flex items-center gap-2 justify-center w-full">
+                <PiggyBank className="h-4 w-4" />
+                <span className="whitespace-nowrap">{t('Financial Help')}</span>
+              </div>
+            </TabsTrigger>
+            <TabsTrigger value="prescriptions" className="rounded-xl p-3 text-sm font-semibold data-[state=active]:shadow-sm" style={{ fontFamily: "'Sora', sans-serif" }}>
+              <div className="flex items-center gap-2 justify-center w-full">
+                <Pill className="h-4 w-4" />
+                <span className="whitespace-nowrap">{t('Prescriptions')}</span>
+              </div>
+            </TabsTrigger>
+          </TabsList>
+        </AnimatedSection>
 
-        <TabsContent value="insurance" className="pt-8">
-          <div className="grid gap-6">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Info className="h-5 w-5 text-primary" />
+        {/* Insurance Tab */}
+        <TabsContent value="insurance" className="pt-4">
+          <div className="grid gap-5">
+            <AnimatedSection delay={0}>
+              <div className="showcase-card sc-tilt">
+                <div className="sc-eyebrow mb-2">{t('Plan Types')}</div>
+                <h2 className="sc-title flex items-center gap-2 mb-4">
+                  <Info size={18} style={{ color: "#c8956c" }} />
                   {t('Understanding Health Insurance Plans')}
-                </CardTitle>
-                <CardDescription>
-                  {t('Compare different types of health insurance plans and their features')}
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
+                </h2>
+                <p className="sc-body mb-6">{t('Compare different types of health insurance plans and their features')}</p>
                 <div className="space-y-6">
-                  <div>
-                    <h3 className="font-semibold mb-2">{t('HMO (Health Maintenance Organization)')}</h3>
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      <div>
-                        <p className="font-medium text-sm mb-1">{t('Pros')}:</p>
-                        <ul className="space-y-1 text-sm">
-                          <li className="flex items-start gap-2">
-                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                            <span>{t('Lower monthly premiums')}</span>
-                          </li>
-                          <li className="flex items-start gap-2">
-                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                            <span>{t('Lower out-of-pocket costs')}</span>
-                          </li>
-                          <li className="flex items-start gap-2">
-                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                            <span>{t('Primary care physician coordinates care')}</span>
-                          </li>
-                        </ul>
-                      </div>
-                      <div>
-                        <p className="font-medium text-sm mb-1">{t('Cons')}:</p>
-                        <ul className="space-y-1 text-sm">
-                          <li className="flex items-start gap-2">
-                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                            <span>{t('Limited network of providers')}</span>
-                          </li>
-                          <li className="flex items-start gap-2">
-                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                            <span>{t('Referral needed for specialists')}</span>
-                          </li>
-                          <li className="flex items-start gap-2">
-                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                            <span>{t('No out-of-network coverage')}</span>
-                          </li>
-                        </ul>
+                  {[
+                    {
+                      label: t('HMO (Health Maintenance Organization)'),
+                      pros: [t('Lower monthly premiums'), t('Lower out-of-pocket costs'), t('Primary care physician coordinates care')],
+                      cons: [t('Limited network of providers'), t('Referral needed for specialists'), t('No out-of-network coverage')],
+                    },
+                    {
+                      label: t('PPO (Preferred Provider Organization)'),
+                      pros: [t('Large network of providers'), t('No referrals needed'), t('Out-of-network coverage available')],
+                      cons: [t('Higher monthly premiums'), t('Higher out-of-pocket costs'), t('More expensive for families')],
+                    },
+                    {
+                      label: t('EPO (Exclusive Provider Organization)'),
+                      pros: [t('Lower premiums than PPO'), t('No referrals needed'), t('Good network of providers')],
+                      cons: [t('No out-of-network coverage'), t('Network may be limited in some areas'), t('Emergency care might be limited')],
+                    },
+                  ].map((plan) => (
+                    <div key={plan.label}>
+                      <h3 className="font-semibold mb-3" style={{ fontFamily: "'Sora', sans-serif", color: "var(--text-primary)", fontSize: "0.95rem" }}>{plan.label}</h3>
+                      <div className="grid sm:grid-cols-2 gap-4">
+                        <div>
+                          <p className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: "#c8956c" }}>{t('Pros')}</p>
+                          <ul className="space-y-1.5">
+                            {plan.pros.map((item, i) => (
+                              <li key={i} className="flex items-start gap-2">
+                                <ArrowRight size={14} style={accentArrow} />
+                                <span className="sc-body" style={{ fontSize: "0.9rem" }}>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                        <div>
+                          <p className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: "#8b7355" }}>{t('Cons')}</p>
+                          <ul className="space-y-1.5">
+                            {plan.cons.map((item, i) => (
+                              <li key={i} className="flex items-start gap-2">
+                                <ArrowRight size={14} style={{ ...accentArrow, color: "#8b7355" }} />
+                                <span className="sc-body" style={{ fontSize: "0.9rem" }}>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
                       </div>
                     </div>
-                  </div>
+                  ))}
 
-                  <div>
-                    <h3 className="font-semibold mb-2">{t('PPO (Preferred Provider Organization)')}</h3>
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      <div>
-                        <p className="font-medium text-sm mb-1">{t('Pros')}:</p>
-                        <ul className="space-y-1 text-sm">
-                          <li className="flex items-start gap-2">
-                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                            <span>{t('Large network of providers')}</span>
-                          </li>
-                          <li className="flex items-start gap-2">
-                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                            <span>{t('No referrals needed')}</span>
-                          </li>
-                          <li className="flex items-start gap-2">
-                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                            <span>{t('Out-of-network coverage available')}</span>
-                          </li>
-                        </ul>
-                      </div>
-                      <div>
-                        <p className="font-medium text-sm mb-1">{t('Cons')}:</p>
-                        <ul className="space-y-1 text-sm">
-                          <li className="flex items-start gap-2">
-                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                            <span>{t('Higher monthly premiums')}</span>
-                          </li>
-                          <li className="flex items-start gap-2">
-                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                            <span>{t('Higher out-of-pocket costs')}</span>
-                          </li>
-                          <li className="flex items-start gap-2">
-                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                            <span>{t('More expensive for families')}</span>
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div>
-                    <h3 className="font-semibold mb-2">{t('EPO (Exclusive Provider Organization)')}</h3>
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      <div>
-                        <p className="font-medium text-sm mb-1">{t('Pros')}:</p>
-                        <ul className="space-y-1 text-sm">
-                          <li className="flex items-start gap-2">
-                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                            <span>{t('Lower premiums than PPO')}</span>
-                          </li>
-                          <li className="flex items-start gap-2">
-                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                            <span>{t('No referrals needed')}</span>
-                          </li>
-                          <li className="flex items-start gap-2">
-                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                            <span>{t('Good network of providers')}</span>
-                          </li>
-                        </ul>
-                      </div>
-                      <div>
-                        <p className="font-medium text-sm mb-1">{t('Cons')}:</p>
-                        <ul className="space-y-1 text-sm">
-                          <li className="flex items-start gap-2">
-                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                            <span>{t('No out-of-network coverage')}</span>
-                          </li>
-                          <li className="flex items-start gap-2">
-                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                            <span>{t('Network may be limited in some areas')}</span>
-                          </li>
-                          <li className="flex items-start gap-2">
-                            <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                            <span>{t('Emergency care might be limited')}</span>
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="pt-4">
-                    <h3 className="font-semibold mb-2">{t('Key Terms to Know')}</h3>
-                    <ul className="space-y-2 text-sm">
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                        <div>
-                          <span className="font-medium">{t('Premium')}:</span> {t('Monthly payment for insurance coverage')}
-                        </div>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                        <div>
-                          <span className="font-medium">{t('Deductible')}:</span> {t('Amount you pay before insurance begins coverage')}
-                        </div>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                        <div>
-                          <span className="font-medium">{t('Copay')}:</span> {t('Fixed amount you pay for covered services')}
-                        </div>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                        <div>
-                          <span className="font-medium">{t('Coinsurance')}:</span> {t('Percentage of costs you pay after deductible')}
-                        </div>
-                      </li>
+                  <div className="pt-2">
+                    <h3 className="font-semibold mb-3" style={{ fontFamily: "'Sora', sans-serif", color: "var(--text-primary)", fontSize: "0.95rem" }}>{t('Key Terms to Know')}</h3>
+                    <ul className="space-y-2">
+                      {[
+                        [t('Premium'), t('Monthly payment for insurance coverage')],
+                        [t('Deductible'), t('Amount you pay before insurance begins coverage')],
+                        [t('Copay'), t('Fixed amount you pay for covered services')],
+                        [t('Coinsurance'), t('Percentage of costs you pay after deductible')],
+                      ].map(([term, def], i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <ArrowRight size={14} style={accentArrow} />
+                          <span className="sc-body" style={{ fontSize: "0.9rem" }}>
+                            <span style={{ fontWeight: 600, color: "var(--text-primary)" }}>{term}:</span> {def}
+                          </span>
+                        </li>
+                      ))}
                     </ul>
                   </div>
                 </div>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Shield className="h-5 w-5 text-primary" />
+              </div>
+            </AnimatedSection>
+
+            <AnimatedSection delay={60}>
+              <div className="showcase-card sc-tilt">
+                <div className="sc-eyebrow mb-2">{t('Government Programs')}</div>
+                <h2 className="sc-title flex items-center gap-2 mb-4">
+                  <Shield size={18} style={{ color: "#c8956c" }} />
                   {t('Medicaid & CHIP')}
-                </CardTitle>
-                <CardDescription>
-                  {t('Free or low-cost health coverage for eligible individuals and families')}
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
+                </h2>
+                <p className="sc-body mb-6">{t('Free or low-cost health coverage for eligible individuals and families')}</p>
                 <div className="space-y-6">
                   <div>
-                    <h3 className="font-semibold mb-2">{t('What is Medicaid?')}</h3>
+                    <h3 className="font-semibold mb-3" style={{ fontFamily: "'Sora', sans-serif", color: "var(--text-primary)", fontSize: "0.95rem" }}>{t('What is Medicaid?')}</h3>
                     <ul className="space-y-2">
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span>{t('Joint federal and state program that provides free or low-cost health coverage')}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span>{t('Covers essential health benefits including doctor visits, hospital stays, preventive care, and prescriptions')}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span>{t('May include dental, vision, and long-term care services')}</span>
-                      </li>
+                      {[
+                        t('Joint federal and state program that provides free or low-cost health coverage'),
+                        t('Covers essential health benefits including doctor visits, hospital stays, preventive care, and prescriptions'),
+                        t('May include dental, vision, and long-term care services'),
+                      ].map((item, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <ArrowRight size={14} style={accentArrow} />
+                          <span className="sc-body" style={{ fontSize: "0.9rem" }}>{item}</span>
+                        </li>
+                      ))}
                     </ul>
                   </div>
-
                   <div>
-                    <h3 className="font-semibold mb-2">{t("Children's Health Insurance Program (CHIP)")}</h3>
+                    <h3 className="font-semibold mb-3" style={{ fontFamily: "'Sora', sans-serif", color: "var(--text-primary)", fontSize: "0.95rem" }}>{t("Children's Health Insurance Program (CHIP)")}</h3>
                     <ul className="space-y-2">
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span>{t('Provides coverage for children in families that earn too much for Medicaid but can\'t afford private insurance')}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span>{t('Comprehensive benefits including routine check-ups, immunizations, dental, and vision care')}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span>{t('Low-cost or free depending on your income and state')}</span>
-                      </li>
+                      {[
+                        t("Provides coverage for children in families that earn too much for Medicaid but can't afford private insurance"),
+                        t('Comprehensive benefits including routine check-ups, immunizations, dental, and vision care'),
+                        t('Low-cost or free depending on your income and state'),
+                      ].map((item, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <ArrowRight size={14} style={accentArrow} />
+                          <span className="sc-body" style={{ fontSize: "0.9rem" }}>{item}</span>
+                        </li>
+                      ))}
                     </ul>
                   </div>
-
                   <div>
-                    <h3 className="font-semibold mb-2">{t('Who Can Qualify?')}</h3>
+                    <h3 className="font-semibold mb-3" style={{ fontFamily: "'Sora', sans-serif", color: "var(--text-primary)", fontSize: "0.95rem" }}>{t('Who Can Qualify?')}</h3>
                     <ul className="space-y-2">
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span>{t('Low-income adults')}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span>{t('Children and teenagers up to age 19')}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span>{t('Pregnant women')}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span>{t('Elderly individuals')}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span>{t('People with disabilities')}</span>
-                      </li>
+                      {[t('Low-income adults'), t('Children and teenagers up to age 19'), t('Pregnant women'), t('Elderly individuals'), t('People with disabilities')].map((item, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <ArrowRight size={14} style={accentArrow} />
+                          <span className="sc-body" style={{ fontSize: "0.9rem" }}>{item}</span>
+                        </li>
+                      ))}
                     </ul>
                   </div>
                 </div>
-                <Link href="/coverage-quiz">
-                  <GlassButton className="mt-4">{t('Check Eligibility')}</GlassButton>
-                </Link>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <FileText className="h-5 w-5 text-primary" />
-                  {t('Health Insurance Marketplace')}
-                </CardTitle>
-                <CardDescription>
-                  {t('Find and compare affordable health insurance plans')}
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-6">
-                  <div>
-                    <h3 className="font-semibold mb-2">{t('What is the Marketplace?')}</h3>
-                    <ul className="space-y-2">
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span>{t('Online platform to shop for and enroll in health insurance plans')}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span>{t('Compare plans side-by-side based on price, benefits, and features')}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span>{t('All plans cover essential health benefits, pre-existing conditions, and preventive services')}</span>
-                      </li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="font-semibold mb-2">{t('Financial Help Available')}</h3>
-                    <ul className="space-y-2">
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span>{t('Premium tax credits to lower monthly insurance costs')}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span>{t('Cost-sharing reductions to lower out-of-pocket costs')}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span>{t('Savings based on income and household size')}</span>
-                      </li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="font-semibold mb-2">{t('When to Enroll')}</h3>
-                    <ul className="space-y-2">
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span>{t('Annual Open Enrollment Period (usually November to January)')}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span>{t('Special Enrollment Periods for qualifying life events (marriage, job loss, etc.)')}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span>{t('Medicaid and CHIP enrollment is available year-round')}</span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-                <GlassButton className="mt-4" variant="outline" asChild>
-                  <a href="https://www.healthcare.gov" target="_blank" rel="noopener noreferrer">
-                    {t('Visit Healthcare.gov')}
-                  </a>
-                </GlassButton>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <FileText className="h-5 w-5 text-primary" />
-                  {t('How to Apply for Insurance')}
-                </CardTitle>
-                <CardDescription>
-                  {t('Step-by-step guide to applying for health insurance coverage')}
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-6">
-                  <div>
-                    <h3 className="font-semibold mb-2">{t('Before You Apply')}</h3>
-                    <ul className="space-y-2">
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span>{t('Gather important documents (ID, proof of income, tax returns)')}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span>{t('List all household members who need coverage')}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span>{t('Estimate your yearly household income')}</span>
-                      </li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="font-semibold mb-2">{t('Application Steps')}</h3>
-                    <ul className="space-y-2">
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span>{t('Check your eligibility for Medicaid or CHIP first')}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span>{t('Compare available plans in your area')}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span>{t('Submit your application during open enrollment')}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span>{t('Pay your first premium to activate coverage')}</span>
-                      </li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="font-semibold mb-2">{t('Get Help')}</h3>
-                    <ul className="space-y-2">
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span>{t('Contact a local insurance navigator for free assistance')}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span>{t('Call the Marketplace Call Center: 1-800-318-2596')}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span>{t('Visit a local enrollment center for in-person help')}</span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-
-                <div className="mt-6 flex gap-4">
+                <div className="mt-6">
                   <Link href="/coverage-quiz">
-                    <Button>{t('Check Eligibility')}</Button>
+                    <button className="hb-cta-primary inline-flex">{t('Check Eligibility')}</button>
                   </Link>
-                  <Button variant="outline" asChild>
-                    <a href="https://www.healthcare.gov/apply-and-enroll/" target="_blank" rel="noopener noreferrer">
-                      {t('Start Application')}
-                    </a>
-                  </Button>
                 </div>
-              </CardContent>
-            </Card>
+              </div>
+            </AnimatedSection>
+
+            <AnimatedSection delay={120}>
+              <div className="showcase-card sc-tilt">
+                <div className="sc-eyebrow mb-2">{t('Marketplace')}</div>
+                <h2 className="sc-title flex items-center gap-2 mb-4">
+                  <FileText size={18} style={{ color: "#c8956c" }} />
+                  {t('Health Insurance Marketplace')}
+                </h2>
+                <p className="sc-body mb-6">{t('Find and compare affordable health insurance plans')}</p>
+                <div className="space-y-6">
+                  {[
+                    {
+                      heading: t('What is the Marketplace?'),
+                      items: [
+                        t('Online platform to shop for and enroll in health insurance plans'),
+                        t('Compare plans side-by-side based on price, benefits, and features'),
+                        t('All plans cover essential health benefits, pre-existing conditions, and preventive services'),
+                      ],
+                    },
+                    {
+                      heading: t('Financial Help Available'),
+                      items: [
+                        t('Premium tax credits to lower monthly insurance costs'),
+                        t('Cost-sharing reductions to lower out-of-pocket costs'),
+                        t('Savings based on income and household size'),
+                      ],
+                    },
+                    {
+                      heading: t('When to Enroll'),
+                      items: [
+                        t('Annual Open Enrollment Period (usually November to January)'),
+                        t('Special Enrollment Periods for qualifying life events (marriage, job loss, etc.)'),
+                        t('Medicaid and CHIP enrollment is available year-round'),
+                      ],
+                    },
+                  ].map((section) => (
+                    <div key={section.heading}>
+                      <h3 className="font-semibold mb-3" style={{ fontFamily: "'Sora', sans-serif", color: "var(--text-primary)", fontSize: "0.95rem" }}>{section.heading}</h3>
+                      <ul className="space-y-2">
+                        {section.items.map((item, i) => (
+                          <li key={i} className="flex items-start gap-2">
+                            <ArrowRight size={14} style={accentArrow} />
+                            <span className="sc-body" style={{ fontSize: "0.9rem" }}>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-6">
+                  <a href="https://www.healthcare.gov" target="_blank" rel="noopener noreferrer" className="hb-cta-primary inline-flex" style={{ textDecoration: "none" }}>
+                    {t('Visit Healthcare.gov')}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  </a>
+                </div>
+              </div>
+            </AnimatedSection>
+
+            <AnimatedSection delay={180}>
+              <div className="showcase-card sc-tilt">
+                <div className="sc-eyebrow mb-2">{t('Application Guide')}</div>
+                <h2 className="sc-title flex items-center gap-2 mb-4">
+                  <FileText size={18} style={{ color: "#c8956c" }} />
+                  {t('How to Apply for Insurance')}
+                </h2>
+                <p className="sc-body mb-6">{t('Step-by-step guide to applying for health insurance coverage')}</p>
+                <div className="space-y-6">
+                  {[
+                    {
+                      heading: t('Before You Apply'),
+                      items: [
+                        t('Gather important documents (ID, proof of income, tax returns)'),
+                        t('List all household members who need coverage'),
+                        t('Estimate your yearly household income'),
+                      ],
+                    },
+                    {
+                      heading: t('Application Steps'),
+                      items: [
+                        t('Check your eligibility for Medicaid or CHIP first'),
+                        t('Compare available plans in your area'),
+                        t('Submit your application during open enrollment'),
+                        t('Pay your first premium to activate coverage'),
+                      ],
+                    },
+                    {
+                      heading: t('Get Help'),
+                      items: [
+                        t('Contact a local insurance navigator for free assistance'),
+                        t('Call the Marketplace Call Center: 1-800-318-2596'),
+                        t('Visit a local enrollment center for in-person help'),
+                      ],
+                    },
+                  ].map((section) => (
+                    <div key={section.heading}>
+                      <h3 className="font-semibold mb-3" style={{ fontFamily: "'Sora', sans-serif", color: "var(--text-primary)", fontSize: "0.95rem" }}>{section.heading}</h3>
+                      <ul className="space-y-2">
+                        {section.items.map((item, i) => (
+                          <li key={i} className="flex items-start gap-2">
+                            <ArrowRight size={14} style={accentArrow} />
+                            <span className="sc-body" style={{ fontSize: "0.9rem" }}>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Link href="/coverage-quiz">
+                    <button className="hb-cta-primary inline-flex">{t('Check Eligibility')}</button>
+                  </Link>
+                  <a href="https://www.healthcare.gov/apply-and-enroll/" target="_blank" rel="noopener noreferrer" className="hb-cta-primary inline-flex" style={{ textDecoration: "none", background: "transparent", color: "#5c3d2e", border: "1.5px solid rgba(92,61,46,0.35)" }}>
+                    {t('Start Application')}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  </a>
+                </div>
+              </div>
+            </AnimatedSection>
           </div>
         </TabsContent>
 
-        <TabsContent value="providers" className="pt-8">
-          <div className="grid gap-6">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Heart className="h-5 w-5 text-primary" />
+        {/* Providers Tab */}
+        <TabsContent value="providers" className="pt-4">
+          <div className="grid gap-5">
+            <AnimatedSection delay={0}>
+              <div className="showcase-card sc-tilt">
+                <div className="sc-eyebrow mb-2">{t('Community Care')}</div>
+                <h2 className="sc-title flex items-center gap-2 mb-4">
+                  <Heart size={18} style={{ color: "#c8956c" }} />
                   {t('Community Health Centers')}
-                </CardTitle>
-                <CardDescription>
-                  {t('Quality healthcare regardless of ability to pay')}
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2">
-                  <li className="flex items-start gap-2">
-                    <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                    <span>{t('Primary and preventive care services')}</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                    <span>{t('Mental health and substance use services')}</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                    <span>{t('Sliding fee scale based on income')}</span>
-                  </li>
+                </h2>
+                <p className="sc-body mb-5">{t('Quality healthcare regardless of ability to pay')}</p>
+                <ul className="space-y-2 mb-6">
+                  {[
+                    t('Primary and preventive care services'),
+                    t('Mental health and substance use services'),
+                    t('Sliding fee scale based on income'),
+                  ].map((item, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <ArrowRight size={14} style={accentArrow} />
+                      <span className="sc-body" style={{ fontSize: "0.9rem" }}>{item}</span>
+                    </li>
+                  ))}
                 </ul>
                 <Link href="/clinics">
-                  <Button className="mt-4">{t('Find Health Centers')}</Button>
+                  <button className="hb-cta-primary inline-flex">{t('Find Health Centers')}</button>
                 </Link>
-              </CardContent>
-            </Card>
+              </div>
+            </AnimatedSection>
 
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Calendar className="h-5 w-5 text-primary" />
+            <AnimatedSection delay={60}>
+              <div className="showcase-card sc-tilt">
+                <div className="sc-eyebrow mb-2">{t('Prevention')}</div>
+                <h2 className="sc-title flex items-center gap-2 mb-4">
+                  <Calendar size={18} style={{ color: "#c8956c" }} />
                   {t('Preventive Care Services')}
-                </CardTitle>
-                <CardDescription>
-                  {t('Stay healthy with regular check-ups and screenings')}
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
+                </h2>
+                <p className="sc-body mb-5">{t('Stay healthy with regular check-ups and screenings')}</p>
                 <ul className="space-y-2">
-                  <li className="flex items-start gap-2">
-                    <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                    <span>{t('Annual wellness visits')}</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                    <span>{t('Immunizations and vaccinations')}</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                    <span>{t('Health screenings and lab tests')}</span>
-                  </li>
+                  {[
+                    t('Annual wellness visits'),
+                    t('Immunizations and vaccinations'),
+                    t('Health screenings and lab tests'),
+                  ].map((item, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <ArrowRight size={14} style={accentArrow} />
+                      <span className="sc-body" style={{ fontSize: "0.9rem" }}>{item}</span>
+                    </li>
+                  ))}
                 </ul>
-              </CardContent>
-            </Card>
+              </div>
+            </AnimatedSection>
           </div>
         </TabsContent>
 
-        <TabsContent value="financial" className="pt-8">
-          <div className="grid gap-6">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <PiggyBank className="h-5 w-5 text-primary" />
+        {/* Financial Tab */}
+        <TabsContent value="financial" className="pt-4">
+          <div className="grid gap-5">
+            <AnimatedSection delay={0}>
+              <div className="showcase-card sc-tilt">
+                <div className="sc-eyebrow mb-2">{t('Financial Support')}</div>
+                <h2 className="sc-title flex items-center gap-2 mb-4">
+                  <PiggyBank size={18} style={{ color: "#c8956c" }} />
                   {t('Financial Assistance Programs')}
-                </CardTitle>
-                <CardDescription>
-                  {t('Get help with medical costs')}
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
+                </h2>
+                <p className="sc-body mb-5">{t('Get help with medical costs')}</p>
                 <ul className="space-y-2">
-                  <li className="flex items-start gap-2">
-                    <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                    <span>{t('Hospital charity care programs')}</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                    <span>{t('Income-based sliding fee scales')}</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                    <span>{t('Payment plans and financial counseling')}</span>
-                  </li>
+                  {[
+                    t('Hospital charity care programs'),
+                    t('Income-based sliding fee scales'),
+                    t('Payment plans and financial counseling'),
+                  ].map((item, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <ArrowRight size={14} style={accentArrow} />
+                      <span className="sc-body" style={{ fontSize: "0.9rem" }}>{item}</span>
+                    </li>
+                  ))}
                 </ul>
-              </CardContent>
-            </Card>
+              </div>
+            </AnimatedSection>
           </div>
         </TabsContent>
 
-        <TabsContent value="prescriptions" className="pt-8">
-          <div className="grid gap-6">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Pill className="h-5 w-5 text-primary" />
+        {/* Prescriptions Tab */}
+        <TabsContent value="prescriptions" className="pt-4">
+          <div className="grid gap-5">
+            <AnimatedSection delay={0}>
+              <div className="showcase-card sc-tilt">
+                <div className="sc-eyebrow mb-2">{t('Medication Help')}</div>
+                <h2 className="sc-title flex items-center gap-2 mb-4">
+                  <Pill size={18} style={{ color: "#c8956c" }} />
                   {t('Prescription Assistance')}
-                </CardTitle>
-                <CardDescription>
-                  {t('Programs to help you afford your medications')}
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2">
-                  <li className="flex items-start gap-2">
-                    <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                    <span>{t('Manufacturer patient assistance programs')}</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                    <span>{t('Discount pharmacy programs')}</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                    <span>{t('State prescription assistance programs')}</span>
-                  </li>
+                </h2>
+                <p className="sc-body mb-5">{t('Programs to help you afford your medications')}</p>
+                <ul className="space-y-2 mb-6">
+                  {[
+                    t('Manufacturer patient assistance programs'),
+                    t('Discount pharmacy programs'),
+                    t('State prescription assistance programs'),
+                  ].map((item, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <ArrowRight size={14} style={accentArrow} />
+                      <span className="sc-body" style={{ fontSize: "0.9rem" }}>{item}</span>
+                    </li>
+                  ))}
                 </ul>
-                <Button className="mt-4" variant="outline" asChild>
-                  <a href="https://www.needymeds.org" target="_blank" rel="noopener noreferrer">
-                    {t('Find Medication Assistance')}
-                  </a>
-                </Button>
-              </CardContent>
-            </Card>
+                <a href="https://www.needymeds.org" target="_blank" rel="noopener noreferrer" className="hb-cta-primary inline-flex" style={{ textDecoration: "none" }}>
+                  {t('Find Medication Assistance')}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </div>
+            </AnimatedSection>
           </div>
         </TabsContent>
       </Tabs>

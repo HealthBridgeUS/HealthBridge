@@ -1,6 +1,6 @@
-import { Card, CardContent } from "@/components/ui/card";
 import { useTranslation } from "react-i18next";
 import { Calendar, MapPin } from "lucide-react";
+import { useInView } from "@/hooks/useInView";
 
 interface Event {
   id: number;
@@ -17,6 +17,19 @@ interface Event {
   coHost?: string;
   link?: string;
   linkLabel?: string;
+}
+
+function AnimatedSection({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
+  const { ref, inView } = useInView({ threshold: 0.06 });
+  return (
+    <div
+      ref={ref as React.RefObject<HTMLDivElement>}
+      className={`hb-fade-up ${className}`}
+      style={{ animationDelay: `${delay}ms`, animationFillMode: "both", animationPlayState: inView ? "running" : "paused", opacity: inView ? undefined : 0 }}
+    >
+      {children}
+    </div>
+  );
 }
 
 export default function Events() {
@@ -111,135 +124,126 @@ export default function Events() {
     }
   ];
 
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    return date.toLocaleDateString(i18n.language || 'en', { 
-      weekday: 'long',
-      year: 'numeric', 
-      month: 'long', 
-      day: 'numeric' 
+  const formatDate = (dateString: string) =>
+    new Date(dateString).toLocaleDateString(i18n.language || "en", {
+      weekday: "long", year: "numeric", month: "long", day: "numeric"
     });
-  };
 
-  const EventCard = ({ event }: { event: Event }) => (
-    <Card className="glass-card rounded-2xl hover:shadow-lg transition-all duration-300 overflow-hidden" data-testid={`event-card-${event.id}`}>
-      {event.headerImage && (
-        <div className="flex items-center justify-center p-8 border-b border-[#c4a882]">
-          <img
-            src={event.headerImage}
-            alt={event.title}
-            className="max-h-32 max-w-xs object-contain"
-          />
-        </div>
-      )}
-      <CardContent className="pt-6 p-6">
+  const EventCard = ({ event, index }: { event: Event; index: number }) => (
+    <AnimatedSection delay={index * 60}>
+      <div className="showcase-card sc-tilt overflow-hidden mb-4" data-testid={`event-card-${event.id}`}>
+        {event.headerImage && (
+          <div className="flex items-center justify-center p-6 mb-4 rounded-xl" style={{ background: "rgba(92,61,46,0.05)", borderBottom: "1px solid rgba(92,61,46,0.08)" }}>
+            <img src={event.headerImage} alt={event.title} className="max-h-28 max-w-xs object-contain" />
+          </div>
+        )}
+
         <div className="flex flex-wrap items-center gap-2 mb-3">
           {event.badge && (
-            <span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-bold">
+            <span className="px-3 py-1 rounded-full text-xs font-bold" style={{ background: "rgba(26,117,255,0.1)", color: "#1a75ff" }}>
               {event.badge}
             </span>
           )}
           {event.hashtag && (
-            <span className="text-xs text-gray-500 font-medium">{event.hashtag}</span>
+            <span className="text-xs font-medium" style={{ color: "var(--text-muted)" }}>{event.hashtag}</span>
           )}
         </div>
-        <h3 className="text-xl font-semibold mb-3">{event.title}</h3>
-        <div className="space-y-2 text-muted-foreground mb-4">
+
+        <h3 className="sc-title" style={{ fontSize: "1.3rem" }}>{event.title}</h3>
+
+        <div className="space-y-2 mb-4">
           <div className="flex items-center gap-2">
-            <Calendar className="h-4 w-4 text-primary" />
-            <span>{event.dateDisplay || formatDate(event.date)}</span>
+            <Calendar size={14} style={{ color: "#c8956c", flexShrink: 0 }} />
+            <span className="text-sm" style={{ color: "var(--text-secondary)" }}>{event.dateDisplay || formatDate(event.date)}</span>
           </div>
-          <div className="flex items-center gap-2">
-            <MapPin className="h-4 w-4 text-primary" />
-            <span>{event.location}</span>
+          <div className="flex items-start gap-2">
+            <MapPin size={14} style={{ color: "#c8956c", flexShrink: 0, marginTop: 2 }} />
+            <span className="text-sm" style={{ color: "var(--text-secondary)" }}>{event.location}</span>
           </div>
           {event.coHost && (
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold bg-purple-100 text-purple-800 px-2 py-0.5 rounded-full">{t('Co-hosted with')} {event.coHost}</span>
-            </div>
+            <span className="inline-block text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: "rgba(200,149,108,0.12)", color: "#8a5a3e" }}>
+              {t('Co-hosted with')} {event.coHost}
+            </span>
           )}
         </div>
-        <p className="text-gray-700 mb-4">{event.description}</p>
+
+        <p className="sc-body mb-5">{event.description}</p>
+
         {event.link && (
           <a
             href={event.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-primary text-white px-5 py-2 rounded-full text-sm font-semibold hover:opacity-90 transition-opacity mb-4"
+            className="hb-cta-primary inline-flex mb-5"
+            style={{ textDecoration: "none" }}
           >
             {event.linkLabel || t('View Event Invite')}
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
           </a>
         )}
+
         {event.images && event.images.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
-            {event.images.map((img, index) => {
-              const useCenterCrop = img.includes('dd150cc642b9a2ac7a7f0e5dbb05922e') || 
-                                    img.includes('427853ef2299b63411764935cb06dcbe');
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mt-2">
+            {event.images.map((img, i) => {
+              const useCenterCrop = img.includes("dd150cc642b9a2ac7a7f0e5dbb05922e") || img.includes("427853ef2299b63411764935cb06dcbe");
               return (
-                <div key={index} className="rounded-xl overflow-hidden h-48">
-                  <img 
-                    src={img} 
-                    alt={`${event.title} - Photo ${index + 1}`}
-                    className={`w-full h-full object-cover ${useCenterCrop ? 'object-[center_35%]' : 'object-top'}`}
+                <div key={i} className="rounded-xl overflow-hidden" style={{ height: 180 }}>
+                  <img
+                    src={img}
+                    alt={`${event.title} - Photo ${i + 1}`}
+                    className={`w-full h-full object-cover ${useCenterCrop ? "object-[center_35%]" : "object-top"}`}
                   />
                 </div>
               );
             })}
           </div>
         )}
-      </CardContent>
-    </Card>
+      </div>
+    </AnimatedSection>
   );
 
   return (
-    <div className="max-w-4xl mx-auto space-y-10">
-      <section>
-        <h1 className="text-4xl font-bold mb-6">{t('Events')}</h1>
-        <p className="text-lg text-muted-foreground">
+    <div className="max-w-4xl mx-auto">
+
+      {/* Hero */}
+      <AnimatedSection className="text-center py-10 px-4">
+        <div className="sc-eyebrow mb-3">{t('Community')}</div>
+        <h1 className="sc-hero-title mb-5">{t('Events')}</h1>
+        <p className="sc-body mx-auto" style={{ maxWidth: 520, fontSize: "1.05rem" }}>
           {t('Join us at our community events to learn about healthcare resources and connect with others.')}
         </p>
-      </section>
+      </AnimatedSection>
 
-      <section>
-        <h2 className="text-2xl font-semibold mb-6 flex items-center gap-2">
-          <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">
-            {t('Upcoming')}
-          </span>
-          {t('Upcoming Events')}
-        </h2>
-        {upcomingEvents.length > 0 ? (
-          <div className="space-y-4">
-            {upcomingEvents
-              .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
-              .map(event => (
-                <EventCard key={event.id} event={event} />
-              ))}
-          </div>
-        ) : (
-          <p className="text-muted-foreground">{t('No upcoming events at this time. Check back soon!')}</p>
-        )}
-      </section>
+      {/* Upcoming */}
+      <div className="sc-divider">
+        <div className="sc-divider-line" />
+        <div className="sc-divider-label">{t('Upcoming Events')}</div>
+        <div className="sc-divider-line" />
+      </div>
 
-      <section>
-        <h2 className="text-2xl font-semibold mb-6 flex items-center gap-2">
-          <span className="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-sm">
-            {t('Past')}
-          </span>
-          {t('Previous Events')}
-        </h2>
-        {previousEvents.length > 0 ? (
-          <div className="space-y-4">
-            {previousEvents
-              .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-              .map(event => (
-                <EventCard key={event.id} event={event} />
-              ))}
-          </div>
-        ) : (
-          <p className="text-muted-foreground">{t('No previous events to display.')}</p>
-        )}
-      </section>
+      {upcomingEvents.length > 0 ? (
+        upcomingEvents
+          .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
+          .map((event, i) => <EventCard key={event.id} event={event} index={i} />)
+      ) : (
+        <p className="sc-body text-center py-8">{t('No upcoming events at this time. Check back soon!')}</p>
+      )}
+
+      {/* Previous */}
+      <div className="sc-divider">
+        <div className="sc-divider-line" />
+        <div className="sc-divider-label">{t('Previous Events')}</div>
+        <div className="sc-divider-line" />
+      </div>
+
+      {previousEvents.length > 0 ? (
+        previousEvents
+          .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+          .map((event, i) => <EventCard key={event.id} event={event} index={i} />)
+      ) : (
+        <p className="sc-body text-center py-8">{t('No previous events to display.')}</p>
+      )}
+
     </div>
   );
 }
