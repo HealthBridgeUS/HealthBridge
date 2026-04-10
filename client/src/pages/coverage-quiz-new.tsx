@@ -3,76 +3,32 @@ import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { 
-  Card, 
-  CardContent, 
-  CardDescription, 
-  CardFooter, 
-  CardHeader, 
-  CardTitle 
-} from "@/components/ui/card";
-import { 
-  Form, 
-  FormControl, 
-  FormDescription, 
-  FormField, 
-  FormItem, 
-  FormLabel, 
-  FormMessage 
-} from "@/components/ui/form";
+import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
-import GlassButton from "@/components/GlassButton";
-import { 
-  User, 
-  DollarSign, 
-  MapPin, 
-  Users,
-  ArrowRight,
-  CheckCircle,
-  AlertCircle,
-  RefreshCw,
-  Download,
-  ExternalLink,
-  Shield,
-  Heart,
-  FileText,
-  Phone,
-  Info
-} from "lucide-react";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { User, DollarSign, MapPin, ArrowRight, CheckCircle, AlertCircle, RefreshCw, Download, ExternalLink, Shield, Heart, Phone, Info } from "lucide-react";
 import { calculateEligibility, parseIncome, validateInput, STATE_CONFIGS, type EligibilityInput, type EligibilityResult } from "@/lib/eligibilityCalculator";
+import { useInView } from "@/hooks/useInView";
 
-// Form validation schema
+function AnimatedSection({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
+  const { ref, inView } = useInView({ threshold: 0.06 });
+  return (
+    <div
+      ref={ref as React.RefObject<HTMLDivElement>}
+      className={`hb-fade-up ${className}`}
+      style={{ animationDelay: `${delay}ms`, animationFillMode: "both", animationPlayState: inView ? "running" : "paused", opacity: inView ? undefined : 0 }}
+    >
+      {children}
+    </div>
+  );
+}
+
 const formSchema = z.object({
-  income: z.string()
-    .min(1, "Annual household income is required")
-    .refine((val) => {
-      const parsed = parseIncome(val);
-      return !isNaN(parsed) && parsed >= 0;
-    }, {
-      message: "Income must be a valid positive number (commas are allowed)",
-    }),
-  householdSize: z.string()
-    .min(1, "Household size is required")
-    .refine((val) => {
-      const num = parseInt(val);
-      return !isNaN(num) && num >= 1 && num <= 20;
-    }, {
-      message: "Household size must be between 1 and 20",
-    }),
+  income: z.string().min(1, "Annual household income is required").refine((val) => { const p = parseIncome(val); return !isNaN(p) && p >= 0; }, { message: "Income must be a valid positive number (commas are allowed)" }),
+  householdSize: z.string().min(1, "Household size is required").refine((val) => { const n = parseInt(val); return !isNaN(n) && n >= 1 && n <= 20; }, { message: "Household size must be between 1 and 20" }),
   state: z.string().min(1, "Please select your state"),
-  age: z.string()
-    .min(1, "Age is required")
-    .refine((val) => {
-      const num = parseInt(val);
-      return !isNaN(num) && num >= 0 && num <= 120;
-    }, {
-      message: "Age must be between 0 and 120",
-    }),
+  age: z.string().min(1, "Age is required").refine((val) => { const n = parseInt(val); return !isNaN(n) && n >= 0 && n <= 120; }, { message: "Age must be between 0 and 120" }),
   isPregnant: z.boolean().optional(),
   hasDisability: z.boolean().optional(),
   isUndocumented: z.boolean().optional(),
@@ -81,31 +37,37 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
+const inputStyle = {
+  background: "rgba(250,246,241,0.6)",
+  border: "1px solid rgba(92,61,46,0.2)",
+  borderRadius: "12px",
+  fontFamily: "'Sora', sans-serif",
+  fontSize: "0.93rem",
+  color: "var(--text-primary)",
+};
+
+const labelStyle = {
+  fontFamily: "'Sora', sans-serif",
+  fontSize: "0.78rem",
+  fontWeight: 600,
+  letterSpacing: "0.06em",
+  textTransform: "uppercase" as const,
+  color: "var(--text-secondary)",
+};
+
 export default function CoverageQuizPage() {
   const [showResults, setShowResults] = useState(false);
   const [eligibilityResult, setEligibilityResult] = useState<EligibilityResult | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const { t } = useTranslation();
-  
-  // Set up form with validation
+
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
-      income: "",
-      householdSize: "",
-      state: "",
-      age: "",
-      isPregnant: false,
-      hasDisability: false,
-      isUndocumented: false,
-      recentlyLostInsurance: false,
-    },
+    defaultValues: { income: "", householdSize: "", state: "", age: "", isPregnant: false, hasDisability: false, isUndocumented: false, recentlyLostInsurance: false },
   });
-  
-  // Process form submission and determine recommendations
+
   const onSubmit = (data: FormValues) => {
     setSubmitting(true);
-    
     try {
       const eligibilityInput: EligibilityInput = {
         income: parseIncome(data.income),
@@ -117,508 +79,342 @@ export default function CoverageQuizPage() {
         isUndocumented: data.isUndocumented,
         recentlyLostInsurance: data.recentlyLostInsurance,
       };
-
-      // Validate input
       const validationErrors = validateInput(eligibilityInput);
-      if (validationErrors.length > 0) {
-        console.error("Validation errors:", validationErrors);
-        setSubmitting(false);
-        return;
-      }
-
-      // Calculate eligibility
+      if (validationErrors.length > 0) { setSubmitting(false); return; }
       const result = calculateEligibility(eligibilityInput);
-      
-      // Simulate processing time for better UX
-      setTimeout(() => {
-        setEligibilityResult(result);
-        setShowResults(true);
-        setSubmitting(false);
-      }, 1500);
+      setTimeout(() => { setEligibilityResult(result); setShowResults(true); setSubmitting(false); }, 1500);
     } catch (error) {
-      console.error("Error calculating eligibility:", error);
       setSubmitting(false);
     }
   };
-  
-  const resetQuiz = () => {
-    form.reset();
-    setShowResults(false);
-    setEligibilityResult(null);
-  };
 
-  // Results display component
-  const ResultsDisplay = () => {
-    if (!eligibilityResult) return null;
+  const resetQuiz = () => { form.reset(); setShowResults(false); setEligibilityResult(null); };
 
+  if (showResults && eligibilityResult) {
     return (
-      <div className="space-y-6">
-        {/* Primary Eligibility Message */}
-        <Card className="glass-effect border-2 border-green-200">
-          <CardHeader className="text-center">
-            <div className="flex justify-center mb-4">
-              {eligibilityResult.eligible ? (
-                <CheckCircle className="h-16 w-16 text-green-600" />
-              ) : (
-                <Info className="h-16 w-16 text-blue-600" />
-              )}
-            </div>
-            <CardTitle className="text-2xl font-bold text-center">
-              {eligibilityResult.primaryMessage}
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-lg text-gray-700 leading-relaxed">
-              {eligibilityResult.explanation}
-            </p>
-          </CardContent>
-        </Card>
+      <div className="max-w-3xl mx-auto">
+        <AnimatedSection className="text-center py-10 px-4">
+          <div className="sc-eyebrow mb-3">{t('Your Results')}</div>
+          <h1 className="sc-hero-title mb-5">{t("Your Health Coverage Results")}</h1>
+          <p className="sc-body mx-auto" style={{ maxWidth: 500 }}>{t("Based on your information, here's what we found for you:")}</p>
+        </AnimatedSection>
 
-        {/* Programs and Benefits */}
-        {eligibilityResult.programs.length > 0 && (
-          <Card className="glass-effect">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Shield className="h-6 w-6 text-blue-600" />
-                {t("Available Programs")}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="grid gap-4">
-                {eligibilityResult.programs.map((program, index) => (
-                  <div key={index} className="flex items-center gap-2 p-3 bg-blue-50 rounded-lg">
-                    <CheckCircle className="h-5 w-5 text-green-600 flex-shrink-0" />
-                    <span className="font-semibold">{program}</span>
-                  </div>
-                ))}
+        <div className="space-y-5">
+          {/* Primary result */}
+          <AnimatedSection delay={0}>
+            <div className="showcase-card sc-tilt text-center">
+              <div className="flex justify-center mb-4">
+                {eligibilityResult.eligible
+                  ? <CheckCircle size={48} style={{ color: "#5a9e5a" }} />
+                  : <Info size={48} style={{ color: "#1a75ff" }} />}
               </div>
-            </CardContent>
-          </Card>
-        )}
+              <h2 className="sc-title mb-3" style={{ textAlign: "center" }}>{eligibilityResult.primaryMessage}</h2>
+              <p className="sc-body" style={{ fontSize: "1rem" }}>{eligibilityResult.explanation}</p>
+            </div>
+          </AnimatedSection>
 
-        {/* Benefits */}
-        {eligibilityResult.benefits.length > 0 && (
-          <Card className="glass-effect">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Heart className="h-6 w-6 text-red-600" />
-                {t("Coverage Benefits")}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-2">
-                {eligibilityResult.benefits.map((benefit, index) => (
-                  <li key={index} className="flex items-start gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-600 mt-1 flex-shrink-0" />
-                    <span>{benefit}</span>
+          {/* Programs */}
+          {eligibilityResult.programs.length > 0 && (
+            <AnimatedSection delay={60}>
+              <div className="showcase-card sc-tilt">
+                <h2 className="sc-title flex items-center gap-2 mb-4">
+                  <Shield size={18} style={{ color: "#c8956c" }} />
+                  {t("Available Programs")}
+                </h2>
+                <div className="grid gap-3">
+                  {eligibilityResult.programs.map((program, index) => (
+                    <div key={index} className="flex items-center gap-3" style={{ padding: "0.75rem 1rem", borderRadius: "12px", background: "rgba(90,158,90,0.07)", border: "1px solid rgba(90,158,90,0.2)" }}>
+                      <CheckCircle size={16} style={{ color: "#5a9e5a", flexShrink: 0 }} />
+                      <span style={{ fontFamily: "'Sora', sans-serif", fontWeight: 600, color: "var(--text-primary)", fontSize: "0.93rem" }}>{program}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </AnimatedSection>
+          )}
+
+          {/* Benefits */}
+          {eligibilityResult.benefits.length > 0 && (
+            <AnimatedSection delay={120}>
+              <div className="showcase-card sc-tilt">
+                <h2 className="sc-title flex items-center gap-2 mb-4">
+                  <Heart size={18} style={{ color: "#c8956c" }} />
+                  {t("Coverage Benefits")}
+                </h2>
+                <ul className="space-y-2">
+                  {eligibilityResult.benefits.map((benefit, index) => (
+                    <li key={index} className="flex items-start gap-2">
+                      <CheckCircle size={14} style={{ color: "#5a9e5a", flexShrink: 0, marginTop: 2 }} />
+                      <span className="sc-body" style={{ fontSize: "0.9rem" }}>{benefit}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </AnimatedSection>
+          )}
+
+          {/* Next steps */}
+          <AnimatedSection delay={180}>
+            <div className="showcase-card sc-tilt">
+              <h2 className="sc-title flex items-center gap-2 mb-4">
+                <ArrowRight size={18} style={{ color: "#c8956c" }} />
+                {t("What to Do Next")}
+              </h2>
+              <ol className="space-y-3 mb-6">
+                {eligibilityResult.nextSteps.map((step, index) => (
+                  <li key={index} className="flex items-start gap-3">
+                    <span style={{ background: "linear-gradient(135deg, #5c3d2e, #c8956c)", color: "#fff", borderRadius: "50%", width: 24, height: 24, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.75rem", fontWeight: 700, flexShrink: 0 }}>
+                      {index + 1}
+                    </span>
+                    <span className="sc-body" style={{ fontSize: "0.9rem" }}>{step}</span>
                   </li>
                 ))}
-              </ul>
-            </CardContent>
-          </Card>
-        )}
-
-        {/* Next Steps */}
-        <Card className="glass-effect">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <ArrowRight className="h-6 w-6 text-blue-600" />
-              {t("What to Do Next")}
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <ol className="space-y-3">
-              {eligibilityResult.nextSteps.map((step, index) => (
-                <li key={index} className="flex items-start gap-3">
-                  <span className="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold flex-shrink-0">
-                    {index + 1}
-                  </span>
-                  <span>{step}</span>
-                </li>
-              ))}
-            </ol>
-          </CardContent>
-          <CardFooter>
-            <div className="flex flex-col sm:flex-row gap-4 w-full">
-              <Button asChild className="flex-1">
-                <a href={eligibilityResult.enrollmentUrl} target="_blank" rel="noopener noreferrer">
-                  <ExternalLink className="h-4 w-4 mr-2" />
+              </ol>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <a href={eligibilityResult.enrollmentUrl} target="_blank" rel="noopener noreferrer" className="hb-cta-primary inline-flex flex-1 justify-center" style={{ textDecoration: "none" }}>
+                  <ExternalLink size={14} />
                   {t("Visit Enrollment Site")}
                 </a>
-              </Button>
-              <Button variant="outline" asChild className="flex-1">
-                <a href="/contact">
-                  <Phone className="h-4 w-4 mr-2" />
+                <a href="/contact" className="hb-cta-primary inline-flex flex-1 justify-center" style={{ textDecoration: "none", background: "transparent", color: "#5c3d2e", border: "1.5px solid rgba(92,61,46,0.35)" }}>
+                  <Phone size={14} />
                   {t("Get Help from {{HealthBridge}}")}
                 </a>
-              </Button>
+              </div>
             </div>
-          </CardFooter>
-        </Card>
+          </AnimatedSection>
 
-        {/* Special Notes */}
-        {eligibilityResult.specialNotes.length > 0 && (
-          <Card className="glass-effect border-yellow-200">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-yellow-700">
-                <AlertCircle className="h-6 w-6" />
-                {t("Important Notes")}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-2">
-                {eligibilityResult.specialNotes.map((note, index) => (
-                  <li key={index} className="flex items-start gap-2">
-                    <AlertCircle className="h-4 w-4 text-yellow-600 mt-1 flex-shrink-0" />
-                    <span>{note}</span>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
-        )}
+          {/* Special Notes */}
+          {eligibilityResult.specialNotes.length > 0 && (
+            <AnimatedSection delay={240}>
+              <div className="showcase-card sc-tilt" style={{ border: "1px solid rgba(200,149,108,0.3)", background: "rgba(200,149,108,0.04)" }}>
+                <h2 className="sc-title flex items-center gap-2 mb-4" style={{ color: "#8a5a3e" }}>
+                  <AlertCircle size={18} />
+                  {t("Important Notes")}
+                </h2>
+                <ul className="space-y-2">
+                  {eligibilityResult.specialNotes.map((note, index) => (
+                    <li key={index} className="flex items-start gap-2">
+                      <AlertCircle size={14} style={{ color: "#c8956c", flexShrink: 0, marginTop: 2 }} />
+                      <span className="sc-body" style={{ fontSize: "0.9rem" }}>{note}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </AnimatedSection>
+          )}
 
-        {/* Summary Download */}
-        <Card className="glass-effect">
-          <CardContent className="pt-6">
-            <div className="text-center space-y-4">
-              <h3 className="font-semibold text-lg">{t("Save Your Results")}</h3>
-              <p className="text-gray-600">
-                {t("You can print this page or bookmark it to save your eligibility summary.")}
-              </p>
-              <Button onClick={() => window.print()} variant="outline">
-                <Download className="h-4 w-4 mr-2" />
-                {t("Print Summary")}
-              </Button>
+          {/* Save / Privacy */}
+          <AnimatedSection delay={300}>
+            <div className="grid sm:grid-cols-2 gap-5">
+              <div className="showcase-card sc-tilt text-center">
+                <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 700, fontSize: "1.2rem", color: "var(--text-primary)", marginBottom: "0.5rem" }}>{t("Save Your Results")}</h3>
+                <p className="sc-body mb-4" style={{ fontSize: "0.88rem" }}>{t("You can print this page or bookmark it to save your eligibility summary.")}</p>
+                <button onClick={() => window.print()} className="hb-cta-primary inline-flex">
+                  <Download size={14} />
+                  {t("Print Summary")}
+                </button>
+              </div>
+              <div className="showcase-card sc-tilt text-center">
+                <Shield size={24} style={{ color: "var(--text-muted)", margin: "0 auto 0.75rem" }} />
+                <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 700, fontSize: "1.2rem", color: "var(--text-primary)", marginBottom: "0.5rem" }}>{t("Privacy & Security")}</h3>
+                <p className="sc-body" style={{ fontSize: "0.85rem" }}>{t("Your information is never saved or stored. This tool runs in your browser and does not collect personal data.")}</p>
+              </div>
             </div>
-          </CardContent>
-        </Card>
+          </AnimatedSection>
 
-        {/* Privacy Notice */}
-        <Card className="glass-effect bg-gray-50">
-          <CardContent className="pt-6">
-            <div className="text-center space-y-2">
-              <Shield className="h-8 w-8 text-gray-600 mx-auto" />
-              <h3 className="font-semibold">{t("Privacy & Security")}</h3>
-              <p className="text-sm text-gray-600">
-                {t("Your information is never saved or stored. This tool runs in your browser and does not collect personal data.")}
-              </p>
-              <Button variant="link" asChild className="text-xs">
-                <a href="/privacy">{t("View Privacy Policy")}</a>
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Reset Button */}
-        <div className="text-center">
-          <Button onClick={resetQuiz} variant="outline" size="lg">
-            <RefreshCw className="h-4 w-4 mr-2" />
-            {t("Take Quiz Again")}
-          </Button>
+          <div className="text-center py-4">
+            <button onClick={resetQuiz} className="hb-cta-primary inline-flex" style={{ background: "transparent", color: "#5c3d2e", border: "1.5px solid rgba(92,61,46,0.35)" }}>
+              <RefreshCw size={14} />
+              {t("Take Quiz Again")}
+            </button>
+          </div>
         </div>
-      </div>
-    );
-  };
-
-  if (showResults) {
-    return (
-      <div className="container mx-auto px-4 py-8 max-w-4xl">
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-800 mb-4">
-            {t("Your Health Coverage Results")}
-          </h1>
-          <p className="text-gray-600">
-            {t("Based on your information, here's what we found for you:")}
-          </p>
-        </div>
-        <ResultsDisplay />
       </div>
     );
   }
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-2xl">
-      <div className="text-center mb-8">
-        <h1 className="text-3xl font-bold text-gray-800 mb-4">
-          {t("Health Coverage Eligibility Quiz")}
-        </h1>
-        <p className="text-gray-600 mb-6">
+    <div className="max-w-2xl mx-auto">
+
+      {/* Hero */}
+      <AnimatedSection className="text-center py-10 px-4">
+        <div className="sc-eyebrow mb-3">{t('Eligibility')}</div>
+        <h1 className="sc-hero-title mb-5">{t("Health Coverage Eligibility Quiz")}</h1>
+        <p className="sc-body mx-auto" style={{ maxWidth: 500, fontSize: "1.05rem" }}>
           {t("Answer a few questions to discover which health insurance options match your situation. This tool supports all 50 states and provides personalized recommendations.")}
         </p>
-      </div>
+      </AnimatedSection>
 
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-          <Card className="glass-effect">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <DollarSign className="h-6 w-6 text-green-600" />
-                {t("Household Information")}
-              </CardTitle>
-              <CardDescription>
-                {t("Tell us about your household size and income")}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              {/* Annual Income */}
-              <FormField
-                control={form.control}
-                name="income"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t("Annual Household Income")}</FormLabel>
-                    <FormControl>
-                      <Input 
-                        {...field} 
-                        placeholder={t("e.g., 45,000 or 45000")}
-                        className="text-lg"
-                      />
-                    </FormControl>
-                    <FormDescription>
-                      {t("Enter your total yearly household income before taxes. Commas are optional.")}
-                    </FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
 
-              {/* Household Size */}
-              <FormField
-                control={form.control}
-                name="householdSize"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t("Household Size")}</FormLabel>
-                    <FormControl>
+          {/* Household */}
+          <AnimatedSection delay={60}>
+            <div className="showcase-card sc-tilt">
+              <div className="sc-eyebrow mb-2">{t('Finances')}</div>
+              <h2 className="sc-title flex items-center gap-2 mb-5">
+                <DollarSign size={18} style={{ color: "#c8956c" }} />
+                {t("Household Information")}
+              </h2>
+              <div className="space-y-4">
+                <FormField
+                  control={form.control}
+                  name="income"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel style={labelStyle}>{t("Annual Household Income")}</FormLabel>
+                      <FormControl><Input {...field} placeholder={t("e.g., 45,000 or 45000")} style={inputStyle} /></FormControl>
+                      <FormDescription style={{ fontFamily: "'Sora', sans-serif", fontSize: "0.8rem", color: "var(--text-muted)" }}>
+                        {t("Enter your total yearly household income before taxes. Commas are optional.")}
+                      </FormDescription>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="householdSize"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel style={labelStyle}>{t("Household Size")}</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <SelectTrigger>
-                          <SelectValue placeholder={t("Select household size")} />
-                        </SelectTrigger>
+                        <FormControl>
+                          <SelectTrigger style={inputStyle}><SelectValue placeholder={t("Select household size")} /></SelectTrigger>
+                        </FormControl>
                         <SelectContent>
                           {Array.from({ length: 10 }, (_, i) => i + 1).map((size) => (
-                            <SelectItem key={size} value={size.toString()}>
-                              {size} {size === 1 ? t('person') : t('people')}
-                            </SelectItem>
+                            <SelectItem key={size} value={size.toString()}>{size} {size === 1 ? t('person') : t('people')}</SelectItem>
                           ))}
                           <SelectItem value="11">{t("11+ people")}</SelectItem>
                         </SelectContent>
                       </Select>
-                    </FormControl>
-                    <FormDescription>
-                      {t("Include yourself and all family members living in your household")}
-                    </FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </CardContent>
-          </Card>
-
-          <Card className="glass-effect">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <MapPin className="h-6 w-6 text-blue-600" />
-                {t("Location & Personal Information")}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              {/* State */}
-              <FormField
-                control={form.control}
-                name="state"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t("State of Residence")}</FormLabel>
-                    <FormControl>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <SelectTrigger>
-                          <SelectValue placeholder={t("Select your state")} />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {Object.entries(STATE_CONFIGS).map(([code, config]) => (
-                            <SelectItem key={code} value={code}>
-                              {config.name}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              {/* Age */}
-              <FormField
-                control={form.control}
-                name="age"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t("Age of Person Needing Coverage")}</FormLabel>
-                    <FormControl>
-                      <Input 
-                        {...field} 
-                        placeholder={t("e.g., 35")}
-                        type="number"
-                        min="0"
-                        max="120"
-                      />
-                    </FormControl>
-                    <FormDescription>
-                      {t("If coverage is needed for multiple people, enter the age of the primary person")}
-                    </FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </CardContent>
-          </Card>
-
-          <Card className="glass-effect">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <User className="h-6 w-6 text-purple-600" />
-                {t("Additional Information")}
-              </CardTitle>
-              <CardDescription>
-                {t("These questions help us provide more accurate recommendations (optional)")}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              {/* Special Circumstances */}
-              <div className="space-y-3">
-                <FormField
-                  control={form.control}
-                  name="isPregnant"
-                  render={({ field }) => (
-                    <FormItem className="flex flex-row items-start space-x-3 space-y-0">
-                      <FormControl>
-                        <Checkbox
-                          checked={field.value}
-                          onCheckedChange={field.onChange}
-                        />
-                      </FormControl>
-                      <div className="space-y-1 leading-none">
-                        <FormLabel>
-                          {t("Currently pregnant")}
-                        </FormLabel>
-                        <FormDescription>
-                          {t("Pregnant individuals may qualify for expanded coverage")}
-                        </FormDescription>
-                      </div>
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="hasDisability"
-                  render={({ field }) => (
-                    <FormItem className="flex flex-row items-start space-x-3 space-y-0">
-                      <FormControl>
-                        <Checkbox
-                          checked={field.value}
-                          onCheckedChange={field.onChange}
-                        />
-                      </FormControl>
-                      <div className="space-y-1 leading-none">
-                        <FormLabel>
-                          {t("Have a disability")}
-                        </FormLabel>
-                        <FormDescription>
-                          {t("May qualify for additional support and services")}
-                        </FormDescription>
-                      </div>
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="isUndocumented"
-                  render={({ field }) => (
-                    <FormItem className="flex flex-row items-start space-x-3 space-y-0">
-                      <FormControl>
-                        <Checkbox
-                          checked={field.value}
-                          onCheckedChange={field.onChange}
-                        />
-                      </FormControl>
-                      <div className="space-y-1 leading-none">
-                        <FormLabel>
-                          {t("Undocumented immigration status")}
-                        </FormLabel>
-                        <FormDescription>
-                          {t("Emergency Medicaid and other options may be available")}
-                        </FormDescription>
-                      </div>
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="recentlyLostInsurance"
-                  render={({ field }) => (
-                    <FormItem className="flex flex-row items-start space-x-3 space-y-0">
-                      <FormControl>
-                        <Checkbox
-                          checked={field.value}
-                          onCheckedChange={field.onChange}
-                        />
-                      </FormControl>
-                      <div className="space-y-1 leading-none">
-                        <FormLabel>
-                          {t("Recently lost health insurance")}
-                        </FormLabel>
-                        <FormDescription>
-                          {t("May qualify for special enrollment periods")}
-                        </FormDescription>
-                      </div>
+                      <FormDescription style={{ fontFamily: "'Sora', sans-serif", fontSize: "0.8rem", color: "var(--text-muted)" }}>
+                        {t("Include yourself and all family members living in your household")}
+                      </FormDescription>
+                      <FormMessage />
                     </FormItem>
                   )}
                 />
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </AnimatedSection>
 
-          <div className="flex flex-col sm:flex-row gap-4">
-            <GlassButton
-              type="submit"
-              disabled={submitting}
-              className="flex-1 py-3 text-lg"
-            >
+          {/* Location */}
+          <AnimatedSection delay={120}>
+            <div className="showcase-card sc-tilt">
+              <div className="sc-eyebrow mb-2">{t('Location')}</div>
+              <h2 className="sc-title flex items-center gap-2 mb-5">
+                <MapPin size={18} style={{ color: "#c8956c" }} />
+                {t("Location & Personal Information")}
+              </h2>
+              <div className="space-y-4">
+                <FormField
+                  control={form.control}
+                  name="state"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel style={labelStyle}>{t("State of Residence")}</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger style={inputStyle}><SelectValue placeholder={t("Select your state")} /></SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {Object.entries(STATE_CONFIGS).map(([code, config]) => (
+                            <SelectItem key={code} value={code}>{config.name}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="age"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel style={labelStyle}>{t("Age of Person Needing Coverage")}</FormLabel>
+                      <FormControl><Input {...field} placeholder={t("e.g., 35")} type="number" min="0" max="120" style={inputStyle} /></FormControl>
+                      <FormDescription style={{ fontFamily: "'Sora', sans-serif", fontSize: "0.8rem", color: "var(--text-muted)" }}>
+                        {t("If coverage is needed for multiple people, enter the age of the primary person")}
+                      </FormDescription>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+            </div>
+          </AnimatedSection>
+
+          {/* Additional */}
+          <AnimatedSection delay={180}>
+            <div className="showcase-card sc-tilt">
+              <div className="sc-eyebrow mb-2">{t('Additional')}</div>
+              <h2 className="sc-title flex items-center gap-2 mb-2">
+                <User size={18} style={{ color: "#c8956c" }} />
+                {t("Additional Information")}
+              </h2>
+              <p className="sc-body mb-5" style={{ fontSize: "0.88rem" }}>{t("These questions help us provide more accurate recommendations (optional)")}</p>
+              <div className="space-y-4">
+                {[
+                  { name: "isPregnant" as const, label: t("Currently pregnant"), desc: t("Pregnant individuals may qualify for expanded coverage") },
+                  { name: "hasDisability" as const, label: t("Have a disability"), desc: t("May qualify for additional support and services") },
+                  { name: "isUndocumented" as const, label: t("Undocumented immigration status"), desc: t("Emergency Medicaid and other options may be available") },
+                  { name: "recentlyLostInsurance" as const, label: t("Recently lost health insurance"), desc: t("May qualify for special enrollment periods") },
+                ].map((item) => (
+                  <FormField
+                    key={item.name}
+                    control={form.control}
+                    name={item.name}
+                    render={({ field }) => (
+                      <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                        <FormControl>
+                          <Checkbox checked={field.value} onCheckedChange={field.onChange} style={{ accentColor: "#c8956c" } as any} />
+                        </FormControl>
+                        <div>
+                          <FormLabel style={{ fontFamily: "'Sora', sans-serif", fontWeight: 600, color: "var(--text-primary)", fontSize: "0.9rem" }}>{item.label}</FormLabel>
+                          <FormDescription style={{ fontFamily: "'Sora', sans-serif", fontSize: "0.8rem", color: "var(--text-muted)" }}>{item.desc}</FormDescription>
+                        </div>
+                      </FormItem>
+                    )}
+                  />
+                ))}
+              </div>
+            </div>
+          </AnimatedSection>
+
+          <AnimatedSection delay={240}>
+            <button type="submit" disabled={submitting} className="hb-cta-primary w-full justify-center">
               {submitting ? (
                 <>
-                  <RefreshCw className="h-5 w-5 mr-2 animate-spin" />
+                  <RefreshCw size={14} className="animate-spin" />
                   {t("Calculating...")}
                 </>
               ) : (
                 <>
-                  <ArrowRight className="h-5 w-5 mr-2" />
+                  <ArrowRight size={14} />
                   {t("Get My Results")}
                 </>
               )}
-            </GlassButton>
-          </div>
+            </button>
+          </AnimatedSection>
         </form>
       </Form>
 
-      {/* Information Notice */}
-      <Card className="glass-effect mt-8 bg-blue-50">
-        <CardContent className="pt-6">
+      {/* Info notice */}
+      <AnimatedSection delay={300}>
+        <div className="showcase-card sc-tilt mt-6" style={{ background: "rgba(26,117,255,0.04)", border: "1px solid rgba(26,117,255,0.15)" }}>
           <div className="flex items-start gap-3">
-            <Info className="h-6 w-6 text-blue-600 flex-shrink-0 mt-1" />
+            <Info size={18} style={{ color: "#1a75ff", flexShrink: 0, marginTop: 2 }} />
             <div>
-              <h3 className="font-semibold text-blue-800 mb-2">{t("How This Tool Works")}</h3>
-              <p className="text-blue-700 text-sm leading-relaxed">
+              <h3 style={{ fontFamily: "'Sora', sans-serif", fontWeight: 600, color: "#1a75ff", marginBottom: "0.4rem", fontSize: "0.93rem" }}>{t("How This Tool Works")}</h3>
+              <p className="sc-body" style={{ fontSize: "0.87rem", color: "#1a75ff" }}>
                 {t("This eligibility calculator uses 2025 Federal Poverty Level guidelines and state-specific Medicaid/CHIP rules to provide personalized recommendations. Results are estimates and final eligibility is determined by your state's enrollment system. {{HealthBridge}} can help you through the application process at no cost.")}
               </p>
             </div>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </AnimatedSection>
     </div>
   );
 }
