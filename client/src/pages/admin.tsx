@@ -34,21 +34,17 @@ function MetricCard({ metricName, icon, title }: { metricName: string, icon: Rea
   });
 
   return (
-    <Card>
-      <CardHeader className="pb-2">
-        <CardTitle className="text-sm font-medium">{title}</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <div className="flex items-center justify-between">
-          <div className="text-2xl font-bold">
-            {isLoading ? "..." : metric?.metricValue ?? 0}
-          </div>
-          <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center">
-            {icon}
-          </div>
+    <div style={{ background: "rgba(250,246,241,0.72)", backdropFilter: "blur(24px)", border: "1px solid rgba(255,255,255,0.55)", borderRadius: 20, padding: "1.25rem 1.5rem", boxShadow: "0 4px 24px rgba(45,24,16,0.07)" }}>
+      <p style={{ fontFamily: "'Sora', sans-serif", fontSize: "0.72rem", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: "#8b7355", marginBottom: "0.5rem" }}>{title}</p>
+      <div className="flex items-center justify-between">
+        <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "2rem", fontWeight: 700, color: "#2d1810" }}>
+          {isLoading ? "..." : metric?.metricValue ?? 0}
         </div>
-      </CardContent>
-    </Card>
+        <div style={{ width: 36, height: 36, borderRadius: "50%", background: "rgba(200,149,108,0.15)", display: "flex", alignItems: "center", justifyContent: "center", color: "#c8956c" }}>
+          {icon}
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -82,7 +78,7 @@ function TopPagesChart() {
             <YAxis />
             <Tooltip />
             <Legend />
-            <Bar dataKey="value" name="Views" fill="#3d88ef" />
+            <Bar dataKey="value" name="Views" fill="#c8956c" />
           </BarChart>
         </ResponsiveContainer>
       ) : (
@@ -102,7 +98,7 @@ function DeviceChart() {
     enabled: true,
   });
   
-  const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042'];
+  const COLORS = ['#c8956c', '#5c3d2e', '#8b7355', '#e0b08a'];
   
   if (isLoading) {
     return <div className="h-[300px] flex items-center justify-center">Loading chart data...</div>;
@@ -2103,34 +2099,34 @@ function NewsletterTab() {
 // Login Component
 function LoginForm({ onLogin }: { onLogin: (password: string) => void }) {
   const [password, setPassword] = useState("");
-  
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     onLogin(password);
   };
-  
+
   return (
-    <div className="max-w-md mx-auto mt-16 p-6">
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-center">Admin Login</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
-              <Input 
-                id="password" 
-                type="password" 
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter admin password" 
-              />
-            </div>
-            <Button className="w-full" type="submit">Login</Button>
-          </form>
-        </CardContent>
-      </Card>
+    <div className="max-w-md mx-auto mt-16 px-4">
+      <div style={{ textAlign: "center", marginBottom: "2rem" }}>
+        <p style={{ fontFamily: "'Sora', sans-serif", fontSize: "0.72rem", fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: "#c8956c", marginBottom: "0.5rem" }}>Admin Area</p>
+        <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "2.5rem", fontWeight: 700, color: "#2d1810", letterSpacing: "-0.03em" }}>Dashboard Login</h1>
+      </div>
+      <div style={{ background: "rgba(250,246,241,0.72)", backdropFilter: "blur(24px)", border: "1px solid rgba(255,255,255,0.55)", borderRadius: 24, padding: "2rem", boxShadow: "0 4px 32px rgba(45,24,16,0.07)" }}>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="space-y-2">
+            <Label style={{ fontFamily: "'Sora', sans-serif", fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.07em", textTransform: "uppercase", color: "#8b7355" }} htmlFor="password">Password</Label>
+            <Input
+              id="password"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Enter admin password"
+              style={{ background: "rgba(250,246,241,0.6)", border: "1px solid rgba(92,61,46,0.2)", borderRadius: 12, fontFamily: "'Sora', sans-serif", fontSize: "0.93rem", color: "#2d1810" }}
+            />
+          </div>
+          <button type="submit" className="hb-cta-primary w-full justify-center">Login</button>
+        </form>
+      </div>
     </div>
   );
 }
@@ -2168,8 +2164,7 @@ export default function AdminPage() {
   if (authLoading) {
     return (
       <div className="max-w-6xl mx-auto p-6">
-        <h1 className="text-3xl font-bold mb-6">Admin Dashboard</h1>
-        <p>Loading...</p>
+        <p style={{ fontFamily: "'Sora', sans-serif", color: "#8b7355" }}>Loading...</p>
       </div>
     );
   }
@@ -2179,28 +2174,40 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="max-w-6xl mx-auto p-6">
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold">Admin Dashboard</h1>
-        <Button variant="outline" onClick={handleLogout}>Logout</Button>
+    <div className="max-w-6xl mx-auto">
+      {/* Admin header */}
+      <div style={{ background: "linear-gradient(145deg, #3d2215, #5c3d2e)", borderRadius: 20, padding: "1.5rem 2rem", marginBottom: "1.5rem", display: "flex", justifyContent: "space-between", alignItems: "center", boxShadow: "0 8px 32px rgba(45,24,16,0.2)" }}>
+        <div>
+          <p style={{ fontFamily: "'Sora', sans-serif", fontSize: "0.68rem", fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(200,149,108,0.8)", marginBottom: "0.25rem" }}>Admin Area</p>
+          <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.8rem", fontWeight: 700, color: "#f5ebe0", letterSpacing: "-0.02em", margin: 0 }}>Dashboard</h1>
+        </div>
+        <button
+          onClick={handleLogout}
+          style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", padding: "0.5rem 1.2rem", borderRadius: 12, border: "1px solid rgba(200,149,108,0.3)", background: "rgba(200,149,108,0.1)", fontFamily: "'Sora', sans-serif", fontSize: "0.85rem", color: "rgba(245,235,224,0.85)" }}
+        >
+          Logout
+        </button>
       </div>
 
       <Tabs value={tab} onValueChange={setTab} className="w-full">
-        <TabsList className="grid w-full grid-cols-5 mb-4">
-          <TabsTrigger value="contact" className="relative">
+        <TabsList
+          className="grid w-full grid-cols-5 mb-5 h-auto p-1.5 rounded-2xl gap-1"
+          style={{ background: "rgba(92,61,46,0.08)", border: "1px solid rgba(92,61,46,0.12)" }}
+        >
+          <TabsTrigger value="contact" className="relative rounded-xl p-2.5 text-xs font-semibold" style={{ fontFamily: "'Sora', sans-serif" }}>
             Contact Submissions
             <NotificationBadge className="absolute -top-2 -right-2" />
           </TabsTrigger>
-          <TabsTrigger value="newsletter">
+          <TabsTrigger value="newsletter" className="rounded-xl p-2.5 text-xs font-semibold" style={{ fontFamily: "'Sora', sans-serif" }}>
             Newsletter
           </TabsTrigger>
-          <TabsTrigger value="analytics">
+          <TabsTrigger value="analytics" className="rounded-xl p-2.5 text-xs font-semibold" style={{ fontFamily: "'Sora', sans-serif" }}>
             Analytics
           </TabsTrigger>
-          <TabsTrigger value="moderation">
+          <TabsTrigger value="moderation" className="rounded-xl p-2.5 text-xs font-semibold" style={{ fontFamily: "'Sora', sans-serif" }}>
             Clinic Moderation
           </TabsTrigger>
-          <TabsTrigger value="donations">
+          <TabsTrigger value="donations" className="rounded-xl p-2.5 text-xs font-semibold" style={{ fontFamily: "'Sora', sans-serif" }}>
             Donations
           </TabsTrigger>
         </TabsList>
