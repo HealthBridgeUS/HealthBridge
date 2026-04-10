@@ -4,7 +4,7 @@ import FeatureTicker from "./FeatureTicker";
 import {
   Menu, X, Heart, Settings, Download, Building2, Mail, Shield,
   Compass, HeartPulse, MessageSquare, Smartphone,
-  BookOpen, CalendarDays, MapPin, Info, FileText, Phone
+  BookOpen, CalendarDays, MapPin, Info, FileText, Phone, Award
 } from "lucide-react";
 import { useState } from "react";
 import VisitCounter from "./VisitCounter";
@@ -36,6 +36,7 @@ export default function Navbar() {
         { href: "/about", label: t("About"), icon: Info },
         { href: "/resources", label: t("Resources"), icon: BookOpen },
         { href: "/events", label: t("Events"), icon: CalendarDays },
+        { href: "/showcase.html", label: t("Showcase"), icon: Award, isNew: true },
       ],
     },
     {
@@ -82,21 +83,25 @@ export default function Navbar() {
               {/* Group items */}
               {group.items.map((item, ii) => {
                 const Icon = item.icon;
-                return (
-                  <Link key={ii} href={item.href}>
-                    <div
-                      className="flex items-center gap-2.5 px-3 py-2.5 text-gray-700 rounded-xl cursor-pointer hover:bg-black/5 transition-colors"
-                      onClick={() => setIsMenuOpen(false)}
-                    >
-                      {Icon && <Icon size={15} />}
-                      <span className="text-sm font-medium">{item.label}</span>
-                      {item.isNew && (
-                        <span className="bg-blue-100 text-blue-600 px-1.5 py-0.5 rounded-full text-[10px] font-semibold ml-auto">
-                          {t("New")}
-                        </span>
-                      )}
-                    </div>
-                  </Link>
+                const isExternal = item.href.startsWith("http") || item.href.endsWith(".html");
+                const inner = (
+                  <div
+                    className="flex items-center gap-2.5 px-3 py-2.5 text-gray-700 rounded-xl cursor-pointer hover:bg-black/5 transition-colors"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {Icon && <Icon size={15} />}
+                    <span className="text-sm font-medium">{item.label}</span>
+                    {item.isNew && (
+                      <span className="bg-blue-100 text-blue-600 px-1.5 py-0.5 rounded-full text-[10px] font-semibold ml-auto">
+                        {t("New")}
+                      </span>
+                    )}
+                  </div>
+                );
+                return isExternal ? (
+                  <a key={ii} href={item.href}>{inner}</a>
+                ) : (
+                  <Link key={ii} href={item.href}>{inner}</Link>
                 );
               })}
             </div>
