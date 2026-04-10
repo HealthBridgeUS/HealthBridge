@@ -57,7 +57,7 @@ function Router() {
   const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
   
   return (
-    <div className="min-h-screen liquid-bg w-full overflow-x-hidden">
+    <div className="min-h-screen liquid-bg w-full">
       <GlobalEffects />
 
       {/* Always show navbar with hamburger menu */}
