@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
+import FeatureTicker from "./FeatureTicker";
 import {
   Menu, X, Heart, Settings, Download, Building2, Mail, Shield,
   Compass, HeartPulse, MessageSquare, Smartphone,
@@ -116,6 +117,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50">
+      <FeatureTicker />
       {/* Mobile navigation bar */}
       <div className="md:hidden py-3 px-3">
         <div className="glass-effect rounded-full py-2 px-4 flex items-center justify-between border border-white/30 shadow-lg">
