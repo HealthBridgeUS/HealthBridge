@@ -46,6 +46,22 @@ To geocode additional clinics: `npx tsx scripts/geocode-clinics.ts` (rate-limite
 
 **Frontend state:** TanStack Query for all server state. No global client state manager — component-local state only.
 
+**Design system:** All pages use a unified showcase aesthetic — Cormorant Garamond (display/headings) + Sora (body) fonts, warm cream palette (`#f5ebe0` bg, `#faf6f1` cards, `#2d1810` text, `#c8956c` accent), glass-morphism cards (`backdrop-filter: blur(24px)`), and scroll-triggered fade-up animations.
+
+Key files for the design system:
+- `client/index.html` — Google Fonts preconnect + Cormorant Garamond/Sora stylesheet
+- `client/src/index.css` — All showcase CSS utilities: `.showcase-card`, `.sc-eyebrow`, `.sc-title`, `.sc-hero-title`, `.sc-body`, `.sc-divider`, `.hb-fade-up`, `.hb-cta-primary`, cursor, grain, orbs, scroll progress, click burst, back-to-top
+- `client/src/components/GlobalEffects.tsx` — Mounts all JS visual effects once (custom cursor lerp ring, grain overlay, ambient mouse orbs, scroll progress bar, back-to-top button, click burst particles). Must clean up all DOM elements and listeners on unmount.
+- `client/public/showcase.html` — Static showcase page (served at `/showcase.html`). Linked from the hamburger nav menu via a plain `<a>` tag (not Wouter `<Link>`).
+
+**Page pattern:** Every page uses an inline `AnimatedSection` component backed by `useInView` hook. Section dividers use `.sc-divider` / `.sc-divider-label`. Cards use `className="showcase-card sc-tilt"`. Primary CTAs use `className="hb-cta-primary"`.
+
+**Admin dashboard:** Dark gradient header (`linear-gradient(145deg, #3d2215, #5c3d2e)`), warm amber metric cards with Cormorant display numbers, warm Recharts palette (`#c8956c`, `#5c3d2e`, `#8b7355`).
+
+**Routing note:** `.html` links (e.g. `/showcase.html`) must use plain `<a>` tags in the Navbar — Wouter's `<Link>` intercepts them as client-side routes.
+
+**Scrollbar note:** `overflow-x: clip` (not `hidden`) is used on `html, body` to prevent horizontal overflow without creating an inner scroll context. Do not use `overflow-x: hidden` on body or any full-height wrapper div — it makes that element the scroll container and produces a second scrollbar.
+
 **Admin dashboard:** Password-protected at `/admin`. No auth library — uses a session-based password check (password stored in `ADMIN_PASSWORD` env var).
 
 **Clinic data:** The `CLINICS_DATA` array in `server/clinicsData.ts` is the authoritative source for clinic records. The PostgreSQL `clinics` table stores user-submitted changes/edits pending admin review via the `clinic_changes` table.
